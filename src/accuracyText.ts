@@ -1,0 +1,91 @@
+import type { Language } from './schedule.ts'
+
+export function accuracyText(lang: Language) {
+  const en = lang === 'en'
+  return {
+    title: en ? 'Historical accuracy' : 'Historisk träffsäkerhet',
+    intro: en ? 'Could you still catch the bus at your usual minute? We checked the comparison engine against Blekingetrafiken’s published timetables.'
+      : 'Kunde du ta bussen samma minut som förut? Vi kontrollerade jämförelserna mot Blekingetrafikens publicerade tidtabeller.',
+    transition: en ? 'Timetable change' : 'Tidtabellsskifte',
+    control: en ? 'Stability check' : 'Stabilitetskontroll',
+    dates: en ? ['31 Jul – 14 Aug 2026', '14 Aug – 11 Dec 2026'] : ['31 juli – 14 aug 2026', '14 aug – 11 dec 2026'],
+    sample: en ? 'Choose a comparison' : 'Välj jämförelse',
+    route: en ? 'Line' : 'Linje',
+    all: en ? 'All lines' : 'Alla linjer',
+    coverage: en ? 'Departures with a decision' : 'Avgångar med besked',
+    found: (hits:number,total:number,open:number) => en
+      ? 'Detected '+hits+' of '+total+' changes. Changes without a decision · '+open
+      : 'Upptäckte '+hits+' av '+total+' ändringar. Ändringar utan besked · '+open,
+    quiet: (n:number,total:number) => en
+      ? 'Correctly left '+n+' of '+total+' unchanged times alone.'
+      : 'Gav rätt besked för '+n+' av '+total+' oförändrade tider.',
+    changed: en ? 'Minute changed' : 'Ändrad avgångstid',
+    retained: en ? 'Minute kept' : 'Samma avgångstid',
+    outcomes: {
+      hit: en ? 'Detected' : 'Upptäckt',
+      correctQuiet: en ? 'Correctly quiet' : 'Rätt utan varning',
+      falseWarning: en ? 'False warning' : 'Falsk varning',
+      miss: en ? 'Wrongly quiet' : 'Fel utan varning',
+      held: en ? 'Held for review' : 'För granskning',
+      missing: en ? 'Unavailable' : 'Underlag saknas',
+      disputed: en ? 'Disputed' : 'Omtvistad',
+    } as Record<string,string>,
+    falseWarnings: en ? 'False warnings' : 'Falska varningar',
+    noSample: en ? 'No examples in this sample' : 'Inga sådana exempel i urvalet',
+    excluded: en ? 'Disputed readings excluded' : 'Omtvistade tider utanför resultatet',
+    controlHint: en ? 'Both Fridays use the same published weekday timetable. This separate check tests for false warnings only.'
+      : 'Samma publicerade vardagstidtabell gäller båda fredagarna. Här kontrolleras bara risken för falska varningar.',
+    routeGap: en ? 'All 11 unavailable departures are on line 5. Six use a different stop name and five run beyond the end of one archived trip.'
+      : 'Alla 11 avgångar som saknar underlag finns på linje 5. Sex har ett annat hållplatsnamn och fem fortsätter förbi turens slut i arkivet.',
+    seeGaps: en ? 'Inspect gaps' : 'Visa luckor',
+    method: en ? 'How to read the results' : 'Så tolkar du resultatet',
+    caveat: en ? 'This sample measures scheduled times. It cannot establish actual operations, vehicle identity or the accuracy of other timetable changes.'
+      : 'Urvalet gäller planerade tider. Det visar inte hur bussarna körde, om det var samma fordon eller hur bra andra tidtabellsskiften hanteras.',
+    methodDetails: en ? 'We recorded the first eligible departure in each direction at or after 07, 09, 12, 15, 17 and 20 before running the engine. A minute is kept if any new listing serves the same line and ordered stops at that minute. A miss means the engine stayed quiet about a change. Held and unavailable cases reduce coverage. No alerts were sent.'
+      : 'Före körningen noterade vi den första möjliga avgången i varje riktning från kl. 07, 09, 12, 15, 17 och 20. Tiden räknas som kvar om någon ny tur på linjen går samma minut mellan samma hållplatser i rätt ordning. En miss innebär att en ändring fick beskedet oförändrad. Oklara turer och saknat underlag minskar täckningen. Inga varningar skickades.',
+    firstMatches: en ? 'first departures agreed between the archive and the printed timetables across both dates. This separate check does not identify a replacement bus.'
+      : 'första avgångar stämde mellan arkivet och tidtabellerna för de två datumen. Den separata kontrollen visar inte vilken buss som ersätter en annan.',
+    plan: en ? 'Frozen evaluation plan' : 'Fastställd utvärderingsplan',
+    save: en ? 'Download both samples' : 'Hämta båda urvalen',
+    inspect: en ? 'Departure evidence' : 'Underlag per avgång',
+    result: en ? 'Filter by outcome' : 'Filtrera efter resultat',
+    any: en ? 'All outcomes' : 'Alla resultat',
+    query: en ? 'Stop, time or case ID' : 'Hållplats, tid eller ID',
+    empty: en ? 'No departure matches these filters.' : 'Ingen avgång matchar filtren.',
+    clear: en ? 'Clear filters' : 'Rensa filter',
+    old: en ? 'Old departure' : 'Tidigare avgång',
+    paired: en ? 'Engine pairing' : 'Matchad avgång',
+    printed: en ? 'Timetable' : 'Tidtabell',
+    pdf: en ? 'Open timetable' : 'Öppna tidtabell',
+    page: en ? 'p.' : 's.',
+    after: en ? 'First departure from' : 'Första avgång från',
+    archive: en ? 'GTFS archive' : 'GTFS-arkiv',
+    none: en ? 'No match' : 'Ingen träff',
+    next: en ? 'Next departure' : 'Nästa avgång',
+    permalink: en ? 'Open this case' : 'Öppna detta fall',
+    previous: en ? 'Previous departure' : 'Föregående avgång',
+    detail: en ? 'Record details' : 'Uppgifter om turen',
+    record: en ? 'Trip IDs' : 'Tur-ID',
+    anchor: en ? 'Matching old records' : 'Matchande äldre turer',
+    count: en ? 'New records at the old minute' : 'Nya turer på den gamla tiden',
+    editions: en ? 'Archive versions' : 'Arkivversioner',
+    problem: en ? 'The evaluation could not be loaded. Reload to try again.' : 'Utvärderingen kunde inte laddas. Ladda om sidan för att försöka igen.',
+    loading: en ? 'Loading the evaluation…' : 'Laddar utvärderingen…',
+    disputed: en ? 'The 02:20 listings disagree at Uranvägen. Hours above 23 belong to the following morning. Neither reading counts toward the result.'
+      : 'Turerna kl. 02:20 har olika tider vid Uranvägen. Timmar över 23 avser nästa morgon. Ingen av tiderna ingår i resultatet.',
+    reasons: {
+      review: en ? 'The engine could not choose a unique counterpart. No change was inferred.' : 'Jämförelsen gav ingen entydig matchning. Ändringen är därför obekräftad.',
+      multiple: en ? 'Several archived journeys match the old departure. A unique pairing would be unsafe.' : 'Flera turer i arkivet matchar den gamla avgången. Det går inte att välja en entydig tur.',
+      shift: en ? 'The paired journey leaves this stop at a different time. The first available option may be another journey.' : 'Den matchade turen avgår från hållplatsen vid en annan tid. Den första möjliga avgången kan vara en annan tur.',
+      same: en ? 'The paired journey keeps this boarding minute even if other times changed.' : 'Den matchade turen avgår samma minut här även om andra tider har ändrats.',
+      removed: en ? 'The engine marked the old trip as removed. That alone cannot prove a cancellation.' : 'Turen saknar en motsvarighet. Det räcker inte för att bekräfta en inställd avgång.',
+      no_anchor: en ? 'No single eligible trip matched the printed departure and both stops.' : 'Ingen enskild tur matchade både den angivna tiden och hållplatserna.',
+      repeated: en ? 'A stop occurs more than once.' : 'En hållplats förekommer flera gånger.',
+      stop_id: en ? 'The stop identifiers could not be confirmed.' : 'Hållplatsernas ID kunde inte bekräftas.',
+      no_segment: en ? 'The paired trip lacks a confirmed direct journey between these stops.' : 'Den matchade turen saknar en bekräftad direktresa mellan hållplatserna.',
+    } as Record<string,string>,
+    dalby: en ? 'The archive lists Nättraby Dalby at this minute. The PDF says Dalby. An alias needs independent confirmation.' : 'Arkivet anger Nättraby Dalby vid den här tiden. I tidtabellen står Dalby. Namnkopplingen behöver bekräftas.',
+    beyond: en ? 'The archived trip at this minute ends at Nättraby Dalby. The PDF continues to Nättraby hörnet. We did not assume a connection.' : 'Turen i arkivet slutar vid Nättraby Dalby. I tidtabellen fortsätter den till Nättraby hörnet. Vi antar inget byte.',
+    earlier: en ? 'An earlier option appears at 07:00. The 07:20 is still listed on page 30, so an alert about its disappearance would be wrong.' : 'En tidigare tur finns kl. 07:00. Avgången kl. 07:20 finns kvar på sidan 30 och ska därför inte ge någon varning.',
+  }
+}

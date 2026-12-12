@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowRight, ArrowUpRight, Bell, BusFront, CalendarDays, CalendarCheck2, Check,
+  ArrowRight, ArrowUpRight, Bell, BusFront, CalendarDays, CalendarCheck2, ChartColumn, Check,
   CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown, GitCompareArrows, ArrowLeft, ClipboardCheck, Activity
 } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
@@ -15,13 +15,15 @@ import {
 import { words, dateText, travelDateText, summary, shareText } from './messages.ts'
 import { Comparison } from './Comparison.tsx'
 import { Monitor } from './Monitor.tsx'
+import { Accuracy } from './Accuracy.tsx'
 import './comparison.css'
 import './navigation.css'
 
 const site = publicOrigin(import.meta.env.VITE_PUBLIC_ORIGIN)
 const startingView = new URLSearchParams(location.search).get('view')
 const monitoring = startingView === 'monitor'
-const comparing = startingView === 'compare' || startingView === 'quality' || monitoring
+const accuracy = startingView === 'accuracy'
+const toolView = startingView === 'compare' || startingView === 'quality' || monitoring || accuracy
 const monitorMode = new URLSearchParams(location.search).get('mode') === 'demo' ? 'demo' :
   document.querySelector('meta[name=local-monitor]') ? 'local' : 'demo'
 const loadSelection = () => readSelection(location.href, navigator.language)
@@ -151,7 +153,9 @@ function App() {
   const [quality, setQuality] = useState(startingView === 'quality')
   const qualityLabel = lang === 'en' ? 'Quality review' : 'Kvalitetsgranskning'
   const monitorLabel = lang === 'en' ? 'Timetable monitor' : 'Tidtabellsbevakning'
-  const compareLabel = monitoring ? monitorLabel : quality ? qualityLabel : lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
+  const accuracyLabel = lang === 'en' ? 'Historical accuracy' : 'Historisk träffsäkerhet'
+  const compareLabel = lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
+  const viewLabel = accuracy ? accuracyLabel : monitoring ? monitorLabel : quality ? qualityLabel : compareLabel
   const pilotLabel = lang === 'en' ? 'Back to pilot' : 'Till piloten'
 
   useLayoutEffect(() => {
@@ -182,12 +186,12 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = (comparing ? compareLabel : archived ? t.archive : t.title) + ' · Did My Bus Move?'
-  }, [lang, archived, t, compareLabel])
+    document.title = (toolView ? viewLabel : archived ? t.archive : t.title) + ' · Did My Bus Move?'
+  }, [lang, archived, t, viewLabel])
 
   function navigate(nextId: string, nextDay: string, nextLang = lang) {
     if (nextId === id && nextDay === day && nextLang === lang) return
-    const url = comparing ? new URL(location.href) : new URL(cardUrl(location.href, nextLang, nextId, nextDay))
+    const url = toolView ? new URL(location.href) : new URL(cardUrl(location.href, nextLang, nextId, nextDay))
     url.searchParams.set('lang', nextLang)
     if (nextLang === lang) history.pushState(null, '', url)
     else history.replaceState(null, '', url)
@@ -199,22 +203,25 @@ function App() {
   const invalidRoute = id && !changes.some(c => c.id === id)
 
   return <>
-    <button className="skip" onClick={() => document.getElementById('departures')?.focus()}>{comparing ? compareLabel : t.skip}</button>
-    <header className={comparing ? '' : 'pilot-header'}>
+    <button className="skip" onClick={() => document.getElementById('departures')?.focus()}>{toolView ? viewLabel : t.skip}</button>
+    <header className={toolView ? '' : 'pilot-header'}>
       <div className="wrap row">
         <a className="brand" href={'/?lang=' + lang}><img src="/bus.svg" alt="" width="41" height="41"/>Did My Bus Move?</a>
         <div className="settings">
           {!monitoring && <a className="compare-link monitor-link" href={'/?view=monitor&lang='+lang+'&mode='+monitorMode}>
             <Activity size={17}/><span>{monitorLabel}</span><span className="compact">{lang==='en'?'Monitor':'Bevakning'}</span>
           </a>}
-          {!comparing && <a className="compare-link quality-link" href={'/?view=quality&lang=' + lang}>
+          {!toolView && <a className="compare-link accuracy-link" href={'/?view=accuracy&lang=' + lang} aria-label={accuracyLabel}>
+            <ChartColumn size={17} aria-hidden/><span>{accuracyLabel}</span><span className="compact">{lang==='en'?'Accuracy':'Träffsäkerhet'}</span>
+          </a>}
+          {!toolView && <a className="compare-link quality-link" href={'/?view=quality&lang=' + lang}>
             <ClipboardCheck size={17}/><span>{qualityLabel}</span><span className="compact">{lang==='en'?'Review':'Granska'}</span>
           </a>}
-          <a className="compare-link" href={comparing ? '/?lang=' + lang : '/?view=compare&lang=' + lang}>
-            {comparing ? <ArrowLeft size={17}/> : <GitCompareArrows size={17}/>}
-            {comparing ? pilotLabel : <><span>{compareLabel}</span><span className="compact">{lang==='en'?'Compare':'Jämför'}</span></>}
+          <a className="compare-link" href={toolView ? '/?lang=' + lang : '/?view=compare&lang=' + lang}>
+            {toolView ? <ArrowLeft size={17}/> : <GitCompareArrows size={17}/>}
+            {toolView ? pilotLabel : <><span>{compareLabel}</span><span className="compact">{lang==='en'?'Compare':'Jämför'}</span></>}
           </a>
-          {!comparing && <button className="about" aria-label={t.about} onClick={() => setPanel({view:'about'})}>
+          {!toolView && <button className="about" aria-label={t.about} onClick={() => setPanel({view:'about'})}>
             <CircleHelp size={18}/><span>{t.about}</span>
           </button>}
           <div className="languages">
@@ -224,7 +231,7 @@ function App() {
         </div>
       </div>
     </header>
-    {monitoring ? <Monitor lang={lang} today={today}/> : comparing ? <Comparison lang={lang} today={today} quality={quality} setQuality={setQuality}/> : <main>
+    {accuracy ? <Accuracy lang={lang}/> : monitoring ? <Monitor lang={lang} today={today}/> : toolView ? <Comparison lang={lang} today={today} quality={quality} setQuality={setQuality}/> : <main>
       <section className="hero">
         <div className="wrap">
           <div className="intro">

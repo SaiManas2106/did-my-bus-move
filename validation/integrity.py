@@ -4,8 +4,13 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).parent
-# Values transcribed from archive/SOURCES.md and first_departures/README.md.
+# See each suite's source guide for the original national archives.
 SNAPSHOTS = {
+    "accuracy": {
+        "20260724": "dffea508664862c799588be3b3ab788ea33af9fa62a0fc2790f7d5673329a83b",
+        "20260807": "24dd74f8314274437e7010cf12ed16e393e0d46dc7da09df430776aff25a6d38",
+        "20261210": "f015fa9e0ec68ef0b932f715fca93dca22479195960040e9a829249e995b420e",
+    },
     "archive": {
         "20241009": "42e3a6ffeaf3ad1f11e84595a28ec5b5230f89b25dd0e790737a01538eb8f71a",
         "20241017": "1d60d6a4e392fad08bff3c9488a5f72972a806e362d23aaed0bc0332f07c7ad5",

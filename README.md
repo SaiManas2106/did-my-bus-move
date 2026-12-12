@@ -4,7 +4,7 @@
 
 The Saturday 06:08 from Kallinge torg moves to 06:00 on 19 December 2026. A rider arriving at the usual time could miss the bus by eight minutes. The announcement applies from Monday 14 December, but this particular change first matters on Saturday.
 
-This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has four views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **[Timetable monitor](MONITOR.md)** tracks new timetable files for three lines. **Compare schedules** compares the journeys in two files. **[Quality review](QUALITY.md)** groups unresolved records, pinpoints conflicting stops and lets a reviewer document the evidence.
+This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has five views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **[Timetable monitor](MONITOR.md)** tracks new files for three lines. **Compare schedules** compares two timetables. **[Quality review](QUALITY.md)** groups unresolved records and identifies conflicting stops. **[Historical accuracy](validation/accuracy/README.md)** tests decisions against published timetables and shows which changes went undetected.
 
 ![Three timetable changes in Blekinge, including the eight-minute earlier departure on line 150](examples/English.png)
 
@@ -19,7 +19,17 @@ npm ci
 npm run dev
 ```
 
-Open the loopback address printed by Vite. The first step builds comparison reports from five small [Trafiklab archive samples](validation/archive/SOURCES.md) included in the repository. No API key or feed download is needed. Stop the local server with Ctrl+C.
+Open the loopback address printed by Vite. Startup verifies the included [archive samples](validation/archive/SOURCES.md) and [accuracy evidence](validation/accuracy/SOURCES.md) and builds the comparison reports. No API key or feed download is needed. Stop the local server with Ctrl+C.
+
+### Check what the engine gets right
+
+Select **Historical accuracy**. The engine found **41 of 64 changed departure minutes** in a comparison of two Fridays in Karlskrona. All eight unchanged times were correctly left alone. Of the 23 changes without a decision, 12 were held for review and 11 lacked a matching old journey. Select **Inspect gaps** to see why line 5 had no usable decisions.
+
+![Historical evaluation with separate counts for detections, wrong decisions and unresolved journeys](examples/Accuracy-en.png)
+
+Search for **T31**. A new 07:00 departure appeared on line 3 while the 07:20 was still available. **T19** shows why a matched earlier bus and the first bus a passenger can still catch are different questions. Select **Stability check** for a separate sample of 36 unchanged minutes. The download includes every result and the original source references.
+
+[Evaluation and limitations](validation/accuracy/README.md) · [Plan frozen before scoring](validation/accuracy/PROTOCOL.md) · [Swedish phone example](examples/Accuracy-sv.png)
 
 ### Watch for new timetable files
 
@@ -114,9 +124,10 @@ npm run check
 ```
 
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
+- `npm run accuracy` reproduces the [historical study](validation/accuracy/README.md) and checks each decision and source reference against the recorded baseline. The production build and automated checks run it too.
 - `npm run build` writes the static site to `dist/`. `npm run preview` serves the build on loopback. `npm run test:browser` checks the latest build, including mobile widths, keyboard navigation, archived and unknown dates, copy fallback, browser history and automated axe checks. Automated checks provide partial accessibility coverage.
 - [GitHub Actions](.github/workflows/check.yml) runs the full check in Chromium and repeats the browser tests in WebKit against the same build. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.
 - To update the case study, verify dated results first, record the observations separately, then update the checked dates, records, translated copy and fixtures. Retain the December examples as historical evidence. Re-run checks before changing coverage.
 
-The [July and August check](validation/first_departures/README.md) records six pairs of PDF journeys before comparing two further archived schedules. Eight of twelve dated journeys agree on both times. All four differences involve line 5 and remain in the regression suite. The next evaluation needs independently labelled changed and unchanged trips across the same route, direction and boarding stop. Public announcements cover selected changes, so they cannot measure the overall rate of false warnings. Whether passengers want proactive warnings remains open.
+The earlier [first-departure check](validation/first_departures/README.md) compared six pairs of printed journeys with archived schedules. Eight of twelve dated journeys agreed on both times. All four differences involved line 5 and remain in the regression suite. The newer study examines later departures across six lines. Neither study establishes a network-wide false-warning rate or whether passengers want proactive warnings.

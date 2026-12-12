@@ -1,21 +1,26 @@
 header .compare-link .compact { display:none }
 header .monitor-link { color:#075f57 }
-@media(max-width:1060px) {
-  .pilot-header .settings { gap:14px }
+.pilot-header .settings { gap:15px }
+.pilot-header .compare-link { font-size:13px }
+@media(max-width:1190px) {
   .pilot-header .compare-link span:first-of-type { display:none }
   .pilot-header .compare-link .compact { display:inline }
 }
-@media(max-width:860px) {
+@media(max-width:945px) {
   .pilot-header .about span { display:none }
   .pilot-header .about { width:32px }
 }
+@media(min-width:741px) and (max-width:880px) {
+  .pilot-header .compare-link svg { display:none }
+  .pilot-header .settings { gap:12px }
+}
 @media(max-width:740px) {
-  header .compare-link.monitor-link { order:6; justify-content:flex-end }
-  .pilot-header .compare-link { flex:1 1 29%; justify-content:center; min-height:40px }
-  .pilot-header .quality-link { justify-content:center }
-  .pilot-header .compare-link:last-of-type { justify-content:flex-start }
-  .pilot-header .wrap { row-gap:4px }
-  header:not(.pilot-header) .compare-link.monitor-link { flex-basis:50% }
+  .pilot-header .wrap { row-gap:2px }
+  .pilot-header .wrap::after { content:""; order:3; flex-basis:100% }
+  .pilot-header .compare-link { order:4; width:auto; flex:1 0 auto; justify-content:center; min-height:40px }
+  .pilot-header .monitor-link { justify-content:flex-start }
+  .pilot-header .compare-link:last-of-type { justify-content:flex-end }
+  header:not(.pilot-header) .compare-link.monitor-link { order:6; flex-basis:50%; justify-content:flex-end }
 }
 @media(max-width:510px) {
   .pilot-header .compare-link svg { display:none }

@@ -1,0 +1,172 @@
+.accuracy { --sea:#07675f; font-size:14px; line-height:1.45; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.accuracy h2, .accuracy h3, .accuracy dl, .accuracy dd { margin:0 }
+.accuracy .review-head { padding:24px 0 }
+.accuracy .review-head h1 { margin:9px 0 }
+.accuracy .review-head p { font-size:15px; max-width:790px }
+.accuracy p { color:var(--muted) }
+.accuracy summary { cursor:pointer; font-weight:700; color:#155e62; padding:11px 0 }
+.accuracy summary:hover { text-decoration:underline }
+.acc-main { padding:22px 0 42px }
+.acc-picker,.acc-switch,.acc-routes,.acc-callout,.acc-tools,.acc-explain,.acc-step,.acc-tagline,.acc-clocks,.acc-record dl div,.acc-breakdown dl div,.acc-breakdown dt,.acc-tools label { display:flex; align-items:center; gap:10px }
+.acc-picker,.acc-explain,.acc-step,.acc-tagline,.acc-record dl div,.acc-breakdown dl div { justify-content:space-between }
+.acc-picker,.acc-explain,.acc-tools { flex-wrap:wrap }
+.acc-switch,.acc-routes { gap:5px }
+.acc-switch { padding:4px; background:#e6eceb; border-radius:15px }
+.acc-switch button { display:grid; border-radius:11px; gap:0; padding:7px 19px; line-height:1.45; font-weight:750 }
+.acc-switch small { font-size:12px; font-weight:550 }
+.acc-routes button { border-radius:30px; border:1px solid #cdd9da; height:40px; min-width:40px; background:white }
+.acc-routes button:first-child { padding:0 15px }
+.acc-picker button:hover,.acc-step button:not(:disabled):hover { background:#d3e6e5 }
+.acc-picker button[aria-pressed=true] { border-color:var(--ink); background:var(--ink); color:white }
+.acc-panel,.acc-list,.acc-evidence,.acc-empty {
+  background:white; border:1px solid var(--line); border-radius:18px;
+  box-shadow:0 4px 14px #18354206; min-width:0
+}
+.acc-panel { margin:16px 0 4px }
+.acc-scores { display:grid; grid-template-columns:1fr 1.24fr 1.24fr; padding:24px 0 }
+.acc-scores > * { padding:0 clamp(16px,2.2vw,32px) }
+.acc-scores h2,.acc-breakdown h3 { font-weight:775; font-size:16px; letter-spacing:-.3px }
+.acc-total strong { display:block; font-size:48px; line-height:1.2; letter-spacing:-2px; margin:4px 0 }
+.acc-total strong span { font-size:27px; letter-spacing:-1px; color:var(--muted); font-weight:630 }
+.acc-total small { display:block; font-size:12px; font-weight:630; margin-top:10px; color:#546977 }
+.acc-breakdown { border-left:1px solid var(--line) }
+.acc-breakdown h3 span { color:var(--muted); font-weight:650 }
+.acc-breakdown svg { display:block; width:100%; height:12px; border-radius:5px; margin:14px 0 9px }
+.acc-breakdown dl div { min-height:26px }
+.acc-breakdown dt { color:#415b68; gap:8px }
+.acc-breakdown dd { font-weight:770; font-size:15px }
+.acc-breakdown p { margin-top:12px }
+.acc-breakdown i { width:9px; height:9px; border-radius:3px; flex:none }
+.acc-color-0 { fill:#087566; background:#087566 }
+.acc-color-1 { fill:#b93442; background:#b93442 }
+.acc-color-2 { fill:#db911d; background:#db911d }
+.acc-color-3 { fill:#768695; background:#768695 }
+.acc-callout { background:#ebf6f7; border-radius:0 0 17px 17px; padding:10px 24px; color:#244e5e }
+.acc-gap { background:#fff1dc; color:#693910; padding-block:5px }
+.acc-callout button { margin-left:auto; flex:none }
+.acc-explain { align-items:flex-start; font-size:13px; gap:0 14px; color:#155e62; margin-bottom:15px }
+.acc-explain details { max-width:min(750px,68%) }
+.acc-explain p { margin:3px 0 9px; color:#405968; font-size:14px }
+.acc-explain button:hover,.acc-callout button:hover { text-decoration:underline }
+.acc-tools { margin-bottom:13px }
+.acc-tools h2 { font-size:22px; letter-spacing:-.6px; margin-right:auto }
+.acc-tools h2 small { margin-left:6px; display:inline-block; font-size:13px; color:var(--muted); letter-spacing:0 }
+.acc-tools select,.acc-tools label { background:white; color:var(--ink); border:1px solid #becfd2; font:inherit; border-radius:10px; min-height:43px; padding:0 12px; min-width:0 }
+.acc-tools select { cursor:pointer }
+.acc-tools input { border:none; font:inherit; background:none; color:inherit; width:175px; min-width:0; min-height:32px }
+.acc-tools input::placeholder { color:var(--muted); opacity:1 }
+.acc-grid { display:grid; grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr); gap:18px; align-items:start }
+.acc-list { padding:7px }
+.acc-list > button { display:grid; width:100%; grid-template-columns:34px 1fr auto; text-align:left; gap:13px; padding:13px; align-items:center; border-radius:11px; border:1px solid transparent }
+.acc-list > button:hover { background:#f0f6f5 }
+.acc-list > button[aria-pressed=true] { border-color:#69a99f; background:#e6f4f1 }
+.acc-list b { background:#1b4556; border-radius:9px; color:white; text-align:center; line-height:33px; font-size:16px }
+.acc-list small { display:block; color:#4e6272; font-weight:550; margin-top:3px; font-size:13px }
+.acc-chip { background:#def3e9; color:#0a5b4c; border-radius:8px; padding:5px 9px; font-size:12px; font-weight:740; text-align:center }
+.acc-chip.held,.acc-chip.disputed { color:#793e0d; background:#ffedd1 }
+.acc-chip.missing { color:#415460; background:#e6ecf0 }
+.acc-chip.miss,.acc-chip.falseWarning { color:#882433; background:#fee2e2 }
+.acc-step { padding:7px 7px 1px; border-top:1px solid var(--line); margin-top:5px; font-weight:650 }
+.acc-step button { width:40px; color:var(--sea) }
+.acc-step button:disabled { opacity:.4; cursor:default }
+.acc-evidence { padding:20px 24px 8px }
+.acc-tagline a { color:var(--sea); letter-spacing:.3px; font-weight:740; min-height:30px }
+.acc-evidence h3 { margin:9px 0 13px; font-size:21px; line-height:1.23; letter-spacing:-.6px }
+.acc-evidence h3 span { color:var(--muted) }
+.acc-clocks { color:#425e6d; font-size:13px; padding:13px 15px; background:#eff5f5; border-radius:12px; gap:14px; margin-bottom:12px }
+.acc-clocks div:last-child { padding-left:12px; border-left:1px solid #c6d6d8; margin-left:auto }
+.acc-clocks strong { display:block; font-size:21px; color:var(--ink); letter-spacing:-.6px }
+.acc-clocks div:last-child strong { font-size:15px; letter-spacing:-.3px; margin-top:5px }
+.acc-evidence p { color:#425963 }
+.acc-evidence table { width:100%; border-collapse:collapse; text-align:left; margin-top:15px }
+.acc-evidence caption { text-align:left; font-size:15px; font-weight:760; margin-bottom:6px }
+.acc-evidence th,.acc-evidence td { padding:2px 6px 2px 0; border-bottom:1px solid var(--line) }
+.acc-evidence thead th { font-size:12px; color:#4c6574; font-weight:610 }
+.acc-evidence th:last-child,.acc-evidence td:last-child { text-align:right; padding-right:0 }
+.acc-evidence tbody th { font-weight:620 }
+.acc-evidence a { color:var(--sea); gap:4px }
+.acc-evidence a small { font-size:12px; font-weight:550 }
+.acc-diff { color:#894407; font-weight:700 }
+.acc-record { margin-top:3px; font-size:13px }
+.acc-record dl { padding-bottom:12px }
+.acc-record dl div { padding:5px 0 }
+.acc-record dd { max-width:60%; text-align:right; font-weight:660 }
+.acc-empty { padding:30px; text-align:center }
+.acc-empty button { color:var(--sea) }
+@media(max-width:980px) {
+  .acc-picker { gap:12px }
+  .acc-switch button { padding:7px 11px }
+  .acc-grid { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:11px }
+  .acc-list > button { padding:12px 8px; gap:8px }
+  .acc-list .acc-chip { max-width:108px }
+  .acc-evidence { padding:15px 15px 6px }
+  .acc-clocks { gap:9px; padding:11px }
+  .acc-tools h2 { font-size:20px }
+}
+@media(max-width:820px) {
+  .acc-grid { grid-template-columns:minmax(0,1fr) }
+  .acc-tools h2 { width:100% }
+  .acc-tools label,.acc-tools input { flex:1 }
+  .acc-scores { grid-template-columns:1fr 1fr; gap:12px 0; padding:17px 0 }
+  .acc-total { grid-column:1/-1; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 14px }
+  .acc-total strong { grid-row:1/4; font-size:38px; margin:0 }
+  .acc-total small { margin:0 }
+  .acc-total p { font-size:13px }
+  .acc-breakdown:first-of-type { border:0 }
+  .acc-explain details { max-width:100% }
+  .acc-list > button { padding:8px 10px; min-height:57px }
+  .acc-list small { display:inline; margin-left:8px }
+  .acc-list .acc-chip { max-width:none }
+  .acc-step { padding-top:3px }
+  .acc-picker { justify-content:center }
+  .acc-gap { display:grid; grid-template-columns:auto 1fr; gap:0 8px; align-items:start; padding:12px 15px 3px }
+  .acc-gap button { grid-column:2; margin:0 auto 0 0 }
+  .acc-gap svg { margin-top:2px }
+}
+@media(max-width:675px) {
+  .accuracy .review-head { padding:19px 0 }
+  .accuracy .review-head p { font-size:14px }
+  .acc-main { padding:14px 0 24px }
+  .acc-picker,.acc-picker > div { width:100% }
+  .acc-switch button { padding:8px 4px; font-size:13px; flex:1; min-height:54px }
+  .acc-switch small { font-size:11px }
+  .acc-routes { justify-content:center; gap:4px }
+  .acc-routes button { flex:auto; height:36px; min-height:36px; min-width:30px; font-size:13px }
+  .acc-routes button:first-child { padding:0 6px }
+  .acc-panel { margin:12px 0 1px }
+  .acc-scores { display:block; padding:15px }
+  .acc-scores > * { padding:0 }
+  .acc-total { display:block }
+  .acc-total strong { font-size:36px }
+  .acc-total strong span { font-size:23px }
+  .acc-total small { margin-top:3px }
+  .acc-breakdown { border:none; margin-top:15px }
+  .acc-breakdown svg { margin:7px 0; height:9px }
+  .acc-breakdown dl { display:grid; grid-template-columns:1fr 1fr; gap:1px 14px }
+  .acc-breakdown dl div,.acc-breakdown dt { gap:4px; font-size:12px; min-height:22px }
+  .acc-breakdown dd { font-size:13px }
+  .acc-breakdown i { width:7px; height:7px }
+  .acc-explain { margin-bottom:10px }
+  .acc-tools { gap:7px }
+  .acc-tools label,.acc-tools select { flex-basis:100% }
+  .acc-list > button { padding:7px; font-size:13px; grid-template-columns:29px 1fr auto }
+  .acc-list small { margin:1px 0 0; font-size:12px; display:block }
+  .acc-chip { font-size:11px; padding:4px 6px }
+  .acc-list .acc-chip { max-width:95px }
+  .acc-evidence h3 { font-size:19px }
+  .acc-evidence table { font-size:13px }
+  .acc-clocks { font-size:12px; gap:6px; align-items:start }
+  .acc-clocks div { flex:1 }
+  .acc-clocks svg { align-self:center }
+  .acc-clocks strong { font-size:17px }
+  .acc-clocks div:last-child { padding-left:7px }
+  .acc-clocks div:last-child strong { font-size:13px }
+}
+@media(max-width:370px) {
+  .acc-clocks { flex-wrap:wrap }
+  .acc-clocks div:last-child { flex-basis:100%; border-left:0; padding-left:0 }
+  .acc-clocks div:last-child strong { display:inline; margin-left:5px }
+  .acc-scores { padding:13px }
+  .acc-breakdown dl { column-gap:9px }
+  .acc-evidence { padding:13px 12px 6px }
+}

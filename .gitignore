@@ -16,6 +16,7 @@ __pycache__/
 *.zip
 !validation/archive/fixtures/blekinge-????????.zip
 !validation/first_departures/fixtures/blekinge-????????.zip
+!validation/accuracy/fixtures/blekinge-????????.zip
 reports/
 public/comparisons/
 public/monitor/
