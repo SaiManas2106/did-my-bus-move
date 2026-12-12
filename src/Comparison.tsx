@@ -3,13 +3,14 @@ import { ArrowDown, ArrowRight, ChevronDown, FileUp, GitCompareArrows, Search, C
 import { QualityReview } from './QualityReview.tsx'
 import { qualityText } from './qualityText.ts'
 import { clock } from './reviews.ts'
+import { monitorReport, parseMonitor } from './monitor.ts'
 import './quality.css'
 import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
 const archives = ['revision', 'december', 'october', 'launch'] as const
 type Archive = typeof archives[number]
-type Source = Archive | 'file'
+type Source = Archive | 'file' | 'monitor'
 type RowFilter = 'times' | 'stops' | 'one' | 'review' | 'same' | 'all'
 const filters: RowFilter[] = ['times','one','stops','review','same','all']
 const categories: Record<Kind, RowFilter> = {
@@ -28,6 +29,7 @@ const labels = {
       october:'October 2024 · 9 and 17 Oct files', launch:'October 2024 · 9 and 21 Oct files',
     },
     notes:{
+      monitor:'Successive releases compared on identical service dates. Inspect evidence before using a time.',
       revision:'Both dates use the 10 December file. Line 600 shows an earlier trip. Several line 150 records share one departure time.',
       december:'The 3 December file has a gap on line 600. Compare it with the 10 December file to see why those journeys need review.',
       october:'Before the timetable change, the files supported 6 of 12 published examples. A matching time in both files cannot rule out a change.',
@@ -65,6 +67,7 @@ const labels = {
       october:'Oktober 2024 · filer från 9 och 17 okt', launch:'Oktober 2024 · filer från 9 och 21 okt',
     },
     notes:{
+      monitor:'Två versioner för samma trafikdagar. Kontrollera underlaget innan du använder en tid.',
       revision:'Båda dagarna jämförs i filen från den 10 december. Linje 600 har en tidigare tur. Flera turer på linje 150 har samma avgångstid.',
       december:'Filen från den 3 december saknar turer på linje 600. Jämför med filen från den 10 december för att se varför turerna behöver granskas.',
       october:'Före tidtabellsskiftet kunde 6 av 12 annonserade exempel bekräftas i filerna. Samma tid i båda filerna utesluter inte en ändring.',
@@ -188,7 +191,30 @@ function Results({lang, report}: {lang:Language, report:ScheduleReport}) {
   </>
 }
 
-function initialSource(quality: boolean): Archive {
+const query = new URLSearchParams(location.search)
+const monitorId = query.get('monitor')
+const mode = query.get('mode')==='local' ? 'local' : 'demo'
+
+async function monitoredReport() {
+  if (!monitorId || !/^[0-9a-f]{24}$/.test(monitorId) ||
+      (mode==='local' && (!document.querySelector('meta[name=local-monitor]') ||
+      !['localhost','127.0.0.1','[::1]'].includes(location.hostname)))) throw Error()
+  async function read(path:string, limit:number) {
+    const response = await fetch('/monitor/'+path+'.json',{cache:'no-store',redirect:'error',mode:'same-origin',signal:AbortSignal.timeout(30000)})
+    if (!response.ok || !response.headers.get('content-type')?.includes('application/json') ||
+        Number(response.headers.get('content-length')) > limit) throw Error()
+    const data = await response.arrayBuffer()
+    if (data.byteLength > limit) throw Error()
+    return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data))
+  }
+  const index = parseMonitor(await read(mode==='demo'?'demo':'current',4*1024*1024),mode)
+  const event = index.events.find(e=>e.id===monitorId)
+  if (!event?.report) throw Error()
+  return monitorReport(await read('reports/'+monitorId,32*1024*1024),event,index.routes)
+}
+
+function initialSource(quality: boolean): Source {
+  if (monitorId !== null) return 'monitor'
   const sample = new URLSearchParams(location.search).get('sample')
   return archives.find(key=>key === sample) ?? (quality ? 'december' : 'revision')
 }
@@ -206,7 +232,10 @@ export function Comparison({lang,today,quality,setQuality}:{
   const dirty = useRef(false)
   function writeURL(active: boolean, selection: Source) {
     const params = new URLSearchParams({view:active ? 'quality' : 'compare',lang})
-    if (selection !== 'file') params.set('sample',selection)
+    if (selection === 'monitor' && monitorId) {
+      params.set('monitor',monitorId)
+      params.set('mode',mode)
+    } else if (selection !== 'file') params.set('sample',selection)
     if (location.search !== '?' + params) history.replaceState(null,'','/?'+params)
   }
   function switchView(active: boolean) {
@@ -227,6 +256,11 @@ export function Comparison({lang,today,quality,setQuality}:{
     setReport(undefined)
     setFailed(false)
     try {
+      if (choice==='monitor') {
+        const monitored = await monitoredReport()
+        if (serial.current === current) setReport(monitored)
+        return
+      }
       let raw
       if (file) {
         if (file.size > 32*1024*1024) throw Error()
@@ -255,6 +289,10 @@ export function Comparison({lang,today,quality,setQuality}:{
       <div className="report-picker">
         <select value={source} aria-label={t.input} onChange={e=>void load(e.target.value as Archive)}>
           {source==='file' && <option value="file" disabled>{t.local}</option>}
+          {source==='monitor' && <option value="monitor" disabled>
+            {mode==='demo' ? (lang==='en'?'Archive replay':'Arkivexempel') : (lang==='en'?'Local checks':'Lokala kontroller')}
+            {report?.quality && ' · '+report.quality.versions.join(' → ')}
+          </option>}
           {archives.map(key=><option key={key} value={key}>{t.revisions[key]}</option>)}
         </select>
         <input ref={picker} type="file" hidden accept=".json,application/json" onChange={e=>{

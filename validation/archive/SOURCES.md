@@ -2,7 +2,7 @@
 
 These snapshots contain **planned services**. They let us compare two travel dates within one snapshot, or check how two snapshots describe the same travel date. A difference between snapshots can be a correction or a gap in coverage. It does not by itself establish a change to the service riders received.
 
-[Trafiklab’s GTFS Sverige 2 documentation](https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/) identifies Samtrafiken’s historical archive and the CC0 1.0 terms. The [December directory](https://data.samtrafiken.se/trafiklab/gtfs-sverige-2/2026/12/) offered these historical ZIPs without a key on 12 December 2026. They are nationwide GTFS Sverige 2 files. The app does not fetch them.
+[Trafiklab’s GTFS Sverige 2 documentation](https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/) identifies Samtrafiken’s historical archive and the CC0 1.0 terms. The [December directory](https://data.samtrafiken.se/trafiklab/gtfs-sverige-2/2026/12/) offered these historical ZIPs without a key on 12 December 2026. They are nationwide GTFS Sverige 2 files. The offline replay uses the included slices. The optional [monitor](../../MONITOR.md) retrieves the newest available archive and filters it locally.
 
 ## Offline replay inputs
 

@@ -1,0 +1,101 @@
+"""Run one release check or a local polling loop and read-only dashboard."""
+import argparse
+from datetime import datetime, timedelta
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import threading
+import time
+
+from .run import check, iso, utcnow
+from .server import server, ROOT
+from .store import Store
+
+DEFAULT_INTERVAL = 360
+
+
+def next_due(event, interval):
+    # Retry a transient outage sooner without busy-looping. A held valid
+    # observation (e.g. stale release) waits for the regular interval.
+    delay = min(interval, 30) if event["status"] == "failed" else interval
+    return datetime.fromisoformat(event["checked"]) + timedelta(minutes=delay)
+
+
+def log_event(event):
+    print(event["checked"], event["status"], "archive", event["version"] or "unknown",
+          "advertised", event["published"] or "unknown", event["issue"] or "", flush=True)
+
+
+class Poller:
+    def __init__(self, store, interval, *, now=utcnow):
+        self.store, self.interval, self.now = store, interval, now
+        history = store.status()["events"]
+        self.due = next_due(history[0], interval) if history else now()
+
+    def status(self):
+        return self.store.status(interval=self.interval, due=iso(self.due))
+
+    def step(self):
+        """One due check at most, including after sleep or restart."""
+        if self.now() >= self.due:
+            try:
+                event = check(self.store)
+                log_event(event)
+                self.due = next_due(event, self.interval)
+            except (OSError, sqlite3.Error):
+                # If the checkpoint itself is unavailable there is nowhere
+                # safe to commit an event. Keep the old checkpoint intact.
+                print("Checkpoint unavailable or busy. Retrying in 30 minutes.", file=sys.stderr, flush=True)
+                self.due = self.now() + timedelta(minutes=30)
+        return min(30, max(1, (self.due - self.now()).total_seconds()))
+
+
+def main(args=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("command", choices=["once", "status", "watch", "serve", "rebaseline"])
+    cli.add_argument("--directory", type=Path, default=ROOT / "reports" / "monitor")
+    cli.add_argument("--port", type=int, default=5187)
+    cli.add_argument("--interval-minutes", type=int, default=DEFAULT_INTERVAL)
+    opts = cli.parse_args(args)
+    if not 60 <= opts.interval_minutes <= 1440:
+        cli.error("Use a check interval of 60 to 1440 minutes.")
+    if not 1 <= opts.port <= 65535:
+        cli.error("Choose a valid local port.")
+    folder = opts.directory.resolve()
+    if any(folder.is_relative_to(ROOT / reserved) for reserved in ("dist", "public")):
+        cli.error("Keep the monitor database outside public and dist.")
+    store = Store(folder)
+    if opts.command in {"once", "rebaseline"}:
+        event = check(store, rebaseline=opts.command == "rebaseline")
+        log_event(event)
+        return {"failed": 1, "held": 2}.get(event["status"], 0)
+    if opts.command == "status":
+        print(json.dumps(store.status(), ensure_ascii=False, indent=2))
+        return 0
+    poller = Poller(store, opts.interval_minutes) if opts.command == "watch" else None
+    with server(opts.port, store, poller.status if poller else store.status) as httpd:
+        print(f"http://127.0.0.1:{opts.port}/?view=monitor&mode=local&lang=en", flush=True)
+        if not poller:
+            httpd.serve_forever()
+        else:
+            print("Next check", iso(poller.due), "· Ctrl+C stops monitoring.", flush=True)
+            worker = threading.Thread(target=httpd.serve_forever, daemon=True)
+            worker.start()
+            try:
+                while True:
+                    time.sleep(poller.step())
+            finally:
+                httpd.shutdown()
+                worker.join()
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        print("Monitor stopped.")
+    except (OSError, sqlite3.Error, ValueError) as error:
+        print("Monitor unavailable.", error, file=sys.stderr)
+        sys.exit(1)

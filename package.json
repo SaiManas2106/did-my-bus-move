@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "reports": "python -m validation.integrity && python -X utf8 -m validation.archive.replay --output public/comparisons --check",
+    "reports": "python -m validation.integrity && python -X utf8 -m validation.archive.replay --output public/comparisons --check && python -X utf8 -m monitor.demo",
+    "monitor": "python -X utf8 -m monitor watch",
+    "monitor:once": "python -X utf8 -m monitor once",
+    "monitor:status": "python -X utf8 -m monitor status",
     "predev": "npm run reports",
     "prebuild": "npm run reports",
     "dev": "vite --host 127.0.0.1",

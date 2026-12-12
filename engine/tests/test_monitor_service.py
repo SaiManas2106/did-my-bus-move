@@ -1,0 +1,123 @@
+"""Exercise scheduling with a virtual clock and the actual local HTTP handler."""
+from datetime import datetime, timedelta
+from http.client import HTTPConnection
+from io import StringIO
+import json
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
+from threading import Thread
+import unittest
+from unittest.mock import patch
+
+from monitor.__main__ import Poller, main
+from monitor.run import iso, stockholm_day
+from monitor.server import server
+from monitor.store import Store, encode
+
+NOW = datetime.fromisoformat("2026-12-12T10:00:00Z")
+
+
+class Service(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.store = Store(self.root / "private")
+        self.dist = self.root / "dist"
+        (self.dist / "monitor").mkdir(parents=True)
+        (self.dist / "index.html").write_text("<head></head>", encoding="utf-8")
+        (self.dist / "monitor/demo.json").write_text("{}", encoding="utf-8")
+        self.now = NOW
+
+    def now_utc(self):
+        return self.now
+
+    def record(self, status="baseline", payload=None):
+        event = {"id": "a"*24, "checked": iso(self.now), "status": status, "published": None,
+                 "version": "2026-12-10", "issue": None, "inputs": None}
+        with self.store.writer() as db:
+            self.store.save(db, event, payload)
+        return event
+
+    def poller(self):
+        return Poller(self.store, 360, now=self.now_utc)
+
+    def test_schedule_resumes_without_duplicate_or_catchup_storm(self):
+        self.record()
+        poller = self.poller()
+        self.assertEqual(poller.status()["nextCheck"], "2026-12-12T16:00:00Z")
+        with patch("monitor.__main__.check") as check, patch("sys.stdout", new=StringIO()):
+            poller.step()
+            check.assert_not_called()
+            self.now += timedelta(days=2)
+            check.return_value = {"status": "unchanged", "checked": iso(self.now), "issue": None,
+                                  "version": "2026-12-10", "published": "2026-12-11"}
+            poller.step()
+            poller.step()
+            check.assert_called_once_with(self.store)
+            self.assertEqual(poller.due, self.now + timedelta(hours=6))
+
+    def test_first_run_and_failure_retry(self):
+        self.assertEqual(self.poller().due, self.now)
+        self.record("failed")
+        self.assertEqual(self.poller().due, self.now + timedelta(minutes=30))
+        self.now += timedelta(hours=2)
+        poller = self.poller()
+        with patch("monitor.__main__.check", side_effect=sqlite3.OperationalError()), patch("sys.stderr", new=StringIO()):
+            poller.step()
+            self.assertEqual(poller.due, self.now + timedelta(minutes=30))
+
+    def test_stockholm_dates_are_independent_of_host_zone(self):
+        for month, hour in ((1, 23), (7, 22)):
+            moment = NOW.replace(month=month, hour=hour)
+            self.assertEqual(stockholm_day(moment).day, 13)
+            self.assertEqual(stockholm_day(moment - timedelta(seconds=1)).day, 12)
+
+    def test_no_write_to_site_and_no_aggressive_schedule(self):
+        for options in (["--directory", "public/db"], ["--directory", "dist/db"],
+                        ["--interval-minutes", "2"], ["--port", "0"]):
+            with self.assertRaises(SystemExit), patch("sys.stderr", new=StringIO()):
+                main(["watch", *options])
+
+    def test_dashboard_exposes_only_static_assets_status_and_valid_comparisons(self):
+        payload = encode({"note": "sample"})
+        event = self.record(payload=payload)
+        http = server(0, self.store, self.poller().status, dist=self.dist)
+        self.addCleanup(http.server_close)
+        worker = Thread(target=http.serve_forever, daemon=True)
+        worker.start()
+        self.addCleanup(worker.join)
+        self.addCleanup(http.shutdown)
+
+        def get(target, method="GET", headers=None):
+            client = HTTPConnection("127.0.0.1", http.server_port, timeout=5)
+            try:
+                client.request(method, target, headers=headers or {})
+                response = client.getresponse()
+                return response.status, response.headers, response.read()
+            finally:
+                client.close()
+
+        self.assertEqual(http.server_address[0], "127.0.0.1")
+        self.assertIn(b"local-monitor", get("/?view=monitor")[2])
+        code, headers, body = get("/monitor/current.json")
+        self.assertEqual(code, 200)
+        self.assertEqual(headers["Cache-Control"], "no-store")
+        self.assertIn("default-src 'self'", headers["Content-Security-Policy"])
+        self.assertEqual(json.loads(body)["events"], [event])
+        report = "/monitor/reports/" + event["id"] + ".json"
+        self.assertEqual(get(report)[2], payload)
+        self.assertEqual(get(report, "HEAD")[2], b"")
+        self.assertEqual(get("/monitor/current.json", headers={"Host": "invalid.test"})[0], 404)
+        self.assertEqual(get("/monitor/current.json", "POST")[0], 501)
+        for path in ("/monitor.sqlite3", "/../private/monitor.sqlite3", "/%2e%2e/data.json",
+                     "/monitor/reports/unknown.json", "/monitor/", "/.git/config"):
+            self.assertEqual(get(path)[0], 404)
+        with self.store.writer() as db:
+            db.execute("UPDATE checks SET report=x'ff'")
+        self.assertEqual(get(report)[0], 503)
+
+    def test_unbuilt_server_does_not_contact_the_archive(self):
+        with self.assertRaises(ValueError):
+            server(0, self.store, self.store.status, dist=self.root / "missing")

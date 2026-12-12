@@ -1,0 +1,106 @@
+"""Transactional local checkpoint. Only summary records and comparisons are served."""
+from contextlib import contextmanager, closing
+from hashlib import sha256
+import json
+from pathlib import Path
+import sqlite3
+import zlib
+
+ROUTES = ("1", "150", "600")
+DAYS = 7
+HISTORY = 60
+MAX_REPORT = 32 * 1024**2
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+class IntegrityError(ValueError):
+    pass
+
+
+class Store:
+    def __init__(self, directory: Path):
+        directory.mkdir(parents=True, exist_ok=True)
+        self.directory = directory
+        self.database = directory / "monitor.sqlite3"
+        with closing(self.connect()) as db:
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS baseline(
+                    id INTEGER PRIMARY KEY CHECK(id=1), meta TEXT NOT NULL,
+                    payload BLOB NOT NULL, checksum TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS candidate(
+                    id INTEGER PRIMARY KEY CHECK(id=1), meta TEXT NOT NULL,
+                    payload BLOB NOT NULL, checksum TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS checks(
+                    seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, event TEXT NOT NULL,
+                    report BLOB, checksum TEXT);
+            """)
+
+    def connect(self):
+        return sqlite3.connect(self.database, timeout=1.5)
+
+    @contextmanager
+    def writer(self):
+        # A concurrent reader sees the last complete check. A second writer
+        # cannot start another download against an obsolete baseline.
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            yield db
+
+    @staticmethod
+    def baseline(db, *, candidate=False):
+        table = "candidate" if candidate else "baseline"
+        record = db.execute(f"SELECT meta, payload, checksum FROM {table} WHERE id=1").fetchone()
+        if not record:
+            return None, None
+        meta, payload, checksum = record
+        if digest(meta.encode() + payload) != checksum:
+            raise IntegrityError("Stored baseline failed verification")
+        return json.loads(meta), payload
+
+    @staticmethod
+    def checkpoint(db, replacement, *, candidate=False):
+        table = "candidate" if candidate else "baseline"
+        metadata, payload = replacement
+        meta = encode(metadata)
+        db.execute(f"INSERT OR REPLACE INTO {table} VALUES(1,?,?,?)",
+                   (meta.decode(), payload, digest(meta + payload)))
+
+    @staticmethod
+    def save(db, event, raw=None, replacement=None):
+        if replacement:
+            Store.checkpoint(db, replacement)
+        if event.get("status") in {"updated", "reissued", "baseline", "unchanged"}:
+            db.execute("DELETE FROM candidate")
+        db.execute("INSERT INTO checks(id,event,report,checksum) VALUES(?,?,?,?)", (
+            event["id"], encode(event).decode(), zlib.compress(raw, 3) if raw else None,
+            digest(raw) if raw else None))
+        db.execute("DELETE FROM checks WHERE seq <= (SELECT MAX(seq) FROM checks)-?", (HISTORY,))
+
+    def status(self, *, mode="local", interval=None, due=None):
+        with closing(self.connect()) as db:
+            events = [json.loads(row[0]) for row in db.execute("SELECT event FROM checks ORDER BY seq DESC")]
+        for event in events:
+            event.setdefault("inputs", None)
+        return {"format": "bus-monitor/1", "mode": mode, "routes": list(ROUTES), "days": DAYS,
+                "intervalMinutes": interval, "nextCheck": due, "events": events}
+
+    def report(self, event_id):
+        with closing(self.connect()) as db:
+            record = db.execute("SELECT report,checksum FROM checks WHERE id=?", (event_id,)).fetchone()
+        if not record or record[0] is None:
+            return None
+        try:
+            decoder = zlib.decompressobj()
+            raw = decoder.decompress(record[0], MAX_REPORT + 1)
+        except zlib.error as exc:
+            raise IntegrityError("Unreadable comparison") from exc
+        if not decoder.eof or decoder.unused_data or len(raw) > MAX_REPORT or digest(raw) != record[1]:
+            raise IntegrityError("Comparison failed verification")
+        return raw

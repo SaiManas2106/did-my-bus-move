@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight, ArrowUpRight, Bell, BusFront, CalendarDays, CalendarCheck2, Check,
-  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown, GitCompareArrows, ArrowLeft, ClipboardCheck
+  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown, GitCompareArrows, ArrowLeft, ClipboardCheck, Activity
 } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import './styles.css'
@@ -14,11 +14,16 @@ import {
 
 import { words, dateText, travelDateText, summary, shareText } from './messages.ts'
 import { Comparison } from './Comparison.tsx'
+import { Monitor } from './Monitor.tsx'
 import './comparison.css'
+import './navigation.css'
 
 const site = publicOrigin(import.meta.env.VITE_PUBLIC_ORIGIN)
 const startingView = new URLSearchParams(location.search).get('view')
-const comparing = startingView === 'compare' || startingView === 'quality'
+const monitoring = startingView === 'monitor'
+const comparing = startingView === 'compare' || startingView === 'quality' || monitoring
+const monitorMode = new URLSearchParams(location.search).get('mode') === 'demo' ? 'demo' :
+  document.querySelector('meta[name=local-monitor]') ? 'local' : 'demo'
 const loadSelection = () => readSelection(location.href, navigator.language)
 
 type Panel = { view: 'about' } | { view: 'share' | 'sources' | 'preview', item: Change }
@@ -145,7 +150,8 @@ function App() {
   const archived = today > lastDay
   const [quality, setQuality] = useState(startingView === 'quality')
   const qualityLabel = lang === 'en' ? 'Quality review' : 'Kvalitetsgranskning'
-  const compareLabel = quality ? qualityLabel : lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
+  const monitorLabel = lang === 'en' ? 'Timetable monitor' : 'Tidtabellsbevakning'
+  const compareLabel = monitoring ? monitorLabel : quality ? qualityLabel : lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
   const pilotLabel = lang === 'en' ? 'Back to pilot' : 'Till piloten'
 
   useLayoutEffect(() => {
@@ -194,16 +200,19 @@ function App() {
 
   return <>
     <button className="skip" onClick={() => document.getElementById('departures')?.focus()}>{comparing ? compareLabel : t.skip}</button>
-    <header>
+    <header className={comparing ? '' : 'pilot-header'}>
       <div className="wrap row">
         <a className="brand" href={'/?lang=' + lang}><img src="/bus.svg" alt="" width="41" height="41"/>Did My Bus Move?</a>
         <div className="settings">
+          {!monitoring && <a className="compare-link monitor-link" href={'/?view=monitor&lang='+lang+'&mode='+monitorMode}>
+            <Activity size={17}/><span>{monitorLabel}</span><span className="compact">{lang==='en'?'Monitor':'Bevakning'}</span>
+          </a>}
           {!comparing && <a className="compare-link quality-link" href={'/?view=quality&lang=' + lang}>
-            <ClipboardCheck size={17}/>{qualityLabel}
+            <ClipboardCheck size={17}/><span>{qualityLabel}</span><span className="compact">{lang==='en'?'Review':'Granska'}</span>
           </a>}
           <a className="compare-link" href={comparing ? '/?lang=' + lang : '/?view=compare&lang=' + lang}>
             {comparing ? <ArrowLeft size={17}/> : <GitCompareArrows size={17}/>}
-            {comparing ? pilotLabel : compareLabel}
+            {comparing ? pilotLabel : <><span>{compareLabel}</span><span className="compact">{lang==='en'?'Compare':'Jämför'}</span></>}
           </a>
           {!comparing && <button className="about" aria-label={t.about} onClick={() => setPanel({view:'about'})}>
             <CircleHelp size={18}/><span>{t.about}</span>
@@ -215,7 +224,7 @@ function App() {
         </div>
       </div>
     </header>
-    {comparing ? <Comparison lang={lang} today={today} quality={quality} setQuality={setQuality}/> : <main>
+    {monitoring ? <Monitor lang={lang} today={today}/> : comparing ? <Comparison lang={lang} today={today} quality={quality} setQuality={setQuality}/> : <main>
       <section className="hero">
         <div className="wrap">
           <div className="intro">

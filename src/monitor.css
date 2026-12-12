@@ -1,0 +1,142 @@
+.mon { font-size:14px; line-height:1.5; overflow-wrap:anywhere; --deep:#075f57; --rim:#d6e0e1 }
+.mon h2,.mon h3,.mon dl,.mon dd { margin:0 }
+.mon h2 { font-size:22px; font-weight:790; letter-spacing:-.7px; line-height:1.24 }
+.mon h3 { font-size:17px; margin:21px 0 10px; letter-spacing:-.4px }
+.mon p { color:var(--muted); line-height:1.55 }
+.mon-heading,.mon-heading nav,.mon-tools,.mon-foot,.mon-foot span,.mon-state,.mon-failure,.mon-detail h2,
+.mon-expand summary,.mon-line,.mon-shift div:last-child strong,.mon-history h2 {
+  display:flex; align-items:center; gap:9px
+}
+.mon-heading,.mon-foot,.mon-history h2 { justify-content:space-between }
+.mon-heading,.mon-tools,.mon-foot,.mon-state,.mon-failure,.mon-detail h2 { flex-wrap:wrap }
+.mon .review-head { padding:24px 0 }
+.mon .region { display:flex }
+.mon .review-head p { max-width:860px; color:#385362; font-size:15px }
+.mon-heading nav { padding:4px; background:white; border:1px solid #c9dedf; border-radius:14px; gap:3px }
+.mon-heading nav a { padding:7px 14px; border-radius:10px; min-height:38px; text-align:center }
+.mon-heading nav a[aria-current],.mon a.mon-cta { color:white; background:#143849 }
+.mon a.mon-cta:hover,.mon-heading nav a[aria-current]:hover { color:white; background:#22566e }
+.mon-main { padding:22px 0 32px }
+.mon-overview,.mon-history,.mon-detail,.mon-setup {
+  border:1px solid var(--rim); background:white; border-radius:18px; min-width:0;
+  box-shadow:0 3px 4px #18354204,0 6px 16px #18354204
+}
+.mon-state,.mon-failure { padding:13px 22px; background:#e0f4eb; color:#075848; border-radius:17px 17px 0 0 }
+.mon-state strong { font-size:15px; letter-spacing:-.2px }
+.mon-state span:last-child { margin-left:auto; font-weight:640 }
+.mon-state.warn,.mon-failure,.mon-detail .mon-warning { background:#fff0dc; color:#703600 }
+.mon-overview dl { padding:17px 22px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px }
+.mon-overview dl>div+div { border-left:1px solid var(--line); padding-left:22px }
+.mon-overview dt,.mon-history p,.mon-foot { color:var(--muted); font-size:13px; font-weight:560 }
+.mon-overview dd { margin-top:3px; font-size:17px; letter-spacing:-.3px; font-weight:730 }
+.mon-overview dl span { font-size:13px; color:#913700 }
+.mon-grid { display:grid; grid-template-columns:minmax(265px,28fr) minmax(0,72fr); gap:18px; align-items:start; margin-top:18px }
+.mon-history { padding:19px 16px }
+.mon-history h2 { font-size:19px }
+.mon-history h2 span,.mon-number { background:#e4f2f2; color:var(--deep); border-radius:8px; padding:3px 8px; font-size:14px; font-weight:760 }
+.mon-history p { margin:3px 0 11px }
+.mon-timeline { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; max-height:485px; overflow:auto; margin:-5px; padding:5px }
+.mon-timeline button {
+  display:grid; grid-template-columns:18px minmax(0,1fr) 16px; text-align:left; padding:13px 11px;
+  border:1px solid var(--line); border-radius:12px; color:var(--ink); font-size:14px
+}
+.mon-timeline button[aria-pressed=true] { border-color:#117161; background:#e7f6f2; box-shadow:inset 0 0 0 1px #117161 }
+.mon-timeline button:hover,.mon-secondary:hover,.mon-select select:hover { border-color:var(--deep) }
+.mon-timeline button svg { color:var(--deep) }
+.mon-timeline button .lucide-shield-alert { color:#8a4306 }
+.mon-timeline time { display:block; font-size:13px; color:#415b6a; font-weight:540; margin-top:3px; font-variant-numeric:tabular-nums }
+.mon-detail,.mon-setup { padding:22px 24px; scroll-margin-top:12px }
+.mon-detail h2 { margin:8px 0; font-size:clamp(20px,2.1vw,25px) }
+.mon-detail p { font-size:13px; margin:7px 0 }
+.mon-detail .mon-warning { padding:10px; border-radius:10px }
+.mon-tools { margin-top:17px }
+.mon-select { position:relative; margin-right:auto; min-width:0; max-width:100% }
+.mon-select select,.mon-cta,.mon-secondary {
+  border:1px solid #cbd9dc; padding:8px 13px; font:inherit; font-weight:670; border-radius:10px;
+  background:white; color:#234658; cursor:pointer; min-height:42px; max-width:100%
+}
+.mon-select select { appearance:none; padding-right:34px }
+.mon-select svg { position:absolute; pointer-events:none; top:50%; transform:translateY(-50%); right:11px }
+.mon-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:16px 0 10px; gap:9px }
+.mon-stats>div { padding:10px 12px 12px; line-height:1.32; border-radius:12px; font-size:13px; font-weight:650 }
+.mon-stats strong { display:block; font-weight:790; font-size:28px; letter-spacing:-.8px; font-variant-numeric:tabular-nums }
+.mon-times { background:#e1f3ed; color:#075748 }
+.mon-stops { background:#eceafb; color:#523980 }
+.mon-single { background:#e6f2ff; color:#18517d }
+.mon-held { background:#ffeedb; color:#814008 }
+.mon-expand { margin-top:11px; background:#f2f6f7; border-radius:11px; font-size:13px; color:#344f5e }
+.mon-expand summary { padding:11px 14px; cursor:pointer; font-weight:680; list-style:none; border-radius:inherit }
+.mon-expand summary::-webkit-details-marker { display:none }
+.mon-expand summary svg:last-child { margin-left:auto }
+.mon-expand[open] summary svg:last-child { transform:rotate(180deg) }
+.mon-expand code { display:block; padding:0 14px 12px; font-size:12px; user-select:all }
+.mon-expand ul { margin:0; padding:0 14px 12px 30px; line-height:1.8 }
+.mon-expand p { margin:0 14px 5px }
+.stop-changes>div { padding:0 14px 12px }
+.stop-changes .stop-controls { display:flex; flex-wrap:wrap; gap:8px }
+.stop-controls select { flex:1 1 190px; width:100%; min-width:0; color:var(--ink); font:inherit; border:1px solid #bacbd1; border-radius:9px; background:white; padding:9px }
+.stop-totals { margin:10px 0; font-weight:700; color:var(--deep) }
+.stop-changes p { margin:10px 0 0 }
+.stop-changes:not([open])>div { display:none }
+.mon-line { padding:0 14px 10px }
+.mon-number { text-align:center; min-width:43px; align-self:center; font-variant-numeric:tabular-nums; background:#174e61; color:white }
+.mon-shift {
+  padding:13px 0; display:grid; align-items:center; gap:12px;
+  grid-template-columns:minmax(43px,8%) minmax(0,1fr) minmax(128px,auto); border-top:1px solid #dfe6e7
+}
+.mon-shift small { display:block; color:var(--muted); font-size:13px; line-height:1.5 }
+.mon-shift strong { font-size:16px; letter-spacing:-.3px }
+.mon-shift div:last-child strong { font-size:17px; gap:6px; font-variant-numeric:tabular-nums }
+.mon-shift div:last-child small { color:#87420c; font-weight:650 }
+.mon-foot { padding:13px 1px }
+.mon-foot a { color:var(--deep) }
+.mon-failure { border-radius:12px; margin-bottom:16px }
+.mon-failure button { margin-left:auto }
+.mon-setup p { max-width:600px; margin:9px 0 15px }
+.mon-setup pre { background:#eef4f5; color:#1b4453; padding:14px; border-radius:10px; white-space:pre-wrap }
+@media (max-width:950px) {
+  .mon-tools { font-size:13px }
+  .mon-tools a { flex:auto }
+  .mon-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .mon-detail { padding:18px }
+}
+@media (max-width:820px) {
+  .mon-grid { display:flex; flex-direction:column; align-items:stretch }
+  .mon-timeline { max-height:210px }
+  .mon-history { padding:15px }
+  .mon-history h2 { font-size:17px }
+  .mon-timeline button { padding:10px 12px }
+  .mon-overview dd { font-size:15px }
+  .mon-state span:last-child { margin-left:0 }
+  .mon-overview dl>div+div { padding-left:12px }
+  .mon-heading nav { margin-bottom:12px }
+  .mon-shift { grid-template-columns:44px minmax(0,1fr) minmax(125px,auto) }
+}
+@media (max-width:675px) {
+  .mon .review-head { padding:18px 0 15px }
+  .mon-heading { gap:3px }
+  .mon-heading h1 { font-size:clamp(27px,7vw,34px); margin-block:7px 9px }
+  .mon-heading nav { width:100%; margin-bottom:7px }
+  .mon-heading nav a { font-size:13px; padding:6px; flex:auto; line-height:1.2 }
+  .mon .review-head p { font-size:13px }
+  .mon-main { padding-top:14px }
+  .mon-state,.mon-failure { font-size:13px; padding:11px 15px; gap:6px }
+  .mon-state span { width:100% }
+  .mon-overview dl { padding:12px 15px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 14px }
+  .mon-overview dl>div:first-child { grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:7px }
+  .mon-overview dl>div+div { border:0; padding:8px 0 0; border-top:1px solid var(--line) }
+  .mon-overview dd { font-size:14px }
+  .mon-grid { margin-top:13px; gap:13px }
+  .mon-history p { margin-bottom:7px }
+  .mon-detail,.mon-setup { padding:16px 14px }
+  .mon-timeline button { padding:9px 10px }
+  .mon-select,.mon-select select { width:100% }
+  .mon-tools { gap:7px }
+  .mon-tools a { padding-inline:7px }
+  .mon-stats strong { font-size:23px }
+  .mon-shift { grid-template-columns:44px minmax(0,1fr); gap:6px 10px }
+  .mon-shift div:last-child { grid-column:2; display:flex; gap:3px 10px; flex-wrap:wrap; align-items:center }
+  .mon-shift strong { font-size:15px }
+  .mon-expand summary { padding:10px 12px }
+  .mon-line { align-items:flex-start }
+}

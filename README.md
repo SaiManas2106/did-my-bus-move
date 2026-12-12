@@ -4,7 +4,7 @@
 
 The Saturday 06:08 from Kallinge torg moves to 06:00 on 19 December 2026. A rider arriving at the usual time could miss the bus by eight minutes. The announcement applies from Monday 14 December, but this particular change first matters on Saturday.
 
-This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has three views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **Compare schedules** uses an offline Python engine to compare bus timetables. **[Quality review](QUALITY.md)** groups unresolved records, pinpoints conflicting stops and lets a reviewer document the evidence.
+This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has four views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **[Timetable monitor](MONITOR.md)** tracks new timetable files for three lines. **Compare schedules** compares the journeys in two files. **[Quality review](QUALITY.md)** groups unresolved records, pinpoints conflicting stops and lets a reviewer document the evidence.
 
 ![Three timetable changes in Blekinge, including the eight-minute earlier departure on line 150](examples/English.png)
 
@@ -20,6 +20,21 @@ npm run dev
 ```
 
 Open the loopback address printed by Vite. The first step builds comparison reports from five small [Trafiklab archive samples](validation/archive/SOURCES.md) included in the repository. No API key or feed download is needed. Stop the local server with Ctrl+C.
+
+### Watch for new timetable files
+
+Select **Timetable monitor** for an offline replay. It compares two archived editions for the same seven service dates. Try **Find time changes by stop** and select Karlskrona Kungsplan. Among 105 changed visits to this stop, 51 departures moved earlier and 54 moved later. The version dates and the days passengers travel are separate.
+
+![Timetable monitor with seven service dates and a line 150 change at an intermediate stop](examples/Monitor-en.png)
+
+To run automatic checks on this computer, use the commands below after installing the dependencies. The monitor contacts the public Trafiklab archive and its version endpoint. No API key is needed. The archive can lag the newest release. The dashboard identifies that gap.
+
+```sh
+npm run build
+npm run monitor
+```
+
+Open [local checks](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en) while the process runs. Stop it with Ctrl+C. The default interval is six hours. The first file establishes a baseline. No alerts are sent. [Monitoring guide and limits](MONITOR.md) · [Swedish phone example](examples/Monitor-sv.png)
 
 ### Investigate a timetable discrepancy
 
@@ -52,7 +67,7 @@ Select **Quality review**. Three line 150 records agree on the departure and arr
 - **Preview alert** shows a sample message. No notifications are scheduled. **Share** copies a summary or a link. A local link requires the same computer and running server. A summary includes public source links.
 - After 20 December in Stockholm the page and shared summaries identify this release as an archive. Always consult the operator for current travel.
 
-The interface reads precomputed comparisons and can open a local JSON report in memory. The Python engine runs offline. Saved review decisions and evidence notes stay in browser storage, tied to that report. You can export or clear them. There are no accounts, location requests, subscriptions, analytics or live vehicle data. External links lead to third-party sites. This project has no affiliation with Blekingetrafiken.
+The interface reads precomputed comparisons and can open a local JSON report in memory. The Python comparison engine runs offline. Only the optional monitor contacts the public timetable sources. Its database stays outside the web build. Saved review decisions and evidence notes stay in browser storage, tied to that report. You can export or clear them. There are no accounts, location requests, subscriptions, analytics or live vehicle data. External links lead to third-party sites. This project has no affiliation with Blekingetrafiken.
 
 ## What the pilot demonstrates
 
