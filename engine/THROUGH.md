@@ -76,3 +76,12 @@ recover rules missing from their source.
 
 Run the synthetic tests offline from the repository root with
 `python -m unittest engine.tests.test_through`.
+
+## What remains visible on a hold
+
+The [stop check](../src/stopTime.ts) can inspect the boarding minute separately
+when the earlier trip ends before the destination. It scans all directions on
+the selected line and ignores arrivals at a terminal. The [Karlshamn review](../validation/continuity/README.md)
+shows both the published journey and the split records, including minimum
+connection times. This evidence does not create links, adjust any saved
+journey or change the full boarding decision.

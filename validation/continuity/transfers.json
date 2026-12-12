@@ -1,0 +1,154 @@
+{
+  "20260715": {
+    "sha256": "f5f581697a899642c159127ef93bfe5f2dd7ff8817183bd633381ef9b92a7707",
+    "feedVersion": "2026-07-15",
+    "counts": {
+      "2": 161187
+    },
+    "rows": [
+      {
+        "from_stop_id": "740011106",
+        "to_stop_id": "740011106",
+        "transfer_type": "2",
+        "min_transfer_time": "180",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      },
+      {
+        "from_stop_id": "740017979",
+        "to_stop_id": "740017979",
+        "transfer_type": "2",
+        "min_transfer_time": "0",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      },
+      {
+        "from_stop_id": "740032468",
+        "to_stop_id": "740032468",
+        "transfer_type": "2",
+        "min_transfer_time": "0",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      }
+    ],
+    "minima": {
+      "740032468": 0,
+      "740017979": 0,
+      "740011106": 180
+    }
+  },
+  "20260716": {
+    "sha256": "aacd9ce78555e5da355223b094513cc2ae22921578220e8624efb10d8dffe4f6",
+    "feedVersion": "2026-07-16",
+    "counts": {
+      "2": 157231
+    },
+    "rows": [
+      {
+        "from_stop_id": "740011106",
+        "to_stop_id": "740011106",
+        "transfer_type": "2",
+        "min_transfer_time": "180",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      },
+      {
+        "from_stop_id": "740017979",
+        "to_stop_id": "740017979",
+        "transfer_type": "2",
+        "min_transfer_time": "0",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      },
+      {
+        "from_stop_id": "740032468",
+        "to_stop_id": "740032468",
+        "transfer_type": "2",
+        "min_transfer_time": "0",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      }
+    ],
+    "minima": {
+      "740032468": 0,
+      "740017979": 0,
+      "740011106": 180
+    }
+  },
+  "20261209": {
+    "sha256": "0cab5142567f86b00976c8fc9bcb3e0abba9e82a1a73447b1a093b71a26b8821",
+    "feedVersion": "2026-12-09",
+    "counts": {
+      "2": 136603
+    },
+    "rows": [
+      {
+        "from_stop_id": "740011106",
+        "to_stop_id": "740011106",
+        "transfer_type": "2",
+        "min_transfer_time": "180",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      },
+      {
+        "from_stop_id": "740017979",
+        "to_stop_id": "740017979",
+        "transfer_type": "2",
+        "min_transfer_time": "0",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      },
+      {
+        "from_stop_id": "740032468",
+        "to_stop_id": "740032468",
+        "transfer_type": "2",
+        "min_transfer_time": "300",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      }
+    ],
+    "minima": {
+      "740032468": 300,
+      "740017979": 0,
+      "740011106": 180
+    }
+  },
+  "20261210": {
+    "sha256": "ba6f49a115dec6ffd271af72c6e013905d9de06d9be4fb81b953f884c377a80d",
+    "feedVersion": "2026-12-10",
+    "counts": {
+      "2": 134092
+    },
+    "rows": [
+      {
+        "from_stop_id": "740011106",
+        "to_stop_id": "740011106",
+        "transfer_type": "2",
+        "min_transfer_time": "180",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      },
+      {
+        "from_stop_id": "740017979",
+        "to_stop_id": "740017979",
+        "transfer_type": "2",
+        "min_transfer_time": "0",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      },
+      {
+        "from_stop_id": "740032468",
+        "to_stop_id": "740032468",
+        "transfer_type": "2",
+        "min_transfer_time": "300",
+        "from_trip_id": "",
+        "to_trip_id": ""
+      }
+    ],
+    "minima": {
+      "740032468": 300,
+      "740017979": 0,
+      "740011106": 180
+    }
+  }
+}

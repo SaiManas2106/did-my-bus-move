@@ -1,0 +1,438 @@
+{
+  "source": {
+    "url": "https://files.mobilitydatabase.org/mdb-3245/mdb-3245-202612100118/mdb-3245-202612100118.zip",
+    "sha256": "a71844a7b12938740ad094c8cb1729c2b4d630f2b533280683b59f1d2955f341",
+    "feedVersion": "2026-12-09",
+    "serviceDate": "2026-12-11",
+    "transferCounts": {
+      "1": 189
+    },
+    "origin": "9021010093001000",
+    "routes": {
+      "1": "9011010003100000",
+      "2": "9011010003200000"
+    },
+    "via": {
+      "1": "9021010003032000",
+      "2": "9021010003064000"
+    },
+    "destination": {
+      "1": "9021010003026000",
+      "2": "9021010003050000"
+    },
+    "names": {
+      "9021010093001000": "Karlshamn Resecentrum",
+      "9021010003032000": "Stora vägen",
+      "9021010003064000": "Mörrums kyrka",
+      "9021010003026000": "Svängsta centrum",
+      "9021010003050000": "Mörrum Stationsvägen"
+    }
+  },
+  "cases": {
+    "S07": [
+      null,
+      {
+        "trips": [
+          "100031000008000002",
+          "100031000011000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "06:52",
+        "boundary": "07:20",
+        "arrival": "07:24",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      },
+      {
+        "trips": [
+          "100031000012000001",
+          "100031000013000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "07:23",
+        "boundary": "07:50",
+        "arrival": "07:54",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      },
+      {
+        "trips": [
+          "100031000016000001",
+          "100031000015000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "07:53",
+        "boundary": "08:20",
+        "arrival": "08:24",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      }
+    ],
+    "S08": [
+      null,
+      {
+        "trips": [
+          "100031000024000001",
+          "100031000019000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "08:53",
+        "boundary": "09:20",
+        "arrival": "09:24",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      },
+      {
+        "trips": [
+          "100031000028000001",
+          "100031000021000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "09:23",
+        "boundary": "09:50",
+        "arrival": "09:54",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      },
+      {
+        "trips": [
+          "100031000032000001",
+          "100031000023000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "09:53",
+        "boundary": "10:20",
+        "arrival": "10:24",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      }
+    ],
+    "S09": [
+      null,
+      {
+        "trips": [
+          "100031000048000001",
+          "100031000031000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "11:53",
+        "boundary": "12:20",
+        "arrival": "12:24",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      },
+      {
+        "trips": [
+          "100031000052000001",
+          "100031000033000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "12:23",
+        "boundary": "12:50",
+        "arrival": "12:54",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      },
+      {
+        "trips": [
+          "100031000056000001",
+          "100031000035000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "12:53",
+        "boundary": "13:20",
+        "arrival": "13:24",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      }
+    ],
+    "S11": [
+      null,
+      {
+        "trips": [
+          "100031000100000003"
+        ],
+        "platform": null,
+        "departure": "17:08",
+        "boundary": "17:27",
+        "arrival": "17:31",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      },
+      {
+        "trips": [
+          "100031000092000002",
+          "100031000053000001"
+        ],
+        "platform": "9022010003032001",
+        "departure": "17:37",
+        "boundary": "17:57",
+        "arrival": "18:01",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      }
+    ],
+    "S12": [
+      null,
+      {
+        "trips": [
+          "100031000110000001",
+          "100031000061000002"
+        ],
+        "platform": "9022010003032001",
+        "departure": "19:37",
+        "boundary": "19:57",
+        "arrival": "20:01",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      },
+      {
+        "trips": [
+          "100031000112000001"
+        ],
+        "platform": null,
+        "departure": "20:07",
+        "boundary": "20:27",
+        "arrival": "20:32",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      }
+    ],
+    "S19": [
+      null,
+      {
+        "trips": [
+          "100032000006000001",
+          "100032000019000002"
+        ],
+        "platform": "9022010003064002",
+        "departure": "06:56",
+        "boundary": "07:29",
+        "arrival": "07:34",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      },
+      {
+        "trips": [
+          "100032000010000001",
+          "100032000023000002"
+        ],
+        "platform": "9022010003064002",
+        "departure": "07:26",
+        "boundary": "07:59",
+        "arrival": "08:04",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      }
+    ],
+    "S20": [
+      null,
+      {
+        "trips": [
+          "100032000022000001",
+          "100032000037000001"
+        ],
+        "platform": "9022010003064002",
+        "departure": "08:56",
+        "boundary": "09:29",
+        "arrival": "09:34",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      },
+      {
+        "trips": [
+          "100032000026000003",
+          "100032000041000001"
+        ],
+        "platform": "9022010003064002",
+        "departure": "09:26",
+        "boundary": "09:59",
+        "arrival": "10:04",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      }
+    ],
+    "S21": [
+      null,
+      {
+        "trips": [
+          "100032000046000001",
+          "100032000061000001"
+        ],
+        "platform": "9022010003064002",
+        "departure": "11:56",
+        "boundary": "12:29",
+        "arrival": "12:34",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      },
+      {
+        "trips": [
+          "100032000050000002",
+          "100032000065000001"
+        ],
+        "platform": "9022010003064002",
+        "departure": "12:26",
+        "boundary": "12:59",
+        "arrival": "13:04",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      }
+    ],
+    "S22": [
+      null,
+      {
+        "trips": [
+          "100032000072000001",
+          "100032000085000002"
+        ],
+        "platform": "9022010003064002",
+        "departure": "14:56",
+        "boundary": "15:29",
+        "arrival": "15:34",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      },
+      {
+        "trips": [
+          "100032000776000001"
+        ],
+        "platform": null,
+        "departure": "15:18",
+        "boundary": "15:42",
+        "arrival": "15:47",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": false
+      }
+    ],
+    "S23": [
+      null,
+      {
+        "trips": [
+          "100032000094000001",
+          "100032000097000001"
+        ],
+        "platform": "9022010003064002",
+        "departure": "16:56",
+        "boundary": "17:28",
+        "arrival": "17:33",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      },
+      {
+        "trips": [
+          "100032000096000001",
+          "100032000099000001"
+        ],
+        "platform": "9022010003064002",
+        "departure": "17:26",
+        "boundary": "17:58",
+        "arrival": "18:03",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      }
+    ],
+    "S24": [
+      null,
+      {
+        "trips": [
+          "100032000106000001",
+          "100032000109000001"
+        ],
+        "platform": "9022010003064002",
+        "departure": "20:00",
+        "boundary": "20:30",
+        "arrival": "20:34",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      },
+      {
+        "trips": [
+          "100032000108000002",
+          "100032000111000001"
+        ],
+        "platform": "9022010003064002",
+        "departure": "20:30",
+        "boundary": "21:00",
+        "arrival": "21:04",
+        "departureExact": false,
+        "boundaryArrivalExact": false,
+        "boundaryDepartureExact": false,
+        "arrivalExact": false,
+        "boundaryRevisited": true
+      }
+    ]
+  }
+}

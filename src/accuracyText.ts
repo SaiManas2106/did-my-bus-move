@@ -21,6 +21,12 @@ export function accuracyText(lang: Language) {
     compareFirst: en ? 'See the first test' : 'Visa första testet',
     compareLater: en ? 'See the retest' : 'Visa omtestet',
     saveNew: en ? 'Download the new tests' : 'Hämta de nya testerna',
+    splitFilter: en ? 'Review split journeys' : 'Granska uppdelade resor',
+    clockDifferences: en ? 'PDF and archive differ' : 'PDF och arkiv skiljer sig',
+    exportSplits: en ? 'All 11 reviews' : 'Alla 11 granskningar',
+    stopSummary:(count:number,absent:number,different:number)=>en
+      ? 'Of '+count+' split journeys, '+absent+' no longer have a departure at the old time. Printed and archived times differ in '+different+' cases.'
+      : 'För '+absent+' av '+count+' uppdelade resor saknas den gamla avgångstiden vid påstigningshållplatsen. Tiderna i PDF och arkiv skiljer sig för '+different+'.',
     winter: en ? '17 Jul – 11 Dec 2026' : '17 juli – 11 dec 2026',
     methodNew: en ? 'The first test used the original names. The retest checked the same printed departures after a study of stop IDs and ordered neighbouring stops. These results are separate. Do not add them together.'
       : 'Första testet använde de ursprungliga namnen. Omtestet gällde samma avgångar efter kontroll av hållplats-ID och intilliggande hållplatser i rätt ordning. Resultaten ska hållas isär.',

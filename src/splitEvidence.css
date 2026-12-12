@@ -1,0 +1,35 @@
+.split-source { margin-top:14px; padding:14px; color:#183747; border:1px solid #d5e0e1; border-radius:12px }
+.split-title, .split-record>div { display:flex; align-items:center; gap:5px 8px; flex-wrap:wrap }
+.split-title svg { color:var(--sea) }
+.split-title h4 { flex:1; font-size:15px; line-height:1.35; margin:0 }
+.split-source h5 { margin:10px 0 3px; font-size:13px }
+.split-caption { display:block; font-size:12px; color:#425963; font-weight:500; margin:4px 0 }
+.split-source p { font-size:13px; margin:6px 0 0 }
+.split-source p.split-mismatch { padding:8px 10px; background:#fff1dc; border-radius:7px; color:#713a0b; font-weight:650 }
+.split-source summary { font-size:13px; padding:9px 0; min-height:36px }
+.split-options:not([open])>summary { padding-bottom:0 }
+.split-options>a { margin-top:8px; font-size:13px; font-weight:700 }
+.split-record { padding:5px 0; border-top:1px solid #d5e0e1; font-variant-numeric:tabular-nums }
+.split-record>div { justify-content:space-between }
+.split-record>div a { min-height:32px; font-weight:750; font-size:15px }
+.split-record span { color:#415762; font-size:12px; font-weight:650 }
+.split-record code { display:block; font-size:12px; user-select:all; margin-top:4px }
+.split-record p { margin:2px 0 }
+.split-record details[open] { background:#f3f6f7; border-radius:9px; padding:0 10px 8px }
+.split-record details p { margin-bottom:5px }
+.split-filter { margin:10px 0 16px; padding:10px 14px; background:#edf6f6; border-radius:12px; display:flex; align-items:center; justify-content:space-between; gap:6px 14px; flex-wrap:wrap }
+.split-filter p { flex:1 1 270px; margin:0; color:#264454 }
+.split-filter button { color:#075d56; font-weight:720; min-height:40px; font-size:13px; gap:5px }
+.split-filter button:hover { text-decoration:underline }
+@media(max-width:540px) {
+  .accuracy .split-clocks { flex-wrap:wrap; align-items:center; gap:5px 9px }
+  .accuracy .split-clocks div { flex:1 1 auto }
+  .accuracy .split-clocks div:nth-of-type(2) strong { white-space:nowrap; font-size:15px }
+  .accuracy .split-clocks div:last-child { flex-basis:100%; border:0; padding:0 }
+  .accuracy .split-clocks div:last-child strong { display:inline; margin-left:6px }
+}
+@media(max-width:420px) {
+  .split-source { padding:11px }
+  .split-record>div { gap:0 7px }
+  .split-filter { padding:9px 13px }
+}

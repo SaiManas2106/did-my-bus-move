@@ -46,8 +46,8 @@ header { background: white; position: relative; z-index: 1 }
 header .wrap { height: 74px }
 .brand { font-size: 22px; font-weight: 850; gap: 11px; letter-spacing: -.9px; color: #122d3b }
 .brand img { width: 41px; height: auto }
-.skip { position: fixed; top: -90px; left: 12px; z-index: 3; background: var(--ink); color: white; padding: 8px 18px }
-.skip:focus { top: 10px }
+.skip { position: fixed; top:10px; left:12px; z-index:3; background:var(--ink); color:white; padding:8px 18px }
+.skip:not(:focus) { clip-path:inset(50%); pointer-events:none }
 .settings { gap: 27px; font-size: 14px }
 .languages { border: 1px solid var(--line); background: #f4f6f6; border-radius: 24px; padding: 3px }
 .languages button { min-height: 30px; border-radius: 20px; font-size: 13px; font-weight: 750; width: 43px }

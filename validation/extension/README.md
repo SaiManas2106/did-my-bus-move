@@ -27,6 +27,8 @@ The regional test has no retained times, so it cannot estimate false warnings. O
 
 The missing in-seat evidence was also checked in the **original national files before filtering**. All 161,187 transfer rows in the 15 July edition and all 136,603 in the 9 December edition used transfer type 2. Neither edition included a type 4 link. The local extracts therefore have no such links to preserve. Missing evidence cannot tell us whether riders actually had to change buses.
 
+The [follow-up investigation](../continuity/README.md) examines all eleven split journeys with two additional national editions and a December regional file. The old boarding minute disappears in eight cases and remains listed in three. The investigation also identifies three one-minute discrepancies. These are separate observations about individual stops. All eleven full journeys remain held.
+
 ### Why stop identity now works on these cases
 
 A [reviewed registry](../../src/stopIdentity.ts) scopes each published shorthand or rename to one operator, line, ordered counterpart and named stop IDs. Each edition must independently show the expected order of stops. A competing name or changed ID prevents substitution. No global fuzzy matching, time-based guess or nearest-coordinate guess is used. IDs refer to stop areas in the archive and do not identify a specific boarding platform.

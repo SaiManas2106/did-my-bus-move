@@ -1,6 +1,8 @@
 import { useId, useMemo, useState } from 'react'
 import { ChevronDown, CircleCheck, CircleHelp, Route, TriangleAlert } from 'lucide-react'
 import { checkBoarding, normalize } from './boarding.ts'
+import { inspectStopTime, type StopTime } from './stopTime.ts'
+import { StopTimeNote } from './StopTimeNote.tsx'
 import { printedPair } from './stopIdentity.ts'
 import { SaveJourney } from './SavedJourneys.tsx'
 import { boardingExplanation } from './boardingText.ts'
@@ -149,13 +151,14 @@ function boardings(rows:ReportRow[], from:string, links:ScheduleReport['through'
   return {direct,times:[...departures].sort((a,b)=>a-b)}
 }
 
-function Result({data,lang}:{data:ReturnType<typeof checkBoarding>, lang:Language}) {
+function Result({data,lang,stopTime,at}:{data:ReturnType<typeof checkBoarding>, lang:Language,stopTime:StopTime|null,at:number}) {
   const t = words[lang]
   const {decision,reason,earlier,later,split} = data
   const Icon = decision==='quiet' ? CircleCheck : decision==='warn' ? TriangleAlert : CircleHelp
   return <div className="boarding-result" data-decision={decision} data-reason={reason} aria-live="polite" aria-atomic="true">
     <div><Icon size={20} aria-hidden/><strong>{t[decision]}</strong></div>
     <p>{boardingExplanation(reason,lang)}</p>
+    {stopTime && <StopTimeNote finding={stopTime} at={clock(at-at%60)} lang={lang}/>}
     {(decision==='warn' || decision==='quiet') && (earlier!==null || later!==null) &&
       <div className="boarding-nearby">
         <b>{t.nearby}</b>
@@ -203,6 +206,7 @@ function Form({report,lang,choice,set}:Props & {choice:Choice, set:(next:Choice)
         from:available.labels.get(from)!,to:available.labels.get(to)!,at}
     : null,[group,day,from,to,at,available])
   const result = useMemo(()=> query && checkBoarding(report,query),[report,query])
+  const stopTime=useMemo(()=>query && result ? inspectStopTime(report,query,result) : null,[report,query,result])
   const printed = useMemo(()=>{
     if (!result || !query) return
     const pair = printedPair(query.agency,query.route,result.originId,result.destinationId)
@@ -243,7 +247,7 @@ function Form({report,lang,choice,set}:Props & {choice:Choice, set:(next:Choice)
       </>}
     </div>
     {result && query ? <>
-      <Result data={result} lang={lang}/>
+      <Result data={result} lang={lang} stopTime={stopTime} at={query.at}/>
       {printed && <details className="boarding-identity">
         <summary>{t.names} · {printed.from} → {printed.to}</summary>
         <p>{t.area} · {printed.from} → {printed.to}</p>

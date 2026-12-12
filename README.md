@@ -37,6 +37,10 @@ On two fresh regional lines the checker found **5 of 16** changes. It found **15
 
 Open **Historical accuracy → New tests** for the [Karlshamn evaluation](validation/extension/README.md). The first run could not answer any of the 25 questions. After checking station names across editions, the app detected **1 of 12 changes** and correctly confirmed **6 of 13 retained departures**. Of the 18 cases still under review, 11 need evidence that riders can [stay on the bus](engine/THROUGH.md) when a trip ends and another starts. The first runs and retests use the same cases. These results cannot establish network-wide accuracy.
 
+**Try case S19.** In **Karlshamn · Retest**, select **Review split journeys** and search for **S19**. The July 07:05 went from Karlshamn toward Mörrum. A December bus still appears at 07:05, but it finishes its journey there. The app checks whether anyone can board at that minute. It also explains why the full ride remains unconfirmed. Expand **Compare the printed times** to inspect the two December options and the source records.
+
+The [11-case investigation](validation/continuity/README.md) found eight missing boarding minutes, three remaining and three one-minute differences between printed and archived times. Both national comparisons reproduced these findings. The study keeps the original scores intact. [Desktop example](examples/Split-en.png) · [Swedish phone example](examples/Split-sv.png)
+
 ![Historical evaluation with separate counts for detections, wrong decisions and unresolved journeys](examples/Boarding-accuracy-en.png)
 
 [All four samples and limitations](validation/boarding/README.md) · [Frozen plan](validation/boarding/PLAN.md) · [Original study](validation/accuracy/README.md) · [Swedish phone example](examples/Boarding-accuracy-sv.png)
@@ -143,6 +147,7 @@ npm run check
 
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.
+- `npm run continuity` compares the [11 split journeys](validation/continuity/README.md) on two pairs of editions and checks all 36 printed journeys against the frozen evidence. It also runs before development and production builds. Rechecking the original national and regional archive files is a separate, optional source audit.
 - `npm run build` writes the static site to `dist/`. `npm run preview` serves the build on loopback. `npm run test:browser` checks the latest build, including mobile widths, keyboard navigation, archived and unknown dates, copy fallback, browser history and automated axe checks. Automated checks provide partial accessibility coverage.
 - [GitHub Actions](.github/workflows/check.yml) runs the full check in Chromium and repeats the browser tests in WebKit against the same build. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.

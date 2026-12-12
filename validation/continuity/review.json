@@ -1,0 +1,1041 @@
+{
+  "format": "split-journey-review/1",
+  "dates": [
+    "2026-07-17",
+    "2026-12-11"
+  ],
+  "editions": {
+    "extension": {
+      "20260715": "a4753ce7a099cae16086e948a8969118560dbd1f110d7b32e090ac406da2c9f0",
+      "20261209": "e23bbb6ae51981778fc968e82aadf3e5b84059eb1bada066ac5dc45a3ae5d3a4"
+    },
+    "continuity": {
+      "20260716": "0dcc54d3a1281299a331399279aedb4651307849efafd4a929f641bb2fcbbf82",
+      "20261210": "a5ac4a08dab2927205cb94596b8f77d55669c08fb919b3b4e3efa6e6ba5bedba"
+    }
+  },
+  "national": {
+    "20260715": {
+      "sha256": "f5f581697a899642c159127ef93bfe5f2dd7ff8817183bd633381ef9b92a7707",
+      "feedVersion": "2026-07-15",
+      "counts": {
+        "2": 161187
+      },
+      "rows": [
+        {
+          "from_stop_id": "740011106",
+          "to_stop_id": "740011106",
+          "transfer_type": "2",
+          "min_transfer_time": "180",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        },
+        {
+          "from_stop_id": "740017979",
+          "to_stop_id": "740017979",
+          "transfer_type": "2",
+          "min_transfer_time": "0",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        },
+        {
+          "from_stop_id": "740032468",
+          "to_stop_id": "740032468",
+          "transfer_type": "2",
+          "min_transfer_time": "0",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        }
+      ],
+      "minima": {
+        "740032468": 0,
+        "740017979": 0,
+        "740011106": 180
+      }
+    },
+    "20260716": {
+      "sha256": "aacd9ce78555e5da355223b094513cc2ae22921578220e8624efb10d8dffe4f6",
+      "feedVersion": "2026-07-16",
+      "counts": {
+        "2": 157231
+      },
+      "rows": [
+        {
+          "from_stop_id": "740011106",
+          "to_stop_id": "740011106",
+          "transfer_type": "2",
+          "min_transfer_time": "180",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        },
+        {
+          "from_stop_id": "740017979",
+          "to_stop_id": "740017979",
+          "transfer_type": "2",
+          "min_transfer_time": "0",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        },
+        {
+          "from_stop_id": "740032468",
+          "to_stop_id": "740032468",
+          "transfer_type": "2",
+          "min_transfer_time": "0",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        }
+      ],
+      "minima": {
+        "740032468": 0,
+        "740017979": 0,
+        "740011106": 180
+      }
+    },
+    "20261209": {
+      "sha256": "0cab5142567f86b00976c8fc9bcb3e0abba9e82a1a73447b1a093b71a26b8821",
+      "feedVersion": "2026-12-09",
+      "counts": {
+        "2": 136603
+      },
+      "rows": [
+        {
+          "from_stop_id": "740011106",
+          "to_stop_id": "740011106",
+          "transfer_type": "2",
+          "min_transfer_time": "180",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        },
+        {
+          "from_stop_id": "740017979",
+          "to_stop_id": "740017979",
+          "transfer_type": "2",
+          "min_transfer_time": "0",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        },
+        {
+          "from_stop_id": "740032468",
+          "to_stop_id": "740032468",
+          "transfer_type": "2",
+          "min_transfer_time": "300",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        }
+      ],
+      "minima": {
+        "740032468": 300,
+        "740017979": 0,
+        "740011106": 180
+      }
+    },
+    "20261210": {
+      "sha256": "ba6f49a115dec6ffd271af72c6e013905d9de06d9be4fb81b953f884c377a80d",
+      "feedVersion": "2026-12-10",
+      "counts": {
+        "2": 134092
+      },
+      "rows": [
+        {
+          "from_stop_id": "740011106",
+          "to_stop_id": "740011106",
+          "transfer_type": "2",
+          "min_transfer_time": "180",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        },
+        {
+          "from_stop_id": "740017979",
+          "to_stop_id": "740017979",
+          "transfer_type": "2",
+          "min_transfer_time": "0",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        },
+        {
+          "from_stop_id": "740032468",
+          "to_stop_id": "740032468",
+          "transfer_type": "2",
+          "min_transfer_time": "300",
+          "from_trip_id": "",
+          "to_trip_id": ""
+        }
+      ],
+      "minima": {
+        "740032468": 300,
+        "740017979": 0,
+        "740011106": 180
+      }
+    }
+  },
+  "regional": {
+    "url": "https://files.mobilitydatabase.org/mdb-3245/mdb-3245-202612100118/mdb-3245-202612100118.zip",
+    "sha256": "a71844a7b12938740ad094c8cb1729c2b4d630f2b533280683b59f1d2955f341",
+    "feedVersion": "2026-12-09",
+    "serviceDate": "2026-12-11",
+    "transferCounts": {
+      "1": 189
+    },
+    "origin": "9021010093001000",
+    "routes": {
+      "1": "9011010003100000",
+      "2": "9011010003200000"
+    },
+    "via": {
+      "1": "9021010003032000",
+      "2": "9021010003064000"
+    },
+    "destination": {
+      "1": "9021010003026000",
+      "2": "9021010003050000"
+    },
+    "names": {
+      "9021010093001000": "Karlshamn Resecentrum",
+      "9021010003032000": "Stora vägen",
+      "9021010003064000": "Mörrums kyrka",
+      "9021010003026000": "Svängsta centrum",
+      "9021010003050000": "Mörrum Stationsvägen"
+    }
+  },
+  "sources": {
+    "1": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/3d52029846a546a0a67a99e4b84b3519/stadsbuss_03karlshamn_1_260714_260719_tillganglig.pdf",
+        "sha256": "c3624444a42fde8cf03f76f218159b536bbb07702b735d6aaa7771a01e8e17e4"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_03Karlshamn_1_260810_270613_Tillganglig.pdf",
+        "sha256": "d674bcfd9bbe515814b75b25f10ca74e06575ddf85de9c2b4860298ce4dd6dd9"
+      }
+    ],
+    "2": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/3d52029846a546a0a67a99e4b84b3519/stadsbuss_03karlshamn_2_260714_260719_tillganglig.pdf",
+        "sha256": "5379f376aa6a07638602dbaa9c37f92d473296bfebbbee99d1bf0b3865f87b83"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_03Karlshamn_2_260810_270613_Tillganglig.pdf",
+        "sha256": "ba10acd1596b8a6d10bb7c160a4d419d2d04513760fe5ec20c891d26b0b6d22c"
+      }
+    ]
+  },
+  "cases": {
+    "S07": {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "decision": "held",
+      "stopTime": {
+        "status": "listed",
+        "before": "22583031000012",
+        "after": "100031000012000001",
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583031000012",
+            "22583031000013"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "07:23",
+          "intermediate": "07:50",
+          "arrival": "07:54",
+          "revisits": false,
+          "side": "before",
+          "page": 30,
+          "printedMiddle": "07:50",
+          "printedArrival": "07:54",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100031000008000002",
+            "100031000011000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "06:52",
+          "intermediate": "07:20",
+          "arrival": "07:24",
+          "revisits": false,
+          "side": "after",
+          "page": 30,
+          "printedMiddle": "07:20",
+          "printedArrival": "07:24",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100031000012000001",
+            "100031000013000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "07:23",
+          "intermediate": "07:50",
+          "arrival": "07:54",
+          "revisits": false,
+          "side": "after",
+          "page": 30,
+          "printedMiddle": "07:50",
+          "printedArrival": "07:54",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100031000016000001",
+            "100031000015000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "07:53",
+          "intermediate": "08:20",
+          "arrival": "08:24",
+          "revisits": false,
+          "side": "after",
+          "page": 30,
+          "printedMiddle": "08:20",
+          "printedArrival": "08:24",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        }
+      ]
+    },
+    "S08": {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "decision": "held",
+      "stopTime": {
+        "status": "listed",
+        "before": "22583031000028",
+        "after": "100031000028000001",
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583031000028",
+            "22583031000021"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "09:23",
+          "intermediate": "09:50",
+          "arrival": "09:54",
+          "revisits": false,
+          "side": "before",
+          "page": 32,
+          "printedMiddle": "09:50",
+          "printedArrival": "09:54",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100031000024000001",
+            "100031000019000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "08:53",
+          "intermediate": "09:20",
+          "arrival": "09:24",
+          "revisits": false,
+          "side": "after",
+          "page": 31,
+          "printedMiddle": "09:20",
+          "printedArrival": "09:24",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100031000028000001",
+            "100031000021000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "09:23",
+          "intermediate": "09:50",
+          "arrival": "09:54",
+          "revisits": false,
+          "side": "after",
+          "page": 32,
+          "printedMiddle": "09:50",
+          "printedArrival": "09:54",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100031000032000001",
+            "100031000023000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "09:53",
+          "intermediate": "10:20",
+          "arrival": "10:24",
+          "revisits": false,
+          "side": "after",
+          "page": 32,
+          "printedMiddle": "10:20",
+          "printedArrival": "10:24",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        }
+      ]
+    },
+    "S09": {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "decision": "held",
+      "stopTime": {
+        "status": "listed",
+        "before": "22583031000052",
+        "after": "100031000052000001",
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583031000052",
+            "22583031000033"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "12:23",
+          "intermediate": "12:50",
+          "arrival": "12:54",
+          "revisits": false,
+          "side": "before",
+          "page": 34,
+          "printedMiddle": "12:50",
+          "printedArrival": "12:54",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100031000048000001",
+            "100031000031000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "11:53",
+          "intermediate": "12:20",
+          "arrival": "12:24",
+          "revisits": false,
+          "side": "after",
+          "page": 34,
+          "printedMiddle": "12:20",
+          "printedArrival": "12:24",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100031000052000001",
+            "100031000033000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "12:23",
+          "intermediate": "12:50",
+          "arrival": "12:54",
+          "revisits": false,
+          "side": "after",
+          "page": 34,
+          "printedMiddle": "12:50",
+          "printedArrival": "12:54",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100031000056000001",
+            "100031000035000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "12:53",
+          "intermediate": "13:20",
+          "arrival": "13:24",
+          "revisits": false,
+          "side": "after",
+          "page": 34,
+          "printedMiddle": "13:20",
+          "printedArrival": "13:24",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        }
+      ]
+    },
+    "S11": {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "decision": "held",
+      "stopTime": {
+        "status": "absent",
+        "before": "22583031000092",
+        "after": null,
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583031000092",
+            "22583031000053"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "17:30",
+          "intermediate": "17:57",
+          "arrival": "18:01",
+          "revisits": false,
+          "side": "before",
+          "page": 39,
+          "printedMiddle": "17:57",
+          "printedArrival": "18:01",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100031000100000003"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "17:08",
+          "intermediate": "17:27",
+          "arrival": "17:31",
+          "revisits": false,
+          "side": "after",
+          "page": 39,
+          "printedMiddle": "17:27",
+          "printedArrival": "17:31",
+          "minimumSeconds": null,
+          "platform": null,
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100031000092000002",
+            "100031000053000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "17:37",
+          "intermediate": "17:57",
+          "arrival": "18:01",
+          "revisits": false,
+          "side": "after",
+          "page": 39,
+          "printedMiddle": "17:57",
+          "printedArrival": "18:01",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        }
+      ]
+    },
+    "S12": {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "decision": "held",
+      "stopTime": {
+        "status": "absent",
+        "before": "22583031000112",
+        "after": null,
+        "terminal": [
+          "100031000059000001"
+        ]
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583031000112",
+            "22583031000863"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "20:00",
+          "intermediate": "20:27",
+          "arrival": "20:32",
+          "revisits": false,
+          "side": "before",
+          "page": 41,
+          "printedMiddle": "20:27",
+          "printedArrival": "20:31",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100031000110000001",
+            "100031000061000002"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "19:37",
+          "intermediate": "19:57",
+          "arrival": "20:01",
+          "revisits": false,
+          "side": "after",
+          "page": 40,
+          "printedMiddle": "19:57",
+          "printedArrival": "20:01",
+          "minimumSeconds": 300,
+          "platform": "9022010003032001",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100031000112000001"
+          ],
+          "middleId": "740032468",
+          "middle": "Stora vägen",
+          "departure": "20:07",
+          "intermediate": "20:27",
+          "arrival": "20:32",
+          "revisits": false,
+          "side": "after",
+          "page": 40,
+          "printedMiddle": "20:27",
+          "printedArrival": "20:32",
+          "minimumSeconds": null,
+          "platform": null,
+          "departureExact": false
+        }
+      ]
+    },
+    "S19": {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "decision": "held",
+      "stopTime": {
+        "status": "absent",
+        "before": "22583032000012",
+        "after": null,
+        "terminal": [
+          "100032000703000001"
+        ]
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583032000012",
+            "22583032000017"
+          ],
+          "middleId": "740017979",
+          "middle": "Mörrum Bygatan",
+          "departure": "07:05",
+          "intermediate": "07:31",
+          "arrival": "07:34",
+          "revisits": false,
+          "side": "before",
+          "page": 26,
+          "printedMiddle": "07:31",
+          "printedArrival": "07:34",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100032000006000001",
+            "100032000019000002"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "06:56",
+          "intermediate": "07:29",
+          "arrival": "07:34",
+          "revisits": true,
+          "side": "after",
+          "page": 26,
+          "printedMiddle": "07:29",
+          "printedArrival": "07:34",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100032000010000001",
+            "100032000023000002"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "07:26",
+          "intermediate": "07:59",
+          "arrival": "08:04",
+          "revisits": true,
+          "side": "after",
+          "page": 26,
+          "printedMiddle": "07:59",
+          "printedArrival": "08:04",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        }
+      ]
+    },
+    "S20": {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "decision": "held",
+      "stopTime": {
+        "status": "absent",
+        "before": "22583032000028",
+        "after": null,
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583032000028",
+            "22583032000033"
+          ],
+          "middleId": "740017979",
+          "middle": "Mörrum Bygatan",
+          "departure": "09:05",
+          "intermediate": "09:31",
+          "arrival": "09:34",
+          "revisits": false,
+          "side": "before",
+          "page": 27,
+          "printedMiddle": "09:31",
+          "printedArrival": "09:34",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100032000022000001",
+            "100032000037000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "08:56",
+          "intermediate": "09:29",
+          "arrival": "09:34",
+          "revisits": true,
+          "side": "after",
+          "page": 27,
+          "printedMiddle": "09:29",
+          "printedArrival": "09:34",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100032000026000003",
+            "100032000041000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "09:26",
+          "intermediate": "09:59",
+          "arrival": "10:04",
+          "revisits": true,
+          "side": "after",
+          "page": 28,
+          "printedMiddle": "09:59",
+          "printedArrival": "10:04",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        }
+      ]
+    },
+    "S21": {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "decision": "held",
+      "stopTime": {
+        "status": "absent",
+        "before": "22583032000052",
+        "after": null,
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583032000052",
+            "22583032000057"
+          ],
+          "middleId": "740017979",
+          "middle": "Mörrum Bygatan",
+          "departure": "12:03",
+          "intermediate": "12:31",
+          "arrival": "12:34",
+          "revisits": false,
+          "side": "before",
+          "page": 29,
+          "printedMiddle": "12:30",
+          "printedArrival": "12:34",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100032000046000001",
+            "100032000061000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "11:56",
+          "intermediate": "12:29",
+          "arrival": "12:34",
+          "revisits": true,
+          "side": "after",
+          "page": 30,
+          "printedMiddle": "12:29",
+          "printedArrival": "12:34",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100032000050000002",
+            "100032000065000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "12:26",
+          "intermediate": "12:59",
+          "arrival": "13:04",
+          "revisits": true,
+          "side": "after",
+          "page": 30,
+          "printedMiddle": "12:59",
+          "printedArrival": "13:04",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        }
+      ]
+    },
+    "S22": {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "decision": "held",
+      "stopTime": {
+        "status": "absent",
+        "before": "22583032000078",
+        "after": null,
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583032000078",
+            "22583032000081"
+          ],
+          "middleId": "740017979",
+          "middle": "Mörrum Bygatan",
+          "departure": "15:03",
+          "intermediate": "15:31",
+          "arrival": "15:34",
+          "revisits": false,
+          "side": "before",
+          "page": 31,
+          "printedMiddle": "15:30",
+          "printedArrival": "15:34",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100032000072000001",
+            "100032000085000002"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "14:56",
+          "intermediate": "15:29",
+          "arrival": "15:34",
+          "revisits": true,
+          "side": "after",
+          "page": 32,
+          "printedMiddle": "15:29",
+          "printedArrival": "15:34",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100032000776000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "15:18",
+          "intermediate": "15:42",
+          "arrival": "15:47",
+          "revisits": false,
+          "side": "after",
+          "page": 32,
+          "printedMiddle": "15:42",
+          "printedArrival": "15:47",
+          "minimumSeconds": null,
+          "platform": null,
+          "departureExact": false
+        }
+      ]
+    },
+    "S23": {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "decision": "held",
+      "stopTime": {
+        "status": "absent",
+        "before": "22583032000096",
+        "after": null,
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583032000096",
+            "22583032000097"
+          ],
+          "middleId": "740017979",
+          "middle": "Mörrum Bygatan",
+          "departure": "17:03",
+          "intermediate": "17:29",
+          "arrival": "17:34",
+          "revisits": false,
+          "side": "before",
+          "page": 33,
+          "printedMiddle": "17:29",
+          "printedArrival": "17:34",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100032000094000001",
+            "100032000097000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "16:56",
+          "intermediate": "17:28",
+          "arrival": "17:33",
+          "revisits": true,
+          "side": "after",
+          "page": 34,
+          "printedMiddle": "17:28",
+          "printedArrival": "17:33",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100032000096000001",
+            "100032000099000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "17:26",
+          "intermediate": "17:58",
+          "arrival": "18:03",
+          "revisits": true,
+          "side": "after",
+          "page": 34,
+          "printedMiddle": "17:58",
+          "printedArrival": "18:03",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        }
+      ]
+    },
+    "S24": {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "decision": "held",
+      "stopTime": {
+        "status": "absent",
+        "before": "22583032000116",
+        "after": null,
+        "terminal": []
+      },
+      "entries": [
+        {
+          "trips": [
+            "22583032000116",
+            "22583032000811"
+          ],
+          "middleId": "740017979",
+          "middle": "Mörrum Bygatan",
+          "departure": "20:07",
+          "intermediate": "20:32",
+          "arrival": "20:35",
+          "revisits": false,
+          "side": "before",
+          "page": 34,
+          "printedMiddle": "20:32",
+          "printedArrival": "20:35",
+          "minimumSeconds": 0
+        },
+        {
+          "trips": [
+            "100032000106000001",
+            "100032000109000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "20:00",
+          "intermediate": "20:30",
+          "arrival": "20:34",
+          "revisits": true,
+          "side": "after",
+          "page": 35,
+          "printedMiddle": "20:30",
+          "printedArrival": "20:34",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        },
+        {
+          "trips": [
+            "100032000108000002",
+            "100032000111000001"
+          ],
+          "middleId": "740011106",
+          "middle": "Mörrums kyrka",
+          "departure": "20:30",
+          "intermediate": "21:00",
+          "arrival": "21:04",
+          "revisits": true,
+          "side": "after",
+          "page": 35,
+          "printedMiddle": "21:00",
+          "printedArrival": "21:04",
+          "minimumSeconds": 180,
+          "platform": "9022010003064002",
+          "departureExact": false
+        }
+      ]
+    }
+  }
+}
