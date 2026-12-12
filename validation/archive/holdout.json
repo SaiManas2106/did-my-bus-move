@@ -1,0 +1,19 @@
+{
+  "source": "https://www.blekingetrafiken.se/om-oss/nyheter-och-pressmeddelanden/bussnyheter-21-oktober/",
+  "notice_date": "2024-09-05",
+  "description": "All 12 journeys with explicit time comparisons or additions in the October 2024 notice. We test two Mondays. No assumption that these run on other days. Names identify the boarding locations in the notice.",
+  "cases": [
+    ["6", "Verkö färjeterminal", "2024-10-14", "2024-10-21", "23:35", "23:20"],
+    ["7", "Karlskrona centrum", "2024-10-14", "2024-10-21", "07:44", "07:39"],
+    ["8", "Hästö", "2024-10-14", "2024-10-21", "07:30", "07:25"],
+    ["154", "Hasslö Horn", "2024-10-14", "2024-10-21", "07:10", "07:01"],
+    ["172", "Fur", "2024-10-14", "2024-10-21", "09:45", "09:34"],
+    ["172", "Holmsjö", "2024-10-14", "2024-10-21", "16:45", "16:55"],
+    ["250", "Ronneby resecentrum", "2024-10-14", "2024-10-21", "06:42", "06:50"],
+    ["256", "Listerby E22", "2024-10-14", "2024-10-21", null, "16:12"],
+    ["320", "Karlshamns resecentrum", "2024-10-14", "2024-10-21", null, "15:40"],
+    ["320", "Bräkne-Hoby", "2024-10-14", "2024-10-21", null, "16:23"],
+    ["2", "Sölvesborgs resecentrum", "2024-10-14", "2024-10-21", "06:23", "06:21"],
+    ["2", "Hörviks hamn", "2024-10-14", "2024-10-21", "06:50", "06:48"]
+  ]
+}
