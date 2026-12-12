@@ -1,0 +1,366 @@
+[
+  {
+    "route": "150",
+    "from": "Ronneby resecentrum",
+    "to": "Karlskrona centrum",
+    "threshold": "06:00",
+    "before": "06:22",
+    "firstAfter": "06:22",
+    "retained": true,
+    "pages": [
+      14,
+      14
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Ronneby resecentrum",
+    "to": "Karlskrona centrum",
+    "threshold": "08:00",
+    "before": "08:22",
+    "firstAfter": "08:22",
+    "retained": true,
+    "pages": [
+      15,
+      15
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Ronneby resecentrum",
+    "to": "Karlskrona centrum",
+    "threshold": "11:00",
+    "before": "12:25",
+    "firstAfter": "12:25",
+    "retained": true,
+    "pages": [
+      15,
+      15
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Ronneby resecentrum",
+    "to": "Karlskrona centrum",
+    "threshold": "14:00",
+    "before": "14:22",
+    "firstAfter": "14:22",
+    "retained": true,
+    "pages": [
+      16,
+      16
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Ronneby resecentrum",
+    "to": "Karlskrona centrum",
+    "threshold": "16:00",
+    "before": "16:25",
+    "firstAfter": "16:25",
+    "retained": true,
+    "pages": [
+      16,
+      16
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Ronneby resecentrum",
+    "to": "Karlskrona centrum",
+    "threshold": "19:00",
+    "before": "20:18",
+    "firstAfter": "20:18",
+    "retained": true,
+    "pages": [
+      17,
+      17
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Ronneby resecentrum",
+    "to": "Karlskrona centrum",
+    "threshold": "21:00",
+    "before": "22:17",
+    "firstAfter": "22:17",
+    "retained": true,
+    "pages": [
+      17,
+      17
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Karlskrona centrum",
+    "to": "Ronneby resecentrum",
+    "threshold": "06:00",
+    "before": "06:18",
+    "firstAfter": "06:18",
+    "retained": true,
+    "pages": [
+      34,
+      34
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Karlskrona centrum",
+    "to": "Ronneby resecentrum",
+    "threshold": "08:00",
+    "before": "09:18",
+    "firstAfter": "09:18",
+    "retained": true,
+    "pages": [
+      35,
+      35
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Karlskrona centrum",
+    "to": "Ronneby resecentrum",
+    "threshold": "11:00",
+    "before": "11:18",
+    "firstAfter": "11:18",
+    "retained": true,
+    "pages": [
+      36,
+      36
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Karlskrona centrum",
+    "to": "Ronneby resecentrum",
+    "threshold": "14:00",
+    "before": "15:18",
+    "firstAfter": "15:18",
+    "retained": true,
+    "pages": [
+      37,
+      37
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Karlskrona centrum",
+    "to": "Ronneby resecentrum",
+    "threshold": "16:00",
+    "before": "17:18",
+    "firstAfter": "17:18",
+    "retained": true,
+    "pages": [
+      37,
+      37
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Karlskrona centrum",
+    "to": "Ronneby resecentrum",
+    "threshold": "19:00",
+    "before": "19:15",
+    "firstAfter": "19:15",
+    "retained": true,
+    "pages": [
+      38,
+      38
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Karlskrona centrum",
+    "to": "Ronneby resecentrum",
+    "threshold": "21:00",
+    "before": "21:15",
+    "firstAfter": "21:15",
+    "retained": true,
+    "pages": [
+      38,
+      38
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Listerby E22",
+    "to": "Bergåsa station",
+    "threshold": "06:00",
+    "before": "06:33",
+    "firstAfter": "06:33",
+    "retained": true,
+    "pages": [
+      14,
+      14
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Listerby E22",
+    "to": "Bergåsa station",
+    "threshold": "08:00",
+    "before": "08:33",
+    "firstAfter": "08:33",
+    "retained": true,
+    "pages": [
+      15,
+      15
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Listerby E22",
+    "to": "Bergåsa station",
+    "threshold": "11:00",
+    "before": "12:36",
+    "firstAfter": "12:36",
+    "retained": true,
+    "pages": [
+      15,
+      15
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Listerby E22",
+    "to": "Bergåsa station",
+    "threshold": "14:00",
+    "before": "14:33",
+    "firstAfter": "14:33",
+    "retained": true,
+    "pages": [
+      16,
+      16
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Listerby E22",
+    "to": "Bergåsa station",
+    "threshold": "16:00",
+    "before": "16:36",
+    "firstAfter": "16:36",
+    "retained": true,
+    "pages": [
+      16,
+      16
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Listerby E22",
+    "to": "Bergåsa station",
+    "threshold": "19:00",
+    "before": "20:28",
+    "firstAfter": "20:28",
+    "retained": true,
+    "pages": [
+      17,
+      17
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Listerby E22",
+    "to": "Bergåsa station",
+    "threshold": "21:00",
+    "before": "22:27",
+    "firstAfter": "22:27",
+    "retained": true,
+    "pages": [
+      17,
+      17
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Bergåsa station",
+    "to": "Listerby E22",
+    "threshold": "06:00",
+    "before": "06:25",
+    "firstAfter": "06:25",
+    "retained": true,
+    "pages": [
+      34,
+      34
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Bergåsa station",
+    "to": "Listerby E22",
+    "threshold": "08:00",
+    "before": "09:25",
+    "firstAfter": "09:25",
+    "retained": true,
+    "pages": [
+      35,
+      35
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Bergåsa station",
+    "to": "Listerby E22",
+    "threshold": "11:00",
+    "before": "11:25",
+    "firstAfter": "11:25",
+    "retained": true,
+    "pages": [
+      36,
+      36
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Bergåsa station",
+    "to": "Listerby E22",
+    "threshold": "14:00",
+    "before": "15:25",
+    "firstAfter": "15:25",
+    "retained": true,
+    "pages": [
+      37,
+      37
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Bergåsa station",
+    "to": "Listerby E22",
+    "threshold": "16:00",
+    "before": "17:25",
+    "firstAfter": "17:25",
+    "retained": true,
+    "pages": [
+      37,
+      37
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Bergåsa station",
+    "to": "Listerby E22",
+    "threshold": "19:00",
+    "before": "19:22",
+    "firstAfter": "19:22",
+    "retained": true,
+    "pages": [
+      38,
+      38
+    ]
+  },
+  {
+    "route": "150",
+    "from": "Bergåsa station",
+    "to": "Listerby E22",
+    "threshold": "21:00",
+    "before": "21:21",
+    "firstAfter": "21:21",
+    "retained": true,
+    "pages": [
+      38,
+      38
+    ]
+  }
+]
