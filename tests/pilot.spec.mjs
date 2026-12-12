@@ -46,6 +46,20 @@ test('all route links, sources and previews work on a phone', async ({page}) => 
   }
 })
 
+test('a restored page reconciles its current deep link even without a hashchange event', async ({page}) => {
+  await page.goto('/?lang=en')
+  await expect(page.getByRole('article')).toHaveCount(3)
+  await page.getByRole('button',{name:'Sources · Bus 600'}).click()
+  await page.evaluate(() => {
+    history.replaceState(null, '', '/?lang=en&date=2026-12-20#150-kallinge')
+    window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}))
+  })
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.getByRole('article')).toContainText('Travel date · Sun 20 Dec 2026')
+  await expect(page.getByRole('article')).toContainText('Kallinge torg')
+})
+
 test('an unknown link is never treated as proof the service is unchanged', async ({page}) => {
   await page.goto('/?lang=en#absent')
   await expect(page.getByText('No verified change in this pilot')).toBeVisible()

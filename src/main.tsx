@@ -145,23 +145,29 @@ function App() {
   const compareLabel = lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
   const pilotLabel = lang === 'en' ? 'Back to pilot' : 'Till piloten'
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     function restore() {
-      setSelection(loadSelection())
+      const current = loadSelection()
+      setSelection(last => last.lang === current.lang && last.id === current.id && last.day === current.day
+        ? last : current)
       setPanel(null)
     }
     function checkDate() { setToday(stockholmDay()) }
+    function resume() { restore(); checkDate() }
     const timer = window.setInterval(checkDate, 60000)
     window.addEventListener('popstate', restore)
     window.addEventListener('hashchange', restore)
     window.addEventListener('focus', checkDate)
-    window.addEventListener('pageshow', checkDate)
+    window.addEventListener('pageshow', resume)
+    // A shared hash can arrive between the first render and subscription.
+    // Reconcile after attaching listeners, before painting stale cards.
+    restore()
     return () => {
       clearInterval(timer)
       window.removeEventListener('popstate', restore)
       window.removeEventListener('hashchange', restore)
       window.removeEventListener('focus', checkDate)
-      window.removeEventListener('pageshow', checkDate)
+      window.removeEventListener('pageshow', resume)
     }
   }, [])
 
