@@ -379,3 +379,71 @@ test('without a retained direct departure a same-minute short turn still require
     assert.equal(result.anchors, 1)
   }
 })
+
+// Short names are evaluated independently in each edition. The time and the
+// trip identifier are deliberately different in these two synthetic sources.
+const stationPaths = [
+  {route:'150', printed:city[0], stops:[['Listerby E22','740024393'],
+    ['Nättraby E22','740023351'],['Bergåsa station','740001537'],city]},
+  {route:'250', printed:'Bräkne Hoby', stops:[['Sörby','740032212'],
+    ['Trofta','740032360'],['Sjöarps vsk','740011360'],['Bräkne-Hoby station','740000368']]},
+]
+for (const {route,printed,stops} of stationPaths) {
+  const scope={...query,route,from:'Ronneby resecentrum',to:printed}
+  const before=[['Ronneby station','740000069'],...stops.map(([n,id])=>[id==='740011360'?'Sjöarp vägskäl':n,id])]
+  const after=[['Ronneby Resecentrum','740000069'],...stops]
+  test('station proof on '+route+' requires both editions and works in each direction',()=>{
+    for (const flip of [false,true]) {
+      const q=flip?{...scope,to:scope.from,from:scope.to}:scope
+      const orient=seq=>flip?seq.toReversed():seq
+      const rows=[row('old','before',orient(before),{scope:q}),
+        row('new','after',orient(after),{scope:q,at:q.at-120})]
+      const schedule=report(rows)
+      assert.equal(checkBoarding(schedule,q,'pre-ronneby').decision,'missing')
+      const result=checkBoarding(schedule,q)
+      assert.equal(result.decision,'warn')
+      assert.equal(result.earlier,q.at-120)
+      assert.equal(result.originId,orient(before)[0][1])
+      assert.equal(result.destinationId,orient(after).at(-1)[1])
+      assert.match(result.mapping,/Ronneby station \/ Ronneby Resecentrum/)
+      assert.equal(checkBoarding(report(pair(orient(before),orient(after),q)),q).decision,'quiet')
+    }
+  })
+  test('station evidence on '+route+' fails closed on identity drift, repeats or swapped landmarks',()=>{
+    for (const side of ['before','after']) {
+      const seq=side==='before'?before:after
+      for (const bad of [seq.toSpliced(1,1),seq.with(1,seq[2]).with(2,seq[1]),
+        seq.toSpliced(1,0,seq[1]),seq.with(1,['Different place',seq[1][1]]),
+        seq.with(2,[seq[2][0],'changed']),seq.with(0,[seq[0][0],'changed']),
+        seq.with(-1,[seq.at(-1)[0],'changed'])]) {
+        const rows=side==='before'?pair(bad,after,scope):pair(before,bad,scope)
+        assert.equal(unresolved(rows,scope).reason,'identity')
+      }
+    }
+  })
+  test('station aliases on '+route+' cannot override competing names, switch operator or join separate trips',()=>{
+    for (const stop of [[printed,'new'],['Ronneby station','other'],['Different name','740000069']]) {
+      const rows=pair(before,after,scope)
+      rows.push(row('conflict','before',[stop,other],{scope,at:0}))
+      assert.equal(unresolved(rows,scope).reason,'identity')
+    }
+    for (const change of [{agency:'Another operator'},{route:'999'}]) {
+      const q={...scope,...change}
+      assert.equal(unresolved(pair(before,after,q),q).mapping,null)
+    }
+    const rows=[row('old','before',before,{scope}),row('a','after',after.slice(0,3),{scope}),
+      row('b','after',after.slice(2),{scope})]
+    assert.equal(unresolved(rows,scope).mapping,null)
+  })
+}
+
+test('line 250 does not equate Bräkne Hoby school with its station',()=>{
+  const scope={...query,route:'250',from:'Ronneby resecentrum',to:'Bräkne Hoby'}
+  const school=['Bräkne Hoby grundskola','740032365']
+  const local=[['Ronneby Resecentrum','740000069'],...stationPaths[1].stops.slice(0,-1),school]
+  const rows=pair(local,local,scope)
+  assert.equal(unresolved(rows,scope).reason,'identity')
+  assert.equal(checkBoarding(report(rows),{...scope,to:school[0]}).destinationId,school[1])
+  const impostor=local.with(-1,['Bräkne Hoby',school[1]])
+  assert.equal(unresolved(pair(impostor,impostor,scope),scope).reason,'identity')
+})

@@ -6,7 +6,7 @@ type Evidence = {
   route:string, reverse:boolean, from:Endpoint, to:Endpoint,
   confirm:(trips:RecordSide[],reverse:boolean)=>boolean
 }
-export type IdentityPolicy = 'original-boarding' | 'regional-test' | 'current'
+export type IdentityPolicy = 'original-boarding' | 'regional-test' | 'pre-ronneby' | 'current'
 
 export const normalize = (s:string) => s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
 
@@ -122,14 +122,18 @@ function accepts(stop:Endpoint, name:string) {
 // similarly named travel centre. See validation/extension/STOPS.md.
 type Station = {id:string, printed:string, names:string[]}
 const karlshamn:Station={id:'740000073',printed:'Karlshamns resecentrum',names:['Karlshamn station','Karlshamn Resecentrum']}
+const ronneby:Station={id:'740000069',printed:'Ronneby resecentrum',names:['Ronneby station','Ronneby Resecentrum']}
 const stations:{route:string,from:Station,to:Station,reverse:boolean}[]=[
   {route:'1',reverse:true,to:karlshamn,
     from:{id:'740000197',printed:'Svängsta centrum',names:['Svängsta centrum']}},
   {route:'2',reverse:true,to:karlshamn,
     from:{id:'740011108',printed:'Mörrum Stationsvägen',names:['Mörrum Stationsvägen']}},
-  {route:'600',reverse:false,
-    from:{id:'740000069',printed:'Ronneby resecentrum',names:['Ronneby station','Ronneby Resecentrum']},
-    to:{id:'740020510',printed:'Kungsplan',names:['Karlskrona Kungsplan']}}
+  {route:'600',reverse:false,from:ronneby,
+    to:{id:'740020510',printed:'Kungsplan',names:['Karlskrona Kungsplan']}},
+  {route:'150',reverse:true,from:ronneby,
+    to:{id:'740023372',printed:'Karlskrona centrum',names:['Karlskrona centrum']}},
+  {route:'250',reverse:true,from:ronneby,
+    to:{id:'740000368',printed:'Bräkne Hoby',names:['Bräkne-Hoby station']}}
 ]
 function stationPairs(agency:string,route:string) {
   if (agency!=='Blekingetrafiken') return []
@@ -137,10 +141,33 @@ function stationPairs(agency:string,route:string) {
     ? [s,{...s,from:s.to,to:s.from,reverse:false}] : [s])
 }
 
+// The line 250 school and station have different IDs. Verify every intermediate
+// landmark by name and ID on this line and require a single ordered segment.
+// Check the editions separately. Departure times never select an identity.
+const landmarks:Record<string,Station[]> = {
+  '150':[
+    {id:'740024393',printed:'Listerby E22',names:['Listerby E22']},
+    {id:'740023351',printed:'Nättraby E22',names:['Nättraby E22']},
+    {id:'740001537',printed:'Bergåsa station',names:['Bergåsa station']},
+  ],
+  '250':[
+    {id:'740032212',printed:'Sörby',names:['Sörby']},
+    {id:'740032360',printed:'Trofta',names:['Trofta']},
+    {id:'740011360',printed:'Sjöarps vsk',names:['Sjöarp vägskäl','Sjöarps vsk']},
+  ]
+}
+
 function stationWitness(trips:RecordSide[],route:string,from:string,to:string) {
+  const via=landmarks[route]
+  if (via && !via.every(s=>stationName(trips,s))) return false
   return trips.some(({trip})=>{
     const a=sole(trip,from), b=sole(trip,to)
     if (a<0 || b<=a) return false
+    if (via) {
+      const positions=via.map(s=>sole(trip,s.id))
+      if (from!==ronneby.id) positions.reverse()
+      return positions.every((i,k)=>i>(k ? positions[k-1] : a) && i<b)
+    }
     const ids=trip.stopIds!.slice(a,b+1)
     if (from===karlshamn.id) ids.reverse()
     const tail=(chain:string[])=>chain.length<=ids.length &&
@@ -152,7 +179,7 @@ function stationWitness(trips:RecordSide[],route:string,from:string,to:string) {
       : ids[1]==='740011106') &&
       (tail(['740032590','740000073']) ||
         tail(['740032450','740032449','740040991','740032587','740032547','740032558','740040918','740000073']))
-    return ids.length===8 && tail(['740000069','740032277','740024393','740023351','740032087',
+    return route==='600' && ids.length===8 && tail(['740000069','740032277','740024393','740023351','740032087',
       '740024915','740001537','740020510'])
   })
 }
@@ -168,9 +195,16 @@ export function resolveStops(before:RecordSide[],after:RecordSide[],agency:strin
   from:string,to:string,policy:IdentityPolicy) {
   const ids:{originId:string|null,destinationId:string|null,mapping:string|null} =
     {originId:null,destinationId:null,mapping:null}
-  if (policy==='current') {
+  if (policy==='current' || (policy==='pre-ronneby' && !landmarks[route])) {
     const acceptsStation=(s:Station,n:string)=>[s.printed,...s.names].some(label=>normalize(label)===n)
     const pair=stationPairs(agency,route).find(p=>acceptsStation(p.from,from) && acceptsStation(p.to,to))
+    // A literal copy of the printed shorthand may be a competing stop in
+    // both editions. It cannot displace the documented station identifier.
+    if (pair && landmarks[route] && [before,after].some(trips=>
+      [pair.from,pair.to].some((s,i)=>{
+        const found=identity(trips,i?to:from)
+        return found!==null && found!==s.id
+      }))) return {ids,issue:'identity' as const}
     if (pair && [before,after].some(trips=>!identity(trips,from)||!identity(trips,to))) {
       const groups=[before,after]
       const mapped=groups.map(trips=>[stationName(trips,pair.from),stationName(trips,pair.to)])
