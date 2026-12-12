@@ -1,0 +1,998 @@
+{
+  "dates": [
+    "2026-07-17",
+    "2026-12-11"
+  ],
+  "snapshots": [
+    "20260715",
+    "20261209"
+  ],
+  "fixtures": {
+    "20260715": "a4753ce7a099cae16086e948a8969118560dbd1f110d7b32e090ac406da2c9f0",
+    "20261209": "e23bbb6ae51981778fc968e82aadf3e5b84059eb1bada066ac5dc45a3ae5d3a4"
+  },
+  "keySha256": "b9ef8cf1c03b2cf200f5dcf56cf1b11fe9d881c9c106b0c3e2686032fb4b8f81",
+  "sources": {
+    "1": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/3d52029846a546a0a67a99e4b84b3519/stadsbuss_03karlshamn_1_260714_260719_tillganglig.pdf",
+        "sha256": "c3624444a42fde8cf03f76f218159b536bbb07702b735d6aaa7771a01e8e17e4"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_03Karlshamn_1_260810_270613_Tillganglig.pdf",
+        "sha256": "d674bcfd9bbe515814b75b25f10ca74e06575ddf85de9c2b4860298ce4dd6dd9"
+      }
+    ],
+    "2": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/3d52029846a546a0a67a99e4b84b3519/stadsbuss_03karlshamn_2_260714_260719_tillganglig.pdf",
+        "sha256": "5379f376aa6a07638602dbaa9c37f92d473296bfebbbee99d1bf0b3865f87b83"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_03Karlshamn_2_260810_270613_Tillganglig.pdf",
+        "sha256": "ba10acd1596b8a6d10bb7c160a4d419d2d04513760fe5ec20c891d26b0b6d22c"
+      }
+    ],
+    "600": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/3d52029846a546a0a67a99e4b84b3519/kustbussen_600_260714_260719_tillganglig.pdf",
+        "sha256": "e2ae12f7a54666032be9796d8d3f3e26726b05f109bba8c89b2a9357cd328b2b"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Kustbussen/260810_270613/Kustbussen_600_260810_270613_Tillganglig.pdf",
+        "sha256": "9d0bd60ed200eeceb515980397028eb6797ab017f213c0f24c0c96679934f221"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "route": "1",
+      "from": "Svängsta centrum",
+      "to": "Karlshamns resecentrum",
+      "threshold": "07:00",
+      "before": "07:09",
+      "firstAfter": "07:10",
+      "retained": false,
+      "pages": [
+        3,
+        4
+      ],
+      "earlier": "06:54",
+      "later": "07:10",
+      "mapping": "Svängsta centrum → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740000197",
+      "destinationId": "740000073",
+      "oldId": "22583031000705",
+      "newId": null,
+      "anchors": 1,
+      "sameMinute": 0,
+      "decision": "warn",
+      "reason": "absent",
+      "sample": "karlshamn",
+      "id": "S01",
+      "first": [
+        "07:09",
+        "07:10"
+      ],
+      "outcome": "hit"
+    },
+    {
+      "route": "1",
+      "from": "Svängsta centrum",
+      "to": "Karlshamns resecentrum",
+      "threshold": "09:00",
+      "before": "09:24",
+      "firstAfter": "09:24",
+      "retained": true,
+      "pages": [
+        5,
+        6
+      ],
+      "earlier": "08:54",
+      "later": "09:54",
+      "mapping": "Svängsta centrum → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740000197",
+      "destinationId": "740000073",
+      "oldId": "22583031000019",
+      "newId": "100031000019000001",
+      "anchors": 1,
+      "sameMinute": 1,
+      "decision": "quiet",
+      "reason": "retained",
+      "sample": "karlshamn",
+      "id": "S02",
+      "first": [
+        "09:24",
+        "09:24"
+      ],
+      "outcome": "correctQuiet"
+    },
+    {
+      "route": "1",
+      "from": "Svängsta centrum",
+      "to": "Karlshamns resecentrum",
+      "threshold": "12:00",
+      "before": "12:24",
+      "firstAfter": "12:24",
+      "retained": true,
+      "pages": [
+        7,
+        9
+      ],
+      "earlier": "11:54",
+      "later": "12:54",
+      "mapping": "Svängsta centrum → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740000197",
+      "destinationId": "740000073",
+      "oldId": "22583031000031",
+      "newId": "100031000031000001",
+      "anchors": 1,
+      "sameMinute": 1,
+      "decision": "quiet",
+      "reason": "retained",
+      "sample": "karlshamn",
+      "id": "S03",
+      "first": [
+        "12:24",
+        "12:24"
+      ],
+      "outcome": "correctQuiet"
+    },
+    {
+      "route": "1",
+      "from": "Svängsta centrum",
+      "to": "Karlshamns resecentrum",
+      "threshold": "15:00",
+      "before": "15:24",
+      "firstAfter": "15:24",
+      "retained": true,
+      "pages": [
+        10,
+        12
+      ],
+      "earlier": "14:54",
+      "later": "15:54",
+      "mapping": "Svängsta centrum → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740000197",
+      "destinationId": "740000073",
+      "oldId": "22583031000043",
+      "newId": "100031000043000002",
+      "anchors": 1,
+      "sameMinute": 1,
+      "decision": "quiet",
+      "reason": "retained",
+      "sample": "karlshamn",
+      "id": "S04",
+      "first": [
+        "15:24",
+        "15:24"
+      ],
+      "outcome": "correctQuiet"
+    },
+    {
+      "route": "1",
+      "from": "Svängsta centrum",
+      "to": "Karlshamns resecentrum",
+      "threshold": "17:00",
+      "before": "17:24",
+      "firstAfter": "17:24",
+      "retained": true,
+      "pages": [
+        11,
+        14
+      ],
+      "earlier": "16:54",
+      "later": "18:01",
+      "mapping": "Svängsta centrum → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740000197",
+      "destinationId": "740000073",
+      "oldId": "22583031000051",
+      "newId": "100031000051000001",
+      "anchors": 1,
+      "sameMinute": 1,
+      "decision": "quiet",
+      "reason": "retained",
+      "sample": "karlshamn",
+      "id": "S05",
+      "first": [
+        "17:24",
+        "17:24"
+      ],
+      "outcome": "correctQuiet"
+    },
+    {
+      "route": "1",
+      "from": "Svängsta centrum",
+      "to": "Karlshamns resecentrum",
+      "threshold": "20:00",
+      "before": "20:01",
+      "firstAfter": "20:01",
+      "retained": true,
+      "pages": [
+        13,
+        15
+      ],
+      "earlier": "19:31",
+      "later": "21:01",
+      "mapping": "Svängsta centrum → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740000197",
+      "destinationId": "740000073",
+      "oldId": "22583031000061",
+      "newId": "100031000061000002",
+      "anchors": 1,
+      "sameMinute": 1,
+      "decision": "quiet",
+      "reason": "retained",
+      "sample": "karlshamn",
+      "id": "S06",
+      "first": [
+        "20:01",
+        "20:01"
+      ],
+      "outcome": "correctQuiet"
+    },
+    {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "threshold": "07:00",
+      "before": "07:23",
+      "firstAfter": "07:23",
+      "retained": true,
+      "pages": [
+        30,
+        30
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Svängsta centrum",
+      "split": {
+        "side": "before",
+        "stop": "Stora vägen",
+        "at": "07:50",
+        "incoming": "22583031000012",
+        "outgoing": "22583031000013"
+      },
+      "originId": "740000073",
+      "destinationId": "740000197",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S07",
+      "first": [
+        "14:41",
+        "14:41"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "threshold": "09:00",
+      "before": "09:23",
+      "firstAfter": "09:23",
+      "retained": true,
+      "pages": [
+        32,
+        32
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Svängsta centrum",
+      "split": {
+        "side": "before",
+        "stop": "Stora vägen",
+        "at": "09:50",
+        "incoming": "22583031000028",
+        "outgoing": "22583031000021"
+      },
+      "originId": "740000073",
+      "destinationId": "740000197",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S08",
+      "first": [
+        "14:41",
+        "14:41"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "threshold": "12:00",
+      "before": "12:23",
+      "firstAfter": "12:23",
+      "retained": true,
+      "pages": [
+        34,
+        34
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Svängsta centrum",
+      "split": {
+        "side": "before",
+        "stop": "Stora vägen",
+        "at": "12:50",
+        "incoming": "22583031000052",
+        "outgoing": "22583031000033"
+      },
+      "originId": "740000073",
+      "destinationId": "740000197",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S09",
+      "first": [
+        "14:41",
+        "14:41"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "threshold": "15:00",
+      "before": "15:11",
+      "firstAfter": "15:11",
+      "retained": true,
+      "pages": [
+        37,
+        37
+      ],
+      "earlier": "14:41",
+      "later": "15:42",
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Svängsta centrum",
+      "split": null,
+      "originId": "740000073",
+      "destinationId": "740000197",
+      "oldId": "22583031000710",
+      "newId": "100031000710000001",
+      "anchors": 1,
+      "sameMinute": 1,
+      "decision": "quiet",
+      "reason": "retained",
+      "sample": "karlshamn",
+      "id": "S10",
+      "first": [
+        "15:11",
+        "15:11"
+      ],
+      "outcome": "correctQuiet"
+    },
+    {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "threshold": "17:00",
+      "before": "17:30",
+      "firstAfter": "17:08",
+      "retained": false,
+      "pages": [
+        39,
+        39
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Svängsta centrum",
+      "split": {
+        "side": "before",
+        "stop": "Stora vägen",
+        "at": "17:57",
+        "incoming": "22583031000092",
+        "outgoing": "22583031000053"
+      },
+      "originId": "740000073",
+      "destinationId": "740000197",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S11",
+      "first": [
+        "18:07",
+        "17:08"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "1",
+      "from": "Karlshamns resecentrum",
+      "to": "Svängsta centrum",
+      "threshold": "20:00",
+      "before": "20:00",
+      "firstAfter": "20:07",
+      "retained": false,
+      "pages": [
+        41,
+        40
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Svängsta centrum",
+      "split": {
+        "side": "before",
+        "stop": "Stora vägen",
+        "at": "20:27",
+        "incoming": "22583031000112",
+        "outgoing": "22583031000863"
+      },
+      "originId": "740000073",
+      "destinationId": "740000197",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S12",
+      "first": [
+        null,
+        "20:07"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Mörrum Stationsvägen",
+      "to": "Karlshamns resecentrum",
+      "threshold": "07:00",
+      "before": "07:04",
+      "firstAfter": "07:04",
+      "retained": true,
+      "pages": [
+        3,
+        3
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Mörrum Stationsvägen → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740011108",
+      "destinationId": "740000073",
+      "oldId": "22583032000011",
+      "newId": null,
+      "anchors": 1,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "partial",
+      "sample": "karlshamn",
+      "id": "S13",
+      "first": [
+        "07:04",
+        "07:26"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Mörrum Stationsvägen",
+      "to": "Karlshamns resecentrum",
+      "threshold": "09:00",
+      "before": "09:04",
+      "firstAfter": "09:04",
+      "retained": true,
+      "pages": [
+        4,
+        4
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Mörrum Stationsvägen → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740011108",
+      "destinationId": "740000073",
+      "oldId": "22583032000029",
+      "newId": null,
+      "anchors": 1,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "partial",
+      "sample": "karlshamn",
+      "id": "S14",
+      "first": [
+        "09:04",
+        "24:44"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Mörrum Stationsvägen",
+      "to": "Karlshamns resecentrum",
+      "threshold": "12:00",
+      "before": "12:04",
+      "firstAfter": "12:04",
+      "retained": true,
+      "pages": [
+        7,
+        7
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Mörrum Stationsvägen → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740011108",
+      "destinationId": "740000073",
+      "oldId": "22583032000053",
+      "newId": null,
+      "anchors": 1,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "partial",
+      "sample": "karlshamn",
+      "id": "S15",
+      "first": [
+        "12:04",
+        "24:44"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Mörrum Stationsvägen",
+      "to": "Karlshamns resecentrum",
+      "threshold": "15:00",
+      "before": "15:04",
+      "firstAfter": "15:04",
+      "retained": true,
+      "pages": [
+        9,
+        9
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Mörrum Stationsvägen → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740011108",
+      "destinationId": "740000073",
+      "oldId": "22583032000077",
+      "newId": null,
+      "anchors": 1,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "partial",
+      "sample": "karlshamn",
+      "id": "S16",
+      "first": [
+        "15:04",
+        "24:44"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Mörrum Stationsvägen",
+      "to": "Karlshamns resecentrum",
+      "threshold": "17:00",
+      "before": "17:04",
+      "firstAfter": "17:03",
+      "retained": false,
+      "pages": [
+        11,
+        11
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Mörrum Stationsvägen → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740011108",
+      "destinationId": "740000073",
+      "oldId": "22583032000093",
+      "newId": null,
+      "anchors": 1,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "no_nearby",
+      "sample": "karlshamn",
+      "id": "S17",
+      "first": [
+        "17:04",
+        "24:44"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Mörrum Stationsvägen",
+      "to": "Karlshamns resecentrum",
+      "threshold": "20:00",
+      "before": "20:05",
+      "firstAfter": "20:04",
+      "retained": false,
+      "pages": [
+        12,
+        12
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Mörrum Stationsvägen → Karlshamn station / Karlshamn Resecentrum",
+      "split": null,
+      "originId": "740011108",
+      "destinationId": "740000073",
+      "oldId": "22583032000109",
+      "newId": null,
+      "anchors": 1,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "no_nearby",
+      "sample": "karlshamn",
+      "id": "S18",
+      "first": [
+        "20:05",
+        "24:44"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "threshold": "07:00",
+      "before": "07:05",
+      "firstAfter": "07:26",
+      "retained": false,
+      "pages": [
+        26,
+        26
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Mörrum Stationsvägen",
+      "split": {
+        "side": "before",
+        "stop": "Mörrum Bygatan",
+        "at": "07:31",
+        "incoming": "22583032000012",
+        "outgoing": "22583032000017"
+      },
+      "originId": "740000073",
+      "destinationId": "740011108",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S19",
+      "first": [
+        "14:53",
+        "14:48"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "threshold": "09:00",
+      "before": "09:05",
+      "firstAfter": "09:26",
+      "retained": false,
+      "pages": [
+        27,
+        28
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Mörrum Stationsvägen",
+      "split": {
+        "side": "before",
+        "stop": "Mörrum Bygatan",
+        "at": "09:31",
+        "incoming": "22583032000028",
+        "outgoing": "22583032000033"
+      },
+      "originId": "740000073",
+      "destinationId": "740011108",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S20",
+      "first": [
+        "14:53",
+        "14:48"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "threshold": "12:00",
+      "before": "12:03",
+      "firstAfter": "12:26",
+      "retained": false,
+      "pages": [
+        29,
+        30
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Mörrum Stationsvägen",
+      "split": {
+        "side": "before",
+        "stop": "Mörrum Bygatan",
+        "at": "12:31",
+        "incoming": "22583032000052",
+        "outgoing": "22583032000057"
+      },
+      "originId": "740000073",
+      "destinationId": "740011108",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S21",
+      "first": [
+        "14:53",
+        "14:48"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "threshold": "15:00",
+      "before": "15:03",
+      "firstAfter": "15:18",
+      "retained": false,
+      "pages": [
+        31,
+        32
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Mörrum Stationsvägen",
+      "split": {
+        "side": "before",
+        "stop": "Mörrum Bygatan",
+        "at": "15:31",
+        "incoming": "22583032000078",
+        "outgoing": "22583032000081"
+      },
+      "originId": "740000073",
+      "destinationId": "740011108",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S22",
+      "first": [
+        "15:23",
+        "15:18"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "threshold": "17:00",
+      "before": "17:03",
+      "firstAfter": "17:26",
+      "retained": false,
+      "pages": [
+        33,
+        34
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Mörrum Stationsvägen",
+      "split": {
+        "side": "before",
+        "stop": "Mörrum Bygatan",
+        "at": "17:29",
+        "incoming": "22583032000096",
+        "outgoing": "22583032000097"
+      },
+      "originId": "740000073",
+      "destinationId": "740011108",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S23",
+      "first": [
+        null,
+        "26:11"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "2",
+      "from": "Karlshamns resecentrum",
+      "to": "Mörrum Stationsvägen",
+      "threshold": "20:00",
+      "before": "20:07",
+      "firstAfter": "20:00",
+      "retained": false,
+      "pages": [
+        34,
+        35
+      ],
+      "earlier": null,
+      "later": null,
+      "mapping": "Karlshamn station / Karlshamn Resecentrum → Mörrum Stationsvägen",
+      "split": {
+        "side": "before",
+        "stop": "Mörrum Bygatan",
+        "at": "20:32",
+        "incoming": "22583032000116",
+        "outgoing": "22583032000811"
+      },
+      "originId": "740000073",
+      "destinationId": "740011108",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "split",
+      "sample": "karlshamn",
+      "id": "S24",
+      "first": [
+        null,
+        "26:11"
+      ],
+      "outcome": "held"
+    },
+    {
+      "route": "600",
+      "from": "Ronneby resecentrum",
+      "to": "Kungsplan",
+      "threshold": "07:00",
+      "before": "23:50",
+      "firstAfter": "07:08",
+      "retained": false,
+      "pages": [
+        1,
+        2
+      ],
+      "note": "Festival night service. The 23:50 boarding reaches Kungsplan at 00:20 on Saturday. All six thresholds pick this Friday departure. December 07:08 is the first after the earliest threshold.",
+      "earlier": null,
+      "later": null,
+      "mapping": "Ronneby station / Ronneby Resecentrum → Karlskrona Kungsplan",
+      "split": null,
+      "originId": "740000069",
+      "destinationId": "740020510",
+      "oldId": null,
+      "newId": null,
+      "anchors": 0,
+      "sameMinute": 0,
+      "decision": "held",
+      "reason": "access",
+      "sample": "karlshamn",
+      "id": "S25",
+      "first": [
+        "07:00",
+        "07:08"
+      ],
+      "outcome": "held"
+    }
+  ],
+  "scores": {
+    "all": {
+      "hit": 1,
+      "miss": 0,
+      "falseWarning": 0,
+      "correctQuiet": 6,
+      "held": 18,
+      "missing": 0,
+      "disputed": 0,
+      "changed": 12,
+      "heldChanged": 11,
+      "missingChanged": 0,
+      "retained": 13,
+      "heldRetained": 7,
+      "missingRetained": 0,
+      "decided": 7,
+      "labelled": 25,
+      "firstMatches": 24,
+      "firstTotal": 50,
+      "disputedWarnings": 0
+    },
+    "1": {
+      "hit": 1,
+      "miss": 0,
+      "falseWarning": 0,
+      "correctQuiet": 6,
+      "held": 5,
+      "missing": 0,
+      "disputed": 0,
+      "changed": 3,
+      "heldChanged": 2,
+      "missingChanged": 0,
+      "retained": 9,
+      "heldRetained": 3,
+      "missingRetained": 0,
+      "decided": 7,
+      "labelled": 12,
+      "firstMatches": 16,
+      "firstTotal": 24,
+      "disputedWarnings": 0
+    },
+    "2": {
+      "hit": 0,
+      "miss": 0,
+      "falseWarning": 0,
+      "correctQuiet": 0,
+      "held": 12,
+      "missing": 0,
+      "disputed": 0,
+      "changed": 8,
+      "heldChanged": 8,
+      "missingChanged": 0,
+      "retained": 4,
+      "heldRetained": 4,
+      "missingRetained": 0,
+      "decided": 0,
+      "labelled": 12,
+      "firstMatches": 7,
+      "firstTotal": 24,
+      "disputedWarnings": 0
+    },
+    "600": {
+      "hit": 0,
+      "miss": 0,
+      "falseWarning": 0,
+      "correctQuiet": 0,
+      "held": 1,
+      "missing": 0,
+      "disputed": 0,
+      "changed": 1,
+      "heldChanged": 1,
+      "missingChanged": 0,
+      "retained": 0,
+      "heldRetained": 0,
+      "missingRetained": 0,
+      "decided": 0,
+      "labelled": 1,
+      "firstMatches": 1,
+      "firstTotal": 2,
+      "disputedWarnings": 0
+    }
+  }
+}

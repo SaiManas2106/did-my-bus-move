@@ -34,7 +34,9 @@ Open an unfiltered comparison in **Compare schedules → Check a departure**. Om
 
 The [boarding check](../src/boarding.ts) takes the validated report and looks for a unique old boarding, the destination later in the same journey and ordinary boarding and alighting permissions. It checks stop names and IDs across both dates. Repeated stops, conflicting records, missing coverage and uncertain times can block an answer. A clear same-time departure can still exist when there is no unique pairing of entire trips. If the time is absent, a change requires an unambiguous alternative within two hours. That window limits the search and has no statistical calibration.
 
-The [evaluation](../validation/boarding/README.md) runs this same TypeScript function offline. It leaves the Python trip matcher, monitor and saved quality reviews unchanged. A time match across separate trip records cannot confirm a through ride. All outcomes describe the supplied schedules only.
+The [historical study](../validation/boarding/README.md) uses the original stop rules. The [regional and Karlshamn retests](../validation/extension/README.md) run the checker with additional verified stop identities. The [registry](../src/stopIdentity.ts) requires route, direction and stop evidence from both files before accepting a reviewed name.
+
+For a ride spanning two trip records, a full report can carry [explicit in-seat evidence](THROUGH.md) in an optional `through` array. The checker accepts at most one qualifying boundary on the same line. A shared time or a shared vehicle alone cannot confirm a through ride. The dated historical samples contain no qualifying links. Synthetic tests exercise acceptance and refusal. All outcomes describe the supplied schedules only.
 
 ## Reading the JSON
 

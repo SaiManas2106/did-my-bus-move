@@ -133,12 +133,20 @@ export function selectedCheck(data:MonitorData, selected:string) {
   return data.events.find(e=>e.id===selected) ?? data.events.find(e=>e.report) ?? data.events[0]
 }
 
-export function firstPendingObservation({mode,events}:MonitorData) {
-  const last = events[0]
-  if (mode!=='local' || !last?.published || !last.version || last.published<=last.version) return null
-  // The retained checks are newest first. A missing reading does not reset first sighting.
+export function pendingPublication({mode,events}:MonitorData) {
+  const version = events[0]?.version
+  if (mode!=='local' || !version) return null
+  // Missing metadata cannot clear a previously observed publication gap.
+  const published = events.find(e=>e.published)?.published
+  return published && published>version ? published : null
+}
+
+export function firstPendingObservation(data:MonitorData) {
+  const published = pendingPublication(data)
+  if (!published) return null
+  const {events} = data
   for (let i=events.length-1; i>=0; i--) {
-    if (events[i].published===last.published) return events[i].checked
+    if (events[i].published===published) return events[i].checked
   }
   return null
 }

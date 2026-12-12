@@ -4,7 +4,7 @@
 
 The Saturday 06:08 from Kallinge torg moves to 06:00 on 19 December 2026. A rider arriving at the usual time could miss the bus by eight minutes. The announcement applies from Monday 14 December, but this particular change first matters on Saturday.
 
-This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has five views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **[Timetable monitor](MONITOR.md)** tracks new files for three lines. **Compare schedules** checks whether your departure still serves both stops. **[Quality review](QUALITY.md)** groups unresolved records and identifies conflicting stops. **[Historical accuracy](validation/boarding/README.md)** tests decisions against published timetables and shows which changes went undetected.
+This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has five views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **[Timetable monitor](MONITOR.md)** tracks new files for three lines and rechecks journeys saved in your browser. **Compare schedules** checks whether your departure still serves both stops. **[Quality review](QUALITY.md)** groups unresolved records and identifies conflicting stops. **[Historical accuracy](validation/boarding/README.md)** tests decisions against published timetables and shows which changes went undetected.
 
 ![Three timetable changes in Blekinge, including the eight-minute earlier departure on line 150](examples/English.png)
 
@@ -33,7 +33,9 @@ On line 3 a new 07:00 departure appeared while the 07:20 was still available. Se
 
 The original trip matcher detected **41 of 64 changed departure minutes** on six city lines. Checking the boarding time across all trips detected **59 of 64** on the same data. The five unresolved cases remain in the denominator. Select **Inspect gaps** to see why the app cannot promise a through ride on line 5.
 
-On two fresh regional lines the revised checker found **5 of 16** changes. Shortened stop names prevented ten decisions, and one late departure had no clear alternative nearby. The separate stability check kept 35 of 36 unchanged departures quiet, held one and raised no false warnings. These results cover specific dates and lines. The pilot sends no alerts.
+On two fresh regional lines the checker found **5 of 16** changes. It found **15 of 16 on a retest** after we verified two shortened stop names against the stops in both editions. The separate stability check kept 35 of 36 unchanged departures quiet, held one and raised no false warnings.
+
+Open **Historical accuracy → New tests** for the [Karlshamn evaluation](validation/extension/README.md). The first run could not answer any of the 25 questions. After checking station names across editions, the app detected **1 of 12 changes** and correctly confirmed **6 of 13 retained departures**. Of the 18 cases still under review, 11 need evidence that riders can [stay on the bus](engine/THROUGH.md) when a trip ends and another starts. The first runs and retests use the same cases. These results cannot establish network-wide accuracy.
 
 ![Historical evaluation with separate counts for detections, wrong decisions and unresolved journeys](examples/Boarding-accuracy-en.png)
 
@@ -53,6 +55,14 @@ npm run monitor
 ```
 
 Open [local checks](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en) while the process runs. Stop it with Ctrl+C. The default interval is six hours. The first file establishes a baseline. No alerts are sent. [Monitoring guide and limits](MONITOR.md) · [Swedish phone example](examples/Monitor-sv.png)
+
+### Follow a departure on this computer
+
+In the monitor's **Archive replay**, open **Compare schedules → Check a departure**. Select line **150**, **14 December**, **Karlskrona Kungsplan → Karlskrona centrum** and **06:42**. Select **Save journey → View saved journeys**. The replay shows 06:41 and 07:42 as other departures. On the same trip, the 05:45 from Kallinge torg still appears. The stop where you board matters.
+
+![Saved departures on line 150 with different results at two stops](examples/Saved-en.png)
+
+[How saved journeys work](MONITOR.md#saved-journeys) · [Swedish phone example](examples/Saved-sv.png)
 
 ### Investigate a timetable discrepancy
 
@@ -123,7 +133,7 @@ These are selected trips during ordinary service. Check [Christmas and New Year 
 npm run check
 ```
 
-This runs Node and Python tests, a [synthetic challenge](validation/challenge/README.md), a comparison of the passenger times against GTFS, four historical replays, strict TypeScript checking, a production build and Playwright against a local preview on port 4175. The default browser is installed Chrome. To use Playwright-managed Chromium or WebKit, install the engine and set `BROWSER_CHANNEL` to `chromium` or `webkit`. Edge is supported with `msedge`. The following PowerShell commands select WebKit.
+This runs Node and Python tests, a [synthetic challenge](validation/challenge/README.md), a comparison of the passenger times against GTFS, historical replays, strict TypeScript checking, a production build and Playwright against a local preview on port 4175. The default browser is installed Chrome. To use Playwright-managed Chromium or WebKit, install the engine and set `BROWSER_CHANNEL` to `chromium` or `webkit`. Edge is supported with `msedge`. The following PowerShell commands select WebKit.
 
 ```powershell
 npx playwright install webkit
@@ -132,7 +142,7 @@ npm run check
 ```
 
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
-- `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. Both checks run before development and production builds. They reject changes to the archived inputs, labels or recorded results.
+- `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.
 - `npm run build` writes the static site to `dist/`. `npm run preview` serves the build on loopback. `npm run test:browser` checks the latest build, including mobile widths, keyboard navigation, archived and unknown dates, copy fallback, browser history and automated axe checks. Automated checks provide partial accessibility coverage.
 - [GitHub Actions](.github/workflows/check.yml) runs the full check in Chromium and repeats the browser tests in WebKit against the same build. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.

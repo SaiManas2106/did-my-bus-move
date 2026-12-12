@@ -22,7 +22,7 @@ Karlshamn city lines 1 and 2 have stable printed town stops in both directions. 
 
 ## Independent check of the printed columns
 
-I read the operator's grid PDFs visually and cross-checked the 25 selected clock pairs against the expanded journeys in the accessible editions. Both formats share a publisher and may share errors. These examples test agreement with published schedules on one festival transition. They cannot establish actual operations or accuracy across the network.
+The visual check compared the 25 selected clock pairs in the operator's grid PDFs with the expanded journeys in the accessible editions. Both formats share a publisher and may share errors. These examples test agreement with published schedules on one festival transition. They cannot establish actual operations or accuracy across the network.
 
 | Operator grid | Revision | Relevant PDF pages | SHA-256 |
 | --- | --- | --- | --- |

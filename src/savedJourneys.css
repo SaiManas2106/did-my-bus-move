@@ -1,0 +1,44 @@
+.saved-panel,.saved-action { color:var(--ink); overflow-wrap:anywhere; font-size:14px; line-height:1.5 }
+.saved-panel {
+  margin-top:18px; border:1px solid var(--rim); background:white; border-radius:18px;
+  padding:15px 22px 18px; scroll-margin-top:16px
+}
+.saved-panel h2,.saved-head,.saved-tools,.saved-panel a,.saved-action a,.saved-action button {
+  display:flex; gap:8px; align-items:center
+}
+.saved-head,.saved-tools { flex-wrap:wrap; gap:6px 16px }
+.saved-head { justify-content:space-between }
+.saved-panel h2 svg,.saved-action svg,.saved-panel a svg { color:#075f57; flex:none }
+.saved-panel p { margin:4px 0 0 }
+.saved-panel button,.saved-panel a,.saved-action button,.saved-action a {
+  min-height:40px; font-size:14px; font-weight:690; color:#075f57; border-radius:10px
+}
+.saved-panel a:hover,.saved-action a:hover,.saved-panel button:hover { text-decoration:underline; text-underline-offset:3px }
+.saved-action { margin:14px 0 12px }
+.saved-action button { background:#e1f4ee; padding:8px 14px; border:1px solid #bfddd5 }
+.saved-action button:hover { background:#d2ede6 }
+.saved-action button:disabled { background:#edf0f1; color:#44535c; cursor:default; border-color:#d6e0e1 }
+.saved-action small { margin-top:6px; color:var(--muted) }
+.saved-error { display:block; margin-top:6px; color:#8d361a; font-weight:620 }
+.saved-journey {
+  display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto; gap:12px 24px;
+  align-items:start; border-top:1px solid var(--rim); margin-top:14px; padding-top:15px
+}
+.saved-journey h3 { margin:3px 0; line-height:1.4 }
+.saved-journey span,.saved-journey time,.saved-footer span { font-size:13px; color:var(--muted) }
+.saved-state {
+  display:inline-block; padding:4px 10px; border-radius:9px; background:#eceafb;
+  color:#523980; margin:0 10px 4px 0; font-size:13px
+}
+.saved-journey[data-decision="warn"] .saved-state { background:#ffeedb; color:#814008 }
+.saved-journey[data-decision="quiet"] .saved-state { background:#e1f3ed; color:#075748 }
+.saved-journey b { display:block; margin-top:4px }
+.saved-footer { border-top:1px solid var(--rim); margin-top:15px; padding-top:9px }
+.saved-footer span { margin-right:auto }
+.saved-footer button:first-of-type { color:#843a20 }
+@media (max-width:680px) {
+  .saved-panel { padding:14px 15px }
+  .saved-journey { grid-template-columns:minmax(0,1fr) auto; gap:10px }
+  .saved-journey div:nth-child(2) { grid-row:2; grid-column:1 / -1 }
+  .saved-footer span { width:100% }
+}

@@ -299,6 +299,7 @@ function validQuality(data: unknown, report: ScheduleReport): data is ReportQual
   const trips = new Set<string>()
   const counts = new Map<string, LineCounts>()
   const outstanding = new Set<number>()
+  const candidates = new Set<string>()
   for (const [index, row] of report.rows.entries()) {
     if (row.kind === 'review') outstanding.add(index)
     if (row.before && row.after) {
@@ -310,6 +311,7 @@ function validQuality(data: unknown, report: ScheduleReport): data is ReportQual
       const trip = row[side]
       if (!trip) continue
       const id = JSON.stringify([row.oldDate, row.newDate, side, trip.id])
+      candidates.add(JSON.stringify([row.oldDate,row.newDate,row.route,trip.agency,side,trip.id]))
       if (!trip.stopIds || trips.has(id)) return false
       trips.add(id)
       const line = JSON.stringify([row.oldDate, row.newDate, row.route, trip.agency])
@@ -319,6 +321,14 @@ function validQuality(data: unknown, report: ScheduleReport): data is ReportQual
     }
   }
 
+  if (report.board===null) for (const row of report.rows) {
+    if (row.reason!=='uncertain_match' || !row.alternatives.length) continue
+    const agency=(row.before??row.after)!.agency
+    if ((row.before && row.after) || new Set(row.alternatives).size!==row.alternatives.length ||
+        row.alternatives.some(id=>!candidates.has(JSON.stringify([
+          row.oldDate,row.newDate,row.route,agency,row.before?'after':'before',id
+        ])))) return false
+  }
   const ids = new Set<string>()
   for (const item of data.cases) {
     if (!object(item) || !oneOf(item.kind, caseKinds) ||
@@ -373,11 +383,21 @@ function validThrough(report:ScheduleReport) {
   if (!report.quality || report.board!==null || !Array.isArray(links) || links.length>report.rows.length*2) return false
   const key=(side:string,a:string,b:string,id:string)=>JSON.stringify([side,a,b,id])
   const records = new Map<string,{trip:Side,route:string}>()
+  const boundaryIds=new Set(links.map(l=>l?.stopId))
+  const boundaries=new Map<string,string>()
   for (const row of report.rows) {
-    if (row.kind==='review' && (row.reason!=='uncertain_match'||!row.alternatives.length)) continue
     for (const side of ['before','after'] as const) {
       const trip=row[side]
-      if (trip) records.set(key(side,row.oldDate,row.newDate,trip.id),{trip,route:row.route})
+      if (!trip) continue
+      for (const [i,id] of trip.stopIds!.entries()) {
+        if (!boundaryIds.has(id)) continue
+        const k=JSON.stringify([side,row.oldDate,row.newDate,row.route,trip.agency,id])
+        const name=label(trip.calls[i][0])
+        if (boundaries.has(k) && boundaries.get(k)!==name) return false
+        boundaries.set(k,name)
+      }
+      if (row.kind==='review' && (row.reason!=='uncertain_match'||!row.alternatives.length)) continue
+      records.set(key(side,row.oldDate,row.newDate,trip.id),{trip,route:row.route})
     }
   }
   const edges=new Map<string,string>(), inbound=new Set<string>()

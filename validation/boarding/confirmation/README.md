@@ -1,5 +1,7 @@
 # Regional confirmation evidence
 
+This is the first run. The [retest with verified names](../../extension/README.md) found 15 of the same 16 changes. The counts below preserve the original failures.
+
 The checker detected **5 of 16** changes in the printed timetables for Friday 31 July and Friday 14 August 2026. It held one departure for review and could not resolve the stop names for ten others. All 16 original boarding minutes were absent in August. With no retained examples, this sample cannot estimate a false-warning rate.
 
 The [selection notes](../CONFIRM.md) explain the two routes and repeated search times. The [frozen key](../confirm.json) records the PDF pages and labels. The [recorded results](../result.json) list V01–V16 under `verification`. The score asks whether the old boarding minute still serves the destination. Comparing each file's first option after a threshold is a separate check.

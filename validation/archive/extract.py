@@ -3,13 +3,14 @@
 Run from the repository root, passing one or more local sweden-YYYYMMDD.zip
 files. The script makes no network requests. It keeps all service dates and
 the agency's full set of routes, without substituting any times or stop names.
-Transfers between journeys are outside this departure comparison.
+Preserve explicit in-seat evidence when the selected trips support it.
 """
 
 import argparse
 import csv
 import hashlib
 import io
+from collections import defaultdict
 from datetime import date
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -47,6 +48,91 @@ def select(source, target, table, column, values, collect=()):
     return groups
 
 
+def include_stations(source, stops):
+    """Keep station names and prohibitions inherited by selected platforms."""
+    if "transfers.txt" not in source.namelist():
+        return stops
+    with io.TextIOWrapper(source.open("stops.txt"), encoding="utf-8-sig", newline="") as src:
+        reader = csv.DictReader(src, strict=True)
+        if "parent_station" not in (reader.fieldnames or ()):
+            return stops
+        parents = {row["parent_station"] for row in reader if row["stop_id"] in stops and row["parent_station"]}
+    return stops | parents
+
+
+def select_transfers(source, target, trips, stops, routes):
+    """Keep relevant rules without turning a cut continuation into a unique one."""
+    name = "transfers.txt"
+    if name not in source.namelist():
+        return
+    if source.namelist().count(name) != 1:
+        raise ValueError("Duplicate transfers.txt in ZIP")
+    trips, stops, routes = ({value.strip() for value in group} for group in (trips, stops, routes))
+
+    def rules():
+        with io.TextIOWrapper(source.open(name), encoding="utf-8-sig", newline="") as src:
+            reader = csv.reader(src, strict=True)
+            header = [field.strip() for field in next(reader, [])]
+            if not {"transfer_type", "from_trip_id", "to_trip_id"}.issubset(header):
+                return
+            if not all(header) or len(set(header)) != len(header):
+                raise ValueError("Invalid transfers.txt column names")
+            for values in reader:
+                if not values:
+                    continue
+                if len(values) != len(header):
+                    raise ValueError(f"{name} has malformed row {reader.line_num}")
+                row = {k: v.strip() for k, v in zip(header, values)}
+                a, b = row["from_trip_id"], row["to_trip_id"]
+                if (a or b) and a not in trips and b not in trips:
+                    continue
+                if row["transfer_type"] in ("", "0", "1", "2") and not (a and b):
+                    continue
+                kept = all(v in allowed for side in ("from", "to")
+                           for field, allowed in (("trip", trips), ("stop", stops), ("route", routes))
+                           if (v := row.get(f"{side}_{field}_id")))
+                yield header, values, row["transfer_type"], a, b, kept
+
+    # Keep an incoming role distinct from an outgoing role. Removing an
+    # out-of-scope branch must not silently resolve a split or a merge.
+    peers = defaultdict(set)
+    blocked = set()
+    candidates = set()
+    for _, _, kind, a, b, kept in rules():
+        if kind not in ("4", "5"):
+            continue
+        start, end = ("from", a), ("to", b)
+        if not kept or not a or not b:
+            if a in trips:
+                blocked.add(start)
+            if b in trips:
+                blocked.add(end)
+            continue
+        peers[start].add(end)
+        peers[end].add(start)
+        if kind == "4":
+            candidates.add(start)
+    pending = list(blocked)
+    for endpoint in pending:
+        for peer in peers.get(endpoint, ()):
+            if peer not in blocked:
+                blocked.add(peer)
+                pending.append(peer)
+    if not candidates.difference(blocked):
+        return
+
+    member = ZipInfo(name)
+    member.compress_type = ZIP_DEFLATED
+    with io.TextIOWrapper(target.open(member, "w"), encoding="utf-8", newline="") as dst:
+        writer = csv.writer(dst)
+        for i, (header, values, kind, a, b, kept) in enumerate(rules()):
+            if i == 0:
+                writer.writerow(header)
+            if not kept or (kind in ("4", "5") and (("from", a) in blocked or ("to", b) in blocked)):
+                continue
+            writer.writerow(values)
+
+
 def digest(path):
     checksum = hashlib.sha256()
     with path.open("rb") as stream:
@@ -75,11 +161,13 @@ def extract(path, directory):
             routes, = keep("routes", "agency_id", agencies, "route_id")
             trips, services = keep("trips", "route_id", routes, "trip_id", "service_id")
             stops, = keep("stop_times", "trip_id", trips, "stop_id")
+            stops = include_stations(source, stops)
             matched, = keep("stops", "stop_id", stops, "stop_id")
             if stops != matched:
                 raise ValueError("Missing stop definition")
             keep("calendar", "service_id", services)
             keep("calendar_dates", "service_id", services)
+            select_transfers(source, target, trips, stops, routes)
 
         directory.mkdir(parents=True, exist_ok=True)
         output = directory / f"blekinge-{stamp}.zip"

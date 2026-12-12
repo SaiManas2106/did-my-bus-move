@@ -59,7 +59,9 @@ test('only a pending local publication shows its earliest retained observation, 
   assert.equal(firstPendingObservation({...data,mode:'demo'}),null)
   assert.equal(firstPendingObservation({...live,events:[]}),null)
   assert.equal(firstPendingObservation({...live,events:[pending,check]}),pending.checked)
-  for (const change of [{published:null},{version:null},{published:repeat.version},{published:'2026-12-08'}]) {
+  assert.equal(firstPendingObservation({...live,events:[missed,first]}),first.checked)
+  assert.equal(firstPendingObservation({...live,events:[missed,check]}),null)
+  for (const change of [{version:null},{published:repeat.version},{published:'2026-12-08'}]) {
     assert.equal(firstPendingObservation({...live,events:[{...pending,...change},first]}),null)
   }
 })

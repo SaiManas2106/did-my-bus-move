@@ -182,6 +182,44 @@ const bredavik = ['Bredavik','740031976']
 const direct123 = [sanda,tockatorp,hall,halan,kvarnen,bredavik]
 const route123 = {...query, route:'123', from:'Sanda', to:'Kvarnen'}
 
+test('only a verified school loop can bridge a gap in the ordered stop list',()=>{
+  for (const gap of [[other,school],[school,school],[school,other,school]]) {
+    const invalid=[sanda,tockatorp,hall,halan,...gap,kvarnen,bredavik]
+    unresolved(pair(direct123,invalid,route123),route123)
+  }
+})
+
+const town = [
+  ['Svängsta centrum','740000197'],['Asarum Storgatan','740000583'],['Sjukhuset','740010755'],
+  ['Baldersvägen','740032452'],['Gustavsborg','740032451'],['Erik Dahlbergsvägen','740032590'],
+  ['Karlshamn station','740000073'],
+]
+const renamed = town.with(-1,['Karlshamn Resecentrum','740000073'])
+const scope1 = {...query,route:'1',from:town[0][0],to:'Karlshamns resecentrum'}
+test('verified name changes reconcile identical stop IDs in both directions',()=>{
+  for (const reverse of [false,true]) {
+    const scope = reverse ? {...scope1,from:scope1.to,to:scope1.from} : scope1
+    const data = report(pair(reverse?town.toReversed():town,reverse?renamed.toReversed():renamed,scope))
+    const current=checkBoarding(data,scope)
+    assert.equal(current.decision,'quiet')
+    assert.match(current.mapping,/Karlshamn station \/ Karlshamn Resecentrum/)
+    assert.equal(checkBoarding(data,scope,'regional-test').decision,'missing')
+  }
+})
+test('renamed stops require the operator, direction, stable IDs and ordered approach on both dates',()=>{
+  for (const variant of [renamed.with(-1,['Karlshamn Resecentrum','another-id']),
+    renamed.with(-1,['Unverified terminal','740000073']),renamed.toSpliced(1,1),
+    renamed.with(4,other),renamed.toReversed()]) unresolved(pair(town,variant,scope1),scope1)
+  for (const delta of [{route:'2'},{agency:'Another operator'},{to:'Resecentrum'}]) {
+    const scope={...scope1,...delta}
+    unresolved(pair(town,renamed,scope),scope)
+  }
+  for (const side of ['before','after']) for (const name of [scope1.to,'Karlshamn station','Karlshamn Resecentrum']) {
+    const rival=row('another',side,[[name,'unrelated'],other],{scope:scope1})
+    unresolved([...pair(town,renamed,scope1),rival],scope1)
+  }
+})
+
 const island = [
   ['Hasslö Horn kyrka','740010554'], ['Hasslö','740023345'],
   ['Hasslö Fabian Månsons väg','740000017'], ['Tångenvägen','740032116'],

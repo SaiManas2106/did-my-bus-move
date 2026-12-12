@@ -8,6 +8,8 @@ Select **Compare schedules → Check a departure**. Choose the operator, line, t
 
 ## Reading the evidence
 
+This study preserves the original stop rules and results. The [later regional retest and Karlshamn study](../extension/README.md) show how verified names changed the answers. In the app, **Recheck this departure** uses the latest rules, including when you start from a historical failure.
+
 Did the old minute disappear from the published weekday timetable for that line and ordered stop pair? Each detection below is a potential warning for review. A change that the checker cannot resolve still counts in the denominator. The decision count includes both changes and retained departures. No passenger alerts were sent.
 
 | Sample | Changed minutes detected | Retained, correctly quiet | Held | Unavailable | Decisions |

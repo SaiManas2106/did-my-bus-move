@@ -6,13 +6,14 @@ import {
 import { dateLabel, type Language } from './schedule.ts'
 import { clock } from './reviews.ts'
 import {
-  calendarOffset, firstPendingObservation, monitorReport, parseMonitor, selectedCheck, summarize,
+  calendarOffset, firstPendingObservation, pendingPublication, monitorReport, parseMonitor, selectedCheck, summarize,
   type Check, type Mode, type MonitorData,
 } from './monitor.ts'
 import { labels } from './monitorText.ts'
 import type { ScheduleReport } from './report.ts'
 import './monitor.css'
 import { StopChanges } from './StopChanges.tsx'
+import { SavedJourneys } from './SavedJourneys.tsx'
 
 type Props = {lang:Language, today:string}
 type Context = Props & {data:MonitorData, entry:Check}
@@ -27,10 +28,12 @@ function stamp(value:string, lang:Language) {
 
 // Only the small loopback status document is polled. A selected report is
 // immutable for its check ID. Never reuse data from a previous URL on error.
-function useFile(url:string, limit:number, polling=false) {
+function useFile(url:string|null, limit:number, polling=false) {
   const [attempt, retry] = useState(0)
   const [file, setFile] = useState<{url:string, value?:unknown, error?:boolean} | null>(null)
   useEffect(()=>{
+    if (!url) return
+    const target = url
     let active = true
     let timer:number
     let request:AbortController
@@ -38,15 +41,15 @@ function useFile(url:string, limit:number, polling=false) {
       request = new AbortController()
       const deadline = window.setTimeout(()=>request.abort(), 20_000)
       try {
-        const response = await fetch(url, {cache:'no-store', signal:request.signal, redirect:'error', mode:'same-origin'})
+        const response = await fetch(target, {cache:'no-store', signal:request.signal, redirect:'error', mode:'same-origin'})
         if (!response.ok || !response.headers.get('content-type')?.includes('application/json') ||
             Number(response.headers.get('content-length')) > limit) throw new Error()
         const bytes = await response.arrayBuffer()
         if (bytes.byteLength > limit) throw new Error()
         const value:unknown = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
-        if (active) setFile({url,value})
+        if (active) setFile({url:target,value})
       } catch {
-        if (active) setFile({url,error:true})
+        if (active) setFile({url:target,error:true})
       } finally {
         clearTimeout(deadline)
         if (active && polling) timer = window.setTimeout(read, 30_000)
@@ -76,9 +79,10 @@ function StatusBar({data,lang}:{data:MonitorData, lang:Language}) {
   const pending = local && data.nextCheck
   const delayed = pending && Date.parse(pending)+60_000 < Date.now()
   const firstSeen = firstPendingObservation(data)
-  const edition = !last?.published ? t.missing : !last.version ? t.unknown :
-    firstSeen ? dateLabel(last.published, lang, true)+' '+t.waiting : last.version===last.published ? t.even : t.ahead
-  const flagged = firstSeen || delayed || last?.status==='held' || last?.status==='failed'
+  const waiting = pendingPublication(data)
+  const edition = waiting ? dateLabel(waiting, lang, true)+' '+t.waiting :
+    !last?.published ? t.missing : !last.version ? t.unknown : last.version===last.published ? t.even : t.ahead
+  const flagged = firstSeen || delayed || (local && last && !last.published) || last?.status==='held' || last?.status==='failed'
   return <section className="mon-overview" aria-label={t.status}>
     <div className={'mon-state'+(flagged ? ' warn':'')} role="status">
       {flagged ? <ShieldAlert size={20}/> : <Database size={19}/>}
@@ -88,6 +92,7 @@ function StatusBar({data,lang}:{data:MonitorData, lang:Language}) {
       {last?.version && <span>{t.file} · {dateLabel(last.version,lang,true)}</span>}
       {local && <span>{edition}{firstSeen && <><br/><small>
         {t.firstSeen} <time dateTime={firstSeen}>{stamp(firstSeen,lang)}</time> · {t.zone}
+        {!last?.published && <><br/>{t.missing}</>}
       </small></>}</span>}
     </div>
     <dl>
@@ -175,23 +180,16 @@ function Breakdown({data,entry,report,lang}:Context & {report:ScheduleReport}) {
   </>
 }
 
-function Results(props:Context) {
-  const {lang, entry, data} = props
-  const t = labels[lang]
-  const {file,retry} = useFile('/monitor/reports/'+entry.id+'.json',32*1024*1024)
-  const report = useMemo(()=>{
-    if (!file || file.error) return null
-    try { return monitorReport(file.value,entry,data.routes) } catch { return null }
-  },[file,entry,data.routes])
-  if (!file) return <p role="status">{t.load}</p>
-  if (!report) return <div role="alert"><p>{t.invalid}</p><button className="mon-secondary" onClick={retry}>{t.retry}</button></div>
-  return <Breakdown {...props} report={report}/>
-}
-
 function Overview({data,lang,today}:Props & {data:MonitorData}) {
   const t = labels[lang]
   const [selected, setSelected] = useState('')
   const entry = selectedCheck(data,selected)
+  // Both panels consume the same validated file. Saved stops never enter a URL.
+  const {file,retry} = useFile(entry?.report ? '/monitor/reports/'+entry.id+'.json' : null,32*1024*1024)
+  const report = useMemo(()=>{
+    if (!entry || !file || file.error) return null
+    try { return monitorReport(file.value,entry,data.routes) } catch { return null }
+  },[file,entry,data.routes])
   const focus = useRef<HTMLElement>(null)
   function choose(id:string) {
     setSelected(id)
@@ -202,6 +200,8 @@ function Overview({data,lang,today}:Props & {data:MonitorData}) {
   }
   return <>
     <StatusBar data={data} lang={lang}/>
+    <SavedJourneys lang={lang} mode={data.mode} data={data} entry={entry} report={report}
+      loading={!!entry?.report && !file}/>
     {entry && <div className="mon-grid">
       <section className="mon-history">
         <h2>{t.activity}<span>{data.events.length}</span></h2>
@@ -231,7 +231,9 @@ function Overview({data,lang,today}:Props & {data:MonitorData}) {
           {entry.resetFrom && <p className="mon-warning">
             {lang==='en'?'Reference manually replaced. No comparison with the previous file':'Referensen har ersatts manuellt. Ingen jämförelse med föregående fil'} · {entry.resetFrom}
           </p>}
-          {entry.report ? <Results {...{entry,data,lang,today}}/> : <p>{entry.status==='baseline'&&!entry.resetFrom?t.first:t.unchanged}</p>}
+          {!entry.report ? <p>{entry.status==='baseline'&&!entry.resetFrom?t.first:t.unchanged}</p> :
+            !file ? <p role="status">{t.load}</p> : report ? <Breakdown {...{entry,data,lang,today,report}}/> :
+            <div role="alert"><p>{t.invalid}</p><button className="mon-secondary" onClick={retry}>{t.retry}</button></div>}
           {entry.digest && <details className="mon-expand"><summary>{t.digest}<ChevronDown size={16}/></summary><code>{entry.digest}</code></details>}
         </div>
       </section>
@@ -253,6 +255,7 @@ function Feed({lang,today,mode}:Props & {mode:Mode}) {
       <ShieldAlert size={20}/>{local?t.stopped:t.failed}
       <button className="mon-secondary" onClick={retry}><RefreshCw size={15}/>{t.retry}</button>
     </div>
+    <SavedJourneys lang={lang} mode={mode}/>
     {local && <Setup lang={lang}/>}
   </>
   return <Overview {...{data,lang,today}}/>
@@ -278,6 +281,7 @@ export function Monitor({lang,today}:Props) {
     <div className="wrap mon-main">
       {mode==='local'&&!connected ? <>
         <div className="mon-failure" role="status"><ShieldAlert size={20}/>{t.stopped}</div>
+        <SavedJourneys lang={lang} mode={mode}/>
         <Setup lang={lang}/>
       </> : <Feed {...{mode,lang,today}}/>}
       <div className="mon-foot">

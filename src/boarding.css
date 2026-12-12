@@ -39,6 +39,9 @@
 .boarding-result span { background:#ffffffcc; padding:4px 9px; border-radius:7px; font-variant-numeric:tabular-nums }
 .boarding-result small,.boarding-result code { flex-basis:100% }
 .boarding-result code { font-size:12px; user-select:all }
+.boarding-identity { padding:9px 13px; margin:9px 0; color:#234851; background:#edf6f5; border-radius:11px; font-size:14px; line-height:1.55 }
+.boarding-identity summary { font-weight:710; color:#075d56; cursor:pointer; padding:4px 0 }
+.boarding-identity code { font-size:12px }
 @media(max-width:880px) {
   .boarding-fields label:nth-child(4) { grid-column:span 4 }
   .boarding-fields label:nth-child(5) { grid-column:span 3 }

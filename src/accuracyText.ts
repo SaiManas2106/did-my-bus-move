@@ -8,6 +8,22 @@ export function accuracyText(lang: Language) {
       : 'Kunde du ta bussen samma minut som förut? Vi kontrollerade jämförelserna mot Blekingetrafikens publicerade tidtabeller.',
     transition: en ? 'Timetable change' : 'Tidtabellsskifte',
     boarding: en ? 'Boarding time' : 'Påstigningstid',
+    latest: en ? 'New tests' : 'Nya tester',
+    firstTown: en ? 'Karlshamn · First test' : 'Karlshamn · Första testet',
+    stations: en ? 'Karlshamn · Retest' : 'Karlshamn · Omtest',
+    regional: en ? 'Retest · 122, 154' : 'Omtest · 122, 154',
+    firstTownHint: en ? 'All 25 queries lacked a verified name on at least one date. The station names changed across the archive and printed schedules. This is the original test.'
+      : 'För alla 25 avgångar saknades ett bekräftat namn minst en dag. Stationsnamnen skiljde sig åt mellan arkivet och tidtabellerna. Här visas det första testet.',
+    stationsHint: en ? 'After verifying the station names, the checker could decide 7 of the same 25 cases. Eleven journeys cross a boundary between trip records. The files cannot confirm a through ride.'
+      : 'Efter namnkontrollen fick 7 av samma 25 avgångar besked. Elva resor är uppdelade på flera turer. Filerna bekräftar inte att du kan sitta kvar.',
+    regionalHint: en ? 'The first test found 5 of 16 changes. After checking six stops in order on Hasslö, the retest found 15. One late trip still needs review. This sample has no unchanged times.'
+      : 'Första testet hittade 5 av 16 ändringar. Efter kontroll av sex hållplatser i följd på Hasslö hittade omtestet 15. En sen avgång behöver granskas. Urvalet saknar oförändrade tider.',
+    compareFirst: en ? 'See the first test' : 'Visa första testet',
+    compareLater: en ? 'See the retest' : 'Visa omtestet',
+    saveNew: en ? 'Download the new tests' : 'Hämta de nya testerna',
+    winter: en ? '17 Jul – 11 Dec 2026' : '17 juli – 11 dec 2026',
+    methodNew: en ? 'The first test used the original names. The retest checked the same printed departures after a study of stop IDs and ordered neighbouring stops. These results are separate. Do not add them together.'
+      : 'Första testet använde de ursprungliga namnen. Omtestet gällde samma avgångar efter kontroll av hållplats-ID och intilliggande hållplatser i rätt ordning. Resultaten ska hållas isär.',
     pairing: en ? 'Original trip pairing' : 'Ursprunglig turmatchning',
     methods: en ? 'Evaluation method' : 'Utvärderingsmetod',
     holdout: en ? 'Retest · 7, 8, 123' : 'Omtest · 7, 8, 123',
@@ -18,7 +34,7 @@ export function accuracyText(lang: Language) {
       : 'Fem turer på linje 5 möter en annan tur vid Dalby. Arkivet bekräftar inte att resenären kan sitta kvar.',
     retestHint: en ? 'The first test found 2 of 12 changes. We then verified the name Kvarnen on line 123 and ran the same cases again.'
       : 'Första testet hittade 2 av 12 ändringar. Vi kontrollerade namnet Kvarnen på linje 123 och körde samma test igen.',
-    verificationHint: en ? 'We tested the revised rules on two more lines. All 16 times changed, so this sample cannot measure false warnings. The ten stop pairs on line 154 could not be verified.'
+    verificationHint: en ? 'We tested the revised rules on two more lines. All 16 times changed, so this sample cannot measure false warnings. The stops for ten departures on line 154 could not be verified.'
       : 'Vi testade de ändrade reglerna på två nya linjer. Alla 16 tider ändrades, så urvalet kan inte mäta falska varningar. Hållplatsparen för tio avgångar på linje 154 kunde inte bekräftas.',
     approach: en ? 'The boarding check looks for the same direct departure across the entire line. A change requires a clear alternative within two hours. Times on either side are separate options. A missing printed clock is excluded only from the first-departure count.'
       : 'Kontrollen söker efter samma direktavgång på hela linjen. För att visa en ändring krävs ett tydligt alternativ inom två timmar. Tiderna före och efter är separata alternativ. Saknade tider i tidtabellen utesluts bara från jämförelsen av första avgångar.',

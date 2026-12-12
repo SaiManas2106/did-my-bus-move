@@ -26,6 +26,19 @@ Open [the English dashboard](http://127.0.0.1:5187/?view=monitor&mode=local&lang
 - The server binds to loopback. The app exposes no endpoint for running a check, writing decisions or changing the baseline. The browser can read the dashboard, public examples and retained comparisons.
 - Check completion times come from the computer clock. The database uses UTC. The dashboard uses Stockholm time. The Windows fallback uses the current European daylight-saving rule when the Python time zone database is unavailable.
 
+## Saved journeys
+
+Open **Compare schedules → Check a departure** from a comparison. Select the dates, line, stops and old time. Choose **Save journey** on a verified result with matching weekdays, then **View saved journeys**. A saved journey follows the original weekday and time. A later result never overwrites your choice with a suggested alternative.
+
+![Two saved Monday departures, one with an earlier option and one still listed](examples/Saved-en.png)
+
+- The app stores up to 24 choices in this browser at this address. Each contains the operator, line, stop names and IDs, service weekday and departure time. Other profiles and local ports have separate storage. Anyone using this profile at the same address can see these choices. Use **Remove** for one, or **Clear saved journeys → Confirm clear** for all. This leaves quality reviews and the monitor database intact.
+- The Python process tracks editions for lines **1, 150 and 600**. The browser checks your list against a selected comparison when you open the monitor or it refreshes. The server never receives the saved list. There are no background alerts. **Archive replay** always uses its historical dates. **Local checks** need two comparable editions and a service day still in the window.
+- **Same time listed** requires a verified boarding and destination at the saved time. **Time no longer listed** shows other nearby options. These may be different trips. **Check needed** gives the reason when the evidence falls short, including an unsupported route, a changed stop ID or an unresolved through ride.
+- Local results are held if the publication and archive dates disagree, the check failed, a release superseded the comparison, or a gap interrupts its history. When the current publication date is unavailable, the dashboard keeps any known publication gap visible and holds decisions until the dates agree again. The last reading must be within 24 hours, the next check no more than one minute overdue and the edition at most seven Stockholm calendar days old. These conservative limits do not guarantee that the operator has published every change.
+
+[Phone example in Swedish](examples/Saved-sv.png) · [Saved journey rules](src/savedJourneys.ts) · [Browser tests](tests/savedJourneys.spec.mjs)
+
 ## Read the evidence
 
 1. Open **Archive replay** and select **New version** in the history. The top strip always describes the latest check. The detail panel initially selects the most recent available comparison.

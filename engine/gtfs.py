@@ -17,6 +17,8 @@ from io import TextIOWrapper
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
+from .through import Link, resolve
+
 
 class FeedError(ValueError):
     """The input cannot reliably describe the requested services."""
@@ -217,13 +219,15 @@ def _bus_routes(
     return buses, seen
 
 
-def _stops(feed: ZipFile) -> dict[str, tuple[str, str, float | None, float | None]]:
+def _stops(feed: ZipFile, non_platforms: set[str]) -> dict[str, tuple[str, str, float | None, float | None]]:
     places = {}
     parents = {}
     for row in _rows(feed, "stops", "stop_id"):
         key = row["stop_id"]
         if key in places:
             raise FeedError(f"Duplicate stop_id {key!r}")
+        if row.get("location_type", "") not in ("", "0"):
+            non_platforms.add(key)
         lat, lon = row.get("stop_lat"), row.get("stop_lon")
         if lat or lon:
             try:
@@ -256,9 +260,9 @@ def _regular(value: str) -> bool:
 
 
 def _calls(
-    feed: ZipFile, trips: Collection[str], known_trips: set[str],
+    feed: ZipFile, trips: Collection[str], known_trips: set[str], non_platforms: set[str],
 ) -> dict[str, list[tuple[int, StopCall]]]:
-    places = _stops(feed)
+    places = _stops(feed, non_platforms)
     calls = defaultdict(list)
     for row in _rows(feed, "stop_times", "trip_id stop_sequence", selected_trips=trips, known_trips=known_trips):
         trip = row["trip_id"]
@@ -305,7 +309,7 @@ def _ordered(trip: str, calls: list[tuple[int, StopCall]]) -> tuple[StopCall, ..
 def read_feed(
     path: str | Path, dates: set[date], routes: set[str] | None = None, *,
     agency: str | None = None, optional_dates: set[date] | None = None,
-    metadata: FeedInfo | None = None,
+    metadata: FeedInfo | None = None, through: dict[date, list[Link]] | None = None,
 ) -> dict[date, list[Journey]]:
     """Read bus trips by service day and optional public route labels and operator name/ID.
 
@@ -313,12 +317,17 @@ def read_feed(
     optional dates are omitted. An out-of-range required date or an unsupported
     active trip raises FeedError. Optional metadata receives only the declared
     feed_info fields from this same read, with absent fields set to None.
+    Pass an empty through dictionary to collect dated in-seat transfer evidence.
     """
     optional_dates = optional_dates or set()
     if not dates or any(type(day) is not date for day in dates | optional_dates):
         raise FeedError("Provide at least one service date as a datetime.date")
     try:
         with ZipFile(path) as feed:
+            if through is not None:
+                through.clear()
+            collect = through is not None and "transfers.txt" in feed.namelist()
+            active, raw_routes = {}, {}
             info = FeedInfo()
             services, days = _calendar(feed, dates, optional_dates, info)
             if metadata is not None:
@@ -334,6 +343,8 @@ def read_feed(
                 seen.add(trip)
                 if row["route_id"] not in known_routes:
                     raise FeedError(f"Unknown route_id on trip {trip!r}")
+                if collect and service in services:
+                    active[trip] = services[service]
                 if row["route_id"] not in buses:
                     continue
                 if service not in services:
@@ -344,16 +355,21 @@ def read_feed(
                         raise FeedError(f"Invalid direction_id on trip {trip!r}")
                     label, operator = buses[row["route_id"]]
                     trips[trip] = label, operator, direction, row.get("trip_headsign", ""), service
+                    if collect:
+                        raw_routes[trip] = row["route_id"]
             if not trips:
                 return result
             for row in _rows(feed, "frequencies", "trip_id", optional=True, selected_trips=trips, known_trips=seen):
                 raise FeedError(f"Unsupported frequency-based trip {row['trip_id']!r} in frequencies.txt")
 
-            calls = _calls(feed, trips, seen)
+            non_platforms = set()
+            calls = _calls(feed, trips, seen, non_platforms)
             for trip, (label, operator, direction, headsign, service) in trips.items():
                 journey = Journey(trip, label, direction, headsign, _ordered(trip, calls.pop(trip, [])), operator)
                 for day in services[service]:
                     result[day].append(journey)
+            if collect and through is not None:
+                through.update(resolve(_rows(feed, "transfers", ""), result, raw_routes, active, non_platforms))
             return result
     except (OSError, EOFError, BadZipFile, RuntimeError, UnicodeError, csv.Error, zlib.error) as exc:
         raise FeedError(f"Cannot read GTFS ZIP {Path(path).name!r}: {exc}") from exc

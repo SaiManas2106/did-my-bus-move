@@ -30,6 +30,8 @@ button, a {
   border-radius: 6px;
   transition: background-color .15s, color .15s, border-color .15s;
 }
+/* Swap the foreground and background together to maintain contrast throughout a toggle. */
+button[aria-pressed] { transition-property: border-color }
 a:not(.brand):hover, .text-button:hover, .about:hover, .share:hover { text-decoration: underline; text-underline-offset: 4px; color: #005967 }
 :focus-visible { outline: 3px solid #1977b1; outline-offset: 3px }
 svg { flex-shrink: 0 }

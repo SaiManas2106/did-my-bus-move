@@ -8,6 +8,7 @@ from pathlib import Path
 from .gtfs import FeedError, FeedInfo, Journey, read_feed
 from .match import Result, classify, match, normal, same_place
 from .quality import coverage_gaps, review_day
+from .through import report_links
 
 
 def _digest(path: Path) -> str:
@@ -67,11 +68,14 @@ def compare_feeds(old_path: str | Path, new_path: str | Path, pairs: list[tuple[
     earlier = {p[0] for p in pairs}
     later = {p[1] for p in pairs}
     left, right = FeedInfo(), FeedInfo()
-    old = read_feed(paths[0], earlier, routes, agency=agency, optional_dates=later, metadata=left)
+    old_links, new_links = {}, {}
+    old = read_feed(paths[0], earlier, routes, agency=agency, optional_dates=later, metadata=left,
+                    through=old_links if board is None else None)
     if hashes[0] == hashes[1] and later <= old.keys():
-        new, right = old, left
+        new, right, new_links = old, left, old_links
     else:
-        new = read_feed(paths[1], later, routes, agency=agency, optional_dates=earlier, metadata=right)
+        new = read_feed(paths[1], later, routes, agency=agency, optional_dates=earlier, metadata=right,
+                        through=new_links if board is None else None)
     if hashes != [_digest(p) for p in paths]:
         raise FeedError("A feed changed during comparison. Run again with fixed copies")
     if routes:
@@ -79,7 +83,7 @@ def compare_feeds(old_path: str | Path, new_path: str | Path, pairs: list[tuple[
         missing = routes - active
         if missing:
             raise FeedError(f"No active trips on either side for {', '.join(sorted(missing))}")
-    rows, cases = [], []
+    rows, cases, through = [], [], []
     for start, end in sorted(pairs):
         gaps = coverage_gaps(old, new, start, end)
         if not old[start] or not new[end]:
@@ -107,12 +111,14 @@ def compare_feeds(old_path: str | Path, new_path: str | Path, pairs: list[tuple[
                 "alternatives": list(row.alternatives),
             })
         retained, groups = review_day(daily, gaps, board, len(rows), len(cases))
+        through.extend(report_links(retained, groups, len(rows), old_links.get(start, []), new_links.get(end, [])))
         rows.extend(retained)
         cases.extend(groups)
     if not rows:
         raise FeedError("No matching boarding stop. Use the exact stop name from the feed")
     return {
         "format": "did-my-bus-move/1", "source": "local", "hashes": hashes, "board": board,
+        **({"through": through} if through else {}),
         "quality": {
             "versions": [left.version, right.version],
             "coverage": [left.coverage(), right.coverage()],

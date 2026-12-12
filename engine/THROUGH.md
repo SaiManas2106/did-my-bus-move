@@ -1,0 +1,78 @@
+# Evidence for staying aboard
+
+A timetable may split one advertised ride into several trip records. The engine
+can preserve an explicit in-seat continuation between two records. It never
+combines their stop lists or changes the existing comparison rows.
+
+The [GTFS Schedule reference for linked trips](https://gtfs.org/documentation/schedule/reference/#linked-trips)
+defines `transfers.txt` type `4` as staying aboard and type `5` as requiring
+passengers to leave and board again. A shared `block_id`, a matching vehicle
+headsign, identical clocks, or the absence of a prohibition cannot establish
+permission to stay aboard.
+
+## What appears in a report
+
+An unfiltered `did-my-bus-move/1` report may include a top-level `through` array.
+Each entry identifies one boundary. This example uses synthetic IDs.
+
+```json
+{
+  "side": "before",
+  "oldDate": "2026-12-14",
+  "newDate": "2026-12-21",
+  "agency": "Blekingetrafiken",
+  "route": "5",
+  "incoming": "a",
+  "outgoing": "b",
+  "stopId": "x"
+}
+```
+
+Look up both trip IDs on the indicated side of rows with the same date pair,
+line and operator. The `before` side uses the old file on `oldDate`. The
+`after` side uses the new file on `newDate`. A link applies only on that side.
+Two consecutive links can appear separately. The report makes no decision
+about an itinerary spanning three trips.
+
+When no links qualify, the key is absent. A comparison narrowed by `--board`
+also omits the key because the original trip endpoints might have been cut.
+An absent link leaves the question open.
+
+## Conservative checks
+
+These are the pilot's limits. GTFS can express more complex service.
+
+- Both named trips must operate on the same service day after calendar
+  exceptions. The trips must be distinct and share a nonempty operator, public
+  line and raw route ID. Their service IDs may differ.
+- The incoming last call and outgoing first call must use the same raw stop
+  or platform ID. The boundary must occur exactly once in each trip. Two
+  platforms sharing a station do not qualify. Supplied route and stop
+  references must agree with the trips.
+- The last arrival and first departure must be exact and zero to 30 minutes
+  apart, inclusive. Supplied dwell times cannot overlap. Any declared minimum
+  transfer duration must also fit. A time of `25:10` stays on its service day.
+  The engine never wraps a negative gap to the next service day.
+- A competing active predecessor or successor, duplicate declaration, cycle,
+  type 5 rule, or applicable type 3 prohibition prevents acceptance. Station
+  prohibitions include child platforms. The pilot also withholds a link when
+  a competing transfer rule names the same pair at the boundary. This policy
+  is stricter than GTFS transfer precedence. If more than 250,000 distinct
+  veto rules would need indexing, the entire file's link evidence is omitted.
+- Trips flagged for coverage gaps, duplicate records, conflicting calls or
+  unreliable times cannot supply links. This includes a disabled endpoint
+  that the journey matcher sends for review. A whole-trip pairing marked
+  `uncertain_match` with alternatives may still supply a link if the review
+  group contains only ordinary pairing ambiguity. Boarding and alighting at
+  the queried stops must still be checked separately.
+
+The archive filters preserve relevant declarations at both the agency and
+line selection stages. If filtering cuts a competing branch, they withhold
+the affected continuation group rather than make it appear unique. They do
+this across the slice's full calendar, so filtering can also suppress evidence
+for a date on which a competing branch would be inactive. Slices without a
+retained type 4 candidate omit `transfers.txt`. Existing archives cannot
+recover rules missing from their source.
+
+Run the synthetic tests offline from the repository root with
+`python -m unittest engine.tests.test_through`.

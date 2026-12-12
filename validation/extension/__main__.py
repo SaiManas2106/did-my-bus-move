@@ -16,6 +16,7 @@ from validation.integrity import SNAPSHOTS, verify
 HERE = Path(__file__).parent
 KEY = "b9ef8cf1c03b2cf200f5dcf56cf1b11fe9d881c9c106b0c3e2686032fb4b8f81"
 RESULT = HERE / "result.json"
+FOLLOWUP = HERE / "reconciled.json"
 
 
 def confirmed_key(path):
@@ -45,12 +46,15 @@ def query(c, dates):
 def score(label, result, report, sample, case_id):
     # The first-departure diagnostic uses the names of verified stop IDs.
     # It is calculated after the production decision and cannot affect it.
-    start, end = label["from"], label["to"]
-    if result["mapping"] and result["originId"] and result["destinationId"]:
-        names = {stop: call[0] for r in report["rows"] if r["route"] == label["route"] and r["before"]
-                 for stop, call in zip(r["before"]["stopIds"], r["before"]["calls"], strict=True)}
-        start, end = names[result["originId"]], names[result["destinationId"]]
-    first = predict(report["rows"], label["route"], start, end, label["before"], label["threshold"])["first"]
+    first = []
+    for i, side in enumerate(("before", "after")):
+        start, end = label["from"], label["to"]
+        if result["mapping"] and result["originId"] and result["destinationId"]:
+            names = {stop: call[0] for r in report["rows"] if r["route"] == label["route"] and r[side]
+                     for stop, call in zip(r[side]["stopIds"], r[side]["calls"], strict=True)}
+            start, end = names[result["originId"]], names[result["destinationId"]]
+        first.append(predict(report["rows"], label["route"], start, end,
+                             label["before"], label["threshold"])["first"][i])
     item = {**label, **result, "sample": sample, "id": case_id, "first": first,
             "outcome": outcome(label["retained"], result["decision"])}
     for k in ("earlier", "later"):
@@ -71,21 +75,29 @@ def evaluate(directory):
         report = checked_report(suite, dates, set(labels["sources"]))
         out = directory / (sample + ".json")
         write_report(report, out)
-        payload = [{"file": str(out), "policy": "current",
-                    "queries": [query(c, dates) for c in labels["cases"]]}]
+        queries = [query(c, dates) for c in labels["cases"]]
+        payload = [{"file": str(out), "policy": policy, "queries": queries}
+                   for policy in ("regional-test", "current")]
         proc = subprocess.run(["node", "--experimental-strip-types", str(HERE.parent / "boarding/run.mjs")],
                               input=json.dumps(payload).encode(), stdout=subprocess.PIPE, check=True, timeout=120)
-        answers, = json.loads(proc.stdout)
+        answers, revised = json.loads(proc.stdout)
         cases = [score(c, answer, report, sample, f"{prefix}{i:02}")
                  for i, (c, answer) in enumerate(zip(labels["cases"], answers, strict=True), 1)]
         data[sample] = {"dates": dates, "snapshots": list(SNAPSHOTS[suite]), "fixtures": SNAPSHOTS[suite],
                         "keySha256": digest, "sources": labels["sources"], "cases": cases,
                         "scores": batch_scores(cases)}
-    return data
+        if sample == "regional":
+            if answers != revised:
+                raise ValueError("Unexpected change to the regional retest")
+        else:
+            rerun = [score(c, answer, report, sample, f"S{i:02}")
+                     for i, (c, answer) in enumerate(zip(labels["cases"], revised, strict=True), 1)]
+            retest = {**data[sample], "cases": rerun, "scores": batch_scores(rerun)}
+    return data, retest
 
 
-def check(data):
-    if json.dumps(data, sort_keys=True) != json.dumps(json.loads(RESULT.read_bytes()), sort_keys=True):
+def check(data, reference):
+    if json.dumps(data, sort_keys=True) != json.dumps(json.loads(reference.read_bytes()), sort_keys=True):
         raise ValueError("The extension results changed. Investigate individual cases before accepting new results.")
 
 
@@ -97,15 +109,17 @@ def main():
     args = parser.parse_args()
     with TemporaryDirectory() as temp:
         path = Path(temp)
-        data = evaluate(path)
-        for sample in ("karlshamn", "regional"):
+        data, retest = evaluate(path)
+        for sample, group in (("karlshamn", data["karlshamn"]), ("regional", data["regional"]),
+                              ("station names", retest)):
             print(sample, "fresh sample" if sample == "karlshamn" else "retest")
-            for route, s in data[sample]["scores"].items():
+            for route, s in group["scores"].items():
                 print(f"  {route:>3} changes {s['hit']}/{s['changed']}  kept {s['correctQuiet']}/{s['retained']}"
                       f"  held {s['held']}  missing {s['missing']}  false alerts {s['falseWarning']}"
                       f"  wrong quiet {s['miss']}  decisions {s['decided']}/{s['labelled']}")
         if args.check:
-            check(data)
+            check(data, RESULT)
+            check(retest, FOLLOWUP)
         if args.reports:
             # The regional report is also built by the frozen evaluation.
             for sample in ("regional", "karlshamn"):
@@ -113,7 +127,7 @@ def main():
                 write_report(json.loads((path / name).read_bytes()), args.reports / name)
         if args.output:
             args.output.parent.mkdir(exist_ok=True, parents=True)
-            args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")
+            args.output.write_text(json.dumps(retest, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

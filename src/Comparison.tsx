@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ChevronDown, FileUp, GitCompareArrows, Search, ClipboardCheck } from 'lucide-react'
 import { QualityReview } from './QualityReview.tsx'
 import { BoardingCheck } from './BoardingCheck.tsx'
@@ -9,8 +9,8 @@ import './quality.css'
 import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
-const archives = ['revision', 'december', 'october', 'launch', 'summer', 'city', 'extra', 'stable', 'regional'] as const
-const studies = ['summer','city','extra','stable','regional']
+const archives = ['revision', 'december', 'october', 'launch', 'summer', 'city', 'extra', 'stable', 'regional','karlshamn'] as const
+const studies = ['summer','city','extra','stable','regional','karlshamn']
 type Archive = typeof archives[number]
 type Source = Archive | 'file' | 'monitor'
 type RowFilter = 'times' | 'stops' | 'one' | 'review' | 'same' | 'all'
@@ -27,14 +27,15 @@ const labels = {
     help:'Open a JSON report from the comparison engine, up to 32 MB. The file stays in this tab.',
     loading:'Reading schedules…', error:'This report could not be opened. Check the file format and size, or select a built-in comparison.',
     revisions:{
-      regional:'July to August 2026 · 122, 154',
+      regional:'July to August 2026 · 122, 154', karlshamn:'July to December 2026 · Karlshamn · 1, 2, 600',
       summer:'July to August 2026 · 1, 5, 6', city:'July to August 2026 · 2, 3, 4',
       extra:'July to August 2026 · 7, 8, 123', stable:'August to December 2026 · 2, 3, 4',
       revision:'December 2026 · 10 Dec file', december:'December 2026 · 3 and 10 Dec files',
       october:'October 2024 · 9 and 17 Oct files', launch:'October 2024 · 9 and 21 Oct files',
     },
     notes:{
-      regional:'On line 154, Horn and Näsvägen appear under longer names. Exploring the archive stops manually leaves the original test unchanged.',
+      regional:'Line 154 uses the longer stop names Hasslö Horn kyrka and Hasslö Näsvägen. The original test is preserved.',
+      karlshamn:'The archive renamed Karlshamn station to Karlshamn Resecentrum. The check verifies the stop ID and the order of stops on both dates.',
       summer:'Festival and regular Fridays. A trip ending at Dalby may continue in print. Check both stops before drawing conclusions.',
       city:'Compare the two Fridays. On line 3 an earlier option appears while the 07:20 from Karlskrona centrum remains.',
       extra:'Additional lines evaluated against the 30 July and 13 August archive editions.',
@@ -73,14 +74,15 @@ const labels = {
     help:'Öppna en JSON-rapport från jämförelseverktyget, högst 32 MB. Filen stannar i fliken.',
     loading:'Läser tidtabeller…', error:'Rapporten kunde inte öppnas. Kontrollera format och storlek eller välj en inbyggd jämförelse.',
     revisions:{
-      regional:'Juli till augusti 2026 · 122, 154',
+      regional:'Juli till augusti 2026 · 122, 154', karlshamn:'Juli till december 2026 · Karlshamn · 1, 2, 600',
       summer:'Juli till augusti 2026 · 1, 5, 6', city:'Juli till augusti 2026 · 2, 3, 4',
       extra:'Juli till augusti 2026 · 7, 8, 123', stable:'Augusti till december 2026 · 2, 3, 4',
       revision:'December 2026 · fil från 10 dec', december:'December 2026 · filer från 3 och 10 dec',
       october:'Oktober 2024 · filer från 9 och 17 okt', launch:'Oktober 2024 · filer från 9 och 21 okt',
     },
     notes:{
-      regional:'På linje 154 har Horn och Näsvägen längre namn i arkivet. En manuell kontroll av hållplatserna ändrar inte testresultatet.',
+      regional:'På linje 154 används namnen Hasslö Horn kyrka och Hasslö Näsvägen. En manuell kontroll av hållplatserna ändrar inte testresultatet.',
+      karlshamn:'Karlshamn station bytte namn till Karlshamn Resecentrum i arkivet. Kontrollen jämför hållplats-ID och hållplatsföljd båda datumen.',
       summer:'Fredag under festivalen och en vanlig fredag. En tur som slutar vid Dalby kan fortsätta i tidtabellen. Kontrollera båda hållplatserna.',
       city:'Jämför fredagarna. På linje 3 tillkommer en tidigare tur medan avgången kl. 07:20 från Karlskrona centrum finns kvar.',
       extra:'Ytterligare linjer med arkivfiler från 30 juli och 13 augusti.',
@@ -299,7 +301,9 @@ export function Comparison({lang,today,quality,setQuality}:{
       if (serial.current === current) setReport(parseReport(raw))
     } catch { if (serial.current === current) setFailed(true) }
   }
-  useEffect(()=>{void load(initialSource(quality)); return ()=>{serial.current++}},[])
+  // Reserve the first request before the picker becomes interactive. A file
+  // chosen immediately must win even if the initial archive loads later.
+  useLayoutEffect(()=>{void load(initialSource(quality)); return ()=>{serial.current++}},[])
   return <main className={'comparison'+(quality?' quality':'')} id="departures" tabIndex={-1}>
     <section className="review-head"><div className="wrap">
       <div className="analysis-heading">
@@ -335,7 +339,7 @@ export function Comparison({lang,today,quality,setQuality}:{
         <QualityReview key={serial.current} report={report} lang={lang} today={today} imported={source==='file'} dirty={dirty}/> : <>
         <div className="report-note"><span>{t.notes[source]}</span>
           <a href={'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+
-            (studies.includes(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
+            (source==='karlshamn'?'extension':studies.includes(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
         </div>
         <BoardingCheck key={serial.current} report={report} lang={lang} ride={linkedRide(source)}/>
         <Results key={serial.current} report={report} lang={lang}/>

@@ -6,10 +6,12 @@ import { boardingExplanation } from './boardingText.ts'
 import './accuracy.css'
 
 // Load only the requested, prebuild-verified study. No data chunk on the rider page.
-const legacy = new URLSearchParams(location.search).get('method') === 'original'
+const search = new URLSearchParams(location.search)
+const legacy = search.get('method') === 'original'
+const latest = !legacy && (search.get('study')==='latest' || /^[SKR]\d{2}$/.test(search.get('case')??''))
 type Original = typeof import('../validation/accuracy/observed.json')
 type Score = Original['transition']['scores']['all']
-type Phase = 'transition' | 'control' | 'holdout' | 'verification'
+type Phase = 'transition' | 'control' | 'holdout' | 'verification' | 'firstTown' | 'stations' | 'regional'
 type Entry = {
   id:string, route:string, from:string, to:string, before:string, threshold:string, retained:boolean|null,
   firstAfter:string|null, first:(string|null)[], pages:number[], outcome:string, reason:string,
@@ -19,21 +21,27 @@ type Entry = {
   originId?:string|null, destinationId?:string|null,
   split?:{stop:string, at:string, incoming:string, outgoing:string}|null
 }
-type Group = {cases:Entry[], dates:string[], snapshots:string[], scores:Record<string,Score>, originalScores?:Record<string,Score>}
-type Report = {sources:Record<string,{url:string}[]>, transition:Group, control:Group, holdout?:Group, verification?:Group}
+type Sources = Record<string,{url:string}[]>
+type Group = {cases:Entry[], dates:string[], snapshots:string[], scores:Record<string,Score>, originalScores?:Record<string,Score>, sources?:Sources}
+type Report = Partial<Record<Phase,Group>> & {sources?:Sources,format?:string}
 async function loadReport():Promise<Report> {
+  if (latest) {
+    const [frozen,retest] = await Promise.all([import('../validation/extension/result.json'),import('../validation/extension/reconciled.json')])
+    return {format:'boarding-followup/2',firstTown:frozen.default.karlshamn,stations:retest.default,regional:frozen.default.regional}
+  }
   return legacy ? (await import('../validation/accuracy/observed.json')).default
     : (await import('../validation/boarding/result.json')).default
 }
 type Words = ReturnType<typeof accuracyText>
 const plan = 'https://github.com/SaiManas2106/did-my-bus-move/blob/606437e674d25ad254f9614925229f96aef2a533/validation/accuracy/PROTOCOL.md'
-const guide = 'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/boarding'
-const address = (lang:Language,original:boolean)=>'/?view=accuracy&lang='+lang+(original?'&method=original':'')
+const guide = 'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+(latest?'extension':'boarding')
+const address = (lang:Language,original:boolean,newTest=false)=>'/?view=accuracy&lang='+lang+
+  (original?'&method=original':newTest?'&study=latest':'')
 
 function save(report: Report) {
   const blob = new Blob([JSON.stringify(report, null, 2) + '\n'], {type:'application/json'})
   const link = document.createElement('a')
-  link.download = legacy ? 'karlskrona-historical-accuracy.json' : 'karlskrona-boarding-check.json'
+  link.download = latest ? 'blekinge-followup.json' : legacy ? 'karlskrona-historical-accuracy.json' : 'karlskrona-boarding-check.json'
   link.href = URL.createObjectURL(blob)
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 5000)
@@ -61,7 +69,9 @@ function Evidence({report, phase, entry:c, lang, t}: {
   report:Report, phase:Phase, entry:Entry, lang:Language, t:Words
 }) {
   const data = report[phase]!
-  const source = report.sources[c.route]
+  const source = (data.sources??report.sources!)[c.route]
+  const otherTest = ({firstTown:'S',stations:'K',verification:'R',regional:'V'} as Record<string,string>)[phase]
+  const isFirst = phase==='firstTown' || phase==='verification'
   const disputed = c.retained === null
   const kept = c.outcome === 'correctQuiet' || c.outcome === 'miss'
   const options = [c.earlier,c.later].filter(Boolean).join(' · ')
@@ -75,7 +85,7 @@ function Evidence({report, phase, entry:c, lang, t}: {
   const extra = c.id === 'T31' ? t.earlier : disputed ? t.disputed :
     c.route === '5' && c.reason === 'no_anchor' ? c.from === 'Dalby' ? t.dalby : t.beyond : ''
   return <article className="acc-evidence" aria-labelledby="acc-journey">
-    <div className="acc-tagline"><a href={address(lang,legacy)+'&case='+c.id}
+    <div className="acc-tagline"><a href={address(lang,legacy,latest)+'&case='+c.id}
       aria-label={t.route+' '+c.route+' · '+c.id+' · '+t.permalink} title={t.permalink}>{t.route} {c.route} · {c.id}<Link2 size={15}/></a>
       <span className={'acc-chip '+c.outcome}>{t.outcomes[c.outcome]}</span></div>
     <h3 id="acc-journey">{c.from} <span>→</span> {c.to}</h3>
@@ -107,20 +117,25 @@ function Evidence({report, phase, entry:c, lang, t}: {
     <details className="acc-record">
       <summary>{t.detail}</summary>
       <dl>{[[t.editions,data.snapshots.join(' / ')], [t.record,[c.oldId || '—',c.newId || '—'].join(' / ')],
-        [t.anchor,c.anchors], [t.count,c.sameMinute], ...(c.original
-          ? [[t.stopIds,[c.originId || '—',c.destinationId || '—'].join(' / ')], [t.pairing,t.outcomes[c.original]]]
+        [t.anchor,c.anchors], [t.count,c.sameMinute], ...(!legacy
+          ? [[t.stopIds,[c.originId || '—',c.destinationId || '—'].join(' / ')], ...(c.original?[[t.pairing,t.outcomes[c.original]]]:[])]
           : [['GTFS', [c.kind,c.engineReason].filter(Boolean).join(' · ') || '—']])]
         .map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </details>
-    {c.sample && <a className="acc-source" href={'/?view=compare&lang='+lang+'&sample='+c.sample+
-      (ride?'&ride='+encodeURIComponent(ride):'')}>{manual?t.manual:ride?t.recheck:t.sourceReport}<ArrowRight size={15}/></a>}
+    <div className="acc-links">
+      {c.sample && <a className="acc-source" href={'/?view=compare&lang='+lang+'&sample='+c.sample+
+        (ride?'&ride='+encodeURIComponent(ride):'')}>{manual?t.manual:ride?t.recheck:t.sourceReport}<ArrowRight size={15}/></a>}
+      {otherTest && <a className="acc-source" href={address(lang,false,otherTest!=='V')+'&case='+otherTest+c.id.slice(1)}>
+        {isFirst?t.compareLater:t.compareFirst}<ArrowRight size={15}/></a>}
+    </div>
   </article>
 }
 
 function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   const [direct] = useState(()=>new URLSearchParams(location.search).get('case') || '')
-  const phases:Phase[] = legacy ? ['transition','control'] : ['transition','control','holdout','verification']
-  const [phase,setPhase] = useState<Phase>(()=>phases.find(p=>report[p]?.cases.some(c=>c.id===direct)) ?? 'transition')
+  const phases:Phase[] = latest ? ['firstTown','stations','regional'] :
+    legacy ? ['transition','control'] : ['transition','control','holdout','verification']
+  const [phase,setPhase] = useState<Phase>(()=>phases.find(p=>report[p]?.cases.some(c=>c.id===direct)) ?? phases[0])
   const [line,setLine] = useState('all')
   const [outcome,setOutcome] = useState('')
   const [query,setQuery] = useState('')
@@ -147,6 +162,7 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     if (!requested) return
     const url = new URL(location.href)
     url.searchParams.delete('case')
+    if (latest) url.searchParams.set('study','latest')
     history.replaceState(null,'',url)
     setRequested('')
   }
@@ -165,10 +181,10 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   }
   return <div className="wrap acc-main">
     <div className="acc-picker">
-      <div className={'acc-switch'+(legacy?'':' acc-four')} role="group" aria-label={t.sample}>
+      <div className={'acc-switch'+(legacy?'':latest?' acc-three':' acc-four')} role="group" aria-label={t.sample}>
         {phases.map(id=>
           <button key={id} aria-pressed={phase===id} onClick={()=>{setPhase(id);reset()}}>
-            {t[id]}<small>{t.dates[id==='control'?1:0]}</small>
+            {t[id]}<small>{id==='firstTown'||id==='stations'?t.winter:t.dates[id==='control'?1:0]}</small>
           </button>)}
       </div>
       <div className="acc-routes" role="group" aria-label={t.route}>
@@ -188,19 +204,21 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
         <Breakdown t={t} score={score} changed={false}/>
       </div>
       {phase !== 'transition' ? <div className="acc-callout"><Info size={17} aria-hidden/>
-        {phase==='control' ? t.controlHint : phase==='holdout' ? t.retestHint : t.verificationHint}</div>
+        {phase==='firstTown'?t.firstTownHint:phase==='stations'?t.stationsHint:phase==='regional'?t.regionalHint:
+          phase==='control' ? t.controlHint : phase==='holdout' ? t.retestHint : t.verificationHint}</div>
         : (line === 'all' || line === '5') && <div className="acc-callout acc-gap"><Info size={17} aria-hidden/>
           <span>{legacy?t.routeGap:t.heldGap}</span><button onClick={showGaps}>{t.seeGaps}<ArrowRight size={15}/></button></div>}
     </section>
     <div className="acc-explain">
       <details><summary>{t.method}</summary>
         <p>{t.methodDetails}</p>
+        {latest && <p>{t.methodNew}</p>}
         {!legacy && <p>{t.approach}</p>}
         <p><strong>{score.firstMatches} / {score.firstTotal}</strong> {t.firstMatches}</p>
         <p>{t.caveat}</p>
         <a href={legacy?plan:guide} target="_blank" rel="noopener noreferrer">{legacy?t.plan:t.methodGuide}<ArrowUpRight size={15}/></a>
       </details>
-      <button onClick={()=>save(report)}><ArrowDownToLine size={16}/>{legacy?t.save:t.saveAll} · JSON</button>
+      <button onClick={()=>save(report)}><ArrowDownToLine size={16}/>{latest?t.saveNew:legacy?t.save:t.saveAll} · JSON</button>
     </div>
     <div className="acc-inspect" ref={evidence} tabIndex={-1}>
       <div className="acc-tools">
@@ -243,11 +261,12 @@ export function Accuracy({lang}:{lang:Language}) {
   },[])
   return <main className="accuracy" id="departures" tabIndex={-1}>
     <div className="review-head"><div className="wrap">
-      <div className="region"><ChartColumn size={17} aria-hidden/> Karlskrona · 2026</div>
+      <div className="region"><ChartColumn size={17} aria-hidden/> {latest?'Blekinge':'Karlskrona'} · 2026</div>
       <h1>{t.title}</h1><p>{t.intro}</p>
       <nav className="acc-method" aria-label={t.methods}>
-        {[false,true].map(original=><a key={String(original)} aria-current={original===legacy?'page':undefined}
-          href={address(lang,original)}>{original?t.pairing:t.boarding}</a>)}
+        <a aria-current={!legacy&&!latest?'page':undefined} href={address(lang,false)}>{t.boarding}</a>
+        <a aria-current={latest?'page':undefined} href={address(lang,false,true)}>{t.latest}</a>
+        <a aria-current={legacy?'page':undefined} href={address(lang,true)}>{t.pairing}</a>
       </nav>
     </div></div>
     {report ? <Board report={report} lang={lang} t={t}/> :

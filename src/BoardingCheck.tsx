@@ -1,6 +1,8 @@
 import { useId, useMemo, useState } from 'react'
 import { ChevronDown, CircleCheck, CircleHelp, Route, TriangleAlert } from 'lucide-react'
 import { checkBoarding, normalize } from './boarding.ts'
+import { printedPair } from './stopIdentity.ts'
+import { SaveJourney } from './SavedJourneys.tsx'
 import { boardingExplanation } from './boardingText.ts'
 import { clock } from './reviews.ts'
 import { dateLabel, type Language } from './schedule.ts'
@@ -20,6 +22,8 @@ const words = {
     nearby:'Nearby direct departures in the later schedule', earlier:'Earlier', later:'Later',
     limit:'Within two hours of the selected time. A nearby departure may be a different service.',
     split:'Separate trip records', before:'Earlier schedule', after:'Later schedule', records:'Trip IDs',
+    through:'Stay aboard according to the schedule', names:'Verified stop names', area:'Printed timetable', code:'Stop IDs',
+    proof:'The operator, line, stop IDs and order of calls support these names on both dates.',
     separate:'Check with the operator before planning this journey.',
   },
   sv:{
@@ -32,6 +36,8 @@ const words = {
     nearby:'Direktavgångar nära vald tid i den senare tidtabellen', earlier:'Tidigare', later:'Senare',
     limit:'Inom två timmar från vald tid. En närliggande avgång kan vara en annan tur.',
     split:'Separata turer i tidtabellen', before:'Tidigare tidtabell', after:'Senare tidtabell', records:'Tur-ID',
+    through:'Sitt kvar enligt tidtabellen', names:'Kontrollerade hållplatsnamn', area:'Tryckt tidtabell', code:'Hållplats-ID',
+    proof:'Operatör, linje, hållplats-ID och hållplatsföljd bekräftar namnen båda datumen.',
     separate:'Kontrollera med operatören innan du planerar resan.',
   },
 }
@@ -92,21 +98,36 @@ function indexReport(report:ScheduleReport) {
 function stops(rows:ReportRow[]) {
   // Match the checker's keys, but display the first spelling in the old file.
   const origins = new Set<string>(), labels = new Map<string,string>()
+  const ids = new Map<string,Set<string>>()
   for (const side of ['before','after'] as const) {
     for (const row of rows) row[side]?.calls.forEach((c,i,calls)=>{
       const key = normalize(c[0])
+      const id=row[side]?.stopIds?.[i]
+      if (id) {
+        if (!ids.has(key)) ids.set(key,new Set())
+        ids.get(key)!.add(id)
+      }
       if (!labels.has(key)) labels.set(key,c[0].normalize('NFC').trim().replace(/\s+/gu,' '))
       if (side==='before' && i<calls.length-1 && pickup(c)) origins.add(key)
     })
   }
-  return {origins:[...origins].sort(collator.compare),all:[...labels.keys()].sort(collator.compare),labels}
+  return {origins:[...origins].sort(collator.compare),all:[...labels.keys()].sort(collator.compare),labels,ids}
 }
 
 // Keep departures that end before the requested destination available for
 // inspection. They can provide evidence of a gap, never an inferred transfer.
-function boardings(rows:ReportRow[], from:string) {
+function boardings(rows:ReportRow[], from:string, links:ScheduleReport['through']) {
   const direct = new Map<string,number>()
   const departures = new Set<number>()
+  const next = new Map<string,Call[]>()
+  if (links && rows.length) {
+    const dated=new Map(rows.flatMap(r=>r.before?[[r.before.id,r.before] as const]:[]))
+    for (const l of links) {
+      if (l.side!=='before' || l.oldDate!==rows[0].oldDate || l.newDate!==rows[0].newDate) continue
+      const leg=dated.get(l.outgoing)
+      if (leg) next.set(l.incoming,leg.calls)
+    }
+  }
   for (const {before} of rows) {
     if (!before) continue
     let first:number|undefined
@@ -119,6 +140,10 @@ function boardings(rows:ReportRow[], from:string) {
         first ??= c[2]!
         departures.add(c[2]!)
       }
+    }
+    if (first!==undefined) for (const c of next.get(before.id)?.slice(1)??[]) {
+      const key=normalize(c[0])
+      if (key!==from && dropoff(c)) direct.set(key,Math.min(first,direct.get(key)??first))
     }
   }
   return {direct,times:[...departures].sort((a,b)=>a-b)}
@@ -138,6 +163,11 @@ function Result({data,lang}:{data:ReturnType<typeof checkBoarding>, lang:Languag
         {later!==null && <span>{t.later} <strong>{clock(later)}</strong></span>}
         <small>{t.limit}</small>
       </div>}
+    {data.through?.map(link=><div key={link.side+link.incoming} className="boarding-split">
+      <strong>{t.through} · {t[link.side]} · {clock(link.boarding)}</strong>
+      <span>{link.stop} · {clock(link.at)} → {clock(link.onward)}</span>
+      <code>{t.records} · {link.incoming} / {link.outgoing} · GTFS 4</code>
+    </div>)}
     {split && <div className="boarding-split">
       <strong>{t.split} · {t[split.side]}</strong>
       <span>{split.stop} · {clock(split.at)}</span>
@@ -157,15 +187,30 @@ function Form({report,lang,choice,set}:Props & {choice:Choice, set:(next:Choice)
   const available = useMemo(()=>stops(day ? day.rows : []),[day])
   const sample = day ? day.sample : undefined
   const from = choice.from ?? sample?.from ?? available.origins[0]
-  const {direct,times} = useMemo(()=>boardings(day ? day.rows : [],from),[day,from])
-  const later = available.all.filter(s=>direct.has(s))
-  const other = available.all.filter(s=>s!==from && !direct.has(s))
-  const to = choice.to ?? (sample?.from===from ? sample?.to : undefined) ?? later[0] ?? other[0]
+  const {direct,times} = useMemo(()=>boardings(day ? day.rows : [],from,report.through),[day,from,report])
+  const fromIds = available.ids.get(from)
+  const destinations = available.all.filter(s=>{
+    const ids=available.ids.get(s)
+    return s!==from && !(ids?.size===1 && fromIds?.size===1 && fromIds.has([...ids][0]))
+  })
+  const later = destinations.filter(s=>direct.has(s))
+  const other = destinations.filter(s=>!direct.has(s))
+  const to = choice.to ?? (sample?.from===from && destinations.includes(sample.to) ? sample.to : undefined) ?? later[0] ?? other[0]
   const at = choice.at ?? (sample?.from===from && sample?.to===to ? sample?.at : undefined)
     ?? direct.get(to) ?? times[0]
-  const result = useMemo(()=> group && day && from && to && at!==undefined
-    ? checkBoarding(report,{agency:group.agency,route:group.route,oldDate:day.oldDate,newDate:day.newDate,from,to,at})
-    : null,[report,group,day,from,to,at])
+  const query = useMemo(()=> group && day && from && to && at!==undefined
+    ? {agency:group.agency,route:group.route,oldDate:day.oldDate,newDate:day.newDate,
+        from:available.labels.get(from)!,to:available.labels.get(to)!,at}
+    : null,[group,day,from,to,at,available])
+  const result = useMemo(()=> query && checkBoarding(report,query),[report,query])
+  const printed = useMemo(()=>{
+    if (!result || !query) return
+    const pair = printedPair(query.agency,query.route,result.originId,result.destinationId)
+    if (!pair) return
+    const check = checkBoarding(report,{...query,...pair})
+    if (check.mapping && check.reason!=='identity' && check.originId===result.originId &&
+        check.destinationId===result.destinationId && check.decision===result.decision) return {...pair,mapping:check.mapping}
+  },[report,result,query])
   const options = (values:string[])=>values.map(v=>
     <option key={v} value={available.labels.get(v)}>{available.labels.get(v)}</option>)
   if (!group || !day) return <p>{t.empty}</p>
@@ -197,7 +242,17 @@ function Form({report,lang,choice,set}:Props & {choice:Choice, set:(next:Choice)
         </select></label>
       </>}
     </div>
-    {result ? <Result data={result} lang={lang}/> : <p>{t.empty}</p>}
+    {result && query ? <>
+      <Result data={result} lang={lang}/>
+      {printed && <details className="boarding-identity">
+        <summary>{t.names} · {printed.from} → {printed.to}</summary>
+        <p>{t.area} · {printed.from} → {printed.to}</p>
+        <p>GTFS · {printed.mapping}</p>
+        <code>{t.code} · {result.originId} → {result.destinationId}</code>
+        <p>{t.proof}</p>
+      </details>}
+      <SaveJourney query={query} result={result} lang={lang}/>
+    </> : <p>{t.empty}</p>}
     <small>{t.scope}</small>
   </div>
 }

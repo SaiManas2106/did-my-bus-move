@@ -7,9 +7,9 @@ from pathlib import Path
 from zipfile import ZipFile
 
 if __package__:
-    from .extract import digest, select
+    from .extract import digest, include_stations, select, select_transfers
 else:
-    from extract import digest, select
+    from extract import digest, include_stations, select, select_transfers
 
 
 ROUTES = {
@@ -43,11 +43,13 @@ def freeze(stamp, local, directory, *, labels=None):
                 raise ValueError(f"{name} has missing lines or an unexpected agency")
             trips, services = keep("trips", "route_id", routes, "trip_id", "service_id")
             stops, served = keep("stop_times", "trip_id", trips, "stop_id", "trip_id")
+            stops = include_stations(source, stops)
             defined, = keep("stops", "stop_id", stops, "stop_id")
             base, = keep("calendar", "service_id", services, "service_id")
             exceptions, = keep("calendar_dates", "service_id", services, "service_id")
             if trips != served or stops != defined or services != base | exceptions:
                 raise ValueError(f"{name} has incomplete trip, stop or service references")
+            select_transfers(source, target, trips, stops, routes)
             # Avoid platform-specific file metadata in the ZIP central directory.
             for member in target.infolist():
                 member.create_system = 0

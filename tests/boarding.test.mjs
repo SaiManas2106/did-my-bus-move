@@ -318,6 +318,19 @@ test('an in-seat link cannot override the final drop-off or ambiguity at the des
   }
 })
 
+test('imported through evidence cannot borrow a missing peer or a renamed boundary',()=>{
+  const data=through()
+  const other=trip('other',at+3600)
+  other.calls[2][0]='Another place'
+  data.rows.push(row(null,other))
+  data.counts.added++
+  assert.throws(()=>parseReport(data))
+  for (const peers of [['missing'],['old'],['new','new']]) {
+    const rows=[row(trip('old'),null,'review','uncertain_match',peers),row(null,trip('new'))]
+    assert.throws(()=>report(rows,{kind:'ambiguous',rows:[0]}))
+  }
+})
+
 test('a same-second handoff at Dalby is not a verified through journey', () => {
   const {first, second} = splitTrips()
   const rows = [

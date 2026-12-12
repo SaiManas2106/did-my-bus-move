@@ -6,7 +6,7 @@ type Evidence = {
   route:string, reverse:boolean, from:Endpoint, to:Endpoint,
   confirm:(trips:RecordSide[],reverse:boolean)=>boolean
 }
-export type IdentityPolicy = 'original-boarding' | 'current'
+export type IdentityPolicy = 'original-boarding' | 'regional-test' | 'current'
 
 export const normalize = (s:string) => s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
 
@@ -30,6 +30,15 @@ function kvarnen(trips:RecordSide[], reverse:boolean) {
     if (i<0 || j<0 || (j-i)*step<4) return false
     const matches=(k:number,id:string,name:string)=>ids[k]===id && normalize(trip.calls[k][0])===name
     const direct=(j-i)*step===4
+    // The local loop calls at the school twice. Do not accept an arbitrary
+    // detour just because the last stop before Kvarnen happens to match.
+    if (!direct) {
+      const school=['740031978','740023356','740031979','740031980','740031981','740004348','740023364']
+      const loop=school.concat(school.slice(0,-1).reverse())
+      const length=(j-i)*step-4
+      if (!matches(i+4*step,'740031978','sturkö skola') ||
+          (length!==1 && (length!==loop.length || loop.some((id,k)=>ids[i+(k+4)*step]!==id)))) return false
+    }
     return matches(i,'740031984','sanda') &&
       matches(i+step,'740031983','tockatorp') &&
       matches(i+2*step,'740031982','sturköhallen') &&
@@ -94,14 +103,14 @@ const registry:Evidence[] = [
 
 function pairs(agency:string,route:string,policy:IdentityPolicy) {
   if (agency!=='Blekingetrafiken') return []
-  return registry.filter(r=>r.route===route && (policy==='current'||r.route!=='154')).flatMap(rule=>
+  return registry.filter(r=>r.route===route && (policy!=='original-boarding'||r.route!=='154')).flatMap(rule=>
     (rule.reverse?[false,true]:[false]).map(reverse=>({
       from:reverse?rule.to:rule.from, to:reverse?rule.from:rule.to, reverse, confirm:rule.confirm
     })))
 }
 
 export function printedPair(agency:string, route:string, a:string|null, b:string|null) {
-  const match=pairs(agency,route,'current').find(p=>p.from.id===a && p.to.id===b)
+  const match=[...pairs(agency,route,'current'),...stationPairs(agency,route)].find(p=>p.from.id===a && p.to.id===b)
   return match && {from:match.from.printed,to:match.to.printed}
 }
 
@@ -109,10 +118,71 @@ function accepts(stop:Endpoint, name:string) {
   return [stop.printed,stop.name,...(stop.variants??[])].some(label=>normalize(label)===name)
 }
 
+// Independently checked stop areas. Do not equate every station with a
+// similarly named travel centre. See validation/extension/STOPS.md.
+type Station = {id:string, printed:string, names:string[]}
+const karlshamn:Station={id:'740000073',printed:'Karlshamns resecentrum',names:['Karlshamn station','Karlshamn Resecentrum']}
+const stations:{route:string,from:Station,to:Station,reverse:boolean}[]=[
+  {route:'1',reverse:true,to:karlshamn,
+    from:{id:'740000197',printed:'Svängsta centrum',names:['Svängsta centrum']}},
+  {route:'2',reverse:true,to:karlshamn,
+    from:{id:'740011108',printed:'Mörrum Stationsvägen',names:['Mörrum Stationsvägen']}},
+  {route:'600',reverse:false,
+    from:{id:'740000069',printed:'Ronneby resecentrum',names:['Ronneby station','Ronneby Resecentrum']},
+    to:{id:'740020510',printed:'Kungsplan',names:['Karlskrona Kungsplan']}}
+]
+function stationPairs(agency:string,route:string) {
+  if (agency!=='Blekingetrafiken') return []
+  return stations.filter(s=>s.route===route).flatMap(s=>s.reverse
+    ? [s,{...s,from:s.to,to:s.from,reverse:false}] : [s])
+}
+
+function stationWitness(trips:RecordSide[],route:string,from:string,to:string) {
+  return trips.some(({trip})=>{
+    const a=sole(trip,from), b=sole(trip,to)
+    if (a<0 || b<=a) return false
+    const ids=trip.stopIds!.slice(a,b+1)
+    if (from===karlshamn.id) ids.reverse()
+    const tail=(chain:string[])=>chain.length<=ids.length &&
+      chain.every((id,i)=>ids[ids.length-chain.length+i]===id && sole(trip,id)>=0)
+    if (route==='1') return ids.indexOf('740000583')>0 && ids.indexOf('740000583')<ids.length-5 &&
+      tail(['740010755','740032452','740032451','740032590','740000073'])
+    if (route==='2') return (from===karlshamn.id
+      ? ids[1]==='740011107' && ids[2]==='740017979' && ids[3]==='740011106'
+      : ids[1]==='740011106') &&
+      (tail(['740032590','740000073']) ||
+        tail(['740032450','740032449','740040991','740032587','740032547','740032558','740040918','740000073']))
+    return ids.length===8 && tail(['740000069','740032277','740024393','740023351','740032087',
+      '740024915','740001537','740020510'])
+  })
+}
+
+function stationName(trips:RecordSide[],s:Station) {
+  const names = s.names.filter(name=>identity(trips,normalize(name))!==null)
+  if (names.length!==1 || identity(trips,normalize(names[0]))!==s.id) return
+  const literal=identity(trips,normalize(s.printed))
+  if (literal===null || literal===s.id) return names[0]
+}
+
 export function resolveStops(before:RecordSide[],after:RecordSide[],agency:string,route:string,
   from:string,to:string,policy:IdentityPolicy) {
   const ids:{originId:string|null,destinationId:string|null,mapping:string|null} =
     {originId:null,destinationId:null,mapping:null}
+  if (policy==='current') {
+    const acceptsStation=(s:Station,n:string)=>[s.printed,...s.names].some(label=>normalize(label)===n)
+    const pair=stationPairs(agency,route).find(p=>acceptsStation(p.from,from) && acceptsStation(p.to,to))
+    if (pair && [before,after].some(trips=>!identity(trips,from)||!identity(trips,to))) {
+      const groups=[before,after]
+      const mapped=groups.map(trips=>[stationName(trips,pair.from),stationName(trips,pair.to)])
+      if (mapped.every(names=>names.every(Boolean)) &&
+          groups.every(trips=>stationWitness(trips,route,pair.from.id,pair.to.id))) {
+        const describe=(index:number)=>[...new Set(mapped.map(row=>row[index]))].join(' / ')
+        return {ids:{originId:pair.from.id,destinationId:pair.to.id,
+          mapping:describe(0)+' → '+describe(1)},issue:null}
+      }
+      return {ids,issue:'identity' as const}
+    }
+  }
   const target=pairs(agency,route,policy).find(rule=>{
     if (!accepts(rule.from,from) || !accepts(rule.to,to)) return false
     const short = [rule.from,rule.to].filter((s,i)=>normalize(s.name)!==[from,to][i])
