@@ -1,5 +1,7 @@
 # What the three cards add
 
+The [historical evaluation](archive/README.md) tests the automatic comparison engine separately. The [synthetic challenge](challenge/README.md) tests known changes and deliberately ambiguous cases.
+
 This is an offline regression check for the first week of the December 2026 timetable. It asks which facts a reader can get from a single announcement and which facts the pilot adds from dated planner searches. No rider participated. The exercise cannot measure adoption, comprehension, willingness to subscribe or missed buses.
 
 Run `npm run benchmark` from the project root using Node 22.13 or newer. The command reads [the app records](../src/schedule.ts) and compares them with [a separate transcription](evidence.mjs). A mismatch or a verified label on an excluded example makes it exit with an error. Run `node --experimental-strip-types --test tests/evidence.test.mjs` to check the benchmark itself, including deliberately corrupted copies of the records.
@@ -54,7 +56,9 @@ Both holiday results disagree with a simple Monday-to-Friday rule. The [operator
 
 [Skånetrafiken’s development team](https://skanetrafiken2020.se/2019/04/05/hall-koll-pa-dina-resor-i-telefonen/) described interest in personal disruption messages in its early user studies. The article gives no sample size and concerns a different kind of warning. The [UK Office of Rail and Road](https://www.orr.gov.uk/search-news/orr-calls-all-train-companies-implement-automatic-passenger-information-notifications) describes timetable comparison and passenger alerts for booked rail journeys. These examples help explain why a timetable comparison is worth testing. Neither establishes that Blekinge bus riders would opt in.
 
-## Next check without recruiting riders
+## Protocol for evaluating another release
+
+We applied this approach to [October 2024](archive/README.md). The published notice provided the expected journeys. See the report for the limitations of those labels and the feed dates.
 
 1. Pick another timetable release and two comparable operating days on each side of the change. Include at least one route number used in different municipalities and one service with an exception.
 2. Record the expected stops, dates, times and source URLs from the official planner before updating the implementation. Keep omissions and disagreements in the record.

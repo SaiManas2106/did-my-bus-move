@@ -11,3 +11,10 @@ coverage/
 # Private planning notes, kept out of the public repository.
 DECISION.md
 local-notes/
+__pycache__/
+*.py[cod]
+*.zip
+!validation/archive/fixtures/blekinge-????????.zip
+reports/
+public/comparisons/
+.venv/

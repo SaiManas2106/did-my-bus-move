@@ -1,0 +1,249 @@
+import { useEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowRight, ChevronDown, FileUp, GitCompareArrows, Search } from 'lucide-react'
+import { dateLabel, type Language } from './schedule.ts'
+import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
+
+const archives = ['revision', 'december', 'october', 'launch'] as const
+type Archive = typeof archives[number]
+type Source = Archive | 'file'
+type RowFilter = 'times' | 'stops' | 'one' | 'review' | 'same' | 'all'
+const filters: RowFilter[] = ['times','one','stops','review','same','all']
+const categories: Record<Kind, RowFilter> = {
+  earlier:'times', later:'times', changed:'times', added:'one', removed:'one',
+  stop_pattern:'stops', review:'review', unchanged:'same',
+}
+
+const labels = {
+  en: {
+    title:'Compare schedules', subtitle:'Review planned bus journeys, stop by stop. These comparisons are for analysis only. Check the operator’s planner before travelling.',
+    region:'Schedule analysis', file:'Open report', input:'Choose a comparison', local:'Local report',
+    help:'Open a JSON report from the comparison engine, up to 32 MB. The file stays in this tab.',
+    loading:'Reading schedules…', error:'This report could not be opened. Check the file format and size, or select a built-in comparison.',
+    revisions:{
+      revision:'December 2026 · 10 Dec file', december:'December 2026 · 3 and 10 Dec files',
+      october:'October 2024 · 9 and 17 Oct files', launch:'October 2024 · 9 and 21 Oct files',
+    },
+    notes:{
+      revision:'Both dates use the 10 December file. Line 600 shows an earlier trip. Several line 150 records share one departure time.',
+      december:'The 3 December file has a gap on line 600. Compare it with the 10 December file to see why those journeys need review.',
+      october:'Before the timetable change, the files supported 6 of 12 published examples. A matching time in both files cannot rule out a change.',
+      launch:'The file dated 21 October still supported 6 of the 12 examples. It cannot establish when riders first saw a change.',
+      file:'Imported data. The file’s contents and origin have not been independently verified.',
+    },
+    group:{times:'Time changes', one:'One side only', stops:'Stop changes', review:'Needs review', same:'Same in files', all:'All records'},
+    kind:{
+      earlier:'Earlier', later:'Later', changed:'Other times', stop_pattern:'Stops or access',
+      added:'Later schedule only', removed:'Earlier schedule only', review:'Needs review', unchanged:'Same in files',
+    },
+    reasons:{
+      same_stops:'The route and ordered stops match. Check intermediate times and boarding restrictions below.',
+      shared_stops:'The journeys share most stops. Their stopping patterns differ. Confirm that the journeys correspond.',
+      unpaired:'No matching trip was found on the other date. This alone cannot establish that a service started or ended.',
+      coverage_gap:'The files disagree on whether this line has service for the same day. No change was inferred.',
+      uncertain_match:'There is no sufficiently clear match. No comparison was inferred.',
+      duplicate:'Several trips have the same endpoints and departure. The engine withheld a match.',
+      unreliable_time:'The endpoint time or boarding conditions need a manual check.',
+      repeated_stop:'The selected stop appears more than once. Confirm which visit applies.',
+      boarding_change:'The boarding stop or its timing needs manual verification.',
+    },
+    search:'Search stops or trip IDs', allRoutes:'All routes', allDates:'All dates', results:'records', noResults:'No matching records in this view.',
+    reset:'Clear filters', more:'Show more', old:'Earlier schedule', next:'Later schedule', trip:'Trip ID', alternative:'Possible matches',
+    arr:'Arrival', dep:'Departure', stop:'Stop', noPickup:'No regular pickup', noDrop:'No regular drop-off', estimate:'Estimated or untimed',
+    source:'Data and method', localTime:'Times use the service day. 24:10 means 00:10 the next day.', focus:'Boarding stop', route:'Bus',
+  },
+  sv: {
+    title:'Jämför tidtabeller', subtitle:'Granska planerade bussturer hållplats för hållplats. Jämförelsen är ett analysverktyg. Kontrollera resan i reseplaneraren före avresa.',
+    region:'Tidtabellsanalys', file:'Öppna rapport', input:'Välj jämförelse', local:'Lokal rapport',
+    help:'Öppna en JSON-rapport från jämförelseverktyget, högst 32 MB. Filen stannar i fliken.',
+    loading:'Läser tidtabeller…', error:'Rapporten kunde inte öppnas. Kontrollera format och storlek eller välj en inbyggd jämförelse.',
+    revisions:{
+      revision:'December 2026 · fil från 10 dec', december:'December 2026 · filer från 3 och 10 dec',
+      october:'Oktober 2024 · filer från 9 och 17 okt', launch:'Oktober 2024 · filer från 9 och 21 okt',
+    },
+    notes:{
+      revision:'Båda dagarna jämförs i filen från den 10 december. Linje 600 har en tidigare tur. Flera turer på linje 150 har samma avgångstid.',
+      december:'Filen från den 3 december saknar turer på linje 600. Jämför med filen från den 10 december för att se varför turerna behöver granskas.',
+      october:'Före tidtabellsskiftet kunde 6 av 12 annonserade exempel bekräftas i filerna. Samma tid i båda filerna utesluter inte en ändring.',
+      launch:'Även filen från den 21 oktober bekräftade 6 av 12 exempel. Den visar inte när resenärerna först såg ändringen.',
+      file:'Importerad rapport. Innehållet och ursprunget har inte verifierats oberoende.',
+    },
+    group:{times:'Tidsändringar', one:'En sida', stops:'Hållplatser', review:'Granska', same:'Lika i filerna', all:'Alla poster'},
+    kind:{
+      earlier:'Tidigare', later:'Senare', changed:'Övriga tider', stop_pattern:'Hållplatser eller villkor',
+      added:'Bara i senare tidtabell', removed:'Bara i tidigare tidtabell', review:'Granska', unchanged:'Lika i filerna',
+    },
+    reasons:{
+      same_stops:'Linje och hållplatsordning stämmer överens. Kontrollera tider och villkor för påstigning nedan.',
+      shared_stops:'De flesta hållplatserna är gemensamma. Kontrollera att turerna motsvarar varandra.',
+      unpaired:'Ingen motsvarande tur hittades den andra dagen. Det räcker inte för att avgöra om en tur har tillkommit eller försvunnit.',
+      coverage_gap:'Filerna ger olika besked om trafiken på linjen samma dag. Ingen ändring har fastställts.',
+      uncertain_match:'Det saknas en tydlig motsvarighet. Ingen jämförelse har gjorts.',
+      duplicate:'Flera turer har samma ändhållplatser och avgångstid. Ingen tur har valts.',
+      unreliable_time:'Tiden eller villkoren vid ändhållplatsen behöver granskas.',
+      repeated_stop:'Hållplatsen förekommer flera gånger. Kontrollera vilket stopp som gäller.',
+      boarding_change:'Kontrollera hållplatsen för påstigning och avgångstiden.',
+    },
+    search:'Sök hållplats eller tur-ID', allRoutes:'Alla linjer', allDates:'Alla datum', results:'poster', noResults:'Inga matchande poster i den här vyn.',
+    reset:'Rensa filter', more:'Visa fler', old:'Tidigare tidtabell', next:'Senare tidtabell', trip:'Tur-ID', alternative:'Möjliga turer',
+    arr:'Ankomst', dep:'Avgång', stop:'Hållplats', noPickup:'Ingen vanlig påstigning', noDrop:'Ingen vanlig avstigning', estimate:'Uppskattad eller okänd tid',
+    source:'Data och metod', localTime:'Tiderna följer trafikdygnet. 24:10 betyder 00:10 nästa dag.', focus:'Påstigning', route:'Buss',
+  },
+} satisfies Record<Language, {reasons: Record<Reason, string>, [key:string]:unknown}>
+
+function clock(value: number | null | undefined) {
+  if (value == null) return '—'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return pad(Math.floor(value/3600)) + ':' + pad(Math.floor(value/60)%60) + (value%60 ? ':' + pad(value%60) : '')
+}
+
+function JourneyTable({lang, side, title}: {lang:Language, side:Side, title:string}) {
+  const t = labels[lang]
+  return <section className="journey-table">
+    <h3>{title}</h3>
+    <p>{side.agency} · {t.trip} {side.id}</p>
+    <table aria-label={title}>
+      <thead><tr><th>{t.stop}</th><th>{t.arr}</th><th>{t.dep}</th></tr></thead>
+      <tbody>{side.calls.map(([name,arr,dep,pickup,drop,exact],i) =>
+        <tr key={i}><th scope="row">{name}
+          {!pickup && i !== side.calls.length - 1 && <small>{t.noPickup}</small>}
+          {!drop && i > 0 && <small>{t.noDrop}</small>}
+          {!exact && <small>{t.estimate}</small>}
+        </th><td>{clock(arr)}</td><td>{clock(dep)}</td></tr>)}</tbody>
+    </table>
+  </section>
+}
+
+function JourneyRow({row, lang}: {row:ReportRow, lang:Language}) {
+  const [open, setOpen] = useState(false)
+  const t = labels[lang]
+  const {before, after, kind} = row
+  const side = (before ?? after)!
+  const diff = before && after ? after.time - before.time : 0
+  const label = (d: string) => dateLabel(d,lang,true)
+  const shift = (kind === 'earlier' || kind === 'later') && diff % 60 === 0 ? Math.abs(diff/60) + ' min ' : ''
+  return <details className="journey" onToggle={e=>setOpen(e.currentTarget.open)}>
+    <summary>
+      <span className="line-no"><span className="sr">{t.route} </span>{row.route}</span>
+      <span className="journey-title">{side.from} → {side.to}
+        <small>{label(row.oldDate)} → {label(row.newDate)}</small>
+      </span>
+      <span className="journey-time"><span className="sr">{t.old} </span>{clock(before?.time)}
+        <ArrowRight size={17} aria-hidden/><span className="sr">{t.next} </span>{clock(after?.time)}
+      </span>
+      <span className={'kind ' + categories[kind]}>{shift}{shift ? t.kind[kind].toLowerCase() : t.kind[kind]}</span>
+      <ChevronDown size={18} aria-hidden/>
+    </summary>
+    {open && <div className="comparison-body">
+      <p>{t.reasons[row.reason]}</p>
+      {!!row.alternatives.length && <p>{t.alternative} · {row.alternatives.join(', ')}</p>}
+      <div className="tables">
+        {before && <JourneyTable side={before} title={t.old + ' · ' + label(row.oldDate)} lang={lang}/>}
+        {after && <JourneyTable side={after} title={t.next + ' · ' + label(row.newDate)} lang={lang}/>}
+      </div>
+    </div>}
+  </details>
+}
+
+const pairKey = (row:ReportRow) => row.oldDate + '/' + row.newDate
+const pageSize = 20
+
+function Results({lang, report}: {lang:Language, report:ScheduleReport}) {
+  const t = labels[lang]
+  const [group, setGroup] = useState<RowFilter>(()=>report.rows.some(r=>categories[r.kind]==='times') ? 'times' : 'all')
+  const [route, setRoute] = useState('')
+  const [pair, setPair] = useState('')
+  const [term, setTerm] = useState('')
+  const [limit, setLimit] = useState(pageSize)
+  const search = term.trim().toLocaleLowerCase('sv-SE')
+  const includes = (s:string) => s.toLocaleLowerCase('sv-SE').includes(search)
+  const routes = [...new Set(report.rows.map(r=>r.route))].sort((a,b)=>a.localeCompare(b,'sv',{numeric:true}))
+  const matches = report.rows.filter(r=>(!route || r.route === route) && (!pair || pairKey(r)===pair)
+    && (!search || [r.before,r.after].some(s=>s && (includes(s.id) || s.calls.some(c=>includes(c[0]))))))
+  const filtered = (g:RowFilter) => g === 'all' ? matches : matches.filter(r=>categories[r.kind]===g)
+  const rows = filtered(group)
+  return <>
+    <div className="review-filters">
+      <label><Search size={16} aria-hidden/><input type="search" aria-label={t.search} placeholder={t.search} value={term}
+        onChange={e=>{setTerm(e.target.value); setLimit(pageSize)}} /></label>
+      <select aria-label={t.allRoutes} value={route} onChange={e=>{setRoute(e.target.value); setLimit(pageSize)}}>
+        <option value="">{t.allRoutes}</option>
+        {routes.map(r=><option key={r} value={r}>{t.route} {r}</option>)}
+      </select>
+      <select aria-label={t.allDates} value={pair} onChange={e=>{setPair(e.target.value); setLimit(pageSize)}}>
+        <option value="">{t.allDates}</option>
+        {report.pairs.map(([a,b])=><option key={a+'/'+b} value={a+'/'+b}>{dateLabel(a,lang,true)} → {dateLabel(b,lang,true)}</option>)}
+      </select>
+    </div>
+    <div className="groups">
+      {filters.map(g=><button key={g} aria-pressed={g===group} onClick={()=>{setGroup(g); setLimit(pageSize)}}>
+        {t.group[g]} <strong>{filtered(g).length}</strong>
+      </button>)}
+    </div>
+    <div className="list-info"><span role="status">{rows.length} {rows.length === 1 ? (lang === 'sv' ? 'post' : 'record') : t.results}</span><span>{t.localTime}</span></div>
+    {report.board && <p>{t.focus} · {report.board}</p>}
+    <div className="journeys">
+      {rows.slice(0,limit).map(r=><JourneyRow key={JSON.stringify([pairKey(r),r.before?.id,r.after?.id])} row={r} lang={lang}/>)}
+    </div>
+    {!rows.length && <div className="empty"><p>{t.noResults}</p>
+      <button onClick={()=>{setRoute('');setTerm('');setPair('');setGroup('all');setLimit(pageSize)}}>{t.reset}</button></div>}
+    {rows.length>limit && <button className="more" onClick={()=>setLimit(limit+pageSize)}>{t.more}<ArrowDown size={16}/></button>}
+  </>
+}
+
+export function Comparison({lang}:{lang:Language}) {
+  const t = labels[lang]
+  const [source, setSource] = useState<Source>('revision')
+  const [report, setReport] = useState<ScheduleReport>()
+  const [failed, setFailed] = useState(false)
+  const picker = useRef<HTMLInputElement>(null)
+  const serial = useRef(0)
+
+  async function load(choice:Source, file?:File) {
+    const current = ++serial.current
+    setSource(choice)
+    setReport(undefined)
+    setFailed(false)
+    try {
+      let raw
+      if (file) {
+        if (file.size > 32*1024*1024) throw Error()
+        raw = JSON.parse(await file.text())
+      } else {
+        const response = await fetch('/comparisons/' + choice + '.json')
+        if (!response.ok) throw Error()
+        raw = await response.json()
+      }
+      if (serial.current === current) setReport(parseReport(raw))
+    } catch { if (serial.current === current) setFailed(true) }
+  }
+  useEffect(()=>{void load('revision'); return ()=>{serial.current++}},[])
+  return <main className="comparison" id="departures" tabIndex={-1}>
+    <section className="review-head"><div className="wrap">
+      <div className="region"><GitCompareArrows size={17}/>{t.region}</div>
+      <h1>{t.title}</h1>
+      <p className="review-description">{t.subtitle}</p>
+      <p className="mobile-description">{lang === 'en' ? 'For analysis only. Check the planner before travel.' : 'Endast för analys. Kontrollera resan i reseplaneraren.'}</p>
+      <div className="report-picker">
+        <select value={source} aria-label={t.input} onChange={e=>void load(e.target.value as Archive)}>
+          {source==='file' && <option value="file" disabled>{t.local}</option>}
+          {archives.map(key=><option key={key} value={key}>{t.revisions[key]}</option>)}
+        </select>
+        <input ref={picker} type="file" hidden accept=".json,application/json" onChange={e=>{
+          const file = e.target.files?.[0]
+          if (file) void load('file',file)
+          e.target.value=''
+        }}/>
+        <button aria-describedby="file-help" onClick={()=>picker.current?.click()}><FileUp size={17}/>{t.file}</button>
+        <small id="file-help">{t.help}</small>
+      </div>
+    </div></section>
+    <div className="wrap review-main">
+      {failed ? <p role="alert">{t.error}</p> : !report ? <p role="status">{t.loading}</p> : <>
+        <div className="report-note"><span>{t.notes[source]}</span>
+          <a href="https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/archive" target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
+        </div>
+        <Results key={serial.current} report={report} lang={lang}/>
+      </>}
+    </div>
+  </main>
+}

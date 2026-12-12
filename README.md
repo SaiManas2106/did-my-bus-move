@@ -4,22 +4,32 @@
 
 The Saturday 06:08 from Kallinge torg moves to 06:00 on 19 December 2026. A rider arriving at the usual time could miss the bus by eight minutes. The announcement applies from Monday 14 December, but this particular change first matters on Saturday.
 
-This independent pilot by [Sai Manas Masetty](https://github.com/SaiManas2106) compares three scheduled departures in Blekinge, Sweden. It shows the first affected date, the time difference and the sources behind each comparison. The interface is available in English and Swedish.
+This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has two views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **Compare schedules** uses an offline Python engine to review real bus timetable files from two different releases. It explains which records could be paired and which need a human check.
 
 ![Three timetable changes in Blekinge, including the eight-minute earlier departure on line 150](examples/English.png)
 
-[Mobile example in Swedish](examples/Svenska.png) · [Evidence and method](validation/README.md) · [Verification sources](#where-the-times-came-from)
+[Mobile example in Swedish](examples/Svenska.png) · [Historical results](validation/archive/README.md) · [Comparison engine](engine/README.md) · [Card evidence](validation/README.md)
 
 ## Try it locally
 
-Use Node.js 22.13+ and npm from the repository root.
+Use Node.js 22.13+, npm and Python 3.11+ available as `python`. The engine uses the standard library. Run these commands from the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the loopback address printed by Vite. Stop the local server with Ctrl+C.
+Open the loopback address printed by Vite. The first step builds comparison reports from five small [Trafiklab archive samples](validation/archive/SOURCES.md) included in the repository. No API key or feed download is needed. Stop the local server with Ctrl+C.
+
+### Try the automated comparison
+
+1. Select **Compare schedules**, then line **600**. The first entry in the time changes shows the 05:30 departure at Ronneby Resecentrum moving to 05:28. Expand it to compare arrivals and departures at each stop.
+2. Change the data selector to **December 2026 · 3 and 10 Dec files**. Select **Needs review** and **600**. Forty-four records now need review. The earlier file lacks that line on 7 December. Calling all 44 trips new would mislead the reader.
+3. Switch to **October 2024** to examine an earlier release. The files supported six of twelve published examples. The [evaluation](validation/archive/README.md) includes every missed example.
+
+![Desktop schedule review with search, filters and before-and-after time comparisons](examples/Compare-en.png)
+
+[Swedish mobile comparison](examples/Compare-sv.png) · [Compare your own two GTFS files](engine/README.md)
 
 ### A 30-second walkthrough
 
@@ -34,7 +44,7 @@ Open the loopback address printed by Vite. Stop the local server with Ctrl+C.
 - **Preview alert** shows a sample message. No notifications are scheduled. **Share** copies a summary or a link. A local link requires the same computer and running server. A summary includes public source links.
 - After 20 December in Stockholm the page and shared summaries identify this release as an archive. Always consult the operator for current travel.
 
-This is a static case study. There are no accounts, location requests, subscriptions, analytics or live vehicle data. All interface assets are served locally. External links lead to third-party sites. This project has no affiliation with Blekingetrafiken.
+The interface reads precomputed comparisons and can open a local JSON report in memory. The Python engine runs offline. Reports never change passenger cards automatically. There are no accounts, location requests, subscriptions, analytics or live vehicle data. External links lead to third-party sites. This project has no affiliation with Blekingetrafiken.
 
 ## What the pilot demonstrates
 
@@ -72,7 +82,7 @@ These are selected trips during ordinary service. Check [Christmas and New Year 
 npm run check
 ```
 
-This runs Node tests, the evidence benchmark, strict TypeScript checking, a production build and Playwright against a local preview on port 4175. The default browser is installed Chrome. To use Playwright-managed Chromium or WebKit, install the engine and set `BROWSER_CHANNEL` to `chromium` or `webkit`. Edge is supported with `msedge`. The following PowerShell commands select WebKit.
+This runs Node and Python tests, a [synthetic challenge](validation/challenge/README.md), a comparison of the passenger times against GTFS, four historical replays, strict TypeScript checking, a production build and Playwright against a local preview on port 4175. The default browser is installed Chrome. To use Playwright-managed Chromium or WebKit, install the engine and set `BROWSER_CHANNEL` to `chromium` or `webkit`. Edge is supported with `msedge`. The following PowerShell commands select WebKit.
 
 ```powershell
 npx playwright install webkit
@@ -86,4 +96,4 @@ npm run check
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.
 - To update the case study, verify dated results first, record the observations separately, then update the checked dates, records, translated copy and fixtures. Retain the December examples as historical evidence. Re-run checks before changing coverage.
 
-The first version deliberately keeps the timetable small enough to verify by hand. A future trial could compare repeated journeys across two releases while tracking ambiguous matches and holiday exceptions. Whether passengers want proactive warnings remains open.
+The next evaluation needs an independently labelled set of changed and unchanged trips across the same route, direction and boarding stop. Public announcements cover selected changes, so they cannot measure the overall rate of false warnings. Whether passengers want proactive warnings remains open.

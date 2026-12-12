@@ -1,4 +1,6 @@
 import { evaluate } from './evidence.mjs'
+import { changes } from '../src/schedule.ts'
+import { spawnSync } from 'node:child_process'
 
 const result = evaluate()
 console.log('Blekinge · December 2026 · frozen evidence from 12 December')
@@ -12,5 +14,15 @@ console.log(`Unverified dates withheld  ${result.withheld}/${result.excludedCoun
 console.log('Fixed data checks only. No live queries or measurements of rider behavior.')
 if (result.errors.length) {
   for (const error of result.errors) console.error(error)
+  process.exitCode = 1
+}
+
+const archive = spawnSync('python', ['-X','utf8','-m','validation.archive.pilot'], {
+  input: JSON.stringify(changes), encoding: 'utf8',
+})
+if (archive.error) throw archive.error
+process.stdout.write(archive.stdout)
+if (archive.status !== 0) {
+  process.stderr.write(archive.stderr)
   process.exitCode = 1
 }

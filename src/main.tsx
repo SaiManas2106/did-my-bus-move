@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight, ArrowUpRight, Bell, BusFront, CalendarDays, CalendarCheck2, Check,
-  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown
+  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown, GitCompareArrows, ArrowLeft
 } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import './styles.css'
@@ -13,8 +13,11 @@ import {
 } from './schedule.ts'
 
 import { words, dateText, travelDateText, summary, shareText } from './messages.ts'
+import { Comparison } from './Comparison.tsx'
+import './comparison.css'
 
 const site = publicOrigin(import.meta.env.VITE_PUBLIC_ORIGIN)
+const comparing = new URLSearchParams(location.search).get('view') === 'compare'
 const loadSelection = () => readSelection(location.href, navigator.language)
 
 type Panel = { view: 'about' } | { view: 'share' | 'sources' | 'preview', item: Change }
@@ -139,6 +142,8 @@ function App() {
   const [today, setToday] = useState(() => stockholmDay())
   const t = words[lang]
   const archived = today > lastDay
+  const compareLabel = lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
+  const pilotLabel = lang === 'en' ? 'Back to pilot' : 'Till piloten'
 
   useEffect(() => {
     function restore() {
@@ -162,12 +167,12 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = (archived ? t.archive : t.title) + ' · Did My Bus Move?'
-  }, [lang, archived, t])
+    document.title = (comparing ? compareLabel : archived ? t.archive : t.title) + ' · Did My Bus Move?'
+  }, [lang, archived, t, compareLabel])
 
   function navigate(nextId: string, nextDay: string, nextLang = lang) {
     if (nextId === id && nextDay === day && nextLang === lang) return
-    const url = cardUrl(location.href, nextLang, nextId, nextDay)
+    const url = comparing ? '/?view=compare&lang=' + nextLang : cardUrl(location.href, nextLang, nextId, nextDay)
     if (nextLang === lang) history.pushState(null, '', url)
     else history.replaceState(null, '', url)
     setSelection(loadSelection())
@@ -178,14 +183,18 @@ function App() {
   const invalidRoute = id && !changes.some(c => c.id === id)
 
   return <>
-    <button className="skip" onClick={() => document.getElementById('departures')?.focus()}>{t.skip}</button>
+    <button className="skip" onClick={() => document.getElementById('departures')?.focus()}>{comparing ? compareLabel : t.skip}</button>
     <header>
       <div className="wrap row">
         <a className="brand" href={'/?lang=' + lang}><img src="/bus.svg" alt="" width="41" height="41"/>Did My Bus Move?</a>
         <div className="settings">
-          <button className="about" aria-label={t.about} onClick={() => setPanel({view:'about'})}>
+          <a className="compare-link" href={comparing ? '/?lang=' + lang : '/?view=compare&lang=' + lang}>
+            {comparing ? <ArrowLeft size={17}/> : <GitCompareArrows size={17}/>}
+            {comparing ? pilotLabel : compareLabel}
+          </a>
+          {!comparing && <button className="about" aria-label={t.about} onClick={() => setPanel({view:'about'})}>
             <CircleHelp size={18}/><span>{t.about}</span>
-          </button>
+          </button>}
           <div className="languages">
             {(['sv','en'] as const).map(l => <button key={l} lang={l} aria-pressed={lang === l}
               aria-label={l === 'sv' ? 'SV · Svenska' : 'EN · English'} onClick={() => navigate(id, day, l)}>{l.toUpperCase()}</button>)}
@@ -193,7 +202,7 @@ function App() {
         </div>
       </div>
     </header>
-    <main>
+    {comparing ? <Comparison lang={lang}/> : <main>
       <section className="hero">
         <div className="wrap">
           <div className="intro">
@@ -237,7 +246,7 @@ function App() {
         </div>}
         <footer><Info size={17}/><div>{t.disclaimer} {t.local} <External href={holiday}>{t.exceptions}</External></div></footer>
       </div>
-    </main>
+    </main>}
     {panel && <Dialog panel={panel} day={day} lang={lang} today={today} close={() => setPanel(null)} />}
   </>
 }
