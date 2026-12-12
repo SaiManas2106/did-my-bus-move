@@ -179,6 +179,96 @@ test('a later departure in the opposite direction cannot serve the requested sto
   undecided(checkBoarding(report([row(trip('old'), null), row(null, reverse)]), query))
 })
 
+// Same boarding second in the old schedule. Direction labels and headsigns
+// deliberately agree, so only the actual call sequence can resolve the pair.
+function collision(shift=60) {
+  const reverse=trip('reverse',at-1320)
+  reverse.calls[1][0]=query.to
+  reverse.calls[1][4]=true
+  reverse.calls[3][0]=query.from
+  reverse.calls[3][3]=true
+  reverse.stopIds[1]='n'
+  reverse.stopIds[3]='k'
+  return [row(trip('forward'),trip('other',at+shift)),row(reverse,null)]
+}
+
+test('one direct record and one verified opposite record resolve in either row order',()=>{
+  for (const shift of [-120,0,60]) {
+    const rows=collision(shift)
+    if (shift) {
+      const original=checkBoarding(report(rows),query,'pre-direction')
+      assert.equal(original.decision,'held')
+      assert.equal(original.reason,'partial')
+    }
+    for (const order of [rows,rows.toReversed()]) {
+      const result=checkBoarding(report(order),query)
+      assert.equal(result.decision,shift?'warn':'quiet')
+      assert.equal(result.earlier,shift<0?at+shift:null)
+      assert.equal(result.later,shift>0?at+shift:null)
+      assert.equal(result.oldId,'forward')
+      assert.equal(result.anchors,1)
+      assert.deepEqual(result.opposite,{towards:'forward',alreadyPassed:'reverse',reachesAt:at+1320,passedAt:at-1320})
+    }
+  }
+})
+
+test('a missing, restricted, approximate or simultaneous reverse stop cannot prove direction',()=>{
+  for (const [i,k,v] of [[1,1,null],[1,2,null],[1,3,false],[1,4,false],[1,5,false],
+    [3,1,null],[3,3,false],[3,4,false],[3,5,false],[4,5,false]]) {
+    const rows=collision()
+    rows[1].before.calls[i][k]=v
+    const result=checkBoarding(report(rows),query)
+    assert.equal(result.decision,'held')
+    assert.equal(result.opposite,undefined)
+  }
+  const rows=collision()
+  for (const i of [1,2]) rows[1].before.calls[i][1]=rows[1].before.calls[i][2]=at
+  assert.equal(checkBoarding(report(rows),query).decision,'held')
+})
+
+test('a loop, another reverse record or an absent destination keeps the old hold',()=>{
+  for (const i of [0,1]) {
+    const rows=collision()
+    const t=rows[i].before
+    t.calls.splice(3,0,[...t.calls[2]])
+    t.stopIds.splice(3,0,t.stopIds[2])
+    if (!i) rows[0]=row(t,rows[0].after,'stop_pattern')
+    assert.equal(checkBoarding(report(rows),query).decision,'held')
+  }
+  const rows=collision()
+  const t=structuredClone(rows[1].before)
+  t.id='third'
+  assert.equal(checkBoarding(report([...rows,row(t,null)]),query).reason,'multiple')
+  rows[1].before.stopIds[1]='different'
+  rows[1].before.calls[1][0]='Elsewhere'
+  assert.equal(checkBoarding(report(rows),query).reason,'partial')
+})
+
+test('a coincident handoff or a linked onward leg keeps the reverse trip under review',()=>{
+  for (const wait of [0,120]) {
+    const rows=collision()
+    const onward=trip('returns',at+780+wait)
+    onward.calls[0][0]=onward.from='Skillingenäs'
+    onward.stopIds[0]='s'
+    onward.calls[4][0]=onward.to='End'
+    onward.stopIds[4]='end'
+    const data=report([...rows,row(onward,null)])
+    if (wait) data.through=[{...scope,side:'before',incoming:'reverse',outgoing:'returns',stopId:'s'}]
+    const result=checkBoarding(parseReport(data),query)
+    assert.equal(result.decision,'held')
+    assert.equal(result.opposite,undefined)
+  }
+})
+
+test('an opposite trip by itself cannot establish a changed minute on either date',()=>{
+  const [direct,reverse]=collision()
+  const after=row(null,reverse.before)
+  const noAnchor=checkBoarding(report([reverse,row(null,direct.after)]),query)
+  const noLaterProof=checkBoarding(report([direct,after]),query)
+  assert.equal(noAnchor.decision,'held')
+  assert.equal(noLaterProof.decision,'held')
+})
+
 test('changed stop identities block both a warning and a quiet decision', () => {
   for (const index of [1,3]) for (const shift of [0,60]) {
     const next = trip('new', at+shift)

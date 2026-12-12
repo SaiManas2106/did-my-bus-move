@@ -9,7 +9,8 @@ import './quality.css'
 import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
-const studies = ['summer','city','extra','stable','regional','karlshamn','ronneby','november','saturday'] as const
+const studies = ['summer','city','extra','stable','regional','karlshamn','ronneby','november','saturday',
+  'sunday','sundays','school','holiday'] as const
 const archives = ['revision', 'december', 'october', 'launch', ...studies] as const
 const isStudy = (source:Source) => studies.some(id=>id===source)
 type Archive = typeof archives[number]
@@ -31,6 +32,10 @@ const labels = {
       ronneby:'10 July to 20 November 2026 · Ronneby · 150, 250',
       november:'13 to 20 November 2026 · Ronneby · 150, 250',
       saturday:'11 July to 14 November 2026 · Saturday · 150',
+      sunday:'12 July to 15 November 2026 · Sunday · 150',
+      sundays:'15 to 22 November 2026 · Sunday control · 150',
+      school:'20 and 27 November 2026 · School days · 250',
+      holiday:'Dec 2026 and Jan 2027 · Holiday service · 1, 150, 600',
       regional:'July to August 2026 · 122, 154', karlshamn:'July to December 2026 · Karlshamn · 1, 2, 600',
       summer:'July to August 2026 · 1, 5, 6', city:'July to August 2026 · 2, 3, 4',
       extra:'July to August 2026 · 7, 8, 123', stable:'August to December 2026 · 2, 3, 4',
@@ -41,6 +46,10 @@ const labels = {
       ronneby:'The 9 July and 19 November archive files cover the Tosia festival on 10 July and regular service on 20 November.',
       november:'The 12 and 19 November archive files cover 13 and 20 November. Both Fridays share a published timetable.',
       saturday:'Two Saturday schedules for line 150. Buses in opposite directions can leave at the same minute.',
+      sunday:'Two Sunday schedules on line 150. At Listerby, use the order of the stops to check the direction.',
+      sundays:'Two November Sundays in the same timetable. This comparison checks for false warnings.',
+      school:'The school calendar and the archived 07:24 trip from Bräkne Hoby need separate checks.',
+      holiday:'Both editions cover the same selected service dates. A departure after midnight can belong to the previous service day.',
       regional:'Line 154 uses the longer stop names Hasslö Horn kyrka and Hasslö Näsvägen. The original test is preserved.',
       karlshamn:'The archive renamed Karlshamn station to Karlshamn Resecentrum. The check verifies the stop ID and the order of stops on both dates.',
       summer:'Festival and regular Fridays. A trip ending at Dalby may continue in print. Check both stops before drawing conclusions.',
@@ -84,6 +93,10 @@ const labels = {
       ronneby:'10 juli till 20 november 2026 · Ronneby · 150, 250',
       november:'13 till 20 november 2026 · Ronneby · 150, 250',
       saturday:'11 juli till 14 november 2026 · Lördag · 150',
+      sunday:'12 juli till 15 november 2026 · Söndag · 150',
+      sundays:'15 till 22 november 2026 · Söndagskontroll · 150',
+      school:'20 och 27 november 2026 · Skoldagar · 250',
+      holiday:'Dec 2026 och jan 2027 · Helgtrafik · 1, 150, 600',
       regional:'Juli till augusti 2026 · 122, 154', karlshamn:'Juli till december 2026 · Karlshamn · 1, 2, 600',
       summer:'Juli till augusti 2026 · 1, 5, 6', city:'Juli till augusti 2026 · 2, 3, 4',
       extra:'Juli till augusti 2026 · 7, 8, 123', stable:'Augusti till december 2026 · 2, 3, 4',
@@ -94,6 +107,10 @@ const labels = {
       ronneby:'Arkivfilerna från 9 juli och 19 november visar trafiken under Tosia den 10 juli och ordinarie trafik den 20 november.',
       november:'Arkivfilerna från 12 och 19 november visar trafiken den 13 och 20 november. Samma tidtabell gäller båda fredagarna.',
       saturday:'Två lördagstidtabeller för linje 150. Bussar i olika riktningar kan avgå samma minut.',
+      sunday:'Två söndagstidtabeller för linje 150. Kontrollera hållplatsernas ordning för att se riktningen i Listerby.',
+      sundays:'Två söndagar i november med samma tidtabell. Jämförelsen söker efter falska varningar.',
+      school:'Skolans kalender och den arkiverade avgången kl. 07:24 från Bräkne Hoby behöver granskas separat.',
+      holiday:'Båda filerna gäller samma valda trafikdagar. En avgång efter midnatt kan höra till föregående trafikdag.',
       regional:'På linje 154 används namnen Hasslö Horn kyrka och Hasslö Näsvägen. En manuell kontroll av hållplatserna ändrar inte testresultatet.',
       karlshamn:'Karlshamn station bytte namn till Karlshamn Resecentrum i arkivet. Kontrollen jämför hållplats-ID och hållplatsföljd båda datumen.',
       summer:'Fredag under festivalen och en vanlig fredag. En tur som slutar vid Dalby kan fortsätta i tidtabellen. Kontrollera båda hållplatserna.',
@@ -266,7 +283,7 @@ export function Comparison({lang,today,quality,setQuality}:{
   const [linked] = useState(()=>{
     const params = new URLSearchParams(location.search)
     const ride = params.get('ride') || ''
-    return {sample:params.get('sample'), ride:/^\d{1,3}-\d{9}-\d{9}-\d\d:[0-5]\d$/.test(ride)?ride:undefined}
+    return {sample:params.get('sample'), ride:/^\d{1,3}-\d{9}-\d{9}-\d\d:[0-5]\d(?:-\d{4}-\d\d-\d\d)?$/.test(ride)?ride:undefined}
   })
   const linkedRide = (s:Source) => isStudy(s) && linked.sample===s ? linked.ride : undefined
   function writeURL(active: boolean, selection: Source) {
@@ -352,9 +369,10 @@ export function Comparison({lang,today,quality,setQuality}:{
         <QualityReview key={serial.current} report={report} lang={lang} today={today} imported={source==='file'} dirty={dirty}/> : <>
         <div className="report-note"><span>{t.notes[source]}</span>
           <a href={'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+
-            (source==='ronneby'||source==='november'||source==='saturday'?'ronneby':source==='karlshamn'?'extension':isStudy(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
+            (source==='school'||source==='holiday'?'calendar':source==='sunday'||source==='sundays'?'sunday':
+              source==='ronneby'||source==='november'||source==='saturday'?'ronneby':source==='karlshamn'?'extension':isStudy(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
         </div>
-        <BoardingCheck key={serial.current} report={report} lang={lang} ride={linkedRide(source)}/>
+        <BoardingCheck key={serial.current} report={report} lang={lang} sample={source} ride={linkedRide(source)}/>
         <Results key={serial.current} report={report} lang={lang}/>
       </>}
     </div>

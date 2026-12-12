@@ -14,12 +14,42 @@ export function accuracyText(lang: Language) {
     stableFirst: en ? 'Control · First test' : 'Kontroll · Första testet',
     stableRetest: en ? 'Control · Retest' : 'Kontroll · Omtest',
     saturday: en ? 'Saturday test' : 'Lördagstest',
+    saturdayRetest: en ? 'Saturday retest' : 'Lördag · Omtest',
+    saveRetest: en ? 'Download Saturday retest' : 'Hämta lördagens omtest',
     saturdayDay: en ? 'Saturday' : 'Lördag',
+    sunday: en ? 'Sunday' : 'Söndag',
+    sundayChange: en ? 'Sunday change' : 'Söndag · Skifte',
+    sundayControl: en ? 'Sunday control' : 'Söndag · Kontroll',
+    sundayDates: en ? ['12 Jul – 15 Nov 2026','15 – 22 Nov 2026'] : ['12 juli – 15 nov 2026','15 – 22 nov 2026'],
+    saveSunday: en ? 'Download both Sunday samples' : 'Hämta båda söndagsurvalen',
+    directionRules: en ? 'Direction check' : 'Riktningskontroll',
+    earlierRules: en ? 'Earlier rules' : 'Tidigare regler',
+    currentRules: en ? 'Current rules' : 'Nuvarande regler',
+    priorDirection: en ? 'Earlier direction rules' : 'Tidigare riktningskontroll',
+    detectedChanges: en ? 'Changes detected' : 'Upptäckta ändringar',
+    quietControls: en ? 'Correctly left unchanged' : 'Rätt besked om oförändrad tid',
+    sundayChangeHint: en ? 'We compared the July festival timetable with regular Sunday service in November.'
+      : 'Vi jämförde tidtabellen under festivalen i juli med den ordinarie söndagstrafiken i november.',
+    sundayControlHint: en ? 'Both November Sundays use the same timetable. This sample checks for false warnings.'
+      : 'De två söndagarna i november har samma tidtabell. Här kontrolleras risken för falska varningar.',
+    journeyCount: (total:number,n:number) => en ? 'The '+total+' checks cover '+n+' journeys.'
+      : 'De '+total+' kontrollerna gäller '+n+' turer.',
+    overlap: (count:number,total:number) => en
+      ? 'In '+count+' of '+total+' checks, the stops, direction and old departure time also appeared in the July Saturday test.'
+      : 'I '+count+' av '+total+' kontroller förekom samma hållplatser, riktning och tidigare avgångstid även i lördagstestet för juli.',
+    repeatedRequest: en ? 'Same stops and time as in the July Saturday test' : 'Samma hållplatser och tid som i lördagstestet för juli',
+    inspectDirections: en ? 'Compare directions' : 'Jämför riktningar',
+    methodSunday: en ? 'We tested the earlier and current direction rules on the same Sunday departures. We fixed the revised rules before checking these archive records. The service dates and files are new, but the line, stops and printed timetables were also used on Saturday. Keep the two days’ results separate.'
+      : 'Vi testade tidigare och nuvarande regler för färdriktning på samma söndagsavgångar. Vi fastställde de nya reglerna innan vi granskade arkivfilerna. Resdagar och filer är nya, men linjen, hållplatserna och tidtabellerna användes även i lördagstestet. Håll isär resultaten för de två dagarna.',
+    sundaySelection: en ? 'We selected the first eligible departure per stop pair from 06, 08, 11, 14, 16, 19 and 21, before 23:00. In July, no departure from Ronneby or Listerby towards Karlskrona qualified from 21:00. Each journey appears at two boarding stops. No alerts were sent.'
+      : 'Vi valde den första möjliga avgången per hållplatspar från kl. 06, 08, 11, 14, 16, 19 och 21, före kl. 23. I juli fanns ingen sådan avgång från Ronneby eller Listerby mot Karlskrona från kl. 21. Varje tur förekommer vid två påstigningshållplatser. Inga varningar skickades.',
     saturdayDates: en ? '11 Jul – 14 Nov 2026' : '11 juli – 14 nov 2026',
-    saturdayHint: en ? 'We tested the revised rules on new Saturday departures. In seven cases the July timetable lists two departures from Listerby E22 at the same minute in opposite directions. Those cases remain under review.'
-      : 'Vi testade de ändrade reglerna på nya lördagsavgångar. I sju fall visar julitidtabellen två avgångar från Listerby E22 samma minut åt olika håll. Dessa fall behöver granskas.',
-    methodSaturday: en ? 'The revised rules were fixed before this test. We checked the first departure from 06, 08, 11, 14, 16, 19 and 21, before 23:00. The 28 boarding checks cover 14 July journeys. Every selected minute changed, so this sample cannot measure false warnings.'
-      : 'Reglerna fastställdes före testet. Vi kontrollerade första avgången från kl. 06, 08, 11, 14, 16, 19 och 21, före kl. 23. De 28 kontrollerna gäller 14 turer i juli. Alla valda tider ändrades, så urvalet kan inte mäta falska varningar.',
+    saturdayHint: en ? 'The first test held seven cases at Listerby E22. Two departures shared a minute in opposite directions. The Saturday retest shows the revised decisions separately.'
+      : 'I första testet fick sju fall vid Listerby E22 inget besked. Två turer i motsatta riktningar hade samma avgångstid. De nya resultaten visas separat i lördagens omtest.',
+    saturdayRetestHint: en ? 'We retested the same 28 cases after checking the order of stops. The first test found 21 changes. The retest resolved the other seven at Listerby. It adds no new journeys.'
+      : 'Vi testade samma 28 fall igen efter kontroll av hållplatsernas ordning. Första testet hittade 21 ändringar. Omtestet hittade de övriga sju i Listerby. Inga nya resor tillkom.',
+    methodSaturday: en ? 'The first test used rules fixed before reading the Saturday records. The retest used the same examples after the direction change. We checked the first departure from 06, 08, 11, 14, 16, 19 and 21, before 23:00. The 28 checks cover 14 journeys in July. Every selected minute changed, so this sample cannot measure false warnings.'
+      : 'Reglerna för första testet fastställdes innan vi läste lördagens turer. Omtestet använde samma exempel efter ändringen av riktningskontrollen. Vi kontrollerade första avgången från kl. 06, 08, 11, 14, 16, 19 och 21, före kl. 23. De 28 kontrollerna gäller 14 turer i juli. Alla valda tider ändrades, så urvalet kan inte mäta falska varningar.',
     ronnebyChange: en ? '10 Jul – 20 Nov 2026' : '10 juli – 20 nov 2026',
     ronnebyStable: en ? '13 – 20 Nov 2026' : '13 – 20 nov 2026',
     changeFirstHint: en ? 'The first test compares the Tosia festival timetable in July with regular Friday service in November. The original results stay separate from the retest.'

@@ -1,0 +1,34 @@
+.notice-preview {
+  margin-top:12px; border:1px solid #c9dfdd; border-radius:14px; background:#f3f9f8;
+  color:var(--ink); min-width:0; overflow-wrap:anywhere; font-size:14px; line-height:1.5
+}
+.saved-journey > .notice-preview { grid-column:1/-1; margin:0 }
+.notice-preview summary {
+  display:flex; align-items:center; gap:9px; list-style:none; cursor:pointer; padding:11px 15px;
+  color:#075d57; border-radius:14px; min-height:46px
+}
+.notice-preview summary::-webkit-details-marker { display:none }
+.notice-preview summary svg { flex:none }
+.notice-preview summary strong { margin-right:auto }
+.notice-preview summary span { color:#435968; font-size:12px; font-weight:650 }
+.notice-preview[open] summary svg:last-child { transform:rotate(180deg) }
+.notice-body { padding:2px 15px 15px }
+.notice-meta { font-size:13px; font-weight:700; margin-bottom:9px }
+.notice-copy { background:white; border:1px solid var(--rim); padding:14px 16px; border-radius:11px }
+.notice-copy h4 { font-size:18px; line-height:1.3; letter-spacing:-.3px; margin:0 }
+.notice-copy p { margin:5px 0 }
+.notice-options,.notice-tests,.notice-tests button { display:flex; align-items:center; flex-wrap:wrap; gap:7px }
+.notice-options { margin:12px 0 7px; color:#425969 }
+.notice-options strong { background:#e2f5ef; color:#07584f; padding:4px 10px; font-size:16px; border-radius:8px }
+.notice-body small { display:block; font-size:13px; color:#435968; margin-top:8px }
+.notice-body .notice-state { margin:12px 0 8px; font-weight:700 }
+.notice-tests button { border:1px solid #b7d1cd; background:white; min-height:40px; padding:6px 11px }
+.notice-tests button[aria-pressed=true] { background:#134356; color:white; border-color:#134356 }
+@media (max-width:520px) {
+  .notice-preview summary { display:grid; grid-template-columns:auto 1fr auto; gap:0 8px; padding:10px }
+  .notice-preview summary span { grid-row:2; grid-column:2 }
+  .notice-body { padding:2px 10px 12px }
+  .notice-copy { padding:12px }
+  .notice-options { align-items:flex-start }
+  .notice-tests button { flex-grow:1; justify-content:center }
+}

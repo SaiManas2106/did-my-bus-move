@@ -16,6 +16,10 @@ class RonnebyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "evidence"):
                 replay.protect_evidence(output, reports)
         replay.protect_evidence(Path("other.json"), Path("public/comparisons"))
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            replay.protect_evidence(None, None, replay.HERE / "direction.json")
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            replay.protect_evidence(Path("other.json"), None, Path("other.json"))
 
     def test_first_predictions_are_frozen(self):
         first = json.loads((replay.HERE / "first.json").read_bytes())
@@ -29,7 +33,7 @@ class RonnebyTests(unittest.TestCase):
         key = replay.read_key()
         expected = {"agency", "route", "from", "to", "at", "oldDate", "newDate"}
         with TemporaryDirectory() as temp, patch.object(replay, "run", return_value=[[], []]) as run:
-            for policy in ("pre-ronneby", "current"):
+            for policy in ("pre-ronneby", "pre-direction", "current"):
                 replay.predict(key, replay.HERE / "fixtures", Path(temp), policy)
                 batches, = run.call_args.args
                 self.assertEqual(len(batches), 2)
@@ -39,7 +43,59 @@ class RonnebyTests(unittest.TestCase):
                     self.assertEqual(len(batch["queries"]), 33)
                     for item in batch["queries"]:
                         self.assertEqual(set(item), expected)
-            self.assertEqual(*[[b["queries"] for b in call.args[0]] for call in run.call_args_list])
+            requests = [[b["queries"] for b in call.args[0]] for call in run.call_args_list]
+            self.assertEqual(requests[0], requests[1])
+            self.assertEqual(requests[1], requests[2])
+
+    def test_saturday_direction_retest_has_the_same_labels_and_preserves_every_original_id(self):
+        labels = json.loads((replay.HERE / "saturday.json").read_bytes())
+        first = json.loads((replay.HERE / "result.json").read_bytes())["saturday"]
+        second = json.loads((replay.HERE / "direction.json").read_bytes())
+        for field in ("keySha256", "dates", "snapshots", "sources"):
+            self.assertEqual(first[field], second[field])
+        self.assertEqual((first["scores"]["all"]["hit"], second["scores"]["all"]["hit"]), (21, 28))
+        self.assertEqual(sum("opposite" in c for c in second["cases"]), 7)
+        for label, old, new in zip(labels, first["cases"], second["cases"], strict=True):
+            self.assertEqual({k: new[k] for k in label}, label)
+            self.assertEqual((new["originalId"], new["originalOutcome"]), (old["id"], old["outcome"]))
+            self.assertEqual(new["id"], "G" + old["id"][1:])
+            if old["outcome"] == "held":
+                proof = new["opposite"]
+                self.assertEqual({k: proof[k] for k in old["directions"]}, old["directions"])
+                self.assertLess(proof["passedAt"], replay.seconds(label["before"]))
+                self.assertGreater(proof["reachesAt"], replay.seconds(label["before"]))
+            else:
+                self.assertEqual({k: new[k] for k in old if k != "id"}, {k: v for k, v in old.items() if k != "id"})
+
+    def test_changed_first_result_stops_the_direction_retest(self):
+        with TemporaryDirectory() as temp, self.assertRaisesRegex(ValueError, "28cd4f0"):
+            replay.direction_retest(Path(temp), {})
+
+    def test_saturday_retest_uses_identical_blind_queries_and_is_row_order_independent(self):
+        key = replay.read_key()
+        with TemporaryDirectory() as temp:
+            folders = (replay.HERE / "fixtures", Path(temp))
+            with patch.object(replay, "run", wraps=replay.run) as invoke:
+                first = replay.saturday(key, *folders)
+                second = replay.saturday(key, *folders, retest=True)
+            original, revised = [call.args[0][0] for call in invoke.call_args_list]
+            self.assertEqual(original["policy"], "pre-direction")
+            self.assertEqual(revised, {**original, "policy": "current"})
+            for item in revised["queries"]:
+                self.assertEqual(set(item), {"agency", "route", "from", "to", "at", "oldDate", "newDate"})
+            path = Path(revised["file"])
+            report = json.loads(path.read_bytes())
+            report["rows"].reverse()
+            last = len(report["rows"]) - 1
+            for issue in report["quality"]["cases"]:
+                issue["rows"] = [last - i for i in issue["rows"]]
+            path.write_text(json.dumps(report), encoding="utf-8")
+            for sample, results in zip((first, second), replay.run([original, revised]), strict=True):
+                for case, answer in zip(sample["cases"], results, strict=True):
+                    for field in ("decision", "reason", "oldId", "newId", "opposite", "anchors", "sameMinute"):
+                        self.assertEqual(answer.get(field), case.get(field), case["id"])
+                    for field in ("earlier", "later"):
+                        self.assertEqual(answer[field], replay.seconds(case[field]) if case[field] else None, case["id"])
 
     def test_retests_use_the_same_labels_and_distinct_ids(self):
         data = json.loads((replay.HERE / "result.json").read_bytes())

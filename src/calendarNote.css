@@ -1,0 +1,24 @@
+.calendar-note {
+  display:flex; align-items:flex-start; gap:9px; color:#284657; background:#edf6f5;
+  margin:8px 0; padding:10px 12px; line-height:1.55; border-radius:10px; font-size:13px;
+}
+.calendar-note svg { flex:none; margin-top:2px; color:#075d56 }
+.calendar-note p { margin:0 }
+.calendar-note p+p { margin-top:4px }
+.calendar-note a,.saved-journey .calendar-note a {
+  display:inline; color:#075d56; font-weight:690; text-decoration:underline; text-underline-offset:3px
+}
+.calendar-examples {
+  padding:0 18px 14px; font-size:13px; color:#284657;
+}
+.calendar-examples>div { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px }
+.calendar-examples button {
+  padding:8px 11px; background:#edf6f5; color:#075d56; font-weight:690;
+  border:1px solid #bfddd5; border-radius:9px; font-variant-numeric:tabular-nums
+}
+.calendar-examples button:hover { background:#dbf2ed }
+.calendar-examples small { margin-top:9px }
+.calendar-records { margin:10px 0; color:#284657; font-size:13px; line-height:1.55 }
+.calendar-records summary { cursor:pointer; padding-block:6px; color:#075d56; font-weight:690 }
+.calendar-records div { margin-top:7px }
+.calendar-records code { display:block; font-size:12px; user-select:all }

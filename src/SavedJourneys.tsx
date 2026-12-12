@@ -1,7 +1,11 @@
-import { useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Bookmark, BookmarkCheck, ArrowRight } from 'lucide-react'
 import type { BoardingQuery, BoardingResult } from './boarding.ts'
 import { boardingExplanation } from './boardingText.ts'
+import { CalendarNote } from './CalendarNote.tsx'
+import { nextStockholmMidnight } from './serviceCalendar.ts'
+import { NoticePreview } from './NoticePreview.tsx'
+import { exampleJourney, preview, type Draft } from './notice.ts'
 import { clock } from './reviews.ts'
 import { dateLabel, type Language } from './schedule.ts'
 import {
@@ -35,6 +39,10 @@ const words = {
     coverage:'No comparable service on this weekday in the selected window.',
     identity:'The stop names and IDs no longer match the saved journey reliably.',
     unresolved:'The timetable needs a closer look.',
+    school:'School-day service needs confirmation.',
+    clock:'A clock change makes the boarding time uncertain. Verify it in the journey planner.',
+    holiday:'Check the holiday timetable for this departure.',
+    expired:'The preview has expired. Check the journey planner for current departures.',
     storage:{
       blocked:'This browser blocked access to saved journeys.',
       corrupt:'Saved journeys could not be read. Clear them to start again.',
@@ -67,6 +75,10 @@ const words = {
     coverage:'Ingen jämförbar trafik för veckodagen under den valda perioden.',
     identity:'Hållplatsernas namn och ID stämmer inte säkert med den sparade resan.',
     unresolved:'Tidtabellen behöver granskas.',
+    school:'Trafiken på skoldagar behöver bekräftas.',
+    clock:'Tidsomställningen gör tiden osäker. Kontrollera tiden i reseplaneraren.',
+    holiday:'Kontrollera helgtidtabellen för avgången.',
+    expired:'Förhandsvisningen har upphört. Kontrollera aktuella avgångar i reseplaneraren.',
     storage:{
       blocked:'Webbläsaren blockerar åtkomst till sparade resor.',
       corrupt:'Sparade resor kunde inte läsas. Rensa dem för att börja om.',
@@ -160,8 +172,38 @@ function Card({journey:j,context,lang,remove,busy}:{
 }) {
   const t = words[lang]
   const id = useId()
-  const {decision,date,result,issue} = recheck(j,context)
-  return <article className="saved-journey" data-decision={decision} aria-labelledby={id}>
+  const [,refresh]=useState(0)
+  const now=reviewTime(context)
+  const finding=recheck(j,context,now)
+  const {decision,date,result,issue}=finding
+  const prior=useRef<Draft|null>(null)
+  const {draft,state}=preview(prior.current,j,context.mode,finding,now)
+  useEffect(()=>{
+    // Hide the old copy during an in-flight check. Retain its identity just
+    // long enough to recognise the same advice in a new accepted report.
+    if (!context.loading) prior.current=draft
+  },[draft,context.loading])
+  // Expire the copy even between polls, and refresh a sleeping tab on return.
+  const status=context.data
+  const deadline=context.mode==='local' && draft && status ? Math.min(
+    draft.deadline.instant,
+    nextStockholmMidnight(now),
+    Date.parse(status.events[0].checked)+86400000,
+    status.nextCheck ? Date.parse(status.nextCheck)+60000 : Infinity,
+  ) : undefined
+  useEffect(()=>{
+    if (deadline===undefined) return
+    const update=()=>refresh(n=>n+1)
+    const timer=window.setTimeout(update,Math.max(1,deadline-Date.now()+1))
+    window.addEventListener('pageshow',update)
+    document.addEventListener('visibilitychange',update)
+    return ()=>{
+      clearTimeout(timer)
+      window.removeEventListener('pageshow',update)
+      document.removeEventListener('visibilitychange',update)
+    }
+  },[deadline])
+  return <article className="saved-journey" data-decision={decision} data-preview={state} aria-labelledby={id}>
     <div id={id}>
       <strong>{t.line} {j.route} · {when(j,lang)}</strong>
       <h3>{j.from} → {j.to}</h3>
@@ -171,11 +213,27 @@ function Card({journey:j,context,lang,remove,busy}:{
       <strong className="saved-state">{t[decision]}</strong>
       {date && <time dateTime={date}>{dateLabel(date,lang,true)}</time>}
       <p>{result ? boardingExplanation(result.reason,lang) : issue && t[issue]}</p>
-      {decision==='warn' && result && <b>{t.nearby} · {[result.earlier,result.later]
+      {state==='expired' && <p>{t.expired}</p>}
+      {draft && result && <b>{t.nearby} · {[result.earlier,result.later]
         .filter(time=>time!==null).map(time=>clock(time)).join(' · ')}</b>}
+      {date && <CalendarNote lang={lang} date={date} at={j.at} route={j.route} agency={j.agency}
+        issue={issue} earlier={draft?result?.earlier:null} later={draft?result?.later:null}/>}
     </div>
     <button type="button" aria-describedby={id} aria-disabled={busy} onClick={remove}>{t.remove}</button>
+    {draft && <NoticePreview key={draft.revision} {...{lang,draft,finding,now}}/>}
   </article>
+}
+
+function reviewTime({mode,data}:SavedContext) {
+  // Freeze the replay at its own last simulated observation.
+  return mode==='demo' ? Date.parse(data?.events[0]?.checked??'') : Date.now()
+}
+
+function Example({lang,context}:{lang:Language,context:SavedContext}) {
+  const now=reviewTime(context)
+  const finding=recheck(exampleJourney,context,now)
+  const {draft}=preview(null,exampleJourney,context.mode,finding,now)
+  return draft ? <NoticePreview key={draft.revision} {...{lang,draft,finding,now}} example/> : null
 }
 
 export function SavedJourneys({lang,...context}:SavedContext & {lang:Language}) {
@@ -205,6 +263,7 @@ export function SavedJourneys({lang,...context}:SavedContext & {lang:Language}) 
       {items.map(j=><Card key={journeyKey(j)} journey={j} lang={lang} context={context}
         remove={()=>void remove({type:'remove',journey:j})} busy={busy}/>)}
     </> : !issue && <p>{t.empty} {t.privacy}</p>}
+    {mode==='demo' && !issue && items.length===0 && <Example lang={lang} context={context}/>}
     <div aria-live="polite" aria-atomic="true">
       {error ? <span className="saved-error">{t.storage[error]}</span> : message && t[message]}
     </div>

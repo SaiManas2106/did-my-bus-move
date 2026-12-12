@@ -31,13 +31,25 @@ On line 3 a new 07:00 departure appeared while the 07:20 was still available. Se
 
 ### Try the Ronneby test
 
-Open **Historical accuracy → Ronneby → Saturday test** and search for **F15**. The July timetable lists two line 150 departures from Listerby E22 at 06:41. One trip reaches Bergåsa later. The other has already passed it. The app shows both trip IDs and holds the comparison. Click **Recheck this departure** to inspect the archived stops.
+Open **Historical accuracy → Ronneby → Saturday test** and search for **F15**. The July timetable lists two line 150 departures from Listerby E22 at 06:41. Choose **See the retest** for **G15**. One bus reaches Bergåsa at 07:00. The other passed it at 06:23. Only the first bus can take you there. Click **Recheck this departure** to inspect the archived stops.
 
-The revised checker detected **21 of 28 changes** on the new Saturday sample. It held seven for review. The 28 checks cover 14 July journeys. Every selected minute changed, so this sample cannot measure false warnings.
+The first Saturday run detected **21 of 28 changes**. Checking the order of the stops resolved all seven holds on the same examples, giving **28 of 28 on the retest**. The 28 checks cover 14 July journeys. Every selected minute changed, so this sample cannot measure false warnings.
 
 The Friday tests show what improved. After verifying station names, IDs and stop order, the checker found **33 of 33 changes** and stayed quiet on **33 of 33 unchanged departures**. Before that work it found 14 changes and confirmed 28 unchanged departures. These are retests on the same examples. A school-day exception remains outside the score.
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
+
+### Check the Sunday result
+
+Open **Historical accuracy → Sunday** and select **Compare directions · U14**. We fixed the revised rules before scoring the Sunday archive files. The earlier rules caught 25 of 26 changes. The revised rules caught **26 of 26** across 13 July journeys. Both kept quiet on **28 of 28** unchanged checks on two November Sundays.
+
+The service dates and files are new. The route is familiar and 16 of the 26 July requests also appear in the Saturday test. U14 is the only Sunday check where the new direction rule changed the answer. [Study and source files](validation/sunday/README.md) · [English example](examples/Sunday-en.png) · [Swedish phone](examples/Sunday-sv.png)
+
+### Check a night bus or school day
+
+In **Compare schedules**, choose **Holiday service**. A departure at **25:05** means **01:05 the following day**. On the 24 December service date a holiday restriction warrants review. On 25 December four trips match, so the app holds the result. The 31 December entry is unambiguous in both files and boards on 1 January. Expand the direct records to compare IDs.
+
+Choose **School days** for the line 250 departure at 07:24. Both editions list a trip, but the municipal school calendar puts the 27 November service in doubt. The app withholds the result. The extra checks cover six documented holiday dates and this specific school exception. [Calendar evidence and 19 checks](validation/calendar/README.md) · [English example](examples/Calendar-en.png) · [Swedish phone](examples/Calendar-sv.png)
 
 ### Check what the engine gets right
 
@@ -81,6 +93,14 @@ In the monitor's **Archive replay**, open **Compare schedules → Check a depart
 ![Saved departures on line 150 with different results at two stops](examples/Saved-en.png)
 
 [How saved journeys work](MONITOR.md#saved-journeys) · [Swedish phone example](examples/Saved-sv.png)
+
+### Preview an alert
+
+In **Timetable monitor → Archive replay**, choose **Try an alert with line 150** in a browser with no saved journeys. If you saved the 06:42 above, choose **Preview a timetable alert** on its card. Try a repeat check, restore the original time or simulate an uncertain file. Each scenario starts from the same archived change. Delivery is disabled.
+
+![A draft for the missing 06:42 with two other departures and an expiry time](examples/Notice-en.png)
+
+[How the preview works](MONITOR.md#alert-preview) · [Swedish phone](examples/Notice-sv.png)
 
 ### Investigate a timetable discrepancy
 
@@ -162,7 +182,7 @@ npm run check
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.
 - `npm run continuity` compares the [11 split journeys](validation/continuity/README.md) on two pairs of editions and checks all 36 printed journeys against the frozen evidence. It also runs before development and production builds. Rechecking the original national and regional archive files is a separate, optional source audit.
-- `npm run ronneby` reproduces the [Friday and Saturday checks](validation/ronneby/README.md). `npm run releases` replays the [December archive sequence](validation/releases/README.md) through the local monitor. Both run offline during development startup and production builds.
+- `npm run ronneby` reproduces the [Friday and Saturday checks](validation/ronneby/README.md). `npm run sunday` compares the two [direction rules](validation/sunday/README.md). `npm run calendar` verifies the [dated service examples](validation/calendar/README.md). `npm run releases` replays the [December archive sequence](validation/releases/README.md) through the local monitor. All four run offline during development startup and production builds.
 - `npm run build` writes the static site to `dist/`. `npm run preview` serves the build on loopback. `npm run test:browser` checks the latest build, including mobile widths, keyboard navigation, archived and unknown dates, copy fallback, browser history and automated axe checks. Automated checks provide partial accessibility coverage.
 - [GitHub Actions](.github/workflows/check.yml) runs the full check in Chromium and repeats the browser tests in WebKit against the same build. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.

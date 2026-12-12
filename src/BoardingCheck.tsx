@@ -5,6 +5,8 @@ import { inspectStopTime, type StopTime } from './stopTime.ts'
 import { StopTimeNote } from './StopTimeNote.tsx'
 import { printedPair } from './stopIdentity.ts'
 import { SaveJourney } from './SavedJourneys.tsx'
+import { CalendarExamples, CalendarNote, CalendarRecords, calendarExplanation } from './CalendarNote.tsx'
+import { calendarIssue, calendarOptions } from './serviceCalendar.ts'
 import { boardingExplanation } from './boardingText.ts'
 import { clock } from './reviews.ts'
 import { dateLabel, type Language } from './schedule.ts'
@@ -158,6 +160,12 @@ function Result({data,lang,stopTime,at}:{data:ReturnType<typeof checkBoarding>, 
   return <div className="boarding-result" data-decision={decision} data-reason={reason} aria-live="polite" aria-atomic="true">
     <div><Icon size={20} aria-hidden/><strong>{t[decision]}</strong></div>
     <p>{boardingExplanation(reason,lang)}</p>
+    {data.opposite && <div className="boarding-split boarding-direction">
+      <strong>{lang==='en'?'Two directions at ':'Två riktningar kl. '}{clock(at)} · {t.before}</strong>
+      <span>{lang==='en'?'One trip reaches the destination at ':'En tur når målet kl. '}{clock(data.opposite.reachesAt)}.
+        {lang==='en'?' The other passed it at ':' Den andra passerade målet kl. '}{clock(data.opposite.passedAt)}.</span>
+      <code>{t.records} · {data.opposite.towards} / {data.opposite.alreadyPassed}</code>
+    </div>}
     {stopTime && <StopTimeNote finding={stopTime} at={clock(at-at%60)} lang={lang}/>}
     {(decision==='warn' || decision==='quiet') && (earlier!==null || later!==null) &&
       <div className="boarding-nearby">
@@ -180,7 +188,7 @@ function Result({data,lang,stopTime,at}:{data:ReturnType<typeof checkBoarding>, 
   </div>
 }
 
-function Form({report,lang,choice,set}:Props & {choice:Choice, set:(next:Choice)=>void}) {
+function Form({report,lang,choice,set,sample:source}:Props & {choice:Choice, set:(next:Choice)=>void, sample?:string}) {
   const t = words[lang]
   const {lines,first} = useMemo(()=>indexReport(report),[report])
   const line = choice.line ?? first
@@ -205,7 +213,8 @@ function Form({report,lang,choice,set}:Props & {choice:Choice, set:(next:Choice)
     ? {agency:group.agency,route:group.route,oldDate:day.oldDate,newDate:day.newDate,
         from:available.labels.get(from)!,to:available.labels.get(to)!,at}
     : null,[group,day,from,to,at,available])
-  const result = useMemo(()=> query && checkBoarding(report,query),[report,query])
+  const result = useMemo(()=> query && calendarOptions(query,checkBoarding(report,query)),[report,query])
+  const calendar = query && result && calendarIssue(query,result)
   const stopTime=useMemo(()=>query && result ? inspectStopTime(report,query,result) : null,[report,query,result])
   const printed = useMemo(()=>{
     if (!result || !query) return
@@ -247,7 +256,15 @@ function Form({report,lang,choice,set}:Props & {choice:Choice, set:(next:Choice)
       </>}
     </div>
     {result && query ? <>
-      <Result data={result} lang={lang} stopTime={stopTime} at={query.at}/>
+      {calendar && result.reason!==calendar ?
+        <div className="boarding-result" data-decision="held" data-reason={calendar} aria-live="polite" aria-atomic="true">
+          <div><CircleHelp size={20} aria-hidden/><strong>{t.held}</strong></div>
+          <p>{calendarExplanation(calendar,lang)}</p>
+        </div> : <Result data={result} lang={lang} stopTime={stopTime} at={query.at}/>}
+      <CalendarNote lang={lang} date={query.newDate} at={query.at} route={query.route} agency={query.agency}
+        issue={calendar} earlier={calendar ? null : result.earlier} later={calendar ? null : result.later}/>
+      {(source==='school' || source==='holiday') &&
+        <CalendarRecords lang={lang} report={report} query={query} result={result}/>}
       {printed && <details className="boarding-identity">
         <summary>{t.names} · {printed.from} → {printed.to}</summary>
         <p>{t.area} · {printed.from} → {printed.to}</p>
@@ -264,14 +281,17 @@ function Form({report,lang,choice,set}:Props & {choice:Choice, set:(next:Choice)
 // Links from the study only identify public archive records. Start with a
 // closed checker when a link cannot be reconstructed from the old timetable.
 function linkedChoice(report:ScheduleReport, ride:string):Choice|undefined {
-  const parsed = /^(\d+)-(\d+)-(\d+)-(\d\d:[0-5]\d)$/.exec(ride)
-  if (!parsed || report.pairs.length!==1 || report.source!=='archive') return
-  const [,route,a,b,time] = parsed
+  const parsed = /^(\d+)-(\d+)-(\d+)-(\d\d:[0-5]\d)(?:-(\d{4}-\d\d-\d\d))?$/.exec(ride)
+  if (!parsed || report.source!=='archive') return
+  const [,route,a,b,time,day] = parsed
+  const pairs=day ? report.pairs.filter(([old,current])=>old===day && current===day) : report.pairs
+  if (pairs.length!==1 || a===b) return
+  const [[oldDay,newDay]]=pairs
   const agency = 'Blekingetrafiken'
   const names = [new Set<string>(),new Set<string>()]
   let at:number|undefined
-  for (const {route:r,before} of report.rows) {
-    if (r!==route || before?.agency!==agency) continue
+  for (const {route:r,before,oldDate,newDate} of report.rows) {
+    if (r!==route || before?.agency!==agency || oldDate!==oldDay || newDate!==newDay) continue
     before.calls.forEach((c,i)=>{
       const stop=before.stopIds?.[i]
       if (stop===a) {
@@ -283,10 +303,10 @@ function linkedChoice(report:ScheduleReport, ride:string):Choice|undefined {
   }
   if (at===undefined || names.some(set=>set.size!==1)) return
   const [from,to] = names.map(set=>[...set][0])
-  if (from!==to) return {line:JSON.stringify([agency,route]),dates:report.pairs[0].join('/'),from,to,at}
+  if (from!==to) return {line:JSON.stringify([agency,route]),dates:pairs[0].join('/'),from,to,at}
 }
 
-export function BoardingCheck({report,lang,ride}:Props & {ride?:string}) {
+export function BoardingCheck({report,lang,ride,sample}:Props & {ride?:string,sample?:string}) {
   const id = useId()
   const t = words[lang]
   const [state,update] = useState(()=>{
@@ -301,8 +321,12 @@ export function BoardingCheck({report,lang,ride}:Props & {ride?:string}) {
       <span>{t.title}<small>{t.hint}</small></span>
       <ChevronDown size={18} aria-hidden/>
     </button></h2>
+    <CalendarExamples sample={sample} lang={lang} choose={ride=>{
+      const selected=linkedChoice(report,ride)
+      if (selected) update({report,open:true,choice:selected})
+    }}/>
     <div id={id} hidden={!open}>
-      {open && <Form report={report} lang={lang} choice={choice} set={next=>update({report,open:true,choice:next})}/>}
+      {open && <Form report={report} lang={lang} choice={choice} sample={sample} set={next=>update({report,open:true,choice:next})}/>}
     </div>
   </section>
 }

@@ -2,6 +2,7 @@ import {checkBoarding, normalize, type BoardingQuery, type BoardingResult} from 
 import {pendingPublication, type Check, type Mode, type MonitorData} from './monitor.ts'
 import type {ScheduleReport} from './report.ts'
 import {stockholmDay} from './schedule.ts'
+import {calendarIssue, calendarOptions, earliestServiceDay, holidayService, type CalendarHold} from './serviceCalendar.ts'
 
 // Persist the minimum recurring request. Dates, trip IDs and decisions belong
 // to individual releases and must never carry over to another comparison.
@@ -34,7 +35,7 @@ function valid(value:unknown):value is SavedJourney {
 
 export function journeyFrom(query:BoardingQuery, result:BoardingResult):SavedJourney|null {
   if (!['warn','quiet'].includes(result.decision) || result.anchors!==1 || !result.oldId ||
-      !result.originId || !result.destinationId || result.split) return null
+      !result.originId || !result.destinationId || result.split || calendarIssue(query,result)) return null
   const {agency,route,from,to,oldDate,newDate,at}=query
   // Keep the weekday of the GTFS service date even for a 25:00 departure.
   const weekday=new Date(oldDate+'T00:00:00Z').getUTCDay()
@@ -103,9 +104,9 @@ export function editJourneys(edit:Edit, store?:StoragePort):StorageIssue|null {
 export type SavedContext = {
   mode:Mode, data?:MonitorData, entry?:Check, report?:ScheduleReport|null, loading?:boolean
 }
-type Hold = 'loading'|'offline'|'unsupported'|'noReport'|'invalid'|'blocked'|'older'|'stale'|
+type Hold = CalendarHold|'loading'|'offline'|'unsupported'|'noReport'|'invalid'|'blocked'|'older'|'stale'|
   'pending'|'publication'|'waiting'|'coverage'|'identity'|'unresolved'
-type Finding = {decision:'quiet'|'warn'|'held', date:string|null, issue:Hold|null, result:BoardingResult|null}
+export type Finding = {decision:'quiet'|'warn'|'held', date:string|null, issue:Hold|null, result:BoardingResult|null}
 
 // Consume only the selected, validated monitor report. Never send the saved
 // stops to a server, or silently fall back to another report or weekday.
@@ -114,6 +115,7 @@ export function recheck(j:SavedJourney, context:SavedContext, now=Date.now()):Fi
   let date:string|null=null
   const hold=(issue:Hold, result:BoardingResult|null=null):Finding=>({decision:'held',date,issue,result})
   if (loading) return hold('loading')
+  if (!valid(j) || !Number.isFinite(now) || !Number.isFinite(new Date(now).getTime())) return hold('invalid')
   if (!data || mode!==data.mode) return hold('offline')
   if (mode==='local' && data.retrying) return hold('stale')
   if (j.agency!=='Blekingetrafiken' || !data.routes.includes(j.route)) return hold('unsupported')
@@ -141,7 +143,8 @@ export function recheck(j:SavedJourney, context:SavedContext, now=Date.now()):Fi
         (data.nextCheck && now>Date.parse(data.nextCheck)+60000)) return hold('stale')
     if (pendingPublication(data)) return hold('pending')
     if (latest.published!==entry.version) return hold('publication')
-    if (start<today) start=today
+    const earliest=earliestServiceDay(today,j.at)
+    if (start<earliest) start=earliest
     if (start<latest.start) start=latest.start
   }
   if (!report || !report.quality || report.board!==null || !entry.inputs ||
@@ -153,9 +156,12 @@ export function recheck(j:SavedJourney, context:SavedContext, now=Date.now()):Fi
   if (wanted>entry.end || wanted>latest.end || entry.skipped.includes(wanted) ||
       latest.skipped.includes(wanted) || !report.pairs.some(([a,b])=>a===wanted && b===wanted)) return hold('coverage')
   date=wanted
-  const result=checkBoarding(report,{...j,oldDate:date,newDate:date})
-  if (result.reason==='coverage') return hold('coverage')
+  const query={...j,oldDate:date,newDate:date}
+  const result=calendarOptions(query,checkBoarding(report,query))
+  if (result.reason==='coverage') return hold(holidayService(j.agency,date)?'holiday':'coverage')
   if (result.originId!==j.originId || result.destinationId!==j.destinationId) return hold('identity')
+  const calendar=calendarIssue(query,result)
+  if (calendar) return hold(calendar)
   if (result.decision==='held' || result.decision==='missing') return hold('unresolved',result)
   return {decision:result.decision,date,issue:null,result}
 }

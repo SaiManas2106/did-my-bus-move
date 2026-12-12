@@ -4,9 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "reports": "python -m validation.integrity && npm run accuracy && npm run boarding && npm run extension && npm run continuity && npm run ronneby && npm run releases && python -X utf8 -m validation.archive.replay --output public/comparisons --check && python -X utf8 -m monitor.demo",
+    "reports": "python -m validation.integrity && npm run accuracy && npm run boarding && npm run extension && npm run continuity && npm run ronneby && npm run sunday && npm run releases && npm run calendar && python -X utf8 -m validation.archive.replay --output public/comparisons --check && python -X utf8 -m monitor.demo",
     "ronneby": "python -X utf8 -m validation.ronneby.replay --check --reports public/comparisons",
     "releases": "python -X utf8 -m validation.releases --check",
+    "sunday": "python -X utf8 -m validation.sunday --check --reports public/comparisons",
+    "calendar": "python -X utf8 -m validation.calendar --check --reports public/comparisons",
     "continuity": "python -X utf8 -m validation.continuity --check",
     "extension": "python -X utf8 -m validation.extension --check --reports public/comparisons",
     "boarding": "python -X utf8 -m validation.boarding --check --reports public/comparisons",
@@ -23,7 +25,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "benchmark": "node --experimental-strip-types validation/benchmark.mjs",
-    "test:engine": "python -m unittest discover -s engine/tests && python -m unittest validation.challenge.test_scoring validation.accuracy.test_scoring validation.accuracy.test_evaluation validation.boarding.test_evaluation validation.extension.test_evaluation validation.continuity.test_transfers validation.continuity.test_regional validation.continuity.test_trace validation.continuity.test_other validation.continuity.test_city_sources validation.ronneby.test_replay validation.releases.test_replay && python -m validation.challenge && python -X utf8 -m validation.first_departures --check",
+    "test:engine": "python -m unittest discover -s engine/tests && python -m unittest validation.challenge.test_scoring validation.accuracy.test_scoring validation.accuracy.test_evaluation validation.boarding.test_evaluation validation.extension.test_evaluation validation.continuity.test_transfers validation.continuity.test_regional validation.continuity.test_trace validation.continuity.test_other validation.continuity.test_city_sources validation.ronneby.test_replay validation.releases.test_replay validation.sunday.test_study && python -m validation.challenge && python -X utf8 -m validation.first_departures --check",
     "check": "npm test && npm run test:engine && npm run benchmark && npm run build && npm run boarding:audit && npm run test:browser"
   },
   "dependencies": {

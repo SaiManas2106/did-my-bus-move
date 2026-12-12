@@ -1,12 +1,12 @@
 # How well did the matcher handle a different timetable?
 
-**The revised matcher detected 21 of 28 Saturday changes.** Seven departures at Listerby E22 still need review. Those seven cases are included in the denominator. The perfect Friday retest describes cases we already inspected.
+**The first Saturday test detected 21 of 28 changed boarding times. The direction retest detected 28 of 28 on the same examples.** All seven original holds remain visible. Both perfect retests use data we had already inspected.
 
-Select **Historical accuracy → Ronneby** in the English or Swedish app. Start with **Change · First test**, follow the same example into **Change · Retest** and recheck the archived stops. Choose **Saturday test** and filter for **Held for review** to see two buses at the same stop and minute travelling in opposite directions. The JSON download includes all groups with the publication pages and dated trip IDs.
+Select **Historical accuracy → Ronneby** in the English or Swedish app. Choose **Saturday test** and filter for **Held for review**. In F15, choose **See the retest** for G15. Both pages link to the same timetable pages and to the current boarding check. The original JSON download retains the Friday and Saturday data. **Saturday retest** has its own JSON download with the original case IDs, outcomes and new evidence.
 
-![The Saturday 06:41 at Listerby appears in both directions. The review shows the two trip IDs.](../../examples/Listerby-en.png)
+![The two Saturday 06:41 departures at Listerby have different stop orders.](../../examples/Listerby-retest-en.png)
 
-[Swedish phone example](../../examples/Ronneby-sv.png) · [Friday plan](PLAN.md) · [PDF labels and source links](labels.json) · [First predictions](first.json) · [Saturday plan](SATURDAY.md) · [Saturday readings](saturday.json) · [All results](result.json)
+[Swedish phone example](../../examples/Ronneby-sv.png) · [Friday plan](PLAN.md) · [PDF labels and source links](labels.json) · [First predictions](first.json) · [Saturday plan](SATURDAY.md) · [Saturday readings](saturday.json) · [Original results](result.json) · [Direction retest](direction.json)
 
 ## Counts, limitations and provenance
 
@@ -16,11 +16,12 @@ Select **Historical accuracy → Ronneby** in the English or Swedish app. Start 
 | Same | Friday retest | 33/33 | — | 0 | — | 0 |
 | 13 Nov → 20 Nov | First stability check | — | 28/33 | 5 unavailable | 0 | — |
 | Same | Stability retest | — | 33/33 | 0 | 0 | — |
-| 11 Jul → 14 Nov | New Saturday test | 21/28 | — | 7 held | — | 0 |
+| 11 Jul → 14 Nov | First Saturday test | 21/28 | — | 7 held | — | 0 |
+| Same | Saturday direction retest | 28/28 | — | 0 | — | 0 |
 
 A dash means there are no applicable examples. The two changed groups cannot measure false warnings. The Friday control contains no changed minutes. Two stop pairs on line 150 can describe the same bus. The 28 Saturday checks represent 14 July timetable columns. Do not pool retests, count stop pairs as distinct vehicles, or infer network-wide accuracy. Timetables can share an upstream data provider. These checks do not measure actual operation, rider demand or notification delivery.
 
-We fixed the Friday plan in `644f9cf` and the operator labels in `d3e00a1`. The unmodified checker at `ca3cb7c` supplied the predictions recorded in `8109655`. The replay still reproduces those outputs with the earlier policy before testing the current policy on the same labels. We locked the revised checker and the Saturday plan in `5ab06fa`, then recorded the Saturday readings in `263a811` before running those dates. The Saturday check uses different service days and two previously unused archive editions on a familiar line. We did not tune the matcher on the Saturday result.
+We fixed the Friday plan in `644f9cf` and the operator labels in `d3e00a1`. The unmodified checker at `ca3cb7c` supplied the predictions recorded in `8109655`. We locked the station rules and Saturday plan in `5ab06fa`, then recorded the Saturday readings in `263a811` before running those dates. The first Saturday test used different service days and two previously unused archive editions on a familiar line. Its predictions were published in `28cd4f0`. The direction rule was developed after inspecting those predictions. The replay verifies the original results before evaluating the revised rule in a separate run.
 
 ![Friday retest with both the printed timetable and archived records](../../examples/Ronneby-en.png)
 
@@ -42,7 +43,11 @@ The [operator key](labels.json) includes the four accessible and four grid links
 
 ### Why seven Saturday decisions were held
 
-In case **F15**, the July 06:41 at Listerby E22 occurs on two line 150 records. Trip `22582150000859` reaches Bergåsa later. Trip `22582150000858` has already passed it. The same issue recurs in F16–F21. The checker holds the comparison when a competing record at the old minute lacks the requested stop order and the later timetable does not confirm a direct trip at that minute. A separate diagnostic verifies both trip IDs and their stop order after the check. It cannot change the score. The first printed departures agree with the archive on both dates for all 28 cases. That narrower result cannot resolve a journey.
+In [case F15](../../examples/Listerby-en.png), the July 06:41 at Listerby E22 occurs on two line 150 records. Trip `22582150000859` reaches Bergåsa at 07:00. Trip `22582150000858` already passed it at 06:23. The same issue recurs in F16–F21. The original checker treated the opposite trip as a potential short turn. It withheld the decision because November did not confirm a direct 06:41 departure. A separate diagnostic verified the two trip IDs after scoring.
+
+The [revised check](../../src/boarding.ts) uses the stop IDs, order, exact times and boarding permissions on the old service date. In **G15**, only one trip still reaches Bergåsa. The other served it strictly earlier. The November file has nearby direct options at 06:33 and 08:33. Neither is identified as the replacement.
+
+The rule requires a single direct departure and a single competing trip at the same second. It cannot discard a trip that omits the destination, repeats stops, has a conflicting required call or participates in an explicit in-seat link. A second trip starting at the reverse trip’s terminal at the arrival second also prevents this exclusion. A reverse trip alone in the later file still cannot justify a warning. The [regression tests](../../tests/boarding.test.mjs) cover these limits. Direction labels and headsigns do not decide which trip reaches the destination.
 
 ### School-day exception outside the score
 
@@ -50,7 +55,7 @@ The [line 250 weekday timetable](https://www.blekingetrafiken.se/Print4Web/Regio
 
 ## Reproduce the study
 
-Run `npm run ronneby` from the repository root. It verifies the local samples, frozen labels and original predictions, runs the same boarding function as the app and compares every case with the recorded result. The input to the checker contains each old query and dated report only. For a separate copy run `python -X utf8 -m validation.ronneby.replay --output local-notes/replay.json`.
+Run `npm run ronneby` from the repository root. It verifies the local samples, frozen labels and original predictions, runs the same boarding function as the app and compares every case with the recorded result. Only the dated report, old query fields and policy enter each prediction. For separate copies run `python -X utf8 -m validation.ronneby.replay --output local-notes/replay.json --direction-output local-notes/retest.json` with an existing local output directory. In the retest JSON, `reachesAt` and `passedAt` are seconds since the start of the service day.
 
 Each local ZIP comes from [GTFS Sverige 2](https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The 8 July and 11 November samples contain line 150 only. Other editions include 150 and 250. Edition dates do not establish exact publication times.
 

@@ -17,6 +17,7 @@ from validation.integrity import SNAPSHOTS, verify
 HERE = Path(__file__).parent
 KEY = "f7868bd4db1bdbaf0c404a293bdc17dac68f5b01e86a826e8b981048fe8b3722"
 FIRST = "bd5b9ea8241a9abe7386e3b69992dc9bf2b796f918990fe7bb609a0f04554f3c"
+ORIGINAL = "8811ebfa4ce6b03fbd82dbe588e34b55f6fcec5ff9e690f078d57dc696a6f390"
 GROUPS = {
     "transition": ("20260709", "20261119", "ronneby"),
     "control": ("20261112", "20261119", "november"),
@@ -78,7 +79,7 @@ def calendar_check(key, root, temp):
     path = temp / "calendar.json"
     write_report(report, path)
     base, = [c for c in key["control"] if c["route"] == "250" and c["before"] == "07:24"]
-    [[answer]] = run([{"file": str(path), "queries": [query(base, dates)], "policy": "current"}])
+    [[answer]] = run([{"file": str(path), "queries": [query(base, dates)], "policy": "pre-direction"}])
     return {"dates": dates, "snapshots": stamps, "route": base["route"], "from": base["from"],
             "to": base["to"], "before": base["before"], "scored": False, **answer}
 
@@ -108,7 +109,7 @@ def opposite_records(report, case):
     return result
 
 
-def saturday(key, root, directory):
+def saturday(key, root, directory, *, retest=False):
     raw = (HERE / "saturday.json").read_bytes().replace(b"\r\n", b"\n")
     digest = hashlib.sha256(raw).hexdigest()
     if digest != "c9c36e987d615a6f906b4da93c6342cbbb5275388cf8ab0ae2538e1d3975269c":
@@ -118,14 +119,32 @@ def saturday(key, root, directory):
     report = comparison(root, stamps, dates, {"150"})
     path = directory / "saturday.json"
     write_report(report, path)
-    [answers] = run([{"file": str(path), "queries": [query(c, dates) for c in labels], "policy": "current"}])
-    cases = [score(c, a, report, "saturday", f"F{i:02}")
+    policy, prefix = ("current", "G") if retest else ("pre-direction", "F")
+    [answers] = run([{"file": str(path), "queries": [query(c, dates) for c in labels], "policy": policy}])
+    cases = [score(c, a, report, "saturday", f"{prefix}{i:02}")
              for i, (c, a) in enumerate(zip(labels, answers, strict=True), 1)]
     for case in cases:
-        if case["reason"] == "partial":
+        if not retest and case["reason"] == "partial":
             case["directions"] = opposite_records(report, case)
     return {"dates": dates, "snapshots": stamps, "keySha256": digest, "sources": {"150": key["sources"]["150"]},
             "cases": cases, "scores": batch_scores(cases)}
+
+
+def direction_retest(directory, original):
+    raw = (HERE / "result.json").read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(raw).hexdigest() != ORIGINAL or original != json.loads(raw)["saturday"]:
+        raise ValueError("Check original Saturday predictions against commit 28cd4f0")
+    revised = saturday(read_key(), HERE / "fixtures", directory, retest=True)
+    for first, case in zip(original["cases"], revised["cases"], strict=True):
+        case["originalId"] = first["id"]
+        case["originalOutcome"] = first["outcome"]
+        if first.get("directions"):
+            proof = case.get("opposite")
+            if not proof or any(proof[k] != v for k, v in first["directions"].items()):
+                raise ValueError("The retest did not verify both original records")
+    return {"format": "ronneby-direction/1", "originalSha256": ORIGINAL,
+            "fixtures": {s: SNAPSHOTS["ronneby"][s] for s in revised["snapshots"]},
+            **revised}
 
 
 def evaluate(directory):
@@ -134,7 +153,7 @@ def evaluate(directory):
     verify(root, SNAPSHOTS["ronneby"])
     first, _ = predict(key, root, directory, "pre-ronneby")
     check_first(first)
-    retest, reports = predict(key, root, directory)
+    retest, reports = predict(key, root, directory, "pre-direction")
     study = {"format": "ronneby/1", "keySha256": KEY, "firstSha256": FIRST,
              "fixtures": SNAPSHOTS["ronneby"]}
     for group, (left, right, sample) in GROUPS.items():
@@ -152,12 +171,13 @@ def evaluate(directory):
     return study
 
 
-def protect_evidence(output, reports):
-    protected = {(HERE / name).resolve() for name in ("first.json", "labels.json", "saturday.json", "result.json")}
-    targets = [output] if output else []
+def protect_evidence(output, reports, direction_output=None):
+    frozen = ("first.json", "labels.json", "saturday.json", "result.json", "direction.json")
+    protected = {(HERE / name).resolve() for name in frozen}
+    targets = [path for path in (output, direction_output) if path]
     if reports:
         targets.extend(reports / (name + ".json") for name in ("ronneby", "november", "saturday"))
-    if any(path.resolve() in protected for path in targets):
+    if any(path.resolve() in protected for path in targets) or len({p.resolve() for p in targets}) != len(targets):
         raise ValueError("Choose a separate output so the evidence is preserved")
 
 
@@ -166,18 +186,26 @@ def main():
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--reports", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--direction-output", type=Path)
     args = parser.parse_args()
     try:
-        protect_evidence(args.output, args.reports)
+        protect_evidence(args.output, args.reports, args.direction_output)
     except ValueError as error:
         parser.error(str(error))
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         study = evaluate(root)
+        retest = direction_retest(root, study["saturday"])
         reference = HERE / "result.json"
         if args.check and json.dumps(study, sort_keys=True) != json.dumps(
                 json.loads(reference.read_bytes()), sort_keys=True):
             raise ValueError("Inspect changes to the Ronneby study before using the results")
+        if args.check and json.dumps(retest, sort_keys=True) != json.dumps(
+                json.loads((HERE / "direction.json").read_bytes()), sort_keys=True):
+            raise ValueError("Inspect changes to the separate Saturday direction retest")
+        if args.direction_output:
+            args.direction_output.write_text(json.dumps(retest, ensure_ascii=False, indent=2)+"\n",
+                                             encoding="utf-8", newline="\n")
         if args.output:
             args.output.write_text(json.dumps(study, ensure_ascii=False, indent=2)+"\n",
                                    encoding="utf-8", newline="\n")
@@ -191,6 +219,8 @@ def main():
                   f"retained {s['correctQuiet']}, false alerts {s['falseWarning']}, wrong quiet {s['miss']}, "
                   f"held {s['held']}, unavailable {s['missing']}")
         print("School-day check (unscored):", study["calendar"]["reason"])
+        s = retest["scores"]["all"]
+        print(f"Saturday direction retest (same cases): {s['hit']}/{s['changed']} detected, {s['held']} held")
 
 
 if __name__ == "__main__":

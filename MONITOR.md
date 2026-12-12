@@ -43,6 +43,18 @@ Open **Compare schedules → Check a departure** from a comparison. Select the d
 
 [Phone example in Swedish](examples/Saved-sv.png) · [Saved journey rules](src/savedJourneys.ts) · [Browser tests](tests/savedJourneys.spec.mjs)
 
+## Alert preview
+
+With the local monitor running, open the [line 150 example](http://127.0.0.1:5187/?view=monitor&lang=en&mode=demo#preview) in a browser with no saved journeys. In **Archive replay**, the example uses the timetable comparison for 14 December. The 06:42 at Karlskrona Kungsplan no longer appears. The preview lists 06:41 and 07:42 as other departures. A second check with identical advice keeps one preview. Try **Restore old time**, **Hold the file**, **Jump to expiry** or **Simulate removal** to see it disappear. Each action starts from the original evidence and leaves the archive and saved list untouched.
+
+If you already saved journeys, expand **Preview a timetable alert** on a qualifying change. **Local checks** use the actual clock and omit the simulation controls. A draft requires a verified old boarding, the absence of that minute in the newer file and a usable alternative. The [calendar rules](validation/calendar/README.md) also apply. When the evidence becomes uncertain, the draft disappears.
+
+The app keeps one draft in the open view per journey, service date and mode. It identifies the journey by operator, line, ordered stop IDs, weekday and departure time. A reissued file with the same advice cannot create another draft. Different options replace the advice. A restored departure withdraws it. The preview expires at the earlier of the saved time and the first listed alternative. The app rechecks freshness at Stockholm midnight and when the page becomes visible again. A late check or an expired source can withdraw it sooner.
+
+The preview stays in memory. It never requests notification permission or sends a message. Closing or reloading the page loses the preview history. The tests cover repeated checks in one view. Delivery across devices, tabs and restarts remains untested and disabled.
+
+[English example](examples/Notice-en.png) · [Swedish phone](examples/Notice-sv.png) · [Decision rules](src/notice.ts) · [Browser tests](tests/notice.spec.mjs)
+
 ## Read the evidence
 
 1. Open **Archive replay** and select **New version** in the history. The top strip always describes the latest check. The detail panel initially selects the most recent available comparison.
