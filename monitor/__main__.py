@@ -1,6 +1,6 @@
 """Run one release check or a local polling loop and read-only dashboard."""
 import argparse
-from datetime import datetime, timedelta
+from datetime import timedelta
 import json
 from pathlib import Path
 import sqlite3
@@ -8,18 +8,11 @@ import sys
 import threading
 import time
 
-from .run import ClockRollback, check, iso, utcnow
+from .run import ClockRollback, check, iso, next_due, utcnow
 from .server import server, ROOT
-from .store import Store
+from .store import IntegrityError, Store
 
 DEFAULT_INTERVAL = 360
-
-
-def next_due(event, interval):
-    # Retry a transient outage sooner without busy-looping. A held valid
-    # observation (e.g. stale release) waits for the regular interval.
-    delay = min(interval, 30) if event["status"] == "failed" else interval
-    return datetime.fromisoformat(event["checked"]) + timedelta(minutes=delay)
 
 
 def log_event(event):
@@ -46,15 +39,18 @@ class Poller:
         """One due check at most, including after sleep or restart."""
         if self.now() >= self.due:
             try:
-                event = check(self.store)
-                log_event(event)
+                event = check(self.store, scheduled_interval=self.interval)
+                if event is None:
+                    event = self.store.status()["events"][0]
+                else:
+                    log_event(event)
                 self.due = next_due(event, self.interval)
                 self.retrying = False
             except ClockRollback:
                 print("Clock moved backwards. Retrying in 30 minutes.", file=sys.stderr, flush=True)
                 self.retrying = True
                 self.due = self.now() + timedelta(minutes=30)
-            except (OSError, sqlite3.Error):
+            except (OSError, sqlite3.Error, IntegrityError):
                 # If the checkpoint itself is unavailable there is nowhere
                 # safe to commit an event. Keep the old checkpoint intact.
                 print("Checkpoint unavailable or busy. Retrying in 30 minutes.", file=sys.stderr, flush=True)

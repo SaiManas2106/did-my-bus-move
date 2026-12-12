@@ -36,7 +36,7 @@ The [boarding check](../src/boarding.ts) takes the validated report and looks fo
 
 The [historical study](../validation/boarding/README.md) uses the original stop rules. The [regional and Karlshamn retests](../validation/extension/README.md) run the checker with additional verified stop identities. The [registry](../src/stopIdentity.ts) requires route, direction and stop evidence from both files before accepting a reviewed name.
 
-For a ride spanning two trip records, a full report can carry [explicit in-seat evidence](THROUGH.md) in an optional `through` array. The checker accepts at most one qualifying boundary on the same line. A shared time or a shared vehicle alone cannot confirm a through ride. The dated historical samples contain no qualifying links. Synthetic tests exercise acceptance and refusal. All outcomes describe the supplied schedules only.
+For a ride spanning multiple trip records, a full report can carry [explicit in-seat evidence](THROUGH.md) in an optional `through` array. The checker requires a qualifying link at every boundary on the same line. A shared time or a shared vehicle alone cannot confirm a through ride. The dated historical samples contain no qualifying links. Synthetic tests exercise acceptance and refusal. All outcomes describe the supplied schedules only.
 
 ## Reading the JSON
 

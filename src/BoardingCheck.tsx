@@ -10,7 +10,7 @@ import { calendarIssue, calendarOptions } from './serviceCalendar.ts'
 import { boardingExplanation } from './boardingText.ts'
 import { clock } from './reviews.ts'
 import { dateLabel, type Language } from './schedule.ts'
-import type { Call, ReportRow, ScheduleReport } from './report.ts'
+import type { Call, ReportRow, ScheduleReport, Side } from './report.ts'
 import './boarding.css'
 
 type Props = {report:ScheduleReport, lang:Language}
@@ -123,13 +123,13 @@ function stops(rows:ReportRow[]) {
 function boardings(rows:ReportRow[], from:string, links:ScheduleReport['through']) {
   const direct = new Map<string,number>()
   const departures = new Set<number>()
-  const next = new Map<string,Call[]>()
+  const next = new Map<string,Side>()
   if (links && rows.length) {
     const dated=new Map(rows.flatMap(r=>r.before?[[r.before.id,r.before] as const]:[]))
     for (const l of links) {
       if (l.side!=='before' || l.oldDate!==rows[0].oldDate || l.newDate!==rows[0].newDate) continue
       const leg=dated.get(l.outgoing)
-      if (leg) next.set(l.incoming,leg.calls)
+      if (leg) next.set(l.incoming,leg)
     }
   }
   for (const {before} of rows) {
@@ -145,9 +145,18 @@ function boardings(rows:ReportRow[], from:string, links:ScheduleReport['through'
         departures.add(c[2]!)
       }
     }
-    if (first!==undefined) for (const c of next.get(before.id)?.slice(1)??[]) {
-      const key=normalize(c[0])
-      if (key!==from && dropoff(c)) direct.set(key,Math.min(first,direct.get(key)??first))
+    if (first===undefined) continue
+    // The parsed report guarantees unique, acyclic, date-specific links.
+    // Stop at a return to the origin instead of reusing its earlier boarding.
+    const boundaries=new Set<string>()
+    for (let leg=next.get(before.id);leg;leg=next.get(leg.id)) {
+      if (leg.calls.some(c=>normalize(c[0])===from) ||
+          leg.stopIds!.some(id=>boundaries.has(id))) break
+      boundaries.add(leg.stopIds![0])
+      for (const c of leg.calls.slice(1)) {
+        const key=normalize(c[0])
+        if (dropoff(c)) direct.set(key,Math.min(first,direct.get(key)??first))
+      }
     }
   }
   return {direct,times:[...departures].sort((a,b)=>a-b)}
@@ -174,7 +183,7 @@ function Result({data,lang,stopTime,at}:{data:ReturnType<typeof checkBoarding>, 
         {later!==null && <span>{t.later} <strong>{clock(later)}</strong></span>}
         <small>{t.limit}</small>
       </div>}
-    {data.through?.map(link=><div key={link.side+link.incoming} className="boarding-split">
+    {data.through?.map(link=><div key={JSON.stringify([link.side,link.boarding,link.incoming])} className="boarding-split">
       <strong>{t.through} · {t[link.side]} · {clock(link.boarding)}</strong>
       <span>{link.stop} · {clock(link.at)} → {clock(link.onward)}</span>
       <code>{t.records} · {link.incoming} / {link.outgoing} · GTFS 4</code>

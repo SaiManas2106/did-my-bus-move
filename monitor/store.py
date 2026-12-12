@@ -24,6 +24,12 @@ class IntegrityError(ValueError):
     pass
 
 
+def _event_id(seq, event, checksum):
+    # This is the original ID format. Preserve old event order and missing
+    # optional fields until after verification so older databases still work.
+    return digest(encode([seq, event, checksum]))[:24]
+
+
 class Store:
     def __init__(self, directory: Path):
         directory.mkdir(parents=True, exist_ok=True)
@@ -91,17 +97,36 @@ class Store:
 
     @staticmethod
     def history(db):
-        return [json.loads(row[0]) for row in db.execute("SELECT event FROM checks ORDER BY seq DESC")]
+        events = []
+        rows = db.execute("SELECT seq,id,event,checksum,report IS NOT NULL FROM checks ORDER BY seq DESC")
+        previous = None
+        for seq, key, content, checksum, has_report in rows:
+            try:
+                event = json.loads(content)
+                if (not isinstance(event, dict) or event.pop("id", None) != key
+                        or key != _event_id(seq, event, checksum)
+                        or bool(has_report) != (checksum is not None)
+                        or previous is not None and seq != previous - 1):
+                    raise IntegrityError("Stored check failed verification")
+            except (TypeError, ValueError, RecursionError) as exc:
+                raise IntegrityError("Stored check history failed verification") from exc
+            previous = seq
+            events.append({**event, "id": key})
+        return events
 
     @staticmethod
     def save(db, event, raw=None, replacement=None):
+        seq = db.execute("SELECT COALESCE(MAX(seq),0)+1 FROM checks").fetchone()[0]
+        checksum = digest(raw) if raw is not None else None
+        event.pop("id", None)
+        event["id"] = _event_id(seq, event, checksum)
         if replacement:
             Store.checkpoint(db, replacement)
         if event.get("status") in {"updated", "reissued", "baseline", "unchanged"}:
             db.execute("DELETE FROM candidate")
-        db.execute("INSERT INTO checks(id,event,report,checksum) VALUES(?,?,?,?)", (
-            event["id"], encode(event).decode(), zlib.compress(raw, 3) if raw else None,
-            digest(raw) if raw else None))
+        db.execute("INSERT INTO checks(seq,id,event,report,checksum) VALUES(?,?,?,?,?)", (
+            seq, event["id"], encode(event).decode(), zlib.compress(raw, 3) if raw is not None else None,
+            checksum))
         db.execute("DELETE FROM checks WHERE seq <= (SELECT MAX(seq) FROM checks)-?", (HISTORY,))
 
     def status(self, *, mode="local", interval=None, due=None):

@@ -257,12 +257,15 @@ class MonitorRunTests(unittest.TestCase):
         self.seed()
         prior = self.baseline()
         # One transaction tests the real pruning SQL without polling 60 times.
+        keys = []
         with self.store.writer() as db:
             for n in range(HISTORY + 1):
-                Store.save(db, {"id": f"{n:024x}"}, raw=encode({"position": n}))
+                event = {"position": n}
+                Store.save(db, event, raw=encode({"position": n}))
+                keys.append(event["id"])
         events = self.store.status()["events"]
         self.assertEqual(len(events), HISTORY)
-        self.assertIsNone(self.store.report("0" * 24))
+        self.assertIsNone(self.store.report(keys[0]))
         self.assertEqual(json.loads(self.store.report(events[0]["id"])), {"position": HISTORY})
         self.assertEqual(json.loads(self.store.report(events[-1]["id"])), {"position": 1})
         self.assertEqual(self.baseline(), prior)

@@ -22,6 +22,11 @@ def iso(moment):
     return moment.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
+def next_due(event, interval):
+    delay = min(interval, 30) if event["status"] == "failed" else interval
+    return datetime.fromisoformat(event["checked"]) + timedelta(minutes=delay)
+
+
 def stockholm_day(moment):
     if moment.tzinfo is None:
         raise ValueError("Check timestamps must include an offset")
@@ -202,11 +207,14 @@ def _evaluate(event, old, baseline, incoming, today, start, scratch, rebaseline,
     return raw, (metadata, payload) if metadata != old else None
 
 
-def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, rebaseline=False):
+def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, rebaseline=False,
+          scheduled_interval=None):
     """Check all three lines for seven Stockholm service days. Never send alerts.
 
     The optional dependencies allow an isolated deterministic replay. Production
     records the completion time and uses the service day at the start of polling.
+    A scheduled check returns None if another process already covered this slot.
+    Explicit once and rebaseline commands remain immediate.
     """
     when = now or utcnow()
     today = stockholm_day(when)
@@ -217,6 +225,10 @@ def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, re
     raw = replacement = progress = None
     with store.writer() as db:
         history = store.history(db)
+        # A second watcher can be waiting on the same writer lock. Recheck
+        # the due time inside the transaction, before either network request.
+        if scheduled_interval is not None and history and when < next_due(history[0], scheduled_interval):
+            return None
         if history and iso(when) < history[0].get("checked", ""):
             raise ClockRollback("Clock behind the last recorded check")
         try:
@@ -277,7 +289,5 @@ def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, re
             raise ClockRollback("Clock moved backwards during the check")
         if progress is not None:
             store.save_progress(db, progress)
-        seq = db.execute("SELECT COALESCE(MAX(seq),0)+1 FROM checks").fetchone()[0]
-        event["id"] = digest(encode([seq, event, digest(raw) if raw else None]))[:24]
         store.save(db, event, raw, replacement)
     return event

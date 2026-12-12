@@ -31,8 +31,14 @@ Each entry identifies one boundary. This example uses synthetic IDs.
 Look up both trip IDs on the indicated side of rows with the same date pair,
 line and operator. The `before` side uses the old file on `oldDate`. The
 `after` side uses the new file on `newDate`. A link applies only on that side.
-Two consecutive links can appear separately. The report makes no decision
-about an itinerary spanning three trips.
+The [boarding checker](../src/boarding.ts) follows consecutive links in
+travel order. For three trip records A, B and C, both A → B and B → C
+must qualify. An absent edge, an ambiguous destination or a return to the
+boarding stop or an earlier junction prevents confirmation across the chain.
+An intermediate change of trip ID does not require boarding again. A passenger
+starting at the junction must still be allowed to board the outgoing trip.
+The result shows each verified boundary and both trip IDs. Evidence for
+another departure, service day, line or edition cannot fill a gap.
 
 When no links qualify, the key is absent. A comparison narrowed by `--board`
 also omits the key because the original trip endpoints might have been cut.
@@ -75,7 +81,10 @@ retained type 4 candidate omit `transfers.txt`. Existing archives cannot
 recover rules missing from their source.
 
 Run the synthetic tests offline from the repository root with
-`python -m unittest engine.tests.test_through`.
+`python -m unittest engine.tests.test_through`. The [boarding tests](../tests/boarding.test.mjs)
+also exercise chains with up to 64 intermediate records, shuffled rows and
+missing links. The [browser checks](../tests/connections.spec.mjs) import a
+three-record comparison and show the effect of deleting one link.
 
 ## What remains visible on a hold
 
@@ -83,5 +92,6 @@ The [stop check](../src/stopTime.ts) can inspect the boarding minute separately
 when the earlier trip ends before the destination. It scans all directions on
 the selected line and ignores arrivals at a terminal. The [Karlshamn review](../validation/continuity/README.md)
 shows both the published journey and the split records, including minimum
-connection times. This evidence does not create links, adjust any saved
-journey or change the full boarding decision.
+connection times. The [ordinary transfer review](../validation/continuity/CONNECTIONS.md)
+checks for a later departure with time to change. This evidence does not
+create links, adjust any saved journey or change the full boarding decision.

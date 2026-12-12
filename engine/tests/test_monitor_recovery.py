@@ -2,9 +2,10 @@
 
 from contextlib import closing
 from datetime import timedelta
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
+import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
@@ -13,7 +14,8 @@ from zipfile import ZipFile, ZipInfo
 from engine.tests.test_monitor_run import FIRST, NOW, SECOND, START, download, snapshot
 from engine.tests.test_monitor_source import INDEX, MODIFIED, Response, error
 from monitor import run, source
-from monitor.store import Store, digest
+from monitor.__main__ import Poller
+from monitor.store import IntegrityError, Store, digest, encode
 
 
 def national(minute):
@@ -40,6 +42,95 @@ class MonitorRecoveryTests(unittest.TestCase):
     def baseline(self, **options):
         with closing(self.store.connect()) as db:
             return self.store.baseline(db, **options)
+
+    def test_watchers_share_a_due_slot_including_the_retry_after_a_failure(self):
+        moment = NOW
+        first = Poller(self.store, 360, now=lambda: moment)
+        second = Poller(Store(self.store.directory), 360, now=lambda: moment)
+        results = [source.SourceError(), download(SECOND, snapshot(SECOND))]
+
+        def respond(*args, **kwargs):
+            item = results.pop(0)
+            if isinstance(item, Exception):
+                raise item
+            return item(*args, **kwargs)
+
+        with (patch("monitor.run.utcnow", new=lambda: moment),
+              patch.object(source, "read_published", return_value=SECOND) as signals,
+              patch.object(source, "fetch_latest", side_effect=respond) as transfers,
+              patch("sys.stdout", new=StringIO()) as log):
+            first.step()
+            second.step()
+            self.assertEqual((transfers.call_count, signals.call_count), (1, 1))
+            self.assertEqual(first.due, second.due)
+            moment += timedelta(minutes=30)
+            second.step()
+            first.step()
+            self.assertEqual((transfers.call_count, signals.call_count), (2, 2))
+            self.assertEqual(first.due, second.due)
+            self.assertEqual(first.due, moment + timedelta(hours=6))
+            self.assertEqual(len(log.getvalue().splitlines()), 2)
+        self.assertEqual([e["status"] for e in self.store.status()["events"]], ["baseline", "failed"])
+        # Manual checks remain immediate.
+        self.assertEqual(self.poll(download(SECOND, snapshot(SECOND)), now=moment)["status"], "unchanged")
+
+    def test_legacy_record_id_is_checked_before_inserting_optional_fields(self):
+        event = {"checked": run.iso(NOW), "status": "unchanged", "published": None, "issue": None}
+        key = digest(encode([1, event, None]))[:24]
+        with self.store.writer() as db:
+            db.execute("INSERT INTO checks VALUES(1,?,?,NULL,NULL)", (key, encode({**event, "id": key}).decode()))
+        self.restart()
+        self.assertEqual(self.store.status()["events"], [{**event, "inputs": None, "id": key}])
+
+    def test_locked_checkpoint_blocks_requests_then_recovers_once_after_retry(self):
+        first = self.poll(download(FIRST, snapshot(FIRST)))
+        moment = NOW + timedelta(hours=6)
+        watching = Store(self.store.directory)
+        poller = Poller(watching, 360, now=lambda: moment)
+        with (patch("monitor.run.utcnow", new=lambda: moment),
+              patch.object(source, "read_published", return_value=SECOND) as signals,
+              patch.object(source, "fetch_latest", side_effect=download(SECOND, snapshot(SECOND))) as transfers,
+              patch.object(watching, "connect", new=lambda: sqlite3.connect(watching.database, timeout=0)),
+              patch("sys.stderr", new=StringIO()), patch("sys.stdout", new=StringIO())):
+            with self.store.writer():
+                poller.step()
+                self.assertTrue(poller.status()["retrying"])
+                self.assertEqual(poller.status()["events"], [first])
+                self.assertEqual(poller.due, moment + timedelta(minutes=30))
+            poller.step()
+            signals.assert_not_called()
+            transfers.assert_not_called()
+            moment += timedelta(minutes=30)
+            poller.step()
+            poller.step()
+            self.assertEqual((signals.call_count, transfers.call_count), (1, 1))
+            self.assertNotIn("retrying", poller.status())
+            self.assertEqual([e["status"] for e in poller.status()["events"]], ["updated", "baseline"])
+
+    def test_corrupt_summary_and_broken_history_fail_before_contacting_the_archive(self):
+        self.poll(download(FIRST, snapshot(FIRST)))
+        self.poll(download(SECOND, snapshot(SECOND)))
+        self.poll(download(SECOND, snapshot(SECOND)))
+        previous = self.baseline()
+        for edit in ("UPDATE checks SET event='{' WHERE seq=2",
+                     "UPDATE checks SET event=replace(event, 'updated', 'unchanged') WHERE seq=2",
+                     "UPDATE checks SET checksum='changed' WHERE seq=2",
+                     "UPDATE checks SET report=NULL WHERE seq=2",
+                     "DELETE FROM checks WHERE seq=2"):
+            with self.subTest(edit=edit), self.assertRaises(IntegrityError):
+                with self.store.writer() as db:
+                    db.execute(edit)
+                    self.store.history(db)
+        with self.store.writer() as db:
+            db.execute("UPDATE checks SET event=replace(event, 'updated', 'unchanged') WHERE seq=2")
+        self.restart()
+        fetch = Mock()
+        with self.assertRaises(IntegrityError):
+            self.poll(fetch)
+        fetch.assert_not_called()
+        with self.assertRaises(IntegrityError):
+            self.store.status()
+        self.assertEqual(self.baseline(), previous)
 
     def test_return_of_superseded_bytes_cannot_undo_a_correction_after_history_pruning(self):
         original, revised, later = (snapshot(FIRST, minute) for minute in (30, 28, 27))

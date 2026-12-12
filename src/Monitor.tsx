@@ -22,6 +22,9 @@ const docs = 'https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/'
 const ReleaseReview = lazy(()=>import('./ReleaseReview.tsx').catch(()=>({
   default:({lang}:{lang:Language})=><p role="alert">{labels[lang].failed}</p>,
 })))
+const RecoveryReview = lazy(()=>import('./RecoveryReview.tsx').catch(()=>({
+  default:({lang}:{lang:Language})=><p role="alert">{labels[lang].failed}</p>,
+})))
 
 function stamp(value:string, lang:Language) {
   return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'sv-SE', {
@@ -288,6 +291,7 @@ export function Monitor({lang,today}:Props) {
         <Setup lang={lang}/>
       </> : <Feed {...{mode,lang,today}}/>}
       {mode==='demo' && <Suspense fallback={null}><ReleaseReview lang={lang}/></Suspense>}
+      {mode==='demo' && <Suspense fallback={null}><RecoveryReview lang={lang}/></Suspense>}
       <div className="mon-foot">
         <span><Clock3 size={15}/>{t.zone}</span>
         <a href={docs} target="_blank" rel="noopener noreferrer">{t.source}<ArrowUpRight size={15}/></a>

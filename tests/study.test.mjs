@@ -8,6 +8,7 @@ const results = {
   latest:['extension/result','extension/reconciled'],
   ronneby:['ronneby/result','ronneby/direction'],
   sunday:['sunday/result'],
+  west:['west/result'],
   original:['accuracy/observed'],
 }
 

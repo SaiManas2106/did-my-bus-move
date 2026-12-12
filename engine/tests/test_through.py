@@ -215,6 +215,20 @@ class ThroughTests(unittest.TestCase):
         for path in self.slices(LINK + ",,3,p,p,,,\n"):
             self.assertNotIn("through", compare_feeds(path, path, [(MON, MON)]))
 
+    def test_three_records_require_two_explicit_links_on_each_service_date(self):
+        self.files["trips"] += "r,one,d,,0\n"
+        self.files["stop_times"] += (
+            "d,07:36:00,07:36:00,t,1,0,1,1\nd,07:50:00,07:50:00,z,2,1,0,1\n")
+        tail = "b,d,4,t,t,r,r,\n"
+        for path in self.slices(tail + LINK):
+            report = compare_feeds(path, path, [(MON, NEXT)])
+            self.assertEqual(report["through"], [
+                evidence("before", MON, NEXT), evidence("before", MON, NEXT, "b", "d", "t"),
+                evidence("after", MON, NEXT)])
+        for forbidden in ("b,d,5,t,t,r,r,\n", ",,3,t,t,,,\n"):
+            result = self.compare(LINK + tail + forbidden)
+            self.assertEqual(result["through"], [evidence("before"), evidence("after")])
+
     def test_filter_does_not_drop_unrelated_links_with_a_conflicting_branch(self):
         self.files["trips"] += "foreign,all,c,,0\nr,all,d,,0\n"
         self.files["stop_times"] += OUT.replace("b,", "c,") + (

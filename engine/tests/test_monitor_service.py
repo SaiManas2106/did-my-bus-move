@@ -34,7 +34,7 @@ class Service(unittest.TestCase):
         return self.now
 
     def record(self, status="baseline", payload=None):
-        event = {"id": "a"*24, "checked": iso(self.now), "status": status, "published": None,
+        event = {"checked": iso(self.now), "status": status, "published": None,
                  "version": "2026-12-10", "issue": None, "inputs": None}
         with self.store.writer() as db:
             self.store.save(db, event, payload)
@@ -55,7 +55,7 @@ class Service(unittest.TestCase):
                                   "version": "2026-12-10", "published": "2026-12-11"}
             poller.step()
             poller.step()
-            check.assert_called_once_with(self.store)
+            check.assert_called_once_with(self.store, scheduled_interval=360)
             self.assertEqual(poller.due, self.now + timedelta(hours=6))
 
     def test_first_run_and_failure_retry(self):
@@ -154,6 +154,9 @@ class Service(unittest.TestCase):
         with self.store.writer() as db:
             db.execute("UPDATE checks SET report=x'ff'")
         self.assertEqual(get(report)[0], 503)
+        with self.store.writer() as db:
+            db.execute("UPDATE checks SET event=replace(event, '2026-12-10', '2026-12-11')")
+        self.assertEqual(get("/monitor/current.json")[0], 503)
 
     def test_unbuilt_server_does_not_contact_the_archive(self):
         with self.assertRaises(ValueError):

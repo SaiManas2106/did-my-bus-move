@@ -21,6 +21,8 @@ The paired December time is the first printed departure from the original thresh
 
 At City Gross the national archives dated 9 and 10 December require **300 seconds** for an ordinary transfer at stop `740032450`. Each example allows **zero seconds**. The December regional file shows the same platform `9022010003007001` on both sides and marks the times approximate. No specific transfer rule in those files confirms that a rider can stay on board. Neither a guaranteed connection nor a required bus change follows from these records. A dated operator rule for the paired trips would resolve this question.
 
+The [later transfer review](CONNECTIONS.md) found an onward line 1 departure with time to change in all six cases. In S16 the five-minute gap exactly matches the minimum. The regional file marks the times approximate, so the connection remains uncertain.
+
 ## Does the 23:50 stop in Ronneby allow boarding?
 
 On Friday 17 July the [festival timetable for line 600, page 1](https://www.blekingetrafiken.se/contentassets/3d52029846a546a0a67a99e4b84b3519/kustbussen_600_260714_260719_tillganglig.pdf#page=1) lists departure from Ronneby at 23:50 and arrival at Kungsplan at 00:20 on Saturday. The equivalent service-day time in the archive is 24:20.

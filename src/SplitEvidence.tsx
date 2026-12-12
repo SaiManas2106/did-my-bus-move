@@ -1,6 +1,7 @@
 import type { Language } from './schedule.ts'
 import type { StopTime } from './stopTime.ts'
 import { StopTimeNote } from './StopTimeNote.tsx'
+import { OrdinaryConnections, type Connections } from './OrdinaryConnections.tsx'
 import { ArrowUpRight, FileSearch } from 'lucide-react'
 import './splitEvidence.css'
 
@@ -11,7 +12,7 @@ type Reading = {
 }
 type ReviewedCase = {route:string, entries:Reading[], stopTime:StopTime}
 export type SplitReview = {
-  sources:Record<string,{url:string}[]>, cases:Record<string,ReviewedCase>
+  sources:Record<string,{url:string}[]>, cases:Record<string,ReviewedCase>, connections?:Connections
 }
 
 export const disagrees=(r:Reading)=>r.intermediate!==r.printedMiddle || r.arrival!==r.printedArrival
@@ -51,7 +52,9 @@ function Record({row:r,lang,url}:{row:Reading,lang:Language,url:string}) {
   </div>
 }
 
-export function SplitEvidence({review,id,lang}:{review:SplitReview,id:string,lang:Language}) {
+export function SplitEvidence({review,id,lang,connections}:{
+  review:SplitReview,id:string,lang:Language,connections?:Connections
+}) {
   const item=review.cases[id]
   const [old,...next]=item.entries
   const [july,december]=review.sources[item.route]
@@ -81,6 +84,7 @@ export function SplitEvidence({review,id,lang}:{review:SplitReview,id:string,lan
           {en?'Sources and checks':'Källor och kontroller'} <ArrowUpRight size={14} aria-hidden/>
         </a>
       </details>
+      <OrdinaryConnections items={connections?.[id]} lang={lang}/>
     </div>
   </>
 }

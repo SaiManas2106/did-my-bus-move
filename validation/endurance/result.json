@@ -1,0 +1,50 @@
+{
+  "format": "monitor-endurance/1",
+  "simulation": true,
+  "start": "2026-10-19T22:30:00Z",
+  "end": "2027-02-10T16:30:00Z",
+  "checks": 386,
+  "retained": 60,
+  "pruned": 326,
+  "statuses": {
+    "baseline": 1,
+    "unchanged": 240,
+    "reissued": 8,
+    "held": 33,
+    "updated": 88,
+    "failed": 16
+  },
+  "issues": {
+    "reversed": 8,
+    "coverage": 16,
+    "source": 16,
+    "invalid": 8,
+    "outdated": 1
+  },
+  "transport": {
+    "publication": 394,
+    "index": 397,
+    "downloads": 122,
+    "notModified": 248,
+    "timeout": 32,
+    "truncated": 24,
+    "invalid": 8
+  },
+  "recovery": {
+    "duplicatePollsSuppressed": 30,
+    "restarts": 56,
+    "reports": 112,
+    "missingSignals": 8,
+    "interruptedWrites": 4,
+    "sleepRecoveries": 8,
+    "removedReports": 95,
+    "clockRollbacks": 4
+  },
+  "abruptProcessExit": "rolled back, compared once on retry",
+  "app": {
+    "observations": 394,
+    "blocked": 70,
+    "changed": 65,
+    "unchanged": 31
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "format": "ordinary-connections/1",
+  "date": "2026-12-11",
+  "scope": "Historical scheduled alternatives only. No in-seat permission or guarantee.",
+  "national": {
+    "20261209": "0cab5142567f86b00976c8fc9bcb3e0abba9e82a1a73447b1a093b71a26b8821",
+    "20261210": "ba6f49a115dec6ffd271af72c6e013905d9de06d9be4fb81b953f884c377a80d"
+  },
+  "regional": {
+    "url": "https://files.mobilitydatabase.org/mdb-3245/mdb-3245-202612100118/mdb-3245-202612100118.zip",
+    "sha256": "a71844a7b12938740ad094c8cb1729c2b4d630f2b533280683b59f1d2955f341",
+    "approximate": true
+  },
+  "maxWaitSeconds": 7200,
+  "cases": {
+    "S07": [
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "06:52",
+        "junction": "07:20",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "07:50",
+        "arrival": "07:54",
+        "incoming": "100031000008000002",
+        "sameSecond": "100031000011000001",
+        "outgoing": "100031000013000001",
+        "platform": "9022010003032001"
+      },
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "07:23",
+        "junction": "07:50",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "08:20",
+        "arrival": "08:24",
+        "incoming": "100031000012000001",
+        "sameSecond": "100031000013000001",
+        "outgoing": "100031000015000001",
+        "platform": "9022010003032001"
+      },
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "07:53",
+        "junction": "08:20",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "08:50",
+        "arrival": "08:54",
+        "incoming": "100031000016000001",
+        "sameSecond": "100031000015000001",
+        "outgoing": "100031000017000001",
+        "platform": "9022010003032001"
+      }
+    ],
+    "S08": [
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "08:53",
+        "junction": "09:20",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "09:50",
+        "arrival": "09:54",
+        "incoming": "100031000024000001",
+        "sameSecond": "100031000019000001",
+        "outgoing": "100031000021000001",
+        "platform": "9022010003032001"
+      },
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "09:23",
+        "junction": "09:50",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "10:20",
+        "arrival": "10:24",
+        "incoming": "100031000028000001",
+        "sameSecond": "100031000021000001",
+        "outgoing": "100031000023000001",
+        "platform": "9022010003032001"
+      },
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "09:53",
+        "junction": "10:20",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "10:50",
+        "arrival": "10:54",
+        "incoming": "100031000032000001",
+        "sameSecond": "100031000023000001",
+        "outgoing": "100031000025000001",
+        "platform": "9022010003032001"
+      }
+    ],
+    "S09": [
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "11:53",
+        "junction": "12:20",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "12:50",
+        "arrival": "12:54",
+        "incoming": "100031000048000001",
+        "sameSecond": "100031000031000001",
+        "outgoing": "100031000033000001",
+        "platform": "9022010003032001"
+      },
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "12:23",
+        "junction": "12:50",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "13:20",
+        "arrival": "13:24",
+        "incoming": "100031000052000001",
+        "sameSecond": "100031000033000001",
+        "outgoing": "100031000035000001",
+        "platform": "9022010003032001"
+      },
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "12:53",
+        "junction": "13:20",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "13:50",
+        "arrival": "13:54",
+        "incoming": "100031000056000001",
+        "sameSecond": "100031000035000001",
+        "outgoing": "100031000037000001",
+        "platform": "9022010003032001"
+      }
+    ],
+    "S11": [
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "17:37",
+        "junction": "17:57",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "18:27",
+        "arrival": "18:31",
+        "incoming": "100031000092000002",
+        "sameSecond": "100031000053000001",
+        "outgoing": "100031000055000001",
+        "platform": "9022010003032001"
+      }
+    ],
+    "S12": [
+      {
+        "fromLine": "1",
+        "toLine": "1",
+        "departure": "19:37",
+        "junction": "19:57",
+        "at": "Stora vägen",
+        "stopId": "740032468",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "20:27",
+        "arrival": "20:32",
+        "incoming": "100031000110000001",
+        "sameSecond": "100031000061000002",
+        "outgoing": "100031000112000001",
+        "platform": "9022010003032001"
+      }
+    ],
+    "S13": [
+      {
+        "fromLine": "2",
+        "toLine": "1",
+        "departure": "07:04",
+        "junction": "07:27",
+        "at": "City Gross",
+        "stopId": "740032450",
+        "minimumSeconds": 300,
+        "waitSeconds": 900,
+        "next": "07:42",
+        "arrival": "07:53",
+        "incoming": "100032000013000001",
+        "sameSecond": "100031000506000001",
+        "outgoing": "100031000016000001",
+        "platform": "9022010003007001"
+      }
+    ],
+    "S14": [
+      {
+        "fromLine": "2",
+        "toLine": "1",
+        "departure": "09:04",
+        "junction": "09:27",
+        "at": "City Gross",
+        "stopId": "740032450",
+        "minimumSeconds": 300,
+        "waitSeconds": 900,
+        "next": "09:42",
+        "arrival": "09:53",
+        "incoming": "100032000031000001",
+        "sameSecond": "100031000514000001",
+        "outgoing": "100031000032000001",
+        "platform": "9022010003007001"
+      }
+    ],
+    "S15": [
+      {
+        "fromLine": "2",
+        "toLine": "1",
+        "departure": "12:04",
+        "junction": "12:27",
+        "at": "City Gross",
+        "stopId": "740032450",
+        "minimumSeconds": 300,
+        "waitSeconds": 900,
+        "next": "12:42",
+        "arrival": "12:53",
+        "incoming": "100032000057000001",
+        "sameSecond": "100031000526000001",
+        "outgoing": "100031000056000001",
+        "platform": "9022010003007001"
+      }
+    ],
+    "S16": [
+      {
+        "fromLine": "2",
+        "toLine": "1",
+        "departure": "15:04",
+        "junction": "15:27",
+        "at": "City Gross",
+        "stopId": "740032450",
+        "minimumSeconds": 300,
+        "waitSeconds": 300,
+        "next": "15:32",
+        "arrival": "15:42",
+        "incoming": "100032000081000001",
+        "sameSecond": "100031000538000001",
+        "outgoing": "100031000704000001",
+        "platform": "9022010003007001"
+      }
+    ],
+    "S17": [
+      {
+        "fromLine": "2",
+        "toLine": "1",
+        "departure": "17:03",
+        "junction": "17:26",
+        "at": "City Gross",
+        "stopId": "740032450",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "17:56",
+        "arrival": "18:07",
+        "incoming": "100032000095000001",
+        "sameSecond": "100031000092000002",
+        "outgoing": "100031000098000001",
+        "platform": "9022010003007001"
+      }
+    ],
+    "S18": [
+      {
+        "fromLine": "2",
+        "toLine": "1",
+        "departure": "20:04",
+        "junction": "20:26",
+        "at": "City Gross",
+        "stopId": "740032450",
+        "minimumSeconds": 300,
+        "waitSeconds": 1800,
+        "next": "20:56",
+        "arrival": "21:07",
+        "incoming": "100032000107000001",
+        "sameSecond": "100031000114000001",
+        "outgoing": "100031000116000001",
+        "platform": "9022010003007001"
+      }
+    ],
+    "S19": [
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "06:56",
+        "junction": "07:29",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "07:59",
+        "arrival": "08:04",
+        "incoming": "100032000006000001",
+        "sameSecond": "100032000019000002",
+        "outgoing": "100032000023000002",
+        "platform": "9022010003064002"
+      },
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "07:26",
+        "junction": "07:59",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "08:29",
+        "arrival": "08:34",
+        "incoming": "100032000010000001",
+        "sameSecond": "100032000023000002",
+        "outgoing": "100032000027000002",
+        "platform": "9022010003064002"
+      }
+    ],
+    "S20": [
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "08:56",
+        "junction": "09:29",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "09:59",
+        "arrival": "10:04",
+        "incoming": "100032000022000001",
+        "sameSecond": "100032000037000001",
+        "outgoing": "100032000041000001",
+        "platform": "9022010003064002"
+      },
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "09:26",
+        "junction": "09:59",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "10:29",
+        "arrival": "10:34",
+        "incoming": "100032000026000003",
+        "sameSecond": "100032000041000001",
+        "outgoing": "100032000045000001",
+        "platform": "9022010003064002"
+      }
+    ],
+    "S21": [
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "11:56",
+        "junction": "12:29",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "12:59",
+        "arrival": "13:04",
+        "incoming": "100032000046000001",
+        "sameSecond": "100032000061000001",
+        "outgoing": "100032000065000001",
+        "platform": "9022010003064002"
+      },
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "12:26",
+        "junction": "12:59",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "13:29",
+        "arrival": "13:34",
+        "incoming": "100032000050000002",
+        "sameSecond": "100032000065000001",
+        "outgoing": "100032000069000001",
+        "platform": "9022010003064002"
+      }
+    ],
+    "S22": [
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "14:56",
+        "junction": "15:29",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 780,
+        "next": "15:42",
+        "arrival": "15:47",
+        "incoming": "100032000072000001",
+        "sameSecond": "100032000085000002",
+        "outgoing": "100032000776000001",
+        "platform": "9022010003064002"
+      }
+    ],
+    "S23": [
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "16:56",
+        "junction": "17:28",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "17:58",
+        "arrival": "18:03",
+        "incoming": "100032000094000001",
+        "sameSecond": "100032000097000001",
+        "outgoing": "100032000099000001",
+        "platform": "9022010003064002"
+      },
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "17:26",
+        "junction": "17:58",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "18:28",
+        "arrival": "18:33",
+        "incoming": "100032000096000001",
+        "sameSecond": "100032000099000001",
+        "outgoing": "100032000101000001",
+        "platform": "9022010003064002"
+      }
+    ],
+    "S24": [
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "20:00",
+        "junction": "20:30",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 1800,
+        "next": "21:00",
+        "arrival": "21:04",
+        "incoming": "100032000106000001",
+        "sameSecond": "100032000109000001",
+        "outgoing": "100032000111000001",
+        "platform": "9022010003064002"
+      },
+      {
+        "fromLine": "2",
+        "toLine": "2",
+        "departure": "20:30",
+        "junction": "21:00",
+        "at": "Mörrums kyrka",
+        "stopId": "740011106",
+        "minimumSeconds": 180,
+        "waitSeconds": 3600,
+        "next": "22:00",
+        "arrival": "22:04",
+        "incoming": "100032000108000002",
+        "sameSecond": "100032000111000001",
+        "outgoing": "100032000113000001",
+        "platform": "9022010003064002"
+      }
+    ]
+  }
+}

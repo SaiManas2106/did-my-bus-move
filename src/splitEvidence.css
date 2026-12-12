@@ -8,6 +8,15 @@
 .split-source p.split-mismatch { padding:8px 10px; background:#fff1dc; border-radius:7px; color:#713a0b; font-weight:650 }
 .split-source summary { font-size:13px; padding:9px 0; min-height:36px }
 .split-options:not([open])>summary { padding-bottom:0 }
+.ordinary-connections { margin-top:8px; border-top:1px solid #bdcecf; overflow-wrap:anywhere; font-size:13px }
+.ordinary-connections summary { padding:9px 0; min-height:36px; font-size:13px; font-weight:700; color:#075d56; cursor:pointer }
+.ordinary-connections>a { font-weight:700; display:inline-flex; align-items:center; min-height:36px }
+.connection-plan { background:#f7fafb; padding:10px 12px 4px; border:1px solid #c5d6d7; border-radius:9px; margin:9px 0 }
+.connection-plan>div { display:flex; flex-wrap:wrap; gap:5px 16px; justify-content:space-between; color:#375762 }
+.connection-plan span { font-size:12px; font-weight:600 }
+.connection-plan b { display:block; font-size:14px; color:#163648; font-variant-numeric:tabular-nums }
+.connection-plan code { user-select:all; font-size:12px }
+.accuracy .connection-plan .connection-tight { color:#75400d; font-weight:650 }
 .split-options>a { margin-top:8px; font-size:13px; font-weight:700 }
 .split-record { padding:5px 0; border-top:1px solid #d5e0e1; font-variant-numeric:tabular-nums }
 .split-record>div { justify-content:space-between }

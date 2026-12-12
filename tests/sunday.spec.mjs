@@ -90,7 +90,7 @@ test('Sunday control has its own reloadable URL, November sources and complete t
   await expect(page.locator('.acc-tools small')).toHaveText('26 / 26')
 })
 
-test('Sunday comparison and its five navigation links fit narrow screens in both languages',async({page})=>{
+test('Sunday comparison and all study links fit narrow screens in both languages',async({page})=>{
   test.setTimeout(80000)
   await page.goto(study)
   await page.getByRole('searchbox').fill('U14')
@@ -112,7 +112,7 @@ test('Sunday comparison and its five navigation links fit narrow screens in both
         const {left,right}=el.getBoundingClientRect()
         return left>=0 && right<=innerWidth && el.scrollWidth<=el.clientWidth
       }))
-      expect(fit).toEqual([true,true,true,true,true])
+      expect(fit).toEqual([true,true,true,true,true,true])
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w)
     }
   }

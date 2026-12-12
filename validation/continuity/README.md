@@ -8,6 +8,10 @@ In the local app open **Historical accuracy → New tests → Karlshamn · Retes
 
 [Swedish phone example](../../examples/Split-sv.png) · [Results and sources](review.json) · [Printed readings](printed.json) · [Transfer rules](transfers.json) · [Regional observations](regional.json) · [The other seven held journeys](OTHER.md)
 
+## What if you changed buses?
+
+Open [the ordinary transfer review](CONNECTIONS.md) for a separate check on the 22 split listings for 11 December and the six City Gross examples. For each, the two national editions agree on a later departure that allows the minimum time for an ordinary change. Regional times are approximate. These possibilities cannot confirm the original through rides.
+
 ## What changed at the boarding stop?
 
 All departures start at Karlshamns resecentrum. Line 1 goes to Svängsta centrum and line 2 to Mörrum Stationsvägen. The dates are **Friday 17 July 2026** during Östersjöfestivalen and **Friday 11 December 2026** under the regular timetable. December times are the closest printed departures strictly before and after the original time. A separate column shows whether the old minute is still listed. None of these alternatives establishes a replacement vehicle.

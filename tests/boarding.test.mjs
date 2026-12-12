@@ -421,6 +421,78 @@ test('imported through evidence cannot borrow a missing peer or a renamed bounda
   }
 })
 
+function chain(file, middleCount=1, shift=0) {
+  const {first,second}=splitTrips()
+  first.calls.at(-1)[4]=false
+  const parts=[first], links=[]
+  const append=leg=>{
+    links.push({...scope,side:file,incoming:parts.at(-1).id,outgoing:leg.id,stopId:leg.stopIds[0]})
+    parts.push(leg)
+  }
+  for (let n=1;n<=middleCount;n++) {
+    const previous=parts.at(-1)
+    const t=previous.arrival+1
+    append(side('m'+n,[[previous.to,t,t,false,false,true],['Junction '+n,t+1,t+1,false,false,true]],
+      [previous.stopIds.at(-1),'j'+n]))
+  }
+  second.calls[0]=[parts.at(-1).to,at+1300,at+1300,false,false,true]
+  second.from=second.calls[0][0]
+  second.time=second.calls[0][2]
+  second.stopIds[0]=parts.at(-1).stopIds.at(-1)
+  append(second)
+  for (const t of parts) {
+    t.time+=shift
+    t.arrival+=shift
+    for (const call of t.calls) {call[1]+=shift;call[2]+=shift}
+  }
+  const data=report(file==='before'
+    ? [...parts.map(t=>row(t,null)),row(null,trip('next',at+120))]
+    : [row(trip('old'),null),...parts.map(t=>row(null,t))])
+  data.through=links.reverse()
+  return data
+}
+
+test('a complete in-seat chain uses every boundary in travel order, including for nearby options',()=>{
+  for (const n of [1,2,64]) {
+    for (const file of ['before','after']) {
+      const data=chain(file,n)
+      data.rows.reverse()
+      const result=checkBoarding(parseReport(data),query)
+      assert.equal(result.decision,file==='after'?'quiet':'warn')
+      assert.equal(result.through.length,n+1)
+      assert.deepEqual(result.through.map(x=>x.incoming),['leg1',...Array.from({length:n},(_,i)=>'m'+(i+1))])
+      assert.equal(result.through.at(-1).outgoing,'leg2')
+      assert.ok(result.through.every(x=>x.side===file && x.boarding===at))
+    }
+  }
+  const later=checkBoarding(parseReport(chain('after',1,60)),query)
+  assert.equal(later.decision,'warn')
+  assert.equal(later.later,at+60)
+  assert.deepEqual(later.through.map(x=>x.boarding),[at+60,at+60])
+})
+
+test('a broken chain, return to a junction or inaccessible last stop cannot imply a through ride',()=>{
+  for (const file of ['before','after']) {
+    for (const edit of [
+      (data)=>data.through.splice(1,1),
+      (data,last)=>last.stopIds[2]='k',
+      (data,last)=>{last.stopIds[2]='d';last.to=last.calls[2][0]='Nättraby Dalby'},
+      (data,last)=>last.calls[1][4]=false,
+      (data,last)=>last.calls[1][5]=false,
+    ]) {
+      const data=chain(file,2)
+      const last=data.rows.find(row=>row[file]?.id==='leg2')[file]
+      edit(data,last)
+      const result=checkBoarding(parseReport(data),query)
+      undecided(result)
+      assert.equal(result.through,undefined)
+    }
+    const ambiguous=chain(file,2)
+    ambiguous.through.push({...ambiguous.through[1]})
+    assert.throws(()=>parseReport(ambiguous))
+  }
+})
+
 test('a same-second handoff at Dalby is not a verified through journey', () => {
   const {first, second} = splitTrips()
   const rows = [

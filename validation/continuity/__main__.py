@@ -10,7 +10,7 @@ from engine.__main__ import write_report
 from validation.accuracy.scoring import seconds
 from validation.extension.__main__ import checked_report, confirmed_key, FOLLOWUP, query
 from validation.integrity import SNAPSHOTS
-from . import other, regional, transfers
+from . import connections, other, regional, transfers
 from .trace import inspect
 
 HERE = Path(__file__).parent
@@ -115,6 +115,9 @@ def main():
     data = evaluate()
     other.check(confirmed_key(FOLLOWUP.parent / "labels.json"))
     print("Verified six coincident records on different lines and one restricted festival pickup.")
+    if args.check:
+        ordinary = connections.check(data)["cases"]
+        print(f"Verified {sum(map(len, ordinary.values()))} later transfer options over {len(ordinary)} cases.")
     if args.check and json.dumps(data, sort_keys=True) != json.dumps(json.loads(OBSERVATIONS.read_bytes()), sort_keys=True):
         raise ValueError("Split journey evidence changed. Keep the original and inspect the differences.")
     if args.output:

@@ -26,6 +26,7 @@ Open [the English dashboard](http://127.0.0.1:5187/?view=monitor&mode=local&lang
 
 - The first check saves a reference for lines **1, 150 and 600**. Later checks compare seven consecutive service dates starting on the current Stockholm date. Both snapshots are evaluated for the same dates.
 - The default interval is six hours, with a 30-minute retry after a failed check. Set an interval between one hour and one day with `npm run monitor -- --interval-minutes 180`. A restart resumes from the latest recorded check. After a sleep or interruption the process runs one overdue check. It cannot reconstruct releases that appeared and disappeared in the gap.
+- Keep one watcher per checkpoint directory. If two watchers share a checkpoint, each checks the last committed time inside the SQLite transaction before contacting the archive. A check already covered at that interval is skipped. A busy writer may cause a retry. The manual `once` and `rebaseline` commands still run immediately.
 - The browser refreshes the local summary every 30 seconds. Only the Python process contacts the timetable sources. An open page reports a connection failure if the local service stops.
 - The server binds to loopback. The app exposes no endpoint for running a check, writing decisions or changing the baseline. The browser can read the dashboard, public examples and retained comparisons.
 - Check completion times come from the computer clock. The database uses UTC. The dashboard uses Stockholm time. The Windows fallback uses the current European daylight-saving rule when the Python time zone database is unavailable.
@@ -98,6 +99,8 @@ The initial download is a national ZIP. The 10 December check transferred about 
 
 ## Operations and recovery
 
+Each check ID covers the stored summary, sequence number and report checksum. The monitor verifies those IDs and the order of the retained records when reading history, including on restart. A missing interior record, damaged summary or broken report reference stops the monitor from acting on that history. This can detect accidental changes. It cannot prove the contents are authentic or detect a complete rollback to an older database copy. A damaged history makes the dashboard status unavailable. Stop the watcher, preserve the affected directory for inspection and use a separate directory for a fresh baseline.
+
 On the first check after upgrading, the monitor rebuilds source history from the accepted file, any pending file and up to 60 retained checks. It cannot reconstruct earlier discarded observations. Keep the existing monitor directory. No manual reset is needed. The dashboard can still show a pending version after the first observation has expired, without claiming a detection time.
 
 | Command | Effect |
@@ -111,6 +114,8 @@ On the first check after upgrading, the monitor rebuilds source history from the
 Stop the watcher before manual recovery. If a valid candidate was held because the previous calendar no longer covers the selected dates, inspect the files first. The rebaseline command checks the incoming file and records the former reference date without claiming a change across the gap. If a checkpoint fails its checksum, preserve it for inspection and use a new directory. No action here sends a message to riders.
 
 ## Verification
+
+Run `python -X utf8 -m validation.endurance --check` for the [extended offline replay](validation/endurance/README.md). Over 113 days and 18 hours of simulated time, the monitor committed 386 checks and produced 112 comparisons. The exercise includes 56 watcher restarts, eight sleep interruptions, 30 duplicate checks prevented and a separate process killed just before commit. All 70 observations requiring a hold withheld the alert preview. The counts come from a synthetic fault schedule. They cannot establish actual uptime or operator reliability.
 
 `npm run releases` reproduces [the seven-file replay](validation/releases/README.md) without a network request. [Recovery tests](engine/tests/test_monitor_recovery.py) cover restarts, invalid validators, older files, repeated hashes, publication gaps and forced downloads.
 

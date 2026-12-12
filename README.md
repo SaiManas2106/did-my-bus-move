@@ -39,6 +39,14 @@ The Friday tests show what improved. After verifying station names, IDs and stop
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
 
+### Two new lines and a ten-minute discrepancy
+
+Open **Historical accuracy → 350 & 370**. The first test answered **9 of 35** questions about 17 published journeys. It detected six of 28 changes and confirmed three of seven unchanged times. Select **Station retest** to see how checking station IDs and the order of stops improved that result to **27 of 35** on the same questions. The retest caught 20 changes and confirmed all seven unchanged times. In a separate November control, the checker correctly stayed quiet on 11 of 30 questions at first and 30 of 30 after the update.
+
+Eight changes remain unresolved. Select **W25** to see one reason. On Friday 17 July 2026 the printed timetable shows a 06:42 departure from Karlshamn. Three national files show 06:32 instead. The ten-minute difference continues at the next three published stops. The app leaves the question open because neither source establishes what actually ran.
+
+[Study and source files](validation/west/README.md) · [English example](examples/West-en.png) · [Swedish phone](examples/West-sv.png)
+
 ### Check the Sunday result
 
 Open **Historical accuracy → Sunday** and select **Compare directions · U14**. We fixed the revised rules before scoring the Sunday archive files. The earlier rules caught 25 of 26 changes. The revised rules caught **26 of 26** across 13 July journeys. Both kept quiet on **28 of 28** unchanged checks on two November Sundays.
@@ -65,11 +73,15 @@ The [11-case investigation](validation/continuity/README.md) found eight missing
 
 The [other seven held journeys](validation/continuity/OTHER.md) include six cases where line 2 ends just as line 1 starts at City Gross. The archive requires five minutes for an ordinary transfer. Search for **City Gross** to review them, or **S25** to see a printed departure where the archive rules out boarding.
 
+In **S16**, the 15:04 on line 2 reaches City Gross at 15:27. Changing to the 15:32 on line 1 leaves the required five minutes and gets you to Karlshamn at 15:42. We found [28 later transfer options across 17 cases](validation/continuity/CONNECTIONS.md). All 17 original cases remain open. The [rule for staying aboard](engine/THROUGH.md) requires explicit permission at every link, including journeys split across three or more trip records.
+
 ![Historical evaluation with separate counts for detections, wrong decisions and unresolved journeys](examples/Boarding-accuracy-en.png)
 
 [All four samples and limitations](validation/boarding/README.md) · [Frozen plan](validation/boarding/PLAN.md) · [Original study](validation/accuracy/README.md) · [Swedish phone example](examples/Boarding-accuracy-sv.png)
 
 ### Watch for new timetable files
+
+In **Archive replay**, expand **Recovery test**. The monitor recorded 386 checks over 113 days and 18 hours of simulated time, survived 56 restarts and skipped 30 duplicate checks. It withheld advice in all 70 cases with uncertain evidence. A separate forced exit tested recovery from an interrupted database update. [Test method](validation/endurance/README.md) · [English example](examples/Recovery-en.png) · [Swedish phone](examples/Recovery-sv.png)
 
 Select **Timetable monitor** for an offline replay. It compares two archived editions for the same seven service dates. Try **Find time changes by stop** and select Karlskrona Kungsplan. Among 105 changed visits to this stop, 51 departures moved earlier and 54 moved later. The version dates and the days passengers travel are separate.
 
@@ -182,10 +194,11 @@ npm run check
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.
 - `npm run continuity` compares the [11 split journeys](validation/continuity/README.md) on two pairs of editions and checks all 36 printed journeys against the frozen evidence. It also runs before development and production builds. Rechecking the original national and regional archive files is a separate, optional source audit.
+- `npm run west` verifies the [two new lines](validation/west/README.md) before development and production builds. `npm run endurance` runs the [monitor recovery tests](validation/endurance/README.md) as part of `npm run check`. Both work offline.
 - `npm run ronneby` reproduces the [Friday and Saturday checks](validation/ronneby/README.md). `npm run sunday` compares the two [direction rules](validation/sunday/README.md). `npm run calendar` verifies the [dated service examples](validation/calendar/README.md). `npm run releases` replays the [December archive sequence](validation/releases/README.md) through the local monitor. All four run offline during development startup and production builds.
 - `npm run build` writes the static site to `dist/`. `npm run preview` serves the build on loopback. `npm run test:browser` checks the latest build, including mobile widths, keyboard navigation, archived and unknown dates, copy fallback, browser history and automated axe checks. Automated checks provide partial accessibility coverage.
 - [GitHub Actions](.github/workflows/check.yml) runs the full check in Chromium and repeats the browser tests in WebKit against the same build. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.
 - To update the case study, verify dated results first, record the observations separately, then update the checked dates, records, translated copy and fixtures. Retain the December examples as historical evidence. Re-run checks before changing coverage.
 
-The earlier [first-departure check](validation/first_departures/README.md) compared six pairs of printed journeys with archived schedules. Eight of twelve dated journeys agreed on both times. All four differences involved line 5 and remain in the regression suite. The boarding study spans eleven lines. The studies cannot establish a network-wide false-warning rate or whether passengers want proactive warnings.
+The earlier [first-departure check](validation/first_departures/README.md) compared six pairs of printed journeys with archived schedules. Eight of twelve dated journeys agreed on both times. All four differences involved line 5 and remain in the regression suite. The original boarding study spans eleven lines. The studies cannot establish a network-wide false-warning rate or whether passengers want proactive warnings.

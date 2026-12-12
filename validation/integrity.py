@@ -6,6 +6,13 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 # See each suite's source guide for the original national archives.
 SNAPSHOTS = {
+    "west": {
+        "20260714": "7ae225ae3e0dc7718ea53f287ce7b26aaef089786a4c52bd16a04e610699d5f7",
+        "20260715": "143c5d2573274974fee147e022c6d68fdcb024fbc3c6f91d74ad20a6575ccc07",
+        "20260716": "a0f6bcf3d6732d29e0c8491a5dc081d0cfd1fbe0b8b8e822a014a0818272edaf",
+        "20261109": "d3250c84785609d79fdb0c607729679e1d6fb0a5a5665b8abfe3ff6e9bec6275",
+        "20261117": "62b85b1a6efaf61d268792cd48e55c54ef4d3c25c3f332e230cbeaca2dadcf1f"
+    },
     "sunday": {
         "20260710": "c0ad1f21dc84528db7d3c347cee639a57542f4c553e1d55528e4e11034266888",
         "20261110": "3980c0992771b2ae5829a7b98781350040bae39ff8bff77503fceaa0fa15a8c5",

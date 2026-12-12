@@ -18,6 +18,22 @@ export function accuracyText(lang: Language) {
     saveRetest: en ? 'Download Saturday retest' : 'Hämta lördagens omtest',
     saturdayDay: en ? 'Saturday' : 'Lördag',
     sunday: en ? 'Sunday' : 'Söndag',
+    westChange: en ? 'Festival to regular' : 'Från festival till vardag',
+    westControl: en ? 'November control' : 'Novemberkontroll',
+    westFirst: en ? 'First test' : 'Första testet',
+    westRetest: en ? 'Station retest' : 'Omtest av stationer',
+    westLocked: en ? 'Original checker with the printed stop names. We recorded these decisions before checking station IDs.'
+      : 'Första kontrollen med de tryckta hållplatsnamnen. Beskeden sparades innan vi kontrollerade hållplats-ID.',
+    westRevised: en ? 'Same questions after verifying station names, IDs and stop order in both editions. Keep the two scores separate.'
+      : 'Samma frågor efter kontroll av stationsnamn, ID och hållplatsordning i båda filerna. Redovisa resultaten var för sig.',
+    westDates: en ? ['17 Jul – 13 Nov 2026','13 – 20 Nov 2026'] : ['17 juli – 13 nov 2026','13 – 20 nov 2026'],
+    saveWest: en ? 'Download both route samples' : 'Hämta båda linjeurvalen',
+    westChangeHint: en ? 'Across both lines, 35 questions cover 17 printed journeys. After the festival, 28 departure times changed and seven stayed the same.'
+      : 'Totalt för båda linjerna gäller de 35 frågorna 17 turer i tidtabellen. Efter festivalen ändrades 28 avgångstider och sju var kvar.',
+    westControlHint: en ? 'All 30 boarding times stayed in the printed timetable across 16 journeys. A warning here would be a false alarm.'
+      : 'Alla 30 påstigningstider för 16 turer fanns kvar i den tryckta tidtabellen. En varning här vore ett falsklarm.',
+    methodWest: en ? 'We recorded the published Friday times before running the checker. For each stop pair we chose the first eligible direct departure at or after 06, 07, 09, 12, 15, 17 and 20, before 23:00. We counted each time once per pair. Several pairs can refer to the same bus. Missing stops and unresolved cases stay in the totals.'
+      : 'Vi noterade fredagens tider i de tryckta tidtabellerna före testet. För varje hållplatspar valde vi första möjliga direktavgång från kl. 06, 07, 09, 12, 15, 17 och 20, före kl. 23. Varje tid räknas en gång per hållplatspar. Flera par kan avse samma buss. Saknade hållplatser och olösta fall ingår i resultatet.',
     sundayChange: en ? 'Sunday change' : 'Söndag · Skifte',
     sundayControl: en ? 'Sunday control' : 'Söndag · Kontroll',
     sundayDates: en ? ['12 Jul – 15 Nov 2026','15 – 22 Nov 2026'] : ['12 juli – 15 nov 2026','15 – 22 nov 2026'],

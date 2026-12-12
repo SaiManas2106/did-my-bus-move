@@ -63,7 +63,7 @@ function touches(t:Side,i:number,at:number) {
 // assignment between whole trips need not make a boarding time ambiguous.
 function scan(trips:RecordSide[], from:string, to:string, at:number, blocked:Set<number>,
   report:ScheduleReport, side:File, q:BoardingQuery) {
-  const confirmed = new Map<number,Continuation>()
+  const confirmed = new Map<number,Continuation[]>()
   const onward = new Map<string,Side>()
   if (report.through?.length) {
     const legs = new Map(trips.map(r=>[r.trip.id,r]))
@@ -105,23 +105,40 @@ function scan(trips:RecordSide[], from:string, to:string, at:number, blocked:Set
       unsafe.add(dep)
       continue
     }
-    // At most one explicit in-seat boundary. A rider boarding at the
-    // boundary must use the outgoing record's own boarding permissions.
-    const next = j===-1 ? onward.get(t.id) : undefined
-    const onwardIndex = next ? sole(next,to) : -1
-    if (next && (onwardIndex===-2 || sole(next,from)!==-1)) {
+    // Follow only explicit links in this date pair. A chain is evidence only
+    // after reaching the requested drop-off. Never bridge a missing edge or
+    // use an earlier arrival as permission to board at the junction.
+    let leg=t, dest=j
+    const path:Continuation[]=[]
+    const boundaries=new Set<string>()
+    while (dest===-1) {
+      const next=onward.get(leg.id)
+      if (!next) break
+      const boundary=leg.stopIds!.at(-1)!
+      if (boundaries.has(boundary) || sole(next,from)!==-1 ||
+          next.stopIds!.some(id=>boundaries.has(id))) {
+        dest=-2
+        break
+      }
+      boundaries.add(boundary)
+      path.push({side,stop:leg.to,at:leg.arrival,onward:next.time,boarding:dep,
+        incoming:leg.id,outgoing:next.id})
+      leg=next
+      dest=sole(leg,to)
+    }
+    if (dest===-2) {
       if (dep===at) reason='repeated'
       unsafe.add(dep)
       continue
     }
-    if (j<=i && onwardIndex<=0) {
+    if (dest<=(leg===t?i:0)) {
       if (dep===at) {
         if (partial) reason='multiple'
         partial=t
       }
       continue
     }
-    const end=next ? next.calls[onwardIndex] : t.calls[j]
+    const end=leg.calls[dest]
     if (!end[4] || !end[5] || end[1]===null || end[1]<dep) {
       if (dep===at) reason='access'
       unsafe.add(dep)
@@ -130,8 +147,7 @@ function scan(trips:RecordSide[], from:string, to:string, at:number, blocked:Set
     const matches=times.get(dep)??[]
     matches.push(t)
     times.set(dep,matches)
-    if (next) confirmed.set(dep,{side,stop:t.to,at:t.arrival,onward:next.time,boarding:dep,
-      incoming:t.id,outgoing:next.id})
+    if (path.length) confirmed.set(dep,path)
   }
   const exact=times.get(at)??[]
   if (exact.length>1) reason='multiple'
@@ -200,7 +216,8 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   const stops=resolveStops(before,after,agency,route,from,to,policy)
   Object.assign(result,stops.ids)
   if (stops.issue) return finish(stops.issue==='identity'?'held':'missing',stops.issue)
-  if (policy==='current' && schoolConflict(q,stops.ids)) return finish('held','school')
+  const directionCheck=policy==='current' || policy==='pre-west'
+  if (directionCheck && schoolConflict(q,stops.ids)) return finish('held','school')
   const a=result.originId!, b=result.destinationId!
   const old=scan(before,a,b,at,blocked,report,'before',q)
   const current=scan(after,a,b,at,blocked,report,'after',q)
@@ -212,7 +229,7 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   // A separate short turn cannot remove a direct departure proven on both
   // dates. Never infer absence from a record ending short of the destination.
   const retained=old.exact.length===1 && current.exact.length===1
-  if (old.partial && old.exact.length===1 && policy==='current') {
+  if (old.partial && old.exact.length===1 && directionCheck) {
     const opposite=oppositeDeparture(old.exact[0],old.partial,before,report,q,a,b)
     if (opposite) result.opposite=opposite
   }
@@ -232,7 +249,7 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   }
   const links=[old.confirmed.get(at),current.confirmed.get(at),
     current.confirmed.get(result.earlier??-1),current.confirmed.get(result.later??-1)]
-    .filter((link):link is Continuation=>!!link)
+    .flatMap(path=>path??[])
   if (links.length) result.through=links
   if (current.exact.length) return finish('quiet','retained')
   if (result.earlier===null && result.later===null) return finish('held','no_nearby')

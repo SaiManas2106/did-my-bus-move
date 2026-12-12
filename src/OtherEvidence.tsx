@@ -1,4 +1,5 @@
 import type { Language } from './schedule.ts'
+import { OrdinaryConnections, type Connections } from './OrdinaryConnections.tsx'
 import './stopTime.css'
 
 type CityRecord = { departure:string, junction:string, arrival:string, incoming:string, outgoing:string }
@@ -8,7 +9,9 @@ export type OtherReview = {
 }
 
 // Historical source notes only. None of these records authorises a trip link.
-export function OtherEvidence({review,id,lang}:{review:OtherReview,id:string,lang:Language}) {
+export function OtherEvidence({review,id,lang,connections}:{
+  review:OtherReview,id:string,lang:Language,connections?:Connections
+}) {
   const en=lang==='en'
   const f=review.festival
   if (id===f.id) return <section className="other-evidence restricted">
@@ -35,5 +38,6 @@ export function OtherEvidence({review,id,lang}:{review:OtherReview,id:string,lan
       : 'Ett vanligt byte kräver fem minuter. Här finns ingen bytestid och det framgår inte om du får sitta kvar.'}</p>
     <small>{en?'Regional times are approximate.':'Tiderna i regionalfilen är ungefärliga.'}</small>
     <small>{en?'Line 2':'Linje 2'} · {c.incoming}<br/>{en?'Line 1':'Linje 1'} · {c.outgoing}</small>
+    <OrdinaryConnections items={connections?.[id]} lang={lang}/>
   </section>
 }
