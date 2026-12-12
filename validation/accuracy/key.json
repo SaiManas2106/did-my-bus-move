@@ -1,0 +1,1060 @@
+{
+  "dates": [
+    "2026-07-31",
+    "2026-08-14",
+    "2026-12-11"
+  ],
+  "snapshots": [
+    "20260724",
+    "20260807",
+    "20261210"
+  ],
+  "controlRoutes": [
+    "2",
+    "3",
+    "4"
+  ],
+  "sources": {
+    "1": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_1_260729_260801_tillganglig.pdf",
+        "sha256": "6dcf4e9116b32ebc2718efa6f241c0bc18c496e086a32e121179549a2ffe8e64"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_1_260810_270613_Tillganglig.pdf",
+        "sha256": "51572e6bba37c666392edb9f5d4abb12841b968ba5f815493e13cd9c62bfaee6"
+      }
+    ],
+    "2": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_2_260729_260801_tillganglig.pdf",
+        "sha256": "8ce3cafd6afb1c66538d5b727687ed771a7697dff39ae6abe4d1d1fc7dfc3133"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_2_260810_270613_Tillganglig.pdf",
+        "sha256": "ed94b24480588904e83f8421196f1ddae1bcd240e2107f4ea8a36bd64c482f0b"
+      }
+    ],
+    "3": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_3_260729_260801_tillganglig.pdf",
+        "sha256": "ab869c18bc186c8148495b3364ec877c8a0f54805e695536326a3b9fbda4045f"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_3_260810_270613_Tillganglig.pdf",
+        "sha256": "8b3a05fc8c23126768f02f285a8885ec3ed6d5fce5f2759667d226b721cb1dcf"
+      }
+    ],
+    "4": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_4_260729_260801_tillganglig.pdf",
+        "sha256": "b7408b6326de782852f528e2a0604eb2599268fe4b586fabd5d53626dde19f51"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_4_260810_270613_Tillganglig.pdf",
+        "sha256": "004b95a7294fde7313d03afe0d490a3e6cc3f552b2a0dd8481edd23dd204f19e"
+      }
+    ],
+    "5": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_5_260729_260801_tillganglig.pdf",
+        "sha256": "b5cb3c43a385d5a545ac0d83366c0898fb06aa71b29c32d41c8d2e18086c6c89"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_5_260810_270613_Tillganglig.pdf",
+        "sha256": "0de7eb025a0eaa903796701a8d793f9448f16403785cf82f8207d7393a2f0837"
+      }
+    ],
+    "6": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_6_260729_260801_tillganglig.pdf",
+        "sha256": "3f1cff99c6d83c1bcdec51f44671a05d93af150a1d8ca597b48c26eb5188ef27"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_6_260810_270613_Tillganglig.pdf",
+        "sha256": "a2475591301eb99691e5c3ed93957d79d273a6a9bfe05122d88f181dbc464e53"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "route": "1",
+      "from": "Lyckeby Slottsbacken",
+      "to": "Saltö",
+      "threshold": "07:00",
+      "before": "07:00",
+      "firstAfter": "07:03",
+      "retained": false,
+      "pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Lyckeby Slottsbacken",
+      "to": "Saltö",
+      "threshold": "09:00",
+      "before": "09:00",
+      "firstAfter": "09:04",
+      "retained": false,
+      "pages": [
+        6,
+        6
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Lyckeby Slottsbacken",
+      "to": "Saltö",
+      "threshold": "12:00",
+      "before": "12:08",
+      "firstAfter": "12:03",
+      "retained": false,
+      "pages": [
+        11,
+        11
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Lyckeby Slottsbacken",
+      "to": "Saltö",
+      "threshold": "15:00",
+      "before": "15:08",
+      "firstAfter": "15:03",
+      "retained": false,
+      "pages": [
+        16,
+        15
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Lyckeby Slottsbacken",
+      "to": "Saltö",
+      "threshold": "17:00",
+      "before": "17:08",
+      "firstAfter": "17:03",
+      "retained": false,
+      "pages": [
+        19,
+        18
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Lyckeby Slottsbacken",
+      "to": "Saltö",
+      "threshold": "20:00",
+      "before": "20:00",
+      "firstAfter": "20:02",
+      "retained": false,
+      "pages": [
+        22,
+        21
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Saltö",
+      "to": "Lyckeby Slottsbacken",
+      "threshold": "07:00",
+      "before": "07:02",
+      "firstAfter": "07:09",
+      "retained": false,
+      "pages": [
+        43,
+        59
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Saltö",
+      "to": "Lyckeby Slottsbacken",
+      "threshold": "09:00",
+      "before": "09:02",
+      "firstAfter": "09:09",
+      "retained": false,
+      "pages": [
+        46,
+        62
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Saltö",
+      "to": "Lyckeby Slottsbacken",
+      "threshold": "12:00",
+      "before": "12:02",
+      "firstAfter": "12:09",
+      "retained": false,
+      "pages": [
+        50,
+        67
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Saltö",
+      "to": "Lyckeby Slottsbacken",
+      "threshold": "15:00",
+      "before": "15:02",
+      "firstAfter": "15:09",
+      "retained": false,
+      "pages": [
+        55,
+        71
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Saltö",
+      "to": "Lyckeby Slottsbacken",
+      "threshold": "17:00",
+      "before": "17:02",
+      "firstAfter": "17:08",
+      "retained": false,
+      "pages": [
+        58,
+        74
+      ]
+    },
+    {
+      "route": "1",
+      "from": "Saltö",
+      "to": "Lyckeby Slottsbacken",
+      "threshold": "20:00",
+      "before": "20:02",
+      "firstAfter": "20:01",
+      "retained": false,
+      "pages": [
+        61,
+        77
+      ]
+    },
+    {
+      "route": "2",
+      "threshold": "07:00",
+      "before": "07:11",
+      "firstAfter": "07:14",
+      "retained": false,
+      "pages": [
+        2,
+        2
+      ],
+      "from": "Jämjö Parkvägen",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "2",
+      "threshold": "09:00",
+      "before": "09:22",
+      "firstAfter": "09:01",
+      "retained": false,
+      "pages": [
+        3,
+        4
+      ],
+      "from": "Jämjö Parkvägen",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "2",
+      "threshold": "12:00",
+      "before": "12:22",
+      "firstAfter": "12:01",
+      "retained": false,
+      "pages": [
+        5,
+        6
+      ],
+      "from": "Jämjö Parkvägen",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "2",
+      "threshold": "15:00",
+      "before": "15:22",
+      "firstAfter": "15:19",
+      "retained": false,
+      "pages": [
+        6,
+        8
+      ],
+      "from": "Jämjö Parkvägen",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "2",
+      "threshold": "17:00",
+      "before": "17:20",
+      "firstAfter": "17:01",
+      "retained": false,
+      "pages": [
+        7,
+        10
+      ],
+      "from": "Jämjö Parkvägen",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "2",
+      "threshold": "20:00",
+      "before": "20:20",
+      "firstAfter": "20:08",
+      "retained": false,
+      "pages": [
+        9,
+        11
+      ],
+      "from": "Jämjö Parkvägen",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "2",
+      "threshold": "07:00",
+      "before": "07:00",
+      "firstAfter": "07:13",
+      "retained": false,
+      "pages": [
+        20,
+        26
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Jämjö Parkvägen"
+    },
+    {
+      "route": "2",
+      "threshold": "09:00",
+      "before": "09:00",
+      "firstAfter": "09:13",
+      "retained": false,
+      "pages": [
+        21,
+        27
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Jämjö Parkvägen",
+      "note": "The July bus continues as line 122 after Jämjö Parkvägen."
+    },
+    {
+      "route": "2",
+      "threshold": "12:00",
+      "before": "12:00",
+      "firstAfter": "12:13",
+      "retained": false,
+      "pages": [
+        22,
+        30
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Jämjö Parkvägen"
+    },
+    {
+      "route": "2",
+      "threshold": "15:00",
+      "before": "15:00",
+      "firstAfter": "15:03",
+      "retained": false,
+      "pages": [
+        24,
+        32
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Jämjö Parkvägen",
+      "note": "Karlskrona centrum is an intermediate boarding stop on the August express from Varvet."
+    },
+    {
+      "route": "2",
+      "threshold": "17:00",
+      "before": "17:00",
+      "firstAfter": "17:03",
+      "retained": false,
+      "pages": [
+        25,
+        35
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Jämjö Parkvägen",
+      "note": "Karlskrona centrum is an intermediate boarding stop on the August express from Varvet."
+    },
+    {
+      "route": "2",
+      "threshold": "20:00",
+      "before": "20:00",
+      "firstAfter": "20:13",
+      "retained": false,
+      "pages": [
+        27,
+        37
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Jämjö Parkvägen"
+    },
+    {
+      "route": "3",
+      "threshold": "07:00",
+      "before": "07:06",
+      "firstAfter": "07:12",
+      "retained": false,
+      "pages": [
+        2,
+        4
+      ],
+      "from": "Bastasjö",
+      "to": "Karlskrona centrum",
+      "note": "The August 07:03 express to Varvet on page 3 skips Karlskrona centrum. See the express stop list on page 1."
+    },
+    {
+      "route": "3",
+      "threshold": "09:00",
+      "before": "09:06",
+      "firstAfter": "09:14",
+      "retained": false,
+      "pages": [
+        4,
+        6
+      ],
+      "from": "Bastasjö",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "3",
+      "threshold": "12:00",
+      "before": "12:04",
+      "firstAfter": "12:14",
+      "retained": false,
+      "pages": [
+        5,
+        9
+      ],
+      "from": "Bastasjö",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "3",
+      "threshold": "15:00",
+      "before": "15:04",
+      "firstAfter": "15:14",
+      "retained": false,
+      "pages": [
+        7,
+        11
+      ],
+      "from": "Bastasjö",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "3",
+      "threshold": "17:00",
+      "before": "17:05",
+      "firstAfter": "17:16",
+      "retained": false,
+      "pages": [
+        8,
+        12
+      ],
+      "from": "Bastasjö",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "3",
+      "threshold": "20:00",
+      "before": "20:05",
+      "firstAfter": "20:05",
+      "retained": true,
+      "pages": [
+        9,
+        14
+      ],
+      "from": "Bastasjö",
+      "to": "Karlskrona centrum"
+    },
+    {
+      "route": "3",
+      "threshold": "07:00",
+      "before": "07:20",
+      "firstAfter": "07:00",
+      "retained": true,
+      "pages": [
+        23,
+        30
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Bastasjö",
+      "note": "The July timetable repeats this identical journey 3 times. Counted once. August also lists 07:20 on page 30."
+    },
+    {
+      "route": "3",
+      "threshold": "09:00",
+      "before": "09:20",
+      "firstAfter": "09:19",
+      "retained": false,
+      "pages": [
+        26,
+        32
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Bastasjö",
+      "note": "The July timetable repeats this identical journey 3 times. Counted once."
+    },
+    {
+      "route": "3",
+      "threshold": "12:00",
+      "before": "12:20",
+      "firstAfter": "12:19",
+      "retained": false,
+      "pages": [
+        30,
+        34
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Bastasjö",
+      "note": "The July timetable repeats this identical journey 3 times. Counted once."
+    },
+    {
+      "route": "3",
+      "threshold": "15:00",
+      "before": "15:20",
+      "firstAfter": "15:09",
+      "retained": false,
+      "pages": [
+        35,
+        37
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Bastasjö",
+      "note": "The July timetable repeats this identical journey 3 times. Counted once. Karlskrona centrum is an intermediate boarding stop on the August express from Varvet. The August 15:09 Kortbuss on that page does not reach Bastasjö."
+    },
+    {
+      "route": "3",
+      "threshold": "17:00",
+      "before": "17:05",
+      "firstAfter": "17:09",
+      "retained": false,
+      "pages": [
+        39,
+        40
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Bastasjö",
+      "note": "The July timetable repeats this identical journey 3 times. Counted once. Both July and August boarding times are intermediate departures on express buses from Varvet."
+    },
+    {
+      "route": "3",
+      "threshold": "20:00",
+      "before": "20:20",
+      "firstAfter": "20:20",
+      "retained": true,
+      "pages": [
+        44,
+        42
+      ],
+      "from": "Karlskrona centrum",
+      "to": "Bastasjö",
+      "note": "The July timetable repeats this identical journey 3 times. Counted once."
+    },
+    {
+      "route": "4",
+      "from": "Karlskrona centrum",
+      "to": "Rödeby centrum",
+      "threshold": "07:00",
+      "before": "07:00",
+      "firstAfter": "07:17",
+      "retained": false,
+      "pages": [
+        17,
+        19
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Karlskrona centrum",
+      "to": "Rödeby centrum",
+      "threshold": "09:00",
+      "before": "09:00",
+      "firstAfter": "09:17",
+      "retained": false,
+      "pages": [
+        19,
+        20
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Karlskrona centrum",
+      "to": "Rödeby centrum",
+      "threshold": "12:00",
+      "before": "12:00",
+      "firstAfter": "12:17",
+      "retained": false,
+      "pages": [
+        22,
+        21
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Karlskrona centrum",
+      "to": "Rödeby centrum",
+      "threshold": "15:00",
+      "before": "15:00",
+      "firstAfter": "15:07",
+      "retained": false,
+      "pages": [
+        25,
+        23
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Karlskrona centrum",
+      "to": "Rödeby centrum",
+      "threshold": "17:00",
+      "before": "17:00",
+      "firstAfter": "17:17",
+      "retained": false,
+      "pages": [
+        29,
+        25
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Karlskrona centrum",
+      "to": "Rödeby centrum",
+      "threshold": "20:00",
+      "before": "20:05",
+      "firstAfter": "20:17",
+      "retained": false,
+      "pages": [
+        32,
+        26
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Rödeby centrum",
+      "to": "Karlskrona centrum",
+      "threshold": "07:00",
+      "before": "07:02",
+      "firstAfter": "07:20",
+      "retained": false,
+      "pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Rödeby centrum",
+      "to": "Karlskrona centrum",
+      "threshold": "09:00",
+      "before": "09:01",
+      "firstAfter": "09:02",
+      "retained": false,
+      "pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Rödeby centrum",
+      "to": "Karlskrona centrum",
+      "threshold": "12:00",
+      "before": "12:00",
+      "firstAfter": "12:00",
+      "retained": true,
+      "pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Rödeby centrum",
+      "to": "Karlskrona centrum",
+      "threshold": "15:00",
+      "before": "15:00",
+      "firstAfter": "15:00",
+      "retained": true,
+      "pages": [
+        5,
+        7
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Rödeby centrum",
+      "to": "Karlskrona centrum",
+      "threshold": "17:00",
+      "before": "17:00",
+      "firstAfter": "17:02",
+      "retained": false,
+      "pages": [
+        6,
+        8
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Rödeby centrum",
+      "to": "Karlskrona centrum",
+      "threshold": "20:00",
+      "before": "20:02",
+      "firstAfter": "20:57",
+      "retained": false,
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "route": "4",
+      "from": "Uranvägen",
+      "to": "Rödeby centrum",
+      "threshold": "26:20",
+      "before": "26:34",
+      "firstAfter": "27:15",
+      "retained": null,
+      "pages": [
+        40,
+        28
+      ],
+      "note": "Multiple weekday listings from Karlskrona centrum at 02:20 disagree at Uranvägen. Friday applicability is unresolved."
+    },
+    {
+      "route": "4",
+      "from": "Uranvägen",
+      "to": "Rödeby centrum",
+      "threshold": "26:20",
+      "before": "26:36",
+      "firstAfter": "27:15",
+      "retained": null,
+      "pages": [
+        40,
+        28
+      ],
+      "note": "Multiple weekday listings from Karlskrona centrum at 02:20 disagree at Uranvägen. Friday applicability is unresolved."
+    },
+    {
+      "route": "5",
+      "from": "Dalby",
+      "to": "Karlskrona centrum",
+      "threshold": "07:00",
+      "before": "07:23",
+      "firstAfter": "07:13",
+      "retained": false,
+      "pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "route": "5",
+      "from": "Dalby",
+      "to": "Karlskrona centrum",
+      "threshold": "09:00",
+      "before": "09:23",
+      "firstAfter": "09:17",
+      "retained": false,
+      "pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "route": "5",
+      "from": "Dalby",
+      "to": "Karlskrona centrum",
+      "threshold": "12:00",
+      "before": "12:23",
+      "firstAfter": "12:17",
+      "retained": false,
+      "pages": [
+        5,
+        7
+      ]
+    },
+    {
+      "route": "5",
+      "from": "Dalby",
+      "to": "Karlskrona centrum",
+      "threshold": "15:00",
+      "before": "15:23",
+      "firstAfter": "15:15",
+      "retained": false,
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "route": "5",
+      "from": "Dalby",
+      "to": "Karlskrona centrum",
+      "threshold": "17:00",
+      "before": "17:23",
+      "firstAfter": "17:17",
+      "retained": false,
+      "pages": [
+        8,
+        11
+      ]
+    },
+    {
+      "route": "5",
+      "from": "Dalby",
+      "to": "Karlskrona centrum",
+      "threshold": "20:00",
+      "before": "20:22",
+      "firstAfter": "20:18",
+      "retained": false,
+      "pages": [
+        9,
+        13
+      ]
+    },
+    {
+      "route": "5",
+      "from": "Karlskrona centrum",
+      "to": "Nättraby hörnet",
+      "threshold": "07:00",
+      "before": "07:29",
+      "firstAfter": "07:08",
+      "retained": false,
+      "pages": [
+        21,
+        26
+      ],
+      "note": "The July timetable repeats the journeys in this direction. Each boarding minute counts once. The 07:29 lists Nättraby hörnet at 08:01 on the same journey despite a connection note for line 154."
+    },
+    {
+      "route": "5",
+      "from": "Karlskrona centrum",
+      "to": "Nättraby hörnet",
+      "threshold": "09:00",
+      "before": "09:29",
+      "firstAfter": "09:12",
+      "retained": false,
+      "pages": [
+        24,
+        27
+      ]
+    },
+    {
+      "route": "5",
+      "from": "Karlskrona centrum",
+      "to": "Nättraby hörnet",
+      "threshold": "12:00",
+      "before": "12:29",
+      "firstAfter": "12:12",
+      "retained": false,
+      "pages": [
+        27,
+        29
+      ]
+    },
+    {
+      "route": "5",
+      "from": "Karlskrona centrum",
+      "to": "Nättraby hörnet",
+      "threshold": "15:00",
+      "before": "15:29",
+      "firstAfter": "15:00",
+      "retained": false,
+      "pages": [
+        31,
+        31
+      ],
+      "note": "The August express starts at Varvet at 14:51, calls at Karlskrona centrum at 15:00 and reaches Nättraby hörnet at 15:16."
+    },
+    {
+      "route": "5",
+      "from": "Karlskrona centrum",
+      "to": "Nättraby hörnet",
+      "threshold": "17:00",
+      "before": "17:14",
+      "firstAfter": "17:02",
+      "retained": false,
+      "pages": [
+        35,
+        33
+      ],
+      "note": "Both express journeys start at Varvet. After Karlskrona centrum they call at Nättraby hörnet at 17:30 in July and 17:18 in August."
+    },
+    {
+      "route": "5",
+      "from": "Karlskrona centrum",
+      "to": "Nättraby hörnet",
+      "threshold": "20:00",
+      "before": "20:29",
+      "firstAfter": "20:25",
+      "retained": false,
+      "pages": [
+        39,
+        35
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Karlskrona centrum",
+      "to": "Verkö färjeterminalen",
+      "threshold": "07:00",
+      "before": "07:05",
+      "firstAfter": "07:07",
+      "retained": false,
+      "pages": [
+        21,
+        26
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Karlskrona centrum",
+      "to": "Verkö färjeterminalen",
+      "threshold": "09:00",
+      "before": "09:10",
+      "firstAfter": "09:07",
+      "retained": false,
+      "pages": [
+        22,
+        28
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Karlskrona centrum",
+      "to": "Verkö färjeterminalen",
+      "threshold": "12:00",
+      "before": "12:10",
+      "firstAfter": "12:07",
+      "retained": false,
+      "pages": [
+        23,
+        30
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Karlskrona centrum",
+      "to": "Verkö färjeterminalen",
+      "threshold": "15:00",
+      "before": "15:10",
+      "firstAfter": "15:07",
+      "retained": false,
+      "pages": [
+        25,
+        33
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Karlskrona centrum",
+      "to": "Verkö färjeterminalen",
+      "threshold": "17:00",
+      "before": "17:00",
+      "firstAfter": "17:07",
+      "retained": false,
+      "pages": [
+        26,
+        34
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Karlskrona centrum",
+      "to": "Verkö färjeterminalen",
+      "threshold": "20:00",
+      "before": "20:17",
+      "firstAfter": "20:17",
+      "retained": true,
+      "pages": [
+        28,
+        36
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Verkö färjeterminalen",
+      "to": "Karlskrona centrum",
+      "threshold": "07:00",
+      "before": "07:10",
+      "firstAfter": "07:07",
+      "retained": false,
+      "pages": [
+        2,
+        2
+      ],
+      "note": "August page 2 lists 07:07 to Karlskrona centrum. Page 3 lists 07:16 from a different stop and 07:18 with a different destination."
+    },
+    {
+      "route": "6",
+      "from": "Verkö färjeterminalen",
+      "to": "Karlskrona centrum",
+      "threshold": "09:00",
+      "before": "09:19",
+      "firstAfter": "09:08",
+      "retained": false,
+      "pages": [
+        4,
+        4
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Verkö färjeterminalen",
+      "to": "Karlskrona centrum",
+      "threshold": "12:00",
+      "before": "12:19",
+      "firstAfter": "12:08",
+      "retained": false,
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Verkö färjeterminalen",
+      "to": "Karlskrona centrum",
+      "threshold": "15:00",
+      "before": "15:18",
+      "firstAfter": "15:07",
+      "retained": false,
+      "pages": [
+        7,
+        9
+      ],
+      "note": "The July 15:18 departure precedes the 15:20 express, which arrives earlier. Selection uses departure time."
+    },
+    {
+      "route": "6",
+      "from": "Verkö färjeterminalen",
+      "to": "Karlskrona centrum",
+      "threshold": "17:00",
+      "before": "17:17",
+      "firstAfter": "17:17",
+      "retained": true,
+      "pages": [
+        8,
+        11
+      ]
+    },
+    {
+      "route": "6",
+      "from": "Verkö färjeterminalen",
+      "to": "Karlskrona centrum",
+      "threshold": "20:00",
+      "before": "20:22",
+      "firstAfter": "20:22",
+      "retained": true,
+      "pages": [
+        10,
+        12
+      ]
+    }
+  ]
+}
