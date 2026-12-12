@@ -1,0 +1,48 @@
+{
+  "description": "First weekday listing in each direction on routes 1, 5 and 6 in two operator timetables. Endpoints and times transcribed before the archived feed comparison. This tests each service date independently and does not assume the same vehicle or trip identity.",
+  "dates": [
+    "2026-07-31",
+    "2026-08-14"
+  ],
+  "snapshots": [
+    "20260724",
+    "20260807"
+  ],
+  "sources": {
+    "1": [
+      "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_1_260729_260801_tillganglig.pdf",
+      "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_1_260810_270613_Tillganglig.pdf"
+    ],
+    "5": [
+      "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_5_260729_260801_tillganglig.pdf",
+      "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_5_260810_270613_Tillganglig.pdf"
+    ],
+    "6": [
+      "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_6_260729_260801_tillganglig.pdf",
+      "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_6_260810_270613_Tillganglig.pdf"
+    ]
+  },
+  "pdfUpdated": {
+    "1": [
+      "2026-04-24",
+      "2026-06-17"
+    ],
+    "5": [
+      "2026-04-28",
+      "2026-06-17"
+    ],
+    "6": [
+      "2026-04-28",
+      "2026-06-17"
+    ]
+  },
+  "fields": ["route", "from", "to", "oldDeparture", "oldArrival", "newDeparture", "newArrival"],
+  "cases": [
+    ["1", "Lyckeby Slottsbacken", "Saltö", "05:00", "05:34", "05:00", "05:36"],
+    ["1", "Saltö", "Lyckeby Slottsbacken", "05:13", "05:47", "05:19", "05:55"],
+    ["5", "Dalby", "Karlskrona centrum", "05:18", "05:47", "05:10", "05:38"],
+    ["5", "Karlskrona centrum", "Nättraby hörnet", "05:22", "05:54", "05:53", "06:25"],
+    ["6", "Verkö färjeterminalen", "Karlskrona centrum", "05:18", "05:47", "05:14", "05:43"],
+    ["6", "Karlskrona centrum", "Verkö färjeterminalen", "05:15", "05:42", "05:12", "05:39"]
+  ]
+}
