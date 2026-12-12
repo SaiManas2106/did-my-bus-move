@@ -16,45 +16,57 @@ from validation.integrity import SNAPSHOTS, verify
 HERE = Path(__file__).parent
 OBSERVED = HERE / "result.json"
 HOLDOUT = "927f4cf4cc35f06d87a10bdd451d9ec49bc7ae0ae8e8bdfc1118ec289c4aae00"
+CONFIRM = "c94b8ae2de0a17cd553b4f40af7541059f376448b2cfd1d06973b089d82e3e95"
+PHASES = ("transition", "control", "holdout", "verification")
 # Public label sets, never filters on a time, stop, outcome or matched record.
 BATCHES = [
     ("summer", "transition", "first_departures", {"1", "5", "6"}),
     ("city", "transition", "accuracy", {"2", "3", "4"}),
     ("stable", "control", "accuracy", {"2", "3", "4"}),
     ("extra", "holdout", "boarding", {"7", "8", "123"}),
+    ("regional", "verification", "boarding/confirmation", {"122", "154"}),
 ]
 
 
-def new_labels():
-    content = (HERE / "holdout.json").read_bytes().replace(b"\r\n", b"\n")
-    if sha256(content).hexdigest() != HOLDOUT:
-        raise ValueError("The frozen holdout key changed. See commit dfb516d.")
+def new_labels(name="holdout"):
+    expected, commit = {"holdout": (HOLDOUT, "dfb516d"), "confirm": (CONFIRM, "945fedd")}[name]
+    content = (HERE / (name + ".json")).read_bytes().replace(b"\r\n", b"\n")
+    if sha256(content).hexdigest() != expected:
+        raise ValueError(f"The frozen {name} key changed. See commit {commit}.")
     return json.loads(content)
 
 
 def batch_scores(cases):
+    def counts(group):
+        score = summarize(group)
+        # A missing later printed clock has no time to compare. Keep the case
+        # in every applicable boarding decision denominator.
+        score["firstTotal"] -= sum(c["retained"] is not None and c["firstAfter"] is None for c in group)
+        return score
+
     groups = sorted({c["route"] for c in cases})
-    return {"all": summarize(cases),
-            **{r: summarize([c for c in cases if c["route"] == r]) for r in groups}}
+    return {"all": counts(cases),
+            **{r: counts([c for c in cases if c["route"] == r]) for r in groups}}
 
 
 def evaluate(directory):
-    key, extra = read_key(), new_labels()
+    key = read_key()
+    new = {"holdout": new_labels(), "verification": new_labels("confirm")}
     prior = json.loads(BASELINE.read_text(encoding="utf-8"))
-    fixtures = {suite: SNAPSHOTS[suite] for suite in ("first_departures", "accuracy", "boarding")}
+    fixtures = {suite: SNAPSHOTS[suite] for _, _, suite, _ in BATCHES}
     for suite, hashes in fixtures.items():
         verify(HERE.parent / suite / "fixtures", hashes)
     phases = {}
     labels = {}
-    for phase in ("transition", "control", "holdout"):
+    for phase in PHASES:
         i = int(phase == "control")
-        labels[phase] = extra["cases"] if phase == "holdout" else list(inputs(key, phase))
+        labels[phase] = new[phase]["cases"] if phase in new else list(inputs(key, phase))
         phases[phase] = {
             "dates": key["dates"][i:i+2],
-            "snapshots": ["20260730", "20260813"] if phase == "holdout" else key["snapshots"][i:i+2],
+            "snapshots": ["20260730", "20260813"] if phase in new else key["snapshots"][i:i+2],
             "cases": [],
         }
-    batches, originals = [], []
+    batches, originals, rows = [], [], {}
     for sample, phase, suite, routes in BATCHES:
         meta = phases[phase]
         paths = [HERE.parent / suite / "fixtures" / f"blekinge-{s}.zip" for s in meta["snapshots"]]
@@ -62,6 +74,7 @@ def evaluate(directory):
         if report["pairs"] != [meta["dates"]] or report["hashes"] != [fixtures[suite][s] for s in meta["snapshots"]]:
             raise ValueError("The comparison does not match the designated sources")
         report["source"] = "archive"
+        rows[sample] = report["rows"]
         dest = directory / (sample + ".json")
         write_report(report, dest)
         queries, old = [], []
@@ -94,6 +107,13 @@ def evaluate(directory):
                 answer["split"]["at"] = clock(answer["split"]["at"])
             current = {**case, **answer, "sample": sample, "original": case["outcome"],
                        "outcome": outcome(case["retained"], answer["decision"])}
+            if answer["mapping"]:
+                # Preserve the literal-name diagnostic alongside the qualified one.
+                terms = [answer["mapping"] if stop in ("Dalby", "Kvarnen") else stop
+                         for stop in (case["from"], case["to"])]
+                current["literalFirst"] = current["first"]
+                current["first"] = predict(rows[sample], case["route"], *terms,
+                                           case["before"], case["threshold"])["first"]
             # Keep trip pairing (if available) distinct from stop-level availability.
             for field in ("paired", "kind", "engineReason"):
                 current.pop(field)
@@ -105,7 +125,9 @@ def evaluate(directory):
         group["scores"] = batch_scores(group["cases"])
         group["originalScores"] = batch_scores(old_cases[name])
     return {"format": "boarding-evaluation/1", "keySha256": KEY_SHA256, "holdoutSha256": HOLDOUT,
-            "sources": {**key["sources"], **extra["sources"]}, "fixtures": fixtures, **phases}
+            "confirmSha256": CONFIRM, "sources": {**key["sources"], **new["holdout"]["sources"],
+                                                   **new["verification"]["sources"]},
+            "fixtures": fixtures, **phases}
 
 
 def verify_result(data):
@@ -123,7 +145,7 @@ def main():
     try:
         with TemporaryDirectory() as temp:
             data = evaluate(Path(temp))
-            for phase in ("transition", "control", "holdout"):
+            for phase in PHASES:
                 group = data[phase]
                 print(phase)
                 for line, s in group["scores"].items():

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ChevronDown, FileUp, GitCompareArrows, Search, ClipboardCheck } from 'lucide-react'
 import { QualityReview } from './QualityReview.tsx'
+import { BoardingCheck } from './BoardingCheck.tsx'
 import { qualityText } from './qualityText.ts'
 import { clock } from './reviews.ts'
 import { monitorReport, parseMonitor } from './monitor.ts'
@@ -8,7 +9,8 @@ import './quality.css'
 import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
-const archives = ['revision', 'december', 'october', 'launch'] as const
+const archives = ['revision', 'december', 'october', 'launch', 'summer', 'city', 'extra', 'stable', 'regional'] as const
+const studies = ['summer','city','extra','stable','regional']
 type Archive = typeof archives[number]
 type Source = Archive | 'file' | 'monitor'
 type RowFilter = 'times' | 'stops' | 'one' | 'review' | 'same' | 'all'
@@ -25,10 +27,18 @@ const labels = {
     help:'Open a JSON report from the comparison engine, up to 32 MB. The file stays in this tab.',
     loading:'Reading schedules…', error:'This report could not be opened. Check the file format and size, or select a built-in comparison.',
     revisions:{
+      regional:'July to August 2026 · 122, 154',
+      summer:'July to August 2026 · 1, 5, 6', city:'July to August 2026 · 2, 3, 4',
+      extra:'July to August 2026 · 7, 8, 123', stable:'August to December 2026 · 2, 3, 4',
       revision:'December 2026 · 10 Dec file', december:'December 2026 · 3 and 10 Dec files',
       october:'October 2024 · 9 and 17 Oct files', launch:'October 2024 · 9 and 21 Oct files',
     },
     notes:{
+      regional:'On line 154, Horn and Näsvägen appear under longer names. Exploring the archive stops manually leaves the original test unchanged.',
+      summer:'Festival and regular Fridays. A trip ending at Dalby may continue in print. Check both stops before drawing conclusions.',
+      city:'Compare the two Fridays. On line 3 an earlier option appears while the 07:20 from Karlskrona centrum remains.',
+      extra:'Additional lines evaluated against the 30 July and 13 August archive editions.',
+      stable:'Both dates share a published weekday timetable. The archived stop sequences can still differ.',
       monitor:'Successive releases compared on identical service dates. Inspect evidence before using a time.',
       revision:'Both dates use the 10 December file. Line 600 shows an earlier trip. Several line 150 records share one departure time.',
       december:'The 3 December file has a gap on line 600. Compare it with the 10 December file to see why those journeys need review.',
@@ -63,10 +73,18 @@ const labels = {
     help:'Öppna en JSON-rapport från jämförelseverktyget, högst 32 MB. Filen stannar i fliken.',
     loading:'Läser tidtabeller…', error:'Rapporten kunde inte öppnas. Kontrollera format och storlek eller välj en inbyggd jämförelse.',
     revisions:{
+      regional:'Juli till augusti 2026 · 122, 154',
+      summer:'Juli till augusti 2026 · 1, 5, 6', city:'Juli till augusti 2026 · 2, 3, 4',
+      extra:'Juli till augusti 2026 · 7, 8, 123', stable:'Augusti till december 2026 · 2, 3, 4',
       revision:'December 2026 · fil från 10 dec', december:'December 2026 · filer från 3 och 10 dec',
       october:'Oktober 2024 · filer från 9 och 17 okt', launch:'Oktober 2024 · filer från 9 och 21 okt',
     },
     notes:{
+      regional:'På linje 154 har Horn och Näsvägen längre namn i arkivet. En manuell kontroll av hållplatserna ändrar inte testresultatet.',
+      summer:'Fredag under festivalen och en vanlig fredag. En tur som slutar vid Dalby kan fortsätta i tidtabellen. Kontrollera båda hållplatserna.',
+      city:'Jämför fredagarna. På linje 3 tillkommer en tidigare tur medan avgången kl. 07:20 från Karlskrona centrum finns kvar.',
+      extra:'Ytterligare linjer med arkivfiler från 30 juli och 13 augusti.',
+      stable:'Samma vardagstidtabell gäller båda dagarna. Hållplatsföljden i arkivet kan ändå skilja sig.',
       monitor:'Två versioner för samma trafikdagar. Kontrollera underlaget innan du använder en tid.',
       revision:'Båda dagarna jämförs i filen från den 10 december. Linje 600 har en tidigare tur. Flera turer på linje 150 har samma avgångstid.',
       december:'Filen från den 3 december saknar turer på linje 600. Jämför med filen från den 10 december för att se varför turerna behöver granskas.',
@@ -230,12 +248,20 @@ export function Comparison({lang,today,quality,setQuality}:{
   const picker = useRef<HTMLInputElement>(null)
   const serial = useRef(0)
   const dirty = useRef(false)
+  const [linked] = useState(()=>{
+    const params = new URLSearchParams(location.search)
+    const ride = params.get('ride') || ''
+    return {sample:params.get('sample'), ride:/^\d{1,3}-\d{9}-\d{9}-\d\d:[0-5]\d$/.test(ride)?ride:undefined}
+  })
+  const linkedRide = (s:Source) => studies.includes(s) && linked.sample===s ? linked.ride : undefined
   function writeURL(active: boolean, selection: Source) {
     const params = new URLSearchParams({view:active ? 'quality' : 'compare',lang})
     if (selection === 'monitor' && monitorId) {
       params.set('monitor',monitorId)
       params.set('mode',mode)
     } else if (selection !== 'file') params.set('sample',selection)
+    const ride = linkedRide(selection)
+    if (ride) params.set('ride',ride)
     if (location.search !== '?' + params) history.replaceState(null,'','/?'+params)
   }
   function switchView(active: boolean) {
@@ -308,8 +334,10 @@ export function Comparison({lang,today,quality,setQuality}:{
       {failed ? <p role="alert">{t.error}</p> : !report ? <p role="status">{t.loading}</p> : quality ?
         <QualityReview key={serial.current} report={report} lang={lang} today={today} imported={source==='file'} dirty={dirty}/> : <>
         <div className="report-note"><span>{t.notes[source]}</span>
-          <a href="https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/archive" target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
+          <a href={'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+
+            (studies.includes(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
         </div>
+        <BoardingCheck key={serial.current} report={report} lang={lang} ride={linkedRide(source)}/>
         <Results key={serial.current} report={report} lang={lang}/>
       </>}
     </div>

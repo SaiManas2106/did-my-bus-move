@@ -15,7 +15,7 @@ export type BoardingResult = {
   oldId:string|null, newId:string|null, anchors:number, sameMinute:number
 }
 
-const normalize = (s:string) => s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
+export const normalize = (s:string) => s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
 const windowSeconds = 120 * 60
 
 // Publication-specific names require corroborating IDs and ordered calls in

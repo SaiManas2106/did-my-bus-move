@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
-const accuracy = '/?view=accuracy&lang=en'
+const accuracy = '/?view=accuracy&lang=en&method=original'
 const button = (page,name) => page.getByRole('button',{name,exact:true})
 const coverage = page => page.locator('.acc-total strong')
 const evidence = page => page.getByRole('article')
@@ -38,6 +38,7 @@ test('home opens the historical results and downloads the frozen samples using o
   })
   await page.goto('/?lang=en')
   await page.getByRole('link',{name:'Historical accuracy'}).click()
+  await page.getByRole('link',{name:'Original trip pairing'}).click()
   await expect(page).toHaveURL(accuracy)
   await expect(page).toHaveTitle('Historical accuracy · Did My Bus Move?')
   await expect(coverage(page)).toHaveText('49 / 72')
@@ -72,7 +73,7 @@ test('a new earlier option leaves T31 intact across languages, with the original
   await expect(links.last()).toHaveAttribute('href',/Karlskrona_3_260810_270613_Tillganglig\.pdf#page=30$/)
   await expect(links.last()).toContainText('07:00')
   await button(page,'SV · Svenska').click()
-  await expect(page).toHaveURL('/?view=accuracy&lang=sv')
+  await expect(page).toHaveURL('/?view=accuracy&lang=sv&method=original')
   await expect(page.getByRole('heading',{name:'Historisk träffsäkerhet'})).toBeVisible()
   await expect(button(page,'Linje 3')).toHaveAttribute('aria-pressed','true')
   await expect(evidence(page)).toContainText('Linje 3 · T31')

@@ -28,6 +28,14 @@ The default target is `reports/comparison.json`. Successful runs replace the sel
 4. **Uncertainty.** Both sides must select each other. A runner-up must be worse by at least three minutes or half the best score, whichever is greater. Paired trips are removed and the remaining options reconsidered. Ties, duplicate endpoint/time groups, suspect coverage and unreliable endpoints go to review. Unpaired identical stop sequences with large shifts also go to review. A public line with over 250,000 candidate pairs in the search window is withheld to bound workload. These are engineering choices, without calibrated probability estimates.
 5. **Boarding stops.** With `--board`, the full journeys are paired first. Each side is then compared from the exact selected stop to the end of the journey. A repeated boarding stop, an unavailable or estimated departure, or a stop missing on one side requires review. A missing match on every journey raises an error. Without this option, the displayed shift applies to the origin and may differ at intermediate stops.
 
+## Checking a particular departure
+
+Open an unfiltered comparison in **Compare schedules → Check a departure**. Omit `--board` when generating the report. That option trims the evidence to a single stop. Use the date pair, line, stops and time selectors in the app instead. The full report remains in memory. Filters on the results table have no effect on the check.
+
+The [boarding check](../src/boarding.ts) takes the validated report and looks for a unique old boarding, the destination later in the same journey and ordinary boarding and alighting permissions. It checks stop names and IDs across both dates. Repeated stops, conflicting records, missing coverage and uncertain times can block an answer. A clear same-time departure can still exist when there is no unique pairing of entire trips. If the time is absent, a change requires an unambiguous alternative within two hours. That window limits the search and has no statistical calibration.
+
+The [evaluation](../validation/boarding/README.md) runs this same TypeScript function offline. It leaves the Python trip matcher, monitor and saved quality reviews unchanged. A time match across separate trip records cannot confirm a through ride. All outcomes describe the supplied schedules only.
+
 ## Reading the JSON
 
 Each report contains a version, SHA-256 digests of the two input ZIPs, compared dates, optional boarding filter, category totals and rows. Each row gives the schedule dates, line, classification, reason and the two journey records when available. Stop tuples contain name, arrival seconds, departure seconds, regular pickup, regular drop-off and whether the time is exact. A missing time is null. The parallel `stopIds` array retains the source stop ID at each position. The interface accepts at most 32 MiB, 20,000 rows and 500 stops per trip. Narrow large reports by operator, route or date.

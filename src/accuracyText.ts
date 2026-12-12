@@ -7,6 +7,33 @@ export function accuracyText(lang: Language) {
     intro: en ? 'Could you still catch the bus at your usual minute? We checked the comparison engine against Blekingetrafiken’s published timetables.'
       : 'Kunde du ta bussen samma minut som förut? Vi kontrollerade jämförelserna mot Blekingetrafikens publicerade tidtabeller.',
     transition: en ? 'Timetable change' : 'Tidtabellsskifte',
+    boarding: en ? 'Boarding time' : 'Påstigningstid',
+    pairing: en ? 'Original trip pairing' : 'Ursprunglig turmatchning',
+    methods: en ? 'Evaluation method' : 'Utvärderingsmetod',
+    holdout: en ? 'Retest · 7, 8, 123' : 'Omtest · 7, 8, 123',
+    verification: en ? 'New lines · 122, 154' : 'Nya linjer · 122, 154',
+    prior: (n:number,total:number) => en ? 'Trip pairing detected '+n+' of '+total+' changes.'
+      : 'Turmatchningen hittade '+n+' av '+total+' ändringar.',
+    heldGap: en ? 'Five line 5 journeys meet another trip at Dalby. The archive cannot confirm that riders can stay aboard.'
+      : 'Fem turer på linje 5 möter en annan tur vid Dalby. Arkivet bekräftar inte att resenären kan sitta kvar.',
+    retestHint: en ? 'The first test found 2 of 12 changes. We then verified the name Kvarnen on line 123 and ran the same cases again.'
+      : 'Första testet hittade 2 av 12 ändringar. Vi kontrollerade namnet Kvarnen på linje 123 och körde samma test igen.',
+    verificationHint: en ? 'We tested the revised rules on two more lines. All 16 times changed, so this sample cannot measure false warnings. The ten stop pairs on line 154 could not be verified.'
+      : 'Vi testade de ändrade reglerna på två nya linjer. Alla 16 tider ändrades, så urvalet kan inte mäta falska varningar. Hållplatsparen för tio avgångar på linje 154 kunde inte bekräftas.',
+    approach: en ? 'The boarding check looks for the same direct departure across the entire line. A change requires a clear alternative within two hours. Times on either side are separate options. A missing printed clock is excluded only from the first-departure count.'
+      : 'Kontrollen söker efter samma direktavgång på hela linjen. För att visa en ändring krävs ett tydligt alternativ inom två timmar. Tiderna före och efter är separata alternativ. Saknade tider i tidtabellen utesluts bara från jämförelsen av första avgångar.',
+    saveAll: en ? 'Download all four samples' : 'Hämta alla fyra urval',
+    options: en ? 'Nearby departures' : 'Närliggande avgångar',
+    listed: en ? 'Still listed' : 'Finns kvar',
+    unlisted: en ? 'None listed' : 'Ingen angiven',
+    mapped: en ? 'Archive stop' : 'Hållplats i arkivet',
+    stopIds: en ? 'Stop IDs' : 'Hållplats-ID',
+    sourceReport: en ? 'Explore these schedules' : 'Utforska tidtabellerna',
+    recheck: en ? 'Recheck this departure' : 'Kontrollera avgången igen',
+    manual: en ? 'Try the longer names' : 'Prova de längre namnen',
+    horn: en ? 'After the test, the stop lists pointed to Hasslö Horn kyrka and Hasslö Näsvägen. You can try these names separately. The original score stays unchanged.'
+      : 'Efter testet pekade hållplatslistorna på Hasslö Horn kyrka och Hasslö Näsvägen. Du kan prova de här namnen separat. Testresultatet ändras inte.',
+    methodGuide: en ? 'Evaluation, sources and first results' : 'Utvärdering, källor och första resultat',
     control: en ? 'Stability check' : 'Stabilitetskontroll',
     dates: en ? ['31 Jul – 14 Aug 2026', '14 Aug – 11 Dec 2026'] : ['31 juli – 14 aug 2026', '14 aug – 11 dec 2026'],
     sample: en ? 'Choose a comparison' : 'Välj jämförelse',

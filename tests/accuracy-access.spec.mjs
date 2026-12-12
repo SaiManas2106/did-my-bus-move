@@ -9,7 +9,7 @@ test('keyboard, screen reader controls and narrow screens work in both languages
     await expect(page.getByRole('article')).toBeVisible()
     await page.evaluate(()=>document.fonts.ready)
     if (process.env.PILOT_PREVIEWS) {
-      await page.screenshot({path:'examples/Accuracy-'+lang+'.png',fullPage:true})
+      await page.screenshot({path:'examples/Boarding-accuracy-'+lang+'.png',fullPage:true})
     }
     await page.locator('.skip').focus()
     await page.keyboard.press('Enter')
@@ -40,7 +40,7 @@ test('keyboard, screen reader controls and narrow screens work in both languages
 })
 
 test('a failed report download does not display a partial or empty score', async ({page}) => {
-  await page.route(/\/assets\/observed-[^/]+\.js$/,r=>r.abort())
+  await page.route(/\/assets\/result-[^/]+\.js$/,r=>r.abort())
   await page.goto('/?view=accuracy&lang=en')
   await expect(page.getByRole('alert')).toContainText('could not be loaded')
   await expect(page.locator('.acc-total')).toHaveCount(0)

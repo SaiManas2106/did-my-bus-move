@@ -2,22 +2,38 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, ChartColumn, ChevronLeft, ChevronRight, Info, Link2, Search } from 'lucide-react'
 import type { Language } from './schedule.ts'
 import { accuracyText } from './accuracyText.ts'
+import { boardingExplanation } from './boardingText.ts'
 import './accuracy.css'
 
-// Vite packages only the per-case baseline checked against the engine in prebuild.
-// A separate chunk keeps its data off the rider page.
-const loadReport = () => import('../validation/accuracy/observed.json').then(m => m.default)
-type Report = Awaited<ReturnType<typeof loadReport>>
-type Phase = 'transition' | 'control'
-type Entry = Report['transition']['cases'][number] | Report['control']['cases'][number]
+// Load only the requested, prebuild-verified study. No data chunk on the rider page.
+const legacy = new URLSearchParams(location.search).get('method') === 'original'
+type Original = typeof import('../validation/accuracy/observed.json')
+type Score = Original['transition']['scores']['all']
+type Phase = 'transition' | 'control' | 'holdout' | 'verification'
+type Entry = {
+  id:string, route:string, from:string, to:string, before:string, threshold:string, retained:boolean|null,
+  firstAfter:string|null, first:(string|null)[], pages:number[], outcome:string, reason:string,
+  anchors:number, sameMinute:number, oldId:string|null, newId:string|null,
+  paired?:string|null, kind?:string|null, engineReason?:string|null, original?:string,
+  sample?:string, earlier?:string|null, later?:string|null, mapping?:string|null,
+  originId?:string|null, destinationId?:string|null,
+  split?:{stop:string, at:string, incoming:string, outgoing:string}|null
+}
+type Group = {cases:Entry[], dates:string[], snapshots:string[], scores:Record<string,Score>, originalScores?:Record<string,Score>}
+type Report = {sources:Record<string,{url:string}[]>, transition:Group, control:Group, holdout?:Group, verification?:Group}
+async function loadReport():Promise<Report> {
+  return legacy ? (await import('../validation/accuracy/observed.json')).default
+    : (await import('../validation/boarding/result.json')).default
+}
 type Words = ReturnType<typeof accuracyText>
-type Score = Report['transition']['scores']['all']
 const plan = 'https://github.com/SaiManas2106/did-my-bus-move/blob/606437e674d25ad254f9614925229f96aef2a533/validation/accuracy/PROTOCOL.md'
+const guide = 'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/boarding'
+const address = (lang:Language,original:boolean)=>'/?view=accuracy&lang='+lang+(original?'&method=original':'')
 
 function save(report: Report) {
   const blob = new Blob([JSON.stringify(report, null, 2) + '\n'], {type:'application/json'})
   const link = document.createElement('a')
-  link.download = 'karlskrona-historical-accuracy.json'
+  link.download = legacy ? 'karlskrona-historical-accuracy.json' : 'karlskrona-boarding-check.json'
   link.href = URL.createObjectURL(blob)
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 5000)
@@ -44,24 +60,35 @@ function Breakdown({t, score:s, changed}: {t:Words, score:Score, changed:boolean
 function Evidence({report, phase, entry:c, lang, t}: {
   report:Report, phase:Phase, entry:Entry, lang:Language, t:Words
 }) {
-  const data = report[phase]
-  const source = report.sources[c.route as keyof Report['sources']]
+  const data = report[phase]!
+  const source = report.sources[c.route]
   const disputed = c.retained === null
+  const kept = c.outcome === 'correctQuiet' || c.outcome === 'miss'
+  const options = [c.earlier,c.later].filter(Boolean).join(' · ')
+  // A post-test inspection is an explicit choice, never part of the score.
+  const manual = c.route==='154' && c.reason==='unknown_stop' && phase==='verification'
+  const [a,b] = manual ? [c.from,c.to].map(s=>s==='Horn'?'740010554':s==='Näsvägen'?'740024855':null)
+    : [c.originId,c.destinationId]
+  const ride = a && b && (manual || c.anchors || c.split) ? [c.route,a,b,c.before].join('-') : ''
   const date = (d:string) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'sv-SE',
     {day:'numeric', month:'short', timeZone:'UTC'}).format(new Date(d))
   const extra = c.id === 'T31' ? t.earlier : disputed ? t.disputed :
     c.route === '5' && c.reason === 'no_anchor' ? c.from === 'Dalby' ? t.dalby : t.beyond : ''
   return <article className="acc-evidence" aria-labelledby="acc-journey">
-    <div className="acc-tagline"><a href={'/?view=accuracy&lang='+lang+'&case='+c.id}
+    <div className="acc-tagline"><a href={address(lang,legacy)+'&case='+c.id}
       aria-label={t.route+' '+c.route+' · '+c.id+' · '+t.permalink} title={t.permalink}>{t.route} {c.route} · {c.id}<Link2 size={15}/></a>
       <span className={'acc-chip '+c.outcome}>{t.outcomes[c.outcome]}</span></div>
     <h3 id="acc-journey">{c.from} <span>→</span> {c.to}</h3>
     <div className="acc-clocks">
       <div>{t.old}<strong>{c.before}</strong></div><ArrowRight size={19} aria-hidden/>
-      <div>{t.paired}<strong>{c.paired ?? '—'}</strong></div>
+      {legacy ? <div>{t.paired}<strong>{c.paired ?? '—'}</strong></div>
+        : <div>{kept?t.listed:t.options}<strong>{kept ? c.before : options || '—'}</strong></div>}
       <div>{t.printed}<strong>{disputed ? t.outcomes.disputed : c.retained ? t.retained : t.changed}</strong></div>
     </div>
-    <p>{t.reasons[c.reason]} {extra}</p>
+    <p>{legacy ? t.reasons[c.reason] : boardingExplanation(c.reason,lang)} {extra}</p>
+    {c.mapping && <p className="acc-note">{t.mapped} · <b>{c.mapping}</b></p>}
+    {manual && <p className="acc-note">{t.horn}</p>}
+    {c.split && <p className="acc-note"><b>{c.split.stop} · {c.split.at}</b><br/>{t.record} · {c.split.incoming} / {c.split.outgoing}</p>}
     <table>
       <caption>{t.after} {c.threshold}</caption>
       <thead><tr><th scope="col">{lang === 'en' ? 'Friday' : 'Fredag'}</th><th scope="col">{t.printed}</th><th scope="col">{t.archive}</th></tr></thead>
@@ -71,8 +98,8 @@ function Evidence({report, phase, entry:c, lang, t}: {
         return <tr key={day}>
           <th scope="row"><time dateTime={day}>{date(day)}</time></th>
           <td><a href={url} target="_blank" rel="noopener noreferrer"
-            aria-label={t.pdf+' · '+date(day)+' · '+printed+' · '+t.page+' '+c.pages[i]}>
-            {printed} <small>{t.page} {c.pages[i]}</small><ArrowUpRight size={14} aria-hidden/></a></td>
+            aria-label={t.pdf+' · '+date(day)+' · '+(printed ?? t.unlisted)+' · '+t.page+' '+c.pages[i]}>
+            {printed ?? t.unlisted} <small>{t.page} {c.pages[i]}</small><ArrowUpRight size={14} aria-hidden/></a></td>
           <td className={printed === c.first[i] ? '' : 'acc-diff'}>{c.first[i] ?? t.none}</td>
         </tr>
       })}</tbody>
@@ -80,28 +107,35 @@ function Evidence({report, phase, entry:c, lang, t}: {
     <details className="acc-record">
       <summary>{t.detail}</summary>
       <dl>{[[t.editions,data.snapshots.join(' / ')], [t.record,[c.oldId || '—',c.newId || '—'].join(' / ')],
-        [t.anchor,c.anchors], [t.count,c.sameMinute], ['GTFS', [c.kind,c.engineReason].filter(Boolean).join(' · ') || '—']]
+        [t.anchor,c.anchors], [t.count,c.sameMinute], ...(c.original
+          ? [[t.stopIds,[c.originId || '—',c.destinationId || '—'].join(' / ')], [t.pairing,t.outcomes[c.original]]]
+          : [['GTFS', [c.kind,c.engineReason].filter(Boolean).join(' · ') || '—']])]
         .map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </details>
+    {c.sample && <a className="acc-source" href={'/?view=compare&lang='+lang+'&sample='+c.sample+
+      (ride?'&ride='+encodeURIComponent(ride):'')}>{manual?t.manual:ride?t.recheck:t.sourceReport}<ArrowRight size={15}/></a>}
   </article>
 }
 
 function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   const [direct] = useState(()=>new URLSearchParams(location.search).get('case') || '')
-  const [phase,setPhase] = useState<Phase>(()=>report.control.cases.some(c=>c.id===direct)?'control':'transition')
+  const phases:Phase[] = legacy ? ['transition','control'] : ['transition','control','holdout','verification']
+  const [phase,setPhase] = useState<Phase>(()=>phases.find(p=>report[p]?.cases.some(c=>c.id===direct)) ?? 'transition')
   const [line,setLine] = useState('all')
   const [outcome,setOutcome] = useState('')
   const [query,setQuery] = useState('')
   const [requested,setRequested] = useState(direct)
   const [selected,setSelected] = useState('')
   const evidence = useRef<HTMLDivElement>(null)
-  const data = report[phase]
+  const data = report[phase]!
   const scores:Record<string,Score> = data.scores
   const score = scores[line]
+  const prior = data.originalScores?.[line]
   const scoped = data.cases.filter(c => line === 'all' || c.route === line)
   const term = query.trim().normalize('NFC').toLowerCase()
   const matches = scoped.filter(c => (!requested || c.id === requested) && (!outcome || c.outcome === outcome) &&
-    [c.id,c.from,c.to,c.before,c.firstAfter,c.paired].some(v=>v?.toLowerCase().includes(term)))
+    [c.id,c.from,c.to,c.before,c.firstAfter,c.paired,c.mapping,c.earlier,c.later,c.split?.stop,c.split?.at]
+      .some(v=>v?.toLowerCase().includes(term)))
   const index = Math.max(0, matches.findIndex(c=>c.id === selected))
   const entry = matches[index]
   const pageSize = 5
@@ -125,16 +159,16 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   }
   function showGaps() {
     reset('5')
-    setOutcome('missing')
+    setOutcome(legacy?'missing':'held')
     evidence.current?.focus()
     evidence.current?.scrollIntoView({block:'start'})
   }
   return <div className="wrap acc-main">
     <div className="acc-picker">
-      <div className="acc-switch" role="group" aria-label={t.sample}>
-        {(['transition','control'] as const).map((id,i)=>
+      <div className={'acc-switch'+(legacy?'':' acc-four')} role="group" aria-label={t.sample}>
+        {phases.map(id=>
           <button key={id} aria-pressed={phase===id} onClick={()=>{setPhase(id);reset()}}>
-            {t[id]}<small>{t.dates[i]}</small>
+            {t[id]}<small>{t.dates[id==='control'?1:0]}</small>
           </button>)}
       </div>
       <div className="acc-routes" role="group" aria-label={t.route}>
@@ -147,23 +181,26 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
         <div className="acc-total"><h2>{t.coverage}</h2><strong>{score.decided} <span>/ {score.labelled}</span></strong>
           <p>{score.changed ? t.found(score.hit,score.changed,score.heldChanged+score.missingChanged)
             : t.quiet(score.correctQuiet,score.retained)}</p>
+          {prior && score.changed>0 && <small>{t.prior(prior.hit,score.changed)}</small>}
           {score.disputed > 0 && <small>{t.excluded} · {score.disputed}</small>}
         </div>
         <Breakdown t={t} score={score} changed/>
         <Breakdown t={t} score={score} changed={false}/>
       </div>
-      {phase === 'control' ? <div className="acc-callout"><Info size={17} aria-hidden/>{t.controlHint}</div>
+      {phase !== 'transition' ? <div className="acc-callout"><Info size={17} aria-hidden/>
+        {phase==='control' ? t.controlHint : phase==='holdout' ? t.retestHint : t.verificationHint}</div>
         : (line === 'all' || line === '5') && <div className="acc-callout acc-gap"><Info size={17} aria-hidden/>
-          <span>{t.routeGap}</span><button onClick={showGaps}>{t.seeGaps}<ArrowRight size={15}/></button></div>}
+          <span>{legacy?t.routeGap:t.heldGap}</span><button onClick={showGaps}>{t.seeGaps}<ArrowRight size={15}/></button></div>}
     </section>
     <div className="acc-explain">
       <details><summary>{t.method}</summary>
         <p>{t.methodDetails}</p>
+        {!legacy && <p>{t.approach}</p>}
         <p><strong>{score.firstMatches} / {score.firstTotal}</strong> {t.firstMatches}</p>
         <p>{t.caveat}</p>
-        <a href={plan} target="_blank" rel="noopener noreferrer">{t.plan}<ArrowUpRight size={15}/></a>
+        <a href={legacy?plan:guide} target="_blank" rel="noopener noreferrer">{legacy?t.plan:t.methodGuide}<ArrowUpRight size={15}/></a>
       </details>
-      <button onClick={()=>save(report)}><ArrowDownToLine size={16}/>{t.save} · JSON</button>
+      <button onClick={()=>save(report)}><ArrowDownToLine size={16}/>{legacy?t.save:t.saveAll} · JSON</button>
     </div>
     <div className="acc-inspect" ref={evidence} tabIndex={-1}>
       <div className="acc-tools">
@@ -208,6 +245,10 @@ export function Accuracy({lang}:{lang:Language}) {
     <div className="review-head"><div className="wrap">
       <div className="region"><ChartColumn size={17} aria-hidden/> Karlskrona · 2026</div>
       <h1>{t.title}</h1><p>{t.intro}</p>
+      <nav className="acc-method" aria-label={t.methods}>
+        {[false,true].map(original=><a key={String(original)} aria-current={original===legacy?'page':undefined}
+          href={address(lang,original)}>{original?t.pairing:t.boarding}</a>)}
+      </nav>
     </div></div>
     {report ? <Board report={report} lang={lang} t={t}/> :
       <p className="wrap acc-main" role={failed?'alert':'status'}>{failed?t.problem:t.loading}</p>}
