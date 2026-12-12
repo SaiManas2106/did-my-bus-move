@@ -6,7 +6,7 @@ type Evidence = {
   route:string, reverse:boolean, from:Endpoint, to:Endpoint,
   confirm:(trips:RecordSide[],reverse:boolean)=>boolean
 }
-export type IdentityPolicy = 'original-boarding' | 'regional-test' | 'pre-ronneby' | 'current'
+export type IdentityPolicy = 'original-boarding' | 'regional-test' | 'pre-ronneby' | 'pre-direction' | 'current'
 
 export const normalize = (s:string) => s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
 
@@ -195,7 +195,7 @@ export function resolveStops(before:RecordSide[],after:RecordSide[],agency:strin
   from:string,to:string,policy:IdentityPolicy) {
   const ids:{originId:string|null,destinationId:string|null,mapping:string|null} =
     {originId:null,destinationId:null,mapping:null}
-  if (policy==='current' || (policy==='pre-ronneby' && !landmarks[route])) {
+  if (policy==='current' || policy==='pre-direction' || (policy==='pre-ronneby' && !landmarks[route])) {
     const acceptsStation=(s:Station,n:string)=>[s.printed,...s.names].some(label=>normalize(label)===n)
     const pair=stationPairs(agency,route).find(p=>acceptsStation(p.from,from) && acceptsStation(p.to,to))
     // A literal copy of the printed shorthand may be a competing stop in

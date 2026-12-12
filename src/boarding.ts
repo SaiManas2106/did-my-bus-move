@@ -1,4 +1,5 @@
 import { normalize, resolveStops, sole, type IdentityPolicy } from './stopIdentity.ts'
+import { schoolConflict } from './serviceCalendar.ts'
 export { normalize } from './stopIdentity.ts'
 import type { ReportRow, ScheduleReport, Side } from './report.ts'
 
@@ -10,13 +11,14 @@ type RecordSide = { trip:Side, row:ReportRow, index:number }
 type Split = { side:File, stop:string, at:number, incoming:string, outgoing:string }
 type Continuation = Split & {boarding:number, onward:number}
 export type BoardingDecision = 'warn'|'quiet'|'held'|'missing'
-export type BoardingReason = 'scope'|'incomplete'|'coverage'|'identity'|'unknown_stop'|'unavailable'|
+export type BoardingReason = 'scope'|'incomplete'|'coverage'|'identity'|'unknown_stop'|'unavailable'|'school'|
   'multiple'|'repeated'|'access'|'uncertain'|'partial'|'split'|'no_nearby'|'retained'|'absent'
 export type BoardingResult = {
   decision:BoardingDecision, reason:BoardingReason, earlier:number|null, later:number|null,
   mapping:string|null, split:Split|null, originId:string|null, destinationId:string|null,
   oldId:string|null, newId:string|null, anchors:number, sameMinute:number
   through?:Continuation[]
+  opposite?:{towards:string, alreadyPassed:string, reachesAt:number, passedAt:number}
 }
 
 const windowSeconds = 120 * 60
@@ -137,6 +139,32 @@ function scan(trips:RecordSide[], from:string, to:string, at:number, blocked:Set
   return {exact,options,partial,reason,confirmed}
 }
 
+// Two old records can share the boarding minute in opposite directions. Only
+// resolve this particular collision. A short turn, a lone reverse record in
+// the later file, or a trip that might continue back cannot prove absence.
+function oppositeDeparture(direct:Side, reverse:Side, trips:RecordSide[], report:ScheduleReport,
+  query:BoardingQuery, from:string, to:string):BoardingResult['opposite'] {
+  if (direct.id===reverse.id) return
+  for (const t of [direct,reverse]) {
+    const ids=t.stopIds!
+    if (new Set(ids).size!==ids.length || trips.filter(r=>r.trip.id===t.id).length!==1) return
+    if (report.through?.some(l=>l.side==='before' && l.oldDate===query.oldDate && l.newDate===query.newDate &&
+        (l.incoming===t.id || l.outgoing===t.id))) return
+  }
+  const i=sole(direct,from), j=sole(direct,to)
+  const a=sole(reverse,to), b=sole(reverse,from)
+  if (i<0 || j<=i || a<0 || b<=a) return
+  const finish=direct.calls[j], passed=reverse.calls[a], boarding=reverse.calls[b]
+  // The scan has already checked exact pickup at the same second on both
+  // records and exact alighting on the direct ride. Require a timed and
+  // permitted reverse segment too, with no simultaneous or missing endpoint.
+  if (finish[1]===null || finish[1]<=query.at || !passed[5] || !passed[3] || !passed[4] ||
+      passed[1]===null || passed[2]===null || !boarding[4] || boarding[1]===null ||
+      passed[2]>=boarding[1] || !reverse.calls.at(-1)![5]) return
+  if (trips.some(({trip})=>trip.stopIds![0]===reverse.stopIds!.at(-1) && trip.time===reverse.arrival)) return
+  return {towards:direct.id,alreadyPassed:reverse.id,reachesAt:finish[1],passedAt:passed[2]}
+}
+
 /** For full reports validated by parseReport. Outcomes describe only these schedule files. */
 export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:IdentityPolicy = 'current'):BoardingResult {
   const result = {
@@ -172,6 +200,7 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   const stops=resolveStops(before,after,agency,route,from,to,policy)
   Object.assign(result,stops.ids)
   if (stops.issue) return finish(stops.issue==='identity'?'held':'missing',stops.issue)
+  if (policy==='current' && schoolConflict(q,stops.ids)) return finish('held','school')
   const a=result.originId!, b=result.destinationId!
   const old=scan(before,a,b,at,blocked,report,'before',q)
   const current=scan(after,a,b,at,blocked,report,'after',q)
@@ -183,7 +212,11 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   // A separate short turn cannot remove a direct departure proven on both
   // dates. Never infer absence from a record ending short of the destination.
   const retained=old.exact.length===1 && current.exact.length===1
-  if (old.partial && !retained) {
+  if (old.partial && old.exact.length===1 && policy==='current') {
+    const opposite=oppositeDeparture(old.exact[0],old.partial,before,report,q,a,b)
+    if (opposite) result.opposite=opposite
+  }
+  if (old.partial && !retained && !result.opposite) {
     result.split=handoff(old.partial,before,'before',a,b)
     return finish('held',result.split?'split':'partial')
   }

@@ -2,6 +2,8 @@ import type { Language } from './schedule.ts'
 import type { BoardingReason } from './boarding.ts'
 
 const copy:Record<BoardingReason,[string,string]> = {
+  school:['The 07:24 is marked for school days. Ronneby lists 27 November 2026 as a teacher training day. Confirm this departure with the operator.',
+    'Avgången 07:24 är markerad för skoldagar. Den 27 november 2026 är studiedag i Ronneby. Kontrollera avgången med trafikföretaget.'],
   scope:['Choose one operator, line, pair of dates and two different stops.',
     'Välj en operatör, en linje, två datum och två olika hållplatser.'],
   incomplete:['Use a complete, unfiltered comparison with source stop IDs and quality checks.',
