@@ -98,6 +98,10 @@ test('four conflicting times are linked to both publications and readable in eac
       await page.setViewportSize({width:w,height:820})
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w)
       expect(await evidence.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+      const badge=page.locator('.acc-list > button b').first()
+      await expect(badge).toHaveText('350')
+      expect(await badge.evaluate(el=>el.scrollWidth<=el.clientWidth &&
+        el.clientHeight<=Math.ceil(parseFloat(getComputedStyle(el).lineHeight))),lang+' route at '+w).toBe(true)
     }
     await page.setViewportSize({width,height:900})
     const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()

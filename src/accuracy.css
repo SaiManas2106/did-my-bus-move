@@ -102,10 +102,10 @@
 .acc-tools input::placeholder { color:var(--muted); opacity:1 }
 .acc-grid { display:grid; grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr); gap:18px; align-items:start }
 .acc-list { padding:7px }
-.acc-list > button { display:grid; width:100%; grid-template-columns:34px 1fr auto; text-align:left; gap:13px; padding:13px; align-items:center; border-radius:11px; border:1px solid transparent }
+.acc-list > button { display:grid; width:100%; grid-template-columns:minmax(34px,max-content) minmax(0,1fr) auto; text-align:left; gap:13px; padding:13px; align-items:center; border-radius:11px; border:1px solid transparent }
 .acc-list > button:hover { background:#f0f6f5 }
 .acc-list > button[aria-pressed=true] { border-color:#69a99f; background:#e6f4f1 }
-.acc-list b { background:#1b4556; border-radius:9px; color:white; text-align:center; line-height:33px; font-size:16px }
+.acc-list b { background:#1b4556; border-radius:9px; color:white; text-align:center; line-height:33px; font-size:16px; padding-inline:5px; white-space:nowrap }
 .acc-list small { display:block; color:#4e6272; font-weight:550; margin-top:3px; font-size:13px }
 .acc-chip { background:#def3e9; color:#0a5b4c; border-radius:8px; padding:5px 9px; font-size:12px; font-weight:740; text-align:center }
 .acc-chip.held,.acc-chip.disputed { color:#793e0d; background:#ffedd1 }
@@ -210,7 +210,9 @@
   .acc-calendar > div + div { border-left:none; border-top:1px solid #c6d6d8; padding:10px 0 0 }
   .acc-tools { gap:7px }
   .acc-tools label,.acc-tools select { flex-basis:100% }
-  .acc-list > button { padding:7px; font-size:13px; grid-template-columns:29px 1fr auto }
+  .acc-total p { text-wrap:balance }
+  .acc-list > button { padding:7px; font-size:13px; grid-template-columns:minmax(29px,max-content) minmax(0,1fr) auto }
+  .acc-list b { font-size:14px }
   .acc-list small { margin:1px 0 0; font-size:12px; display:block }
   .acc-chip { font-size:11px; padding:4px 6px }
   .acc-list .acc-chip { max-width:95px }
