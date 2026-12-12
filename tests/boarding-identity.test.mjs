@@ -182,6 +182,57 @@ const bredavik = ['Bredavik','740031976']
 const direct123 = [sanda,tockatorp,hall,halan,kvarnen,bredavik]
 const route123 = {...query, route:'123', from:'Sanda', to:'Kvarnen'}
 
+const island = [
+  ['Hasslö Horn kyrka','740010554'], ['Hasslö','740023345'],
+  ['Hasslö Fabian Månsons väg','740000017'], ['Tångenvägen','740032116'],
+  ['Hasslö Hallarna','740010555'], ['Hasslö Näsvägen','740024855'],
+]
+const route154 = {...query,route:'154',from:'Horn',to:'Näsvägen'}
+test('verified bus names resolve in both directions and the regional test remains reproducible',()=>{
+  for (const reverse of [false,true]) {
+    const path = reverse ? island.toReversed() : island
+    for (const from of ['Horn', '  HORN (Kyrkan)  ', island[0][0]]) {
+      const scope = reverse ? {...route154,from:'Näsvägen',to:from} : {...route154,from}
+      const data = report(pair(path,path,scope))
+      const result = checkBoarding(data,scope)
+      assert.equal(result.decision,'quiet')
+      assert.equal(result.originId,path[0][1])
+      assert.equal(result.destinationId,path.at(-1)[1])
+      assert.match(result.mapping,/Hasslö Näsvägen/)
+      assert.equal(checkBoarding(data,scope,'original-boarding').decision,'missing')
+    }
+  }
+})
+
+test('missing, shuffled, conflicting and repeated bus stop evidence cannot justify a ferry substitution',()=>{
+  for (const [i,[name,id]] of island.entries()) {
+    const wrong = [
+      island.with(i,[name,'740072529']), island.with(i,['Hasslö Horn',id]),
+      island.toSpliced(i,1),island.toSpliced(i,0,island[i])
+    ]
+    for (const variant of wrong) {
+      for (const rows of [pair(variant,island,route154),pair(island,variant,route154)]) {
+        assert.equal(unresolved(rows,route154).mapping,null)
+      }
+    }
+  }
+  for (const side of ['before','after']) for (const name of ['Horn','Horn (Kyrkan)','Näsvägen']) {
+    const extra=row('ferry',side,[[name,'740072529'],other],{scope:route154})
+    assert.equal(unresolved([...pair(island,island,route154),extra],route154).mapping,null)
+  }
+})
+
+test('a bus mapping cannot be borrowed from another scope, direction, or two partial journeys',()=>{
+  for (const change of [{route:'145'},{agency:'Another operator'},{to:'Hasslö'},{from:'Hasslö Horn'}]) {
+    const scope = {...route154,...change}
+    unresolved(pair(island,island,scope),scope)
+  }
+  unresolved(pair(island,island.toReversed(),route154),route154)
+  const rows = pair(island,island.slice(0,4),route154)
+  rows.push(row('rest','after',island.slice(3),{scope:route154}))
+  unresolved(rows,route154)
+})
+
 test('Kvarnen in both directions survives a different trip, school loop or jetty call', () => {
   for (const reverse of [false,true]) {
     const scope = reverse ? {...route123, from:'Kvarnen', to:'Sanda'} : route123

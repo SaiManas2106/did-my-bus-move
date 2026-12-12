@@ -56,6 +56,17 @@ export interface ReportQuality {
   cases: QualityCase[]
 }
 
+export interface ThroughLink {
+  side:'before'|'after'
+  oldDate:string
+  newDate:string
+  agency:string
+  route:string
+  incoming:string
+  outgoing:string
+  stopId:string
+}
+
 export interface ScheduleReport {
   format: 'did-my-bus-move/1'
   source: 'local' | 'synthetic' | 'archive'
@@ -65,6 +76,7 @@ export interface ScheduleReport {
   counts: Partial<Record<Kind, number>>
   rows: ReportRow[]
   quality?: ReportQuality
+  through?: ThroughLink[]
 }
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -354,8 +366,51 @@ function validQuality(data: unknown, report: ScheduleReport): data is ReportQual
   return outstanding.size === 0
 }
 
+// An explicit type 4 link is useful only inside its dated, unfiltered line.
+// Check the projected records again on import, including competing edges.
+function validThrough(report:ScheduleReport) {
+  const links=report.through
+  if (!report.quality || report.board!==null || !Array.isArray(links) || links.length>report.rows.length*2) return false
+  const key=(side:string,a:string,b:string,id:string)=>JSON.stringify([side,a,b,id])
+  const records = new Map<string,{trip:Side,route:string}>()
+  for (const row of report.rows) {
+    if (row.kind==='review' && (row.reason!=='uncertain_match'||!row.alternatives.length)) continue
+    for (const side of ['before','after'] as const) {
+      const trip=row[side]
+      if (trip) records.set(key(side,row.oldDate,row.newDate,trip.id),{trip,route:row.route})
+    }
+  }
+  const edges=new Map<string,string>(), inbound=new Set<string>()
+  for (const link of links) {
+    if (!object(link) || !oneOf(link.side,['before','after']) || !text(link.incoming) ||
+        !text(link.outgoing) || !text(link.stopId) || !text(link.agency) || !text(link.route) ||
+        !day(link.oldDate) || !day(link.newDate) || Object.keys(link).length!==8) return false
+    const a=key(link.side,link.oldDate,link.newDate,link.incoming)
+    const b=key(link.side,link.oldDate,link.newDate,link.outgoing)
+    const left=records.get(a), right=records.get(b)
+    if (a===b || edges.has(a) || inbound.has(b) || !left || !right ||
+        left.route!==link.route || right.route!==link.route ||
+        left.trip.agency!==link.agency || right.trip.agency!==link.agency) return false
+    const t=left.trip, u=right.trip, stop=link.stopId
+    const arrival=t.calls.at(-1)!, departure=u.calls[0]
+    if (t.stopIds!.indexOf(stop)!==t.calls.length-1 || u.stopIds!.lastIndexOf(stop)!==0 ||
+        label(arrival[0])!==label(departure[0]) || !arrival[5] || !departure[5] ||
+        (arrival[2]??t.arrival)>(departure[1]??u.time) || u.time-t.arrival>1800) return false
+    edges.set(a,b)
+    inbound.add(b)
+  }
+  // Each leg has at most one neighbour in either direction. A cycle has no root.
+  let visited=0
+  for (const start of edges.keys()) {
+    if (inbound.has(start)) continue
+    for (let node=start;edges.has(node);node=edges.get(node)!) visited++
+  }
+  return visited===edges.size
+}
+
 export function parseReport(input: unknown): ScheduleReport {
-  if (!validReport(input) || ('quality' in input && !validQuality(input.quality, input))) {
+  if (!validReport(input) || ('quality' in input && !validQuality(input.quality, input)) ||
+      ('through' in input && !validThrough(input))) {
     throw new Error('Invalid or unsupported timetable comparison report')
   }
   return input

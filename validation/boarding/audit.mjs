@@ -70,9 +70,12 @@ for (const sample of ['summer','city','stable','extra','regional']) {
       seen.add(c.id)
       const [h,m] = c.before.split(':').map(Number)
       const q = {agency,route:c.route,oldDate,newDate,from:c.from,to:c.to,at:h*3600+m*60}
-      const original = checkBoarding(report,q)
+      const original = checkBoarding(report,q,'original-boarding')
       assert.equal(original.decision,c.decision,c.id)
-      assert.deepEqual(original,checkBoarding(flipped,q),c.id)
+      assert.deepEqual(original,checkBoarding(flipped,q,'original-boarding'),c.id)
+      const current = checkBoarding(report,q)
+      assert.deepEqual(current,checkBoarding(flipped,q),c.id)
+      if (c.route!=='154') assert.deepEqual(current,original,c.id)
       if (c.anchors || c.split) {
         const from = oldName(report.rows,c.route,c.originId)
         const to = oldName(report.rows,c.route,c.destinationId)
@@ -85,6 +88,8 @@ for (const sample of ['summer','city','stable','extra','regional']) {
         assert.equal(c.reason,'unknown_stop')
         const names = {Horn:'Hasslö Horn kyrka',Näsvägen:'Hasslö Näsvägen'}
         const result = checkBoarding(report,{...q,from:names[q.from],to:names[q.to]})
+        assert.ok(current.mapping)
+        assert.deepEqual({...current,mapping:null},result,c.id)
         assert.equal(result.anchors,1)
         assert.equal(result.reason,'absent')
         manual++

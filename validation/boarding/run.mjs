@@ -5,8 +5,9 @@ import { parseReport } from '../../src/report.ts'
 import { checkBoarding } from '../../src/boarding.ts'
 
 const inputs = JSON.parse(readFileSync(0,'utf8'))
-const output = inputs.map(({file, queries})=>{
+const output = inputs.map(({file, queries, policy='original-boarding'})=>{
+  if (!['original-boarding','current'].includes(policy)) throw Error('Unknown boarding policy')
   const report = parseReport(JSON.parse(readFileSync(file,'utf8')))
-  return queries.map(q=>checkBoarding(report,q))
+  return queries.map(q=>checkBoarding(report,q,policy))
 })
 process.stdout.write(JSON.stringify(output))

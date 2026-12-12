@@ -256,6 +256,68 @@ function splitTrips() {
   return {first, second}
 }
 
+function through(side='after',delay=0) {
+  const {first,second}=splitTrips()
+  first.calls.at(-1)[4]=false
+  second.calls[0][3]=false
+  second.time+=delay
+  second.arrival+=delay
+  for (const call of second.calls) {call[1]+=delay;call[2]+=delay}
+  const data=report(side==='after' ? [row(trip('old'),null),row(null,first),row(null,second)]
+    : [row(first,null),row(second,null),row(null,trip('next',at+120))])
+  data.through=[{...scope,side,incoming:'leg1',outgoing:'leg2',stopId:'d'}]
+  return data
+}
+
+test('a validated through ride can retain or change a departure even without permission to reboard',()=>{
+  for (const delay of [0,600,1800]) {
+    const later=checkBoarding(parseReport(through('after',delay)),query)
+    assert.equal(later.decision,'quiet')
+    assert.equal(later.sameMinute,1)
+    assert.equal(later.newId,'leg1')
+    assert.deepEqual(later.through,[{side:'after',incoming:'leg1',outgoing:'leg2',
+      stop:'Nättraby Dalby',at:at+900,onward:at+900+delay,boarding:at}])
+    const first=checkBoarding(parseReport(through('before',delay)),query)
+    assert.equal(first.decision,'warn')
+    assert.equal(first.later,at+120)
+    assert.equal(first.through[0].side,'before')
+  }
+})
+
+test('an imported link must be unique, scoped, unfiltered and backed by plausible dated trip records',()=>{
+  for (const edit of [
+    {agency:'Another agency'}, {oldDate:'2025-01-01'}, {newDate:'2024-01-01'}, {stopId:'k'},
+    {side:'before'}, {route:'154'}, {incoming:'leg2'}, {outgoing:'unknown'}, {transfer_type:5}
+  ]) {
+    const data=through()
+    Object.assign(data.through[0],edit)
+    assert.throws(()=>parseReport(data))
+  }
+  for (const edit of [
+    d=>d.through.push({...d.through[0]}), d=>delete d.quality, d=>d.board=query.from,
+    d=>d.rows[1].after.calls.at(-1)[5]=false, d=>d.rows[2].after.calls[0][5]=false,
+    d=>d.rows[2].after.stopIds[1]='d', d=>d.rows[2].after.stopIds[0]='new-boundary',
+    d=>d.rows[1].after.calls.at(-1)[2]+=30,
+    d=>{d.rows[2].after.from=d.rows[2].after.calls[0][0]='Different stop'}
+  ]) {
+    const data=through()
+    edit(data)
+    assert.throws(()=>parseReport(data))
+  }
+  for (const gap of [-60,1801]) assert.throws(()=>parseReport(through('after',gap)))
+})
+
+test('an in-seat link cannot override the final drop-off or ambiguity at the destination',()=>{
+  for (const edit of [
+    next=>next.calls[1][4]=false, next=>next.calls[1][5]=false,
+    next=>next.stopIds[2]='n', next=>next.stopIds[2]='k'
+  ]) {
+    const data=through()
+    edit(data.rows[2].after)
+    undecided(checkBoarding(parseReport(data),query))
+  }
+})
+
 test('a same-second handoff at Dalby is not a verified through journey', () => {
   const {first, second} = splitTrips()
   const rows = [
