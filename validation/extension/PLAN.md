@@ -1,6 +1,8 @@
 # Cross-town evaluation plan
 
-Measure the boarding check on another town and another change of service. Use Friday 17 July 2026 in Karlshamn during Östersjöfestivalen and Friday 16 October 2026 in the autumn. Compare Samtrafiken GTFS Sverige 2 editions 20260715 and 20261014, both archived before travel. Use the complete agency lines, including other towns with the same public line number. Fix operator PDF labels before inspecting any of these archive departures. The PDFs determine the scope and the labels.
+Measure the boarding check on another town and another change of service. Use Friday 17 July 2026 in Karlshamn during Östersjöfestivalen and Friday 11 December 2026. Compare Samtrafiken GTFS Sverige 2 editions 20260715 and 20261209, both archived before travel. Use the complete agency lines, including other towns with the same public line number. Fix operator PDF labels before inspecting any of these archive departures. The PDFs determine the scope and the labels.
+
+**Date amendment before replay.** The October date proposed in `4a9a377` predates the available PDF revisions for Karlshamn lines 1 and 600. Use the Friday after the 8 December revision, still within the published timetable period. The October edition was downloaded but never used for scoring or selection.
 
 Use the [previous sampling method](../boarding/HOLDOUT.md). For each segment and direction search at or after 07, 09, 12, 15, 17 and 20. Deduplicate identical July boardings. Record departures still served at their exact minute in the later schedule, checking the full timetable. Keep missing first options, contradictory evidence and unsupported queries visible. Exclude only disputed labels from decision counts. Report the numerator and denominator for changed and retained minutes separately. Never pool development, retest and fresh samples.
 
