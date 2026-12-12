@@ -158,6 +158,27 @@ class Service(unittest.TestCase):
             db.execute("UPDATE checks SET event=replace(event, '2026-12-10', '2026-12-11')")
         self.assertEqual(get("/monitor/current.json")[0], 503)
 
+    def test_simultaneous_dashboard_loads_can_queue_before_the_next_accept(self):
+        # Two tabs can each request six resources before the server thread
+        # next runs. Fill that queue deterministically, without sleep timing.
+        http = server(0, self.store, self.store.status, dist=self.dist)
+        self.addCleanup(http.server_close)
+        clients = []
+        for path in ["/", "/monitor/demo.json"] * 6:
+            client = HTTPConnection("127.0.0.1", http.server_port, timeout=5)
+            self.addCleanup(client.close)
+            client.request("GET", path)
+            clients.append((client, path))
+        worker = Thread(target=http.serve_forever, daemon=True)
+        worker.start()
+        self.addCleanup(worker.join)
+        self.addCleanup(http.shutdown)
+        for client, path in clients:
+            response = client.getresponse()
+            self.assertEqual(response.status, 200)
+            body = response.read()
+            self.assertIn(b"local-monitor" if path == "/" else b"{}", body)
+
     def test_unbuilt_server_does_not_contact_the_archive(self):
         with self.assertRaises(ValueError):
             server(0, self.store, self.store.status, dist=self.root / "missing")

@@ -16,6 +16,13 @@ TYPES = {".html": "text/html; charset=utf-8", ".json": "application/json; charse
 REPORT = re.compile(r"/monitor/reports/([0-9a-f]{24})[.]json")
 
 
+class DashboardServer(ThreadingHTTPServer):
+    # A browser can request the script, stylesheet, fonts and several study
+    # files at once. The default backlog of five on older Python versions
+    # dropped connections during two simultaneous local page loads.
+    request_queue_size = max(64, ThreadingHTTPServer.request_queue_size)
+
+
 def server(port, store, status, *, dist=ROOT / "dist"):
     dist = dist.resolve()
     if not (dist / "index.html").is_file() or not (dist / "monitor/demo.json").is_file():
@@ -73,4 +80,4 @@ def server(port, store, status, *, dist=ROOT / "dist"):
                 data = data.replace(b"</head>", b'<meta name="local-monitor" content="enabled"/></head>')
             return data, target.suffix
 
-    return ThreadingHTTPServer(("127.0.0.1", port), Dashboard)
+    return DashboardServer(("127.0.0.1", port), Dashboard)
