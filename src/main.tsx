@@ -1,0 +1,243 @@
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  ArrowRight, ArrowUpRight, Bell, BusFront, CalendarDays, CalendarCheck2, Check,
+  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown
+} from 'lucide-react'
+import '@fontsource-variable/dm-sans'
+import './styles.css'
+import {
+  cardUrl, changes, dateLabel, difference, effective, holiday, notice, planner, stockholmDay,
+  pilotDays, verifiedOn, lastDay, publicOrigin, readSelection,
+  type Change, type Language,
+} from './schedule.ts'
+
+import { words, dateText, summary, shareText } from './messages.ts'
+
+const site = publicOrigin(import.meta.env.VITE_PUBLIC_ORIGIN)
+const loadSelection = () => readSelection(location.href, navigator.language)
+
+type Panel = { view: 'about' } | { view: 'share' | 'sources' | 'preview', item: Change }
+function External({ href, children, title, label }: { href: string, children: ReactNode, title?: string, label?: string }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" title={title} aria-label={label}>
+    {children}<ArrowUpRight size={16} aria-hidden />
+  </a>
+}
+
+type Common = { lang: Language, today: string }
+function Ticket({ item: c, lang, today, open }: Common & { item: Change, open: (p: Panel) => void }) {
+  const t = words[lang]
+  const name = (action: string) => action + ' · ' + t.route + ' ' + c.route
+  return <article className={'ticket ' + c.color} id={c.id} aria-labelledby={c.id + '-title'}>
+    <div className="ticket-main">
+      <div className="row">
+        <h2 className="badge" id={c.id + '-title'}>
+          <BusFront size={20} aria-hidden /><span className="sr">{t.route} </span>{c.route}
+        </h2>
+        <button className="share" aria-label={name(t.share)}
+          onClick={() => open({view:'share', item:c})}><Share2 size={17} />{t.share}</button>
+      </div>
+      <div className="stops">
+        <div>{c.from}</div>
+        <div><span className="sr"> → </span>{c.alightingStop?.plannerName ?? c.to}</div>
+      </div>
+      {c.arrival && <div className="arrival">{t.arrival} <strong>{c.arrival}</strong></div>}
+      <div className="times">
+        {c.kind === 'moved' && <>
+          <span className="sr">{t.old} </span><s>{c.previous}</s>
+          <ArrowRight size={28} strokeWidth={2} aria-hidden />
+        </>}
+        <span className="sr">{t.next} </span><strong>{c.time}</strong>
+      </div>
+      <span className={'delta ' + c.kind}>
+        {c.kind === 'new' ? <Plus size={16}/> : <Clock3 size={15}/>} {difference(c, lang)}
+      </span>
+      <div className="days"><CalendarDays size={18}/>{t[c.service]}</div>
+      <div className="days"><CalendarCheck2 size={18}/><time dateTime={c.first}>{dateText(c,lang,today)}</time></div>
+    </div>
+    <div className="ticket-end">
+      <button className="preview" aria-label={name(t.alert)} onClick={() => open({view:'preview', item:c})}><Bell size={17}/>{t.alert}</button>
+      <div className="row">
+        <button className="text-button" aria-label={name(t.sources)} onClick={() => open({view:'sources', item:c})}><Info size={15}/>{t.sources}</button>
+        <External href={planner} title={t.plannerHint} label={name(t.check)}>{t.check}</External>
+      </div>
+    </div>
+  </article>
+}
+
+function Dialog({ panel, lang, today, day, close }: Common & { panel: Panel, day: string, close: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const [copied, setCopied] = useState('')
+  const [fallback, setFallback] = useState('')
+  const t = words[lang]
+  const item = panel.view === 'about' ? null : panel.item
+  const label = { about: t.about, sources: t.notes, preview: t.alert, share: t.message }[panel.view]
+  const body = item ? summary(item, lang, today) : ''
+  useLayoutEffect(() => {
+    const dialog = ref.current!
+    const opener = document.activeElement
+    dialog.showModal()
+    return () => {
+      dialog.close()
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({preventScroll:true})
+    }
+  }, [])
+  async function copy(value: string) {
+    setCopied('')
+    setFallback('')
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(value)
+    } catch { setFallback(value) }
+  }
+  const link = item ? cardUrl(site || location.href, lang, item.id, day) : ''
+  const text = item ? shareText(item, lang, today) : ''
+  const archived = today > lastDay
+  return <dialog ref={ref} aria-labelledby="modal-title" onCancel={close}
+    onClick={e => { if (e.target === e.currentTarget) close() }}>
+    <div className="dialog-body">
+      <div className="row"><h2 id="modal-title">{label}</h2>
+        <button aria-label={t.close} className="close" onClick={close}><X size={21}/></button>
+      </div>
+      {panel.view === 'about' && <>
+        <p>{t.introAbout}</p><p>{t.disclaimer} {t.local}</p><p>{t.privacy}</p>
+        <External href={notice}>{t.official}</External><small>{t.by}</small>
+      </>}
+      {panel.view === 'preview' && <>
+        <div className="sample"><strong><Bell size={17}/> {t.demo} · Did My Bus Move?</strong>{body}</div>
+        <p>{archived ? t.archivedPreview : t.disclaimer} {t.explain}</p><External href={planner}>{t.planner}</External>
+      </>}
+      {panel.view === 'sources' && <>
+        <p><strong>{t.route} {panel.item.route} · {panel.item.from}</strong></p>
+        <p>{panel.item.evidence[lang]}</p>
+        <div className="docs"><External href={notice}>{t.official}</External>
+          <External href={planner}>{t.planner}</External>
+          <External href={panel.item.timetable}>{t.sample}</External>
+          <External href={panel.item.pdf}>{t.pdf}</External></div>
+        <small>{t.checked}</small>
+      </>}
+      {panel.view === 'share' && <>
+        <div className="sample">{archived && <strong>{t.archive}</strong>}{body}</div>
+        <p>{archived ? t.historical : t.disclaimer}</p>
+        <p>{site ? t.publicHint : t.localOnlyHint}</p>
+        <div className="actions">
+          <button onClick={() => copy(text)}><Copy size={17}/>{t.copy}</button>
+          <button onClick={() => copy(link)}><Link2 size={17}/>{site ? t.publicLink : t.localLink}</button>
+        </div>
+        <div role="status">{copied && <span className="done"><Check size={18}/>{copied === link ? t.linkCopied : t.textCopied}</span>}</div>
+        {fallback && <label>{t.copyManually}<textarea readOnly value={fallback} onFocus={e => e.target.select()} /></label>}
+      </>}
+    </div>
+  </dialog>
+}
+
+function App() {
+  const [{ lang, id, day }, setSelection] = useState(loadSelection)
+  const [panel, setPanel] = useState<Panel | null>(null)
+  const [today, setToday] = useState(() => stockholmDay())
+  const t = words[lang]
+  const archived = today > lastDay
+
+  useEffect(() => {
+    function restore() {
+      setSelection(loadSelection())
+      setPanel(null)
+    }
+    function checkDate() { setToday(stockholmDay()) }
+    const timer = window.setInterval(checkDate, 60000)
+    window.addEventListener('popstate', restore)
+    window.addEventListener('hashchange', restore)
+    window.addEventListener('focus', checkDate)
+    window.addEventListener('pageshow', checkDate)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('popstate', restore)
+      window.removeEventListener('hashchange', restore)
+      window.removeEventListener('focus', checkDate)
+      window.removeEventListener('pageshow', checkDate)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = (archived ? t.archive : t.title) + ' · Did My Bus Move?'
+  }, [lang, archived, t])
+
+  function navigate(nextId: string, nextDay: string, nextLang = lang) {
+    if (nextId === id && nextDay === day && nextLang === lang) return
+    const url = cardUrl(location.href, nextLang, nextId, nextDay)
+    if (nextLang === lang) history.pushState(null, '', url)
+    else history.replaceState(null, '', url)
+    setSelection(loadSelection())
+  }
+
+  const items = changes.filter(c => (!id || c.id === id) && (!day || verifiedOn(c, day)))
+  const badDate = day === 'unknown'
+  const invalidRoute = id && !changes.some(c => c.id === id)
+
+  return <>
+    <button className="skip" onClick={() => document.getElementById('departures')?.focus()}>{t.skip}</button>
+    <header>
+      <div className="wrap row">
+        <a className="brand" href={'/?lang=' + lang}><img src="/bus.svg" alt="" width="41" height="41"/>Did My Bus Move?</a>
+        <div className="settings">
+          <button className="about" aria-label={t.about} onClick={() => setPanel({view:'about'})}>
+            <CircleHelp size={18}/><span>{t.about}</span>
+          </button>
+          <div className="languages">
+            {(['sv','en'] as const).map(l => <button key={l} lang={l} aria-pressed={lang === l}
+              aria-label={l === 'sv' ? 'SV · Svenska' : 'EN · English'} onClick={() => navigate(id, day, l)}>{l.toUpperCase()}</button>)}
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section className="hero">
+        <div className="wrap">
+          <div className="intro">
+            <div className="region"><MapPin size={16} strokeWidth={2.5}/>{t.region}</div>
+            <h1>{t.title}</h1>
+            <p>{today < effective ? t.intro : t.pastIntro}</p>
+          </div>
+          <img className="scene" src="/blekinge.svg" alt="" />
+        </div>
+      </section>
+      <div className="wrap content" id="departures" tabIndex={-1}>
+        {archived && <div className="archive" role="note">
+          <div><strong>{t.archive}</strong><p>{t.historical}</p></div>
+          <External href={planner}>{t.planner}</External>
+        </div>}
+        <div className="toolbar row">
+          <div className="filters" role="group" aria-label={t.routes}>
+            <button onClick={() => navigate('', day)} aria-pressed={!id}>{t.all}</button>
+            {changes.map(c => <button key={c.id} className={c.color} onClick={() => navigate(c.id, day)}
+              aria-label={t.route + ' ' + c.route} aria-pressed={id === c.id}><i/>{c.route}</button>)}
+          </div>
+          <label className="date-filter">
+            <CalendarDays size={17} aria-hidden />
+            <select aria-label={t.date} value={day} onChange={event => navigate(id, event.target.value)}>
+              {badDate && <option disabled value="unknown">{t.unknownDay}</option>}
+              <option value="">{t.allDays}</option>
+              {pilotDays.map(d => <option key={d} value={d}>{dateLabel(d, lang, true)}</option>)}
+            </select>
+            <ChevronDown size={16} aria-hidden />
+          </label>
+          <div className="coverage"><span>{t.unofficial}</span> <b>·</b> <span role="status">{t.count(items.length)}</span></div>
+        </div>
+        <div className="grid">
+          {items.map(item => <Ticket key={item.id} item={item} lang={lang} today={today} open={setPanel}/>)}
+        </div>
+        {!items.length && <div className="empty">
+          <h2>{t.missing}</h2>
+          <p>{badDate ? t.missingDate : invalidRoute ? t.coverage : t.dateMismatch}</p>
+          <button onClick={() => navigate('', '')}>{t.reset}</button>
+          <External href={planner}>{t.planner}</External>
+        </div>}
+        <footer><Info size={17}/><div>{t.disclaimer} {t.local} <External href={holiday}>{t.exceptions}</External></div></footer>
+      </div>
+    </main>
+    {panel && <Dialog panel={panel} day={day} lang={lang} today={today} close={() => setPanel(null)} />}
+  </>
+}
+
+createRoot(document.getElementById('root')!).render(<App/>)

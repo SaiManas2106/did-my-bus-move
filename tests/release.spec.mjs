@@ -1,0 +1,139 @@
+import { test, expect } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-12T10:00:00Z'))
+})
+
+test('filters show only observed travel days and preserve dates in share links', async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async value => { window.copiedText = value } }
+  }))
+  await page.goto('/?lang=en')
+  const date = page.getByLabel('Travel date')
+  for (let d=14; d<=20; d++) {
+    await date.selectOption('2026-12-' + d)
+    await expect(page.getByRole('article')).toHaveCount(d <= 18 ? 1 : 2)
+    if (d <= 18) {
+      await expect(page.getByRole('heading', {name:'Bus 600'})).toBeVisible()
+    } else {
+      await expect(page.getByRole('heading', {name:'Bus 150'})).toBeVisible()
+      await expect(page.getByRole('heading', {name:'Bus 1',exact:true})).toBeVisible()
+    }
+  }
+  await page.getByRole('button',{name:'Bus 600'}).click()
+  await expect(page.getByRole('article')).toHaveCount(0)
+  await expect(page.getByText('No verified change in this pilot')).toBeVisible()
+  await date.selectOption('2026-12-14')
+  await page.getByRole('button',{name:'Share · Bus 600'}).click()
+  await page.getByRole('button',{name:'Copy local link'}).click()
+  const link = await page.evaluate(() => window.copiedText)
+  expect(link).toBe(page.url())
+  await page.goto('/?lang=en')
+  await page.goto(link)
+  await expect(date).toHaveValue('2026-12-14')
+  await expect(page.getByRole('article')).toContainText('05:28')
+})
+
+test('out-of-range and conflicting dates never fall back to ordinary weekdays', async ({page}) => {
+  for (const date of ['2026-12-24','2026-12-14&date=2026-12-16','bad']) {
+    await page.goto('/?lang=en&date=' + date + '#600-ronneby')
+    await expect(page.getByText('No verified change in this pilot')).toBeVisible()
+    await expect(page.getByRole('article')).toHaveCount(0)
+    await expect(page.getByRole('link',{name:'Open trip planner'})).toBeVisible()
+    await page.getByRole('button',{name:'Reset filters'}).click()
+    await expect(page.getByRole('article')).toHaveCount(3)
+  }
+})
+
+test('Back and Forward restore date, route and language and dismiss stale dialogs',async ({page})=>{
+  await page.goto('/?lang=en')
+  await page.getByRole('button',{name:'Bus 150',exact:true}).click()
+  await page.getByLabel('Travel date').selectOption('2026-12-19')
+  await page.getByRole('button',{name:'Svenska'}).click()
+  await page.getByRole('button',{name:'Källor · Buss 150'}).click()
+  await page.goBack()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('html')).toHaveAttribute('lang','en')
+  await expect(page.getByLabel('Travel date')).toHaveValue('')
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await page.goForward()
+  await expect(page.locator('html')).toHaveAttribute('lang','sv')
+  await expect(page.getByLabel('Resdatum')).toHaveValue('2026-12-19')
+  await expect(page.getByRole('article')).toContainText('Kallinge torg')
+})
+
+test('past release is labelled in the page and in manual clipboard fallback', async ({page})=>{
+  await page.clock.setFixedTime(new Date('2026-12-20T23:00:00Z'))
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
+  await page.goto('/?lang=en#150-kallinge')
+  await expect(page.getByRole('note')).toContainText('Archived timetable')
+  await page.getByRole('button',{name:'Share · Bus 150'}).click()
+  await page.getByRole('button',{name:'Copy summary'}).click()
+  await expect(page.getByRole('textbox')).toHaveValue(/Archived timetable.*2026/s)
+  await page.getByRole('button',{name:'Copy local link'}).click()
+  await expect(page.getByRole('textbox')).toHaveValue(page.url())
+})
+
+test('keyboard navigation reaches departures and returns focus after dialogs', async ({page})=>{
+  await page.goto('/?lang=en')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button',{name:'Skip to departures'})).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button',{name:'All routes'})).toBeFocused()
+  for (const name of ['Sources · Bus 150', 'Preview alert · Bus 1', 'Share · Bus 600', 'About the pilot']) {
+    const opener = page.getByRole('button',{name,exact:true})
+    await opener.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('button',{name:'Close'})).toBeFocused()
+    await page.keyboard.press(name.includes('Share') ? 'Escape' : 'Enter')
+    await expect(opener).toBeFocused()
+  }
+})
+
+test('production preview serves local assets under the configured policy',async ({page})=>{
+  const external = []
+  const failures = []
+  page.on('request',req=>{ if (new URL(req.url()).hostname !== '127.0.0.1') external.push(req.url()) })
+  page.on('pageerror',error => failures.push(error.message))
+  page.on('requestfailed',req=>failures.push(req.url()))
+  const response = await page.goto('/?lang=en')
+  expect(response.headers()['content-security-policy']).toContain("frame-ancestors 'none'")
+  expect(response.headers()['referrer-policy']).toBe('no-referrer')
+  await expect(page.getByRole('article')).toHaveCount(3)
+  await page.evaluate(()=>document.fonts.ready)
+  await page.getByRole('button',{name:'Sources · Bus 150'}).click()
+  for (const link of await page.locator('a[target="_blank"]').all()) {
+    await expect(link).toHaveAttribute('rel','noopener noreferrer')
+    await expect(link).toHaveAttribute('href',/^https:\/\//)
+  }
+  expect(external).toEqual([])
+  expect(failures).toEqual([])
+})
+
+test('direct operator link remains usable when JavaScript is unavailable',async ({browser,baseURL})=>{
+  const context = await browser.newContext({javaScriptEnabled:false,baseURL})
+  try {
+    const page = await context.newPage()
+    await page.goto('/')
+    await expect(page.getByRole('link',{name:/Blekingetrafiken/})).toHaveAttribute('href','https://www.blekingetrafiken.se/reseinformation/sok-resa/')
+  } finally { await context.close() }
+})
+
+for (const lang of ['en','sv']) {
+  test('automated accessibility scan of cards and all dialog types in ' + lang, async ({page})=>{
+    await page.setViewportSize({width:lang === 'sv' ? 390 : 1280, height:844})
+    await page.goto('/?lang='+lang)
+    await expect(page.getByRole('article')).toHaveCount(3)
+    const buttons = lang === 'sv'
+      ? ['Om piloten','Källor · Buss 600','Dela · Buss 150','Förhandsvisa notis · Buss 1']
+      : ['About the pilot','Sources · Bus 600','Share · Bus 150','Preview alert · Bus 1']
+    for (const name of ['', ...buttons]) {
+      if (name) await page.getByRole('button',{name,exact:true}).click()
+      const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
+      expect(result.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),name || 'overview').toEqual([])
+      if (name) await page.keyboard.press('Escape')
+    }
+  })
+}

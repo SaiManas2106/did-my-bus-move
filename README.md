@@ -1,0 +1,81 @@
+# Did My Bus Move?
+
+**What happens to the bus you usually catch when the timetable changes?**
+
+The Saturday 06:08 from Kallinge torg moves to 06:00 on 19 December 2026. A rider arriving at the usual time could miss the bus by eight minutes. The announcement applies from Monday 14 December, but this particular change first matters on Saturday.
+
+This independent pilot by [Sai Manas Masetty](https://github.com/SaiManas2106) compares three scheduled departures in Blekinge, Sweden. It shows the first affected date, the time difference and the sources behind each comparison. The interface is available in English and Swedish.
+
+![Three timetable changes in Blekinge, including the eight-minute earlier departure on line 150](examples/English.png)
+
+[Mobile example in Swedish](examples/Svenska.png) · [Evidence and method](validation/README.md) · [Verification sources](#where-the-times-came-from)
+
+## Try it locally
+
+Use Node.js 22.13+ and npm from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the loopback address printed by Vite. Choose a language and travel date, then select a bus. Try line 150 on Saturday 19 December, and switch to Monday 14 December to see what the pilot does when a departure is outside its evidence. Stop the local server with Ctrl+C.
+
+- **Route and date** narrow the list to dated examples checked for 14–20 December 2026. An empty result says the pilot could not verify a matching change. Other services may be running.
+- **Sources** explains the checks for each card. **Check trip** opens the official journey planner. Enter the stops, travel date and a time just before departure.
+- **Preview alert** shows a sample message. No notifications are scheduled. **Share** copies a summary or a link. A local link requires the same computer and running server. A summary includes public source links.
+- After 20 December in Stockholm the page and shared summaries identify this release as an archive. Always consult the operator for current travel.
+
+This is a static case study. There are no accounts, location requests, subscriptions, analytics or live vehicle data. All interface assets are served locally. External links lead to third-party sites. This project has no affiliation with Blekingetrafiken.
+
+## What the pilot demonstrates
+
+The announcement and dated planner searches together answer six questions for each journey. The [evidence table](validation/README.md) documents how each answer was scored.
+
+| Check | Result on the fixed December examples |
+| --- | --- |
+| Facts stated directly in the operator announcement | 9 of 18 |
+| Facts available after simple date and time arithmetic | 12 of 18 |
+| Facts matched by the pilot using both sources | 18 of 18 |
+| Dated journeys matching the documented planner observations | 9 of 9 |
+| Cases correctly left unverified | 7 of 7 |
+
+The planner supplied the extra evidence. This comparison concerns the text of one notice and three selected trips. The tests replay the same underlying observations used to create the cards. They can detect regressions, but cannot establish demand, comprehension, adoption or whether an alert would have prevented a missed trip.
+
+**Why restrict the dates?** Four [additional planner searches](validation/README.md#checking-the-risk-of-extrapolating-beyond-the-pilot) showed how a weekday-only rule would get two holiday cases wrong. The weekend 05:16 appears on Christmas Friday, while the usual weekday 05:28 is absent from Christmas Eve results.
+
+## Where the times came from
+
+Checked on 12 December 2026. [Blekingetrafiken’s announcement](https://www.blekingetrafiken.se/om-oss/nyheter-och-pressmeddelanden/ny-tidtabell/) sets the general start to Monday 14 December. The [operator’s search page](https://www.blekingetrafiken.se/reseinformation/sok-resa/) links to the [journey planner](https://www.etiscloud.net/blekingeRP/querypage_adv.aspx). The following were dated searches there. Times are scheduled and local. These searches can be repeated while the dates remain available.
+
+| Route and search | Earlier evidence | First new service checked |
+| --- | --- | --- |
+| 150 · Kallinge torg → Bergåsa station · search at 05:50 | Sat 12 Dec, 06:08–06:51 | Sat 19 and Sun 20 Dec, 06:00–06:43 on both. The notice confirms both weekend days. |
+| 600 · Ronneby Resecentrum → Kungsplan Karlskrona centrum · search at 05:20 | Fri 11 Dec, 05:30–06:01 scheduled | Mon 14 Dec, 05:28–05:59. The same departure and arrival appear on 15–18 Dec. No matching 05:28 trip appeared on 19–20 Dec. |
+| 1 · Lyckeby Slottsbacken → Saltö Karlskrona · search at 05:05 | The operator calls this an additional journey | Sat 19 and Sun 20 Dec, 05:16–05:48. The later morning departures also appear. |
+
+The [PDF library](https://www.blekingetrafiken.se/reseinformation/tidtabeller/) and the planner differ. The [600 PDF](https://www.blekingetrafiken.se/Print4Web/Kustbussen/260810_270613/Kustbussen_600_260810_270613_Tillganglig.pdf) dated 8 December still shows 05:30 on weekdays. The [line 1 PDF](https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_1_260810_270613_Tillganglig.pdf) dated 17 June omits the new 05:16. The [150 PDF](https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_150_260810_270613_Tillganglig.pdf) illustrates the eight-minute change at Fanjunkarevägen, a different stop. The cards use the dated planner results where they agree with the announcement. The card sources also link to rolling GTFS Sweden 3 samples from Länstrafik, which may show other dates later.
+
+These are selected trips during ordinary service. Check [Christmas and New Year exceptions](https://www.blekingetrafiken.se/reseinformation/trafikinformation/var-trafik-under-jul-och-nyar2/) and the planner before travel. No guarantee of actual arrivals or connections is implied.
+
+## Development and checks
+
+```sh
+npm run check
+```
+
+This runs Node tests, the evidence benchmark, strict TypeScript checking, a production build and Playwright against a local preview on port 4175. The default browser is installed Chrome. To use Playwright-managed Chromium or WebKit, install the engine and set `BROWSER_CHANNEL` to `chromium` or `webkit`. Edge is supported with `msedge`. The following PowerShell commands select WebKit.
+
+```powershell
+npx playwright install webkit
+$env:BROWSER_CHANNEL = 'webkit'
+npm run check
+```
+
+- `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
+- `npm run build` writes the static site to `dist/`. `npm run preview` serves the build on loopback. `npm run test:browser` checks the latest build, including mobile widths, keyboard navigation, archived and unknown dates, copy fallback, browser history and automated axe checks. Automated checks provide partial accessibility coverage.
+- [GitHub Actions](.github/workflows/check.yml) runs checks only. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
+- Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.
+- To update the case study, verify dated results first, record the observations separately, then update the checked dates, records, translated copy and fixtures. Retain the December examples as historical evidence. Re-run checks before changing coverage.
+
+The first version deliberately keeps the timetable small enough to verify by hand. A future trial could compare repeated journeys across two releases while tracking ambiguous matches and holiday exceptions. Whether passengers want proactive warnings remains open.

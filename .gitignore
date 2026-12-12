@@ -1,0 +1,13 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.log
+.env*
+.vercel/
+.DS_Store
+Thumbs.db
+coverage/
+# Private planning notes, kept out of the public repository.
+DECISION.md
+local-notes/
