@@ -1,0 +1,243 @@
+{
+  "sources": {
+    "122": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_122_260729_260801_tillganglig.pdf",
+        "sha256": "c5e6c86032fe391f308bd19cd089c8e3e9a535fd5fc555a74530accfc4041751"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_122_260810_270613_Tillganglig.pdf",
+        "sha256": "79f21bacac175a5ffad1bbaf3373bfb79c818b33c3be407275dfbbff6771d50b"
+      }
+    ],
+    "154": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_154_260729_260801_tillganglig.pdf",
+        "sha256": "0b3766df7a1f4d12d9089b94ee20123b0d6257b1a05dbfca209cb3ac9ee298bc"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_154_260810_270613_Tillganglig.pdf",
+        "sha256": "26ac7cd131fd28a56e4e65d04a8f6567d57abfb72206e39b947af222ab118073"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "route": "122",
+      "from": "Torhamn",
+      "to": "Jämjö Parkvägen",
+      "threshold": "07:00",
+      "before": "16:34",
+      "firstAfter": "08:38",
+      "retained": false,
+      "pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "route": "122",
+      "from": "Torhamn",
+      "to": "Jämjö Parkvägen",
+      "threshold": "17:00",
+      "before": "17:34",
+      "firstAfter": "17:31",
+      "retained": false,
+      "pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "route": "122",
+      "from": "Jämjö Parkvägen",
+      "to": "Torhamn",
+      "threshold": "07:00",
+      "before": "09:39",
+      "firstAfter": "08:07",
+      "retained": false,
+      "pages": [
+        7,
+        7
+      ],
+      "note": "The journey continues as line 122 from Jämjö Parkvägen. The earlier line 2 portion is outside this pair."
+    },
+    {
+      "route": "122",
+      "from": "Jämjö Parkvägen",
+      "to": "Torhamn",
+      "threshold": "12:00",
+      "before": "16:17",
+      "firstAfter": "12:27",
+      "retained": false,
+      "pages": [
+        7,
+        7
+      ],
+      "note": "The journey continues as line 122 from Jämjö Parkvägen. The earlier line 2 portion is outside this pair."
+    },
+    {
+      "route": "122",
+      "from": "Jämjö Parkvägen",
+      "to": "Torhamn",
+      "threshold": "17:00",
+      "before": "17:17",
+      "firstAfter": "17:14",
+      "retained": false,
+      "pages": [
+        8,
+        9
+      ],
+      "note": "The journey continues as line 122 from Jämjö Parkvägen. The earlier line 2 portion is outside this pair."
+    },
+    {
+      "route": "122",
+      "from": "Jämjö Parkvägen",
+      "to": "Torhamn",
+      "threshold": "20:00",
+      "before": "23:05",
+      "firstAfter": null,
+      "retained": false,
+      "pages": [
+        8,
+        9
+      ],
+      "note": "No qualifying August departure at or after 20:00. Page 9 ends the weekday listings at 17:14. Page 10 starts Saturday."
+    },
+    {
+      "route": "154",
+      "from": "Horn",
+      "to": "Näsvägen",
+      "threshold": "07:00",
+      "before": "08:55",
+      "firstAfter": "08:25",
+      "retained": false,
+      "pages": [
+        2,
+        3
+      ],
+      "note": "The bus departs Horn at 08:25. The earlier Horn entry is a ferry arrival. See the August grid, page 1."
+    },
+    {
+      "route": "154",
+      "from": "Horn",
+      "to": "Näsvägen",
+      "threshold": "09:00",
+      "before": "12:55",
+      "firstAfter": "16:30",
+      "retained": false,
+      "pages": [
+        3,
+        4
+      ],
+      "note": "The bus departs Horn at 16:30. The earlier Horn entry is a ferry arrival. See the August grid, page 1. Näsvägen allows drop-off on this trip."
+    },
+    {
+      "route": "154",
+      "from": "Horn",
+      "to": "Näsvägen",
+      "threshold": "15:00",
+      "before": "15:25",
+      "firstAfter": "16:30",
+      "retained": false,
+      "pages": [
+        3,
+        4
+      ],
+      "note": "The bus departs Horn at 16:30. The earlier Horn entry is a ferry arrival. See the August grid, page 1. Näsvägen allows drop-off on this trip."
+    },
+    {
+      "route": "154",
+      "from": "Horn",
+      "to": "Näsvägen",
+      "threshold": "17:00",
+      "before": "17:25",
+      "firstAfter": "17:11",
+      "retained": false,
+      "pages": [
+        3,
+        4
+      ],
+      "note": "The bus departs Horn at 17:11. The earlier Horn entry is a ferry arrival. See the August grid, page 1."
+    },
+    {
+      "route": "154",
+      "from": "Horn",
+      "to": "Näsvägen",
+      "threshold": "20:00",
+      "before": "20:51",
+      "firstAfter": "22:50",
+      "retained": false,
+      "pages": [
+        4,
+        6
+      ],
+      "note": "The 22:50 departure is listed on Fridays in the August grid."
+    },
+    {
+      "route": "154",
+      "from": "Näsvägen",
+      "to": "Horn",
+      "threshold": "07:00",
+      "before": "08:48",
+      "firstAfter": "08:19",
+      "retained": false,
+      "pages": [
+        16,
+        12
+      ]
+    },
+    {
+      "route": "154",
+      "from": "Näsvägen",
+      "to": "Horn",
+      "threshold": "09:00",
+      "before": "12:48",
+      "firstAfter": "12:21",
+      "retained": false,
+      "pages": [
+        16,
+        13
+      ]
+    },
+    {
+      "route": "154",
+      "from": "Näsvägen",
+      "to": "Horn",
+      "threshold": "15:00",
+      "before": "15:03",
+      "firstAfter": "15:07",
+      "retained": false,
+      "pages": [
+        16,
+        13
+      ]
+    },
+    {
+      "route": "154",
+      "from": "Näsvägen",
+      "to": "Horn",
+      "threshold": "17:00",
+      "before": "17:03",
+      "firstAfter": "17:02",
+      "retained": false,
+      "pages": [
+        17,
+        13
+      ]
+    },
+    {
+      "route": "154",
+      "from": "Näsvägen",
+      "to": "Horn",
+      "threshold": "20:00",
+      "before": "20:17",
+      "firstAfter": "22:43",
+      "retained": false,
+      "pages": [
+        17,
+        14
+      ]
+    }
+  ]
+}
