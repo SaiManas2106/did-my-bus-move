@@ -1,0 +1,297 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {checkBoarding} from '../src/boarding.ts'
+import {parseReport} from '../src/report.ts'
+
+// Synthetic intermediate boarding. The vehicle arrives one minute before departure.
+const at = 7 * 3600 + 20 * 60
+const scope = {route:'5', agency:'Blekingetrafiken', oldDate:'2026-07-31', newDate:'2026-08-14'}
+const query = {...scope, from:'Karlskrona centrum', to:'Nättraby hörnet', at}
+
+function side(id, calls, stopIds) {
+  return {
+    id, agency:scope.agency, direction:'', headsign:calls.at(-1)[0], calls, stopIds,
+    from:calls[0][0], to:calls.at(-1)[0], time:calls[0][2], arrival:calls.at(-1)[1],
+  }
+}
+
+function trip(id, t = at) {
+  return side(id, [
+    ['Varvet', t-540, t-540, true, false, true],
+    [query.from, t-60, t, true, false, true],
+    ['Nättraby Dalby', t+900, t+900, true, true, true],
+    [query.to, t+1320, t+1320, false, true, true],
+    ['Skillingenäs', t+1560, t+1560, false, true, true],
+  ], ['v','k','d','n','s'])
+}
+
+function row(before, after, kind, reason, alternatives = []) {
+  const {route, oldDate, newDate} = scope
+  kind ??= !before ? 'added' : !after ? 'removed' :
+    before.time === after.time ? 'unchanged' : before.time < after.time ? 'later' : 'earlier'
+  reason ??= kind === 'stop_pattern' ? 'shared_stops' : before && after ? 'same_stops' : 'unpaired'
+  return {route, oldDate, newDate, before, after, kind, reason, alternatives}
+}
+
+function report(rows, review) {
+  const counts = {}
+  const pairs = new Map()
+  for (const {kind, oldDate, newDate} of rows) {
+    counts[kind] = (counts[kind] ?? 0) + 1
+    pairs.set(oldDate + '/' + newDate, [oldDate, newDate])
+  }
+  const cases = review ? [{...scope, id:'c1', conflict:null, counts:null, notice:null, ...review}] : []
+  return parseReport({
+    format:'did-my-bus-move/1', source:'synthetic', hashes:['a'.repeat(64), 'b'.repeat(64)],
+    board:null, pairs:[...pairs.values()], counts, rows,
+    quality:{versions:['2026-07-24','2026-08-07'], coverage:[
+      ['2026-07-01','2026-08-31'], ['2026-07-01','2026-08-31'],
+    ], cases},
+  })
+}
+
+function undecided(result) {
+  assert.ok(['held','missing'].includes(result.decision), JSON.stringify(result))
+  assert.ok(result.reason)
+}
+
+test('even a one-minute change at the boarding stop matters', () => {
+  const later = checkBoarding(report([row(trip('old'), trip('new', at+60))]), query)
+  assert.equal(later.decision, 'warn')
+  assert.equal(later.earlier, null)
+  assert.equal(later.later, at+60)
+  const earlier = checkBoarding(report([row(trip('old'), trip('new', at-60))]), query)
+  assert.equal(earlier.decision, 'warn')
+  assert.equal(earlier.earlier, at-60)
+  assert.equal(earlier.later, null)
+})
+
+test('the nearest earlier and later options are independent of row order or trip ID', () => {
+  const rows = [
+    row(trip('old'), null), row(null, trip('old', at-1500)), row(null, trip('x', at+300)),
+    row(null, trip('y', at+900)), row(null, trip('z', at-120)),
+  ]
+  for (const order of [rows, rows.toReversed()]) {
+    const result = checkBoarding(report(order), query)
+    assert.equal(result.decision, 'warn')
+    assert.equal(result.earlier, at-120)
+    assert.equal(result.later, at+300)
+  }
+})
+
+test('a different direct trip still covers the minute despite an earlier whole-trip match', () => {
+  const matched = row(trip('old'), trip('earlier', at-120))
+  const extra = trip('extra')
+  extra.calls[1][0] = ' KARLSKRONA  centrum '
+  extra.calls[3][0] = 'Na\u0308ttraby ho\u0308rnet'
+  const result = checkBoarding(report([matched, row(null, extra)]), query)
+  assert.equal(result.decision, 'quiet')
+})
+
+test('a detour or a changed arrival does not by itself change the boarding minute', () => {
+  for (const shift of [0, 60]) {
+    const next = trip('new')
+    next.calls.splice(1, 0, ['Torget', at-300, at-300, true, true, true])
+    next.stopIds.splice(1, 0, 't')
+    next.calls[2][2] += shift
+    next.calls[4][1] += 120
+    next.calls[4][2] += 120
+    const result = checkBoarding(report([row(trip('old'), next, 'stop_pattern')]), query)
+    assert.equal(result.decision, shift ? 'warn' : 'quiet')
+  }
+})
+
+test('uncertain whole-trip pairing still permits a clear stop-pair decision', () => {
+  for (const shift of [0, 60]) {
+    const rows = [
+      row(trip('old'), null, 'review', 'uncertain_match', ['a','b']),
+      row(null, trip('a', at+shift), 'review', 'uncertain_match', ['old']),
+      row(null, trip('b', at-180), 'review', 'uncertain_match', ['old']),
+    ]
+    const result = checkBoarding(report(rows, {kind:'ambiguous', rows:[0,1,2]}), query)
+    assert.equal(result.decision, shift ? 'warn' : 'quiet')
+  }
+})
+
+test('other agencies, lines and pairs of dates cannot preserve the minute', () => {
+  const rows = [
+    row(trip('old'), trip('new', at+60)),
+    {...row(null, trip('line')), route:'15'},
+    {...row(null, trip('dates')), oldDate:'2026-07-24', newDate:'2026-08-07'},
+    row(null, {...trip('operator'), agency:'Other'}),
+  ]
+  assert.equal(checkBoarding(report(rows), query).decision, 'warn')
+  for (const q of [{route:'2'}, {agency:'Other'}, {newDate:'2026-08-21'}, {oldDate:'2026-07-24'}]) {
+    undecided(checkBoarding(report(rows), {...query, ...q}))
+  }
+})
+
+test('service hours over 24 never wrap to the morning of the same service day', () => {
+  const night = 26 * 3600 + 34 * 60
+  const rows = [
+    row(trip('old', night), trip('new', night+60)),
+    row(trip('morning', night-86400), trip('early', night-86400)),
+  ]
+  const result = checkBoarding(report(rows), {...query, at:night})
+  assert.equal(result.decision, 'warn')
+  assert.equal(result.later, night+60)
+  assert.equal(result.earlier, null)
+})
+
+test('the two-hour window is inclusive and remote service alone cannot support a warning', () => {
+  for (const sign of [-1, 1]) {
+    const rows = [row(trip('old'), null), row(null, trip('new', at+sign*7200))]
+    assert.equal(checkBoarding(report(rows), query).decision, 'warn')
+    rows[1] = row(null, trip('far', at+sign*7260))
+    undecided(checkBoarding(report(rows), query))
+  }
+})
+
+test('a nearby old boarding or its arrival time never substitutes for the requested departure', () => {
+  for (const delta of [-60, 1, 60]) {
+    const data = report([row(trip('different', at+delta), trip('new', at+120))])
+    undecided(checkBoarding(data, query))
+  }
+})
+
+test('a filtered report, an absent side or a coverage gap cannot support a decision', () => {
+  const full = report([row(trip('old'), trip('new', at+60))])
+  undecided(checkBoarding(parseReport({...full, board:query.from}), query))
+  const legacy = structuredClone(full)
+  delete legacy.quality
+  delete legacy.rows[0].before.stopIds
+  delete legacy.rows[0].after.stopIds
+  undecided(checkBoarding(parseReport(legacy), query))
+  undecided(checkBoarding(report([row(trip('old'), null)]), query))
+  undecided(checkBoarding(report([row(null, trip('new'))]), query))
+  const gap = report([row(trip('old'), null, 'review', 'coverage_gap')],
+    {kind:'coverage', rows:[0], counts:[1,1,1,0]})
+  undecided(checkBoarding(gap, query))
+})
+
+test('a later departure in the opposite direction cannot serve the requested stop pair', () => {
+  const reverse = trip('reverse', at+60)
+  reverse.calls[1][0] = query.to
+  reverse.calls[3][0] = query.from
+  reverse.calls[1][4] = reverse.calls[3][3] = true
+  reverse.stopIds[1] = 'n'
+  reverse.stopIds[3] = 'k'
+  undecided(checkBoarding(report([row(trip('old'), null), row(null, reverse)]), query))
+})
+
+test('changed stop identities block both a warning and a quiet decision', () => {
+  for (const index of [1,3]) for (const shift of [0,60]) {
+    const next = trip('new', at+shift)
+    next.stopIds[index] += '-other'
+    undecided(checkBoarding(report([row(trip('old'), next)]), query))
+  }
+})
+
+test('old and new repeated endpoints or multiple direct records at the minute are ambiguous', () => {
+  for (const side of ['before','after']) {
+    for (const name of [query.from, query.to]) {
+      const pair = row(trip('old'), trip('new'), 'stop_pattern')
+      pair[side].calls[2][0] = name
+      undecided(checkBoarding(report([pair]), query))
+    }
+    const other = trip('other')
+    other.from = other.calls[0][0] = 'Torget'
+    other.stopIds[0] = 't'
+    const extra = side === 'before' ? row(other, null) : row(null, other)
+    undecided(checkBoarding(report([row(trip('old'), trip('new')), extra]), query))
+  }
+})
+
+test('an estimated time on a loop can straddle the requested departure', () => {
+  const loop = trip('loop', at+60)
+  loop.calls[1][5] = false
+  loop.calls.splice(2, 0, ['Torget', at+300, at+300, true, true, true],
+    [query.from, at+540, at+540, true, true, true])
+  loop.stopIds.splice(2, 0, 't', 'k')
+  const rows = [row(trip('old'), trip('later', at+120)), row(null, loop)]
+  undecided(checkBoarding(report(rows), query))
+})
+
+test('inexact, missing or forbidden calls at the old minute must not imply a change', () => {
+  for (const [index, field, value] of [
+    [1,3,false], [3,4,false], [1,5,false], [3,5,false], [1,2,null], [3,1,null],
+  ]) {
+    const uncertain = trip('uncertain')
+    uncertain.calls[index][field] = value
+    const old = report([row(uncertain, trip('new', at+60), 'stop_pattern')])
+    undecided(checkBoarding(old, query))
+    const next = report([row(trip('old'), uncertain, 'stop_pattern'), row(null, trip('later', at+60))])
+    undecided(checkBoarding(next, query))
+  }
+})
+
+test('an engine timing review cannot serve as the only evidence of a change', () => {
+  const uncertain = trip('uncertain', at+60)
+  uncertain.calls[0][5] = false
+  const rows = [row(trip('old'), null), row(null, uncertain, 'review', 'unreliable_time')]
+  undecided(checkBoarding(report(rows, {kind:'timing', rows:[1]}), query))
+})
+
+test('conflicting or duplicate records cannot turn into a warning', () => {
+  for (const conflict of [false,true]) {
+    const other = trip('b', at+60)
+    if (conflict) other.calls[2][0] = 'Torget'
+    const rows = [
+      row(trip('old'), null, 'review', 'uncertain_match', ['a','b']),
+      row(null, trip('a', at+60), 'review', 'duplicate', ['old']),
+      row(null, other, 'review', 'duplicate', ['old']),
+    ]
+    const evidence = {kind:conflict ? 'conflict' : 'duplicate', rows:[0,1,2],
+      conflict:conflict ? {side:'after', index:2} : null}
+    undecided(checkBoarding(report(rows, evidence), query))
+  }
+})
+
+function splitTrips() {
+  const {calls, stopIds} = trip('pattern')
+  const first = side('leg1', calls.slice(0,3), stopIds.slice(0,3))
+  const second = side('leg2', structuredClone(calls.slice(2)), stopIds.slice(2))
+  first.calls[2][3] = false
+  second.calls[0][4] = false
+  return {first, second}
+}
+
+test('a same-second handoff at Dalby is not a verified through journey', () => {
+  const {first, second} = splitTrips()
+  const rows = [
+    row(trip('old'), trip('later', at+60)), row(null, first), row(null, second),
+  ]
+  undecided(checkBoarding(report(rows), query))
+  const splitOld = report([row(first, null), row(second, null), row(null, trip('new'))])
+  undecided(checkBoarding(splitOld, query))
+})
+
+test('returning to the origin after the destination preserves the possible split for review', () => {
+  const {first, second} = splitTrips()
+  second.headsign = second.to = second.calls[2][0] = query.from
+  second.stopIds[2] = 'k'
+  const data = report([row(first, null), row(second, null), row(null, trip('new'))])
+  const result = checkBoarding(data, query)
+  undecided(result)
+  assert.deepEqual(result.split, {
+    side:'before', stop:'Nättraby Dalby', at:at+900, incoming:'leg1', outgoing:'leg2',
+  })
+
+  // Returning before the destination is a different journey.
+  const other = splitTrips().second
+  other.calls.splice(1, 0, [query.from, at+1080, at+1080, false, true, true])
+  other.stopIds.splice(1, 0, 'k')
+  const reversed = checkBoarding(report([row(first, null), row(other, null), row(null, trip('new'))]), query)
+  undecided(reversed)
+  assert.equal(reversed.split, null)
+})
+
+test('an uncertain first leg can hide a retained departure despite a later direct service', () => {
+  for (const departure of [at, null]) {
+    const {first, second} = splitTrips()
+    first.calls[1][2] = departure
+    first.calls[1][5] = false
+    const rows = [row(trip('old'), trip('later', at+60)), row(null, first), row(null, second)]
+    undecided(checkBoarding(report(rows), query))
+  }
+})
