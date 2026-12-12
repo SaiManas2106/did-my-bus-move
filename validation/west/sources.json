@@ -1,0 +1,22 @@
+{
+  "350": [
+    {
+      "url": "https://www.blekingetrafiken.se/contentassets/3d52029846a546a0a67a99e4b84b3519/regionbuss_350_260714_260719.pdf",
+      "sha256": "28ad1f5ed82fb63da8d241dbff0b54e075d4a5cb61d8b3bcce74e7899ae7784d"
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_350_260810_270613.pdf",
+      "sha256": "f4773a5618c54877cab8912d54a42c644c2bd5fa664d6ebc5ed84e1297bc04f9"
+    }
+  ],
+  "370": [
+    {
+      "url": "https://www.blekingetrafiken.se/contentassets/3d52029846a546a0a67a99e4b84b3519/kustbussen_3370_260714_260719.pdf",
+      "sha256": "b9efc635a1d066646cc8be39d6f06c45ae474297307ec407c1486ae9d81f9fb0"
+    },
+    {
+      "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_370_260810_270613.pdf",
+      "sha256": "24b478f0142d89fe1b5389d7914a52ba5cbee2846394e1c27dc750b31f0f8c90"
+    }
+  ]
+}

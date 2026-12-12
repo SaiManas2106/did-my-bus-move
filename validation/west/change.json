@@ -1,0 +1,457 @@
+[
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "06:00",
+    "before": "06:30",
+    "firstAfter": "06:30",
+    "retained": true,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "07:00",
+    "before": "07:09",
+    "firstAfter": "07:00",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "09:00",
+    "before": "10:51",
+    "firstAfter": "10:48",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "12:00",
+    "before": "12:51",
+    "firstAfter": "12:48",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "15:00",
+    "before": "16:31",
+    "firstAfter": "15:38",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "17:00",
+    "before": "17:31",
+    "firstAfter": "17:48",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "20:00",
+    "before": "22:48",
+    "firstAfter": null,
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Sölvesborgs resecentrum",
+    "to": "Pukaviks rondell",
+    "threshold": "06:00",
+    "before": "07:02",
+    "firstAfter": "07:05",
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Sölvesborgs resecentrum",
+    "to": "Pukaviks rondell",
+    "threshold": "09:00",
+    "before": "10:20",
+    "firstAfter": "10:20",
+    "retained": true,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Sölvesborgs resecentrum",
+    "to": "Pukaviks rondell",
+    "threshold": "12:00",
+    "before": "12:20",
+    "firstAfter": "12:20",
+    "retained": true,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Sölvesborgs resecentrum",
+    "to": "Pukaviks rondell",
+    "threshold": "15:00",
+    "before": "16:04",
+    "firstAfter": "16:05",
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Sölvesborgs resecentrum",
+    "to": "Pukaviks rondell",
+    "threshold": "17:00",
+    "before": "17:04",
+    "firstAfter": "17:20",
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Ysane kyrka",
+    "threshold": "06:00",
+    "before": "06:30",
+    "firstAfter": "06:30",
+    "retained": true,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Ysane kyrka",
+    "threshold": "07:00",
+    "before": "07:09",
+    "firstAfter": "07:00",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Ysane kyrka",
+    "threshold": "09:00",
+    "before": "10:51",
+    "firstAfter": "10:48",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Ysane kyrka",
+    "threshold": "12:00",
+    "before": "12:51",
+    "firstAfter": "12:48",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Ysane kyrka",
+    "threshold": "15:00",
+    "before": "16:31",
+    "firstAfter": "15:38",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Ysane kyrka",
+    "threshold": "17:00",
+    "before": "17:31",
+    "firstAfter": "17:48",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Pukaviks rondell",
+    "to": "Ysane kyrka",
+    "threshold": "20:00",
+    "before": "22:48",
+    "firstAfter": null,
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Ysane kyrka",
+    "to": "Pukaviks rondell",
+    "threshold": "06:00",
+    "before": "07:14",
+    "firstAfter": "07:17",
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Ysane kyrka",
+    "to": "Pukaviks rondell",
+    "threshold": "09:00",
+    "before": "10:30",
+    "firstAfter": "10:30",
+    "retained": true,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Ysane kyrka",
+    "to": "Pukaviks rondell",
+    "threshold": "12:00",
+    "before": "12:30",
+    "firstAfter": "12:30",
+    "retained": true,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Ysane kyrka",
+    "to": "Pukaviks rondell",
+    "threshold": "15:00",
+    "before": "16:15",
+    "firstAfter": "16:16",
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Ysane kyrka",
+    "to": "Pukaviks rondell",
+    "threshold": "17:00",
+    "before": "17:15",
+    "firstAfter": "17:30",
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Karlshamns resecentrum",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "06:00",
+    "before": "06:42",
+    "firstAfter": "06:30",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Karlshamns resecentrum",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "07:00",
+    "before": "16:04",
+    "firstAfter": "16:05",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Karlshamns resecentrum",
+    "to": "Sölvesborgs resecentrum",
+    "threshold": "17:00",
+    "before": "17:04",
+    "firstAfter": null,
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Sölvesborgs resecentrum",
+    "to": "Karlshamns resecentrum",
+    "threshold": "06:00",
+    "before": "07:02",
+    "firstAfter": "07:05",
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Sölvesborgs resecentrum",
+    "to": "Karlshamns resecentrum",
+    "threshold": "09:00",
+    "before": "16:04",
+    "firstAfter": "16:05",
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "350",
+    "from": "Sölvesborgs resecentrum",
+    "to": "Karlshamns resecentrum",
+    "threshold": "17:00",
+    "before": "17:04",
+    "firstAfter": null,
+    "retained": false,
+    "pages": [
+      2,
+      2
+    ]
+  },
+  {
+    "route": "370",
+    "from": "Tingsryd terminal",
+    "to": "Karlshamns resecentrum",
+    "threshold": "06:00",
+    "before": "07:05",
+    "firstAfter": "07:02",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "370",
+    "from": "Tingsryd terminal",
+    "to": "Karlshamns resecentrum",
+    "threshold": "09:00",
+    "before": "12:05",
+    "firstAfter": "17:10",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "370",
+    "from": "Tingsryd terminal",
+    "to": "Karlshamns resecentrum",
+    "threshold": "15:00",
+    "before": "16:15",
+    "firstAfter": "17:10",
+    "retained": false,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "370",
+    "from": "Tingsryd terminal",
+    "to": "Karlshamns resecentrum",
+    "threshold": "17:00",
+    "before": "17:10",
+    "firstAfter": "17:10",
+    "retained": true,
+    "pages": [
+      1,
+      1
+    ]
+  },
+  {
+    "route": "370",
+    "from": "Karlshamns resecentrum",
+    "to": "Tingsryd terminal",
+    "threshold": "06:00",
+    "before": "15:10",
+    "firstAfter": "06:00",
+    "retained": false,
+    "pages": [
+      3,
+      2
+    ]
+  }
+]
