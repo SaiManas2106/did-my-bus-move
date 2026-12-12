@@ -1,0 +1,495 @@
+{
+  "sources": {
+    "7": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_7_260729_260801_tillganglig.pdf",
+        "sha256": "0a1eb8f25401e335cc4ffddc88db06d93a8d13c3590174768b6f594be494f944"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_7_260810_270613_Tillganglig.pdf",
+        "sha256": "d1f801cc29a0c2e268cb197847ea3cc1bf69f525ac2c382c01be90891d01f1b6"
+      }
+    ],
+    "8": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_8_260729_260801_tillganglig.pdf",
+        "sha256": "f593295afd204f64bf639d65176568992b234d776f70d6512ce59ee1188b829b"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_8_260810_270613_Tillganglig.pdf",
+        "sha256": "de618d3c5f856a5bb57a55319473459a5cc081fd174cc8bf48d11f2b7814264f"
+      }
+    ],
+    "123": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_123_260729_260801_tillganglig.pdf",
+        "sha256": "83528bbfa1e9f097003444d4b7eb3e7478fd7b6129bed699bc7581f8e6dbc15d"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_123_260810_270613_Tillganglig.pdf",
+        "sha256": "53aaf2b597279d9dc67c424df22b073e370ed9443a6227e35155582c4d04e397"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "route": "7",
+      "from": "Långö",
+      "to": "Karlskrona centrum",
+      "threshold": "07:00",
+      "before": "07:28",
+      "firstAfter": "07:28",
+      "retained": true,
+      "pages": [
+        1,
+        1
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Långö",
+      "to": "Karlskrona centrum",
+      "threshold": "09:00",
+      "before": "09:28",
+      "firstAfter": "09:28",
+      "retained": true,
+      "pages": [
+        1,
+        1
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Långö",
+      "to": "Karlskrona centrum",
+      "threshold": "12:00",
+      "before": "12:28",
+      "firstAfter": "12:28",
+      "retained": true,
+      "pages": [
+        2,
+        2
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Långö",
+      "to": "Karlskrona centrum",
+      "threshold": "15:00",
+      "before": "15:28",
+      "firstAfter": "15:28",
+      "retained": true,
+      "pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Långö",
+      "to": "Karlskrona centrum",
+      "threshold": "17:00",
+      "before": "17:28",
+      "firstAfter": "17:28",
+      "retained": true,
+      "pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Långö",
+      "to": "Karlskrona centrum",
+      "threshold": "20:00",
+      "before": "20:58",
+      "firstAfter": "20:58",
+      "retained": true,
+      "pages": [
+        4,
+        4
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Karlskrona centrum",
+      "to": "Långö",
+      "threshold": "07:00",
+      "before": "07:44",
+      "firstAfter": "07:39",
+      "retained": false,
+      "pages": [
+        8,
+        10
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Karlskrona centrum",
+      "to": "Långö",
+      "threshold": "09:00",
+      "before": "09:14",
+      "firstAfter": "09:14",
+      "retained": true,
+      "pages": [
+        8,
+        10
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Karlskrona centrum",
+      "to": "Långö",
+      "threshold": "12:00",
+      "before": "12:14",
+      "firstAfter": "12:14",
+      "retained": true,
+      "pages": [
+        9,
+        11
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Karlskrona centrum",
+      "to": "Långö",
+      "threshold": "15:00",
+      "before": "15:14",
+      "firstAfter": "15:14",
+      "retained": true,
+      "pages": [
+        10,
+        12
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Karlskrona centrum",
+      "to": "Långö",
+      "threshold": "17:00",
+      "before": "17:14",
+      "firstAfter": "17:14",
+      "retained": true,
+      "pages": [
+        10,
+        12
+      ]
+    },
+    {
+      "route": "7",
+      "from": "Karlskrona centrum",
+      "to": "Långö",
+      "threshold": "20:00",
+      "before": "20:44",
+      "firstAfter": "20:44",
+      "retained": true,
+      "pages": [
+        11,
+        13
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Hästö",
+      "to": "Karlskrona centrum",
+      "threshold": "07:00",
+      "before": "07:30",
+      "firstAfter": "07:25",
+      "retained": false,
+      "pages": [
+        1,
+        1
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Hästö",
+      "to": "Karlskrona centrum",
+      "threshold": "09:00",
+      "before": "09:00",
+      "firstAfter": "09:00",
+      "retained": true,
+      "pages": [
+        2,
+        2
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Hästö",
+      "to": "Karlskrona centrum",
+      "threshold": "12:00",
+      "before": "12:00",
+      "firstAfter": "12:00",
+      "retained": true,
+      "pages": [
+        2,
+        2
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Hästö",
+      "to": "Karlskrona centrum",
+      "threshold": "15:00",
+      "before": "15:00",
+      "firstAfter": "15:00",
+      "retained": true,
+      "pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Hästö",
+      "to": "Karlskrona centrum",
+      "threshold": "17:00",
+      "before": "17:00",
+      "firstAfter": "17:00",
+      "retained": true,
+      "pages": [
+        4,
+        4
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Hästö",
+      "to": "Karlskrona centrum",
+      "threshold": "20:00",
+      "before": "20:30",
+      "firstAfter": "20:30",
+      "retained": true,
+      "pages": [
+        4,
+        4
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Karlskrona centrum",
+      "to": "Hästö",
+      "threshold": "07:00",
+      "before": "07:08",
+      "firstAfter": "07:08",
+      "retained": true,
+      "pages": [
+        8,
+        10
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Karlskrona centrum",
+      "to": "Hästö",
+      "threshold": "09:00",
+      "before": "09:08",
+      "firstAfter": "09:08",
+      "retained": true,
+      "pages": [
+        8,
+        10
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Karlskrona centrum",
+      "to": "Hästö",
+      "threshold": "12:00",
+      "before": "12:08",
+      "firstAfter": "12:08",
+      "retained": true,
+      "pages": [
+        9,
+        11
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Karlskrona centrum",
+      "to": "Hästö",
+      "threshold": "15:00",
+      "before": "15:08",
+      "firstAfter": "15:08",
+      "retained": true,
+      "pages": [
+        10,
+        12
+      ]
+    },
+    {
+      "route": "8",
+      "from": "Karlskrona centrum",
+      "to": "Hästö",
+      "threshold": "17:00",
+      "before": "17:08",
+      "firstAfter": "17:08",
+      "retained": true,
+      "pages": [
+        10,
+        12
+      ],
+      "note": "The boarding minute remains listed. The printed arrival at Hästö changes from 17:23 to 17:21."
+    },
+    {
+      "route": "8",
+      "from": "Karlskrona centrum",
+      "to": "Hästö",
+      "threshold": "20:00",
+      "before": "20:08",
+      "firstAfter": "20:08",
+      "retained": true,
+      "pages": [
+        11,
+        13
+      ],
+      "note": "The boarding minute remains listed. The printed arrival at Hästö changes from 20:23 to 20:21."
+    },
+    {
+      "route": "123",
+      "from": "Sanda",
+      "to": "Kvarnen",
+      "threshold": "07:00",
+      "before": "07:50",
+      "firstAfter": "07:50",
+      "retained": true,
+      "pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "route": "123",
+      "from": "Sanda",
+      "to": "Kvarnen",
+      "threshold": "09:00",
+      "before": "11:22",
+      "firstAfter": "12:00",
+      "retained": false,
+      "pages": [
+        3,
+        5
+      ]
+    },
+    {
+      "route": "123",
+      "from": "Sanda",
+      "to": "Kvarnen",
+      "threshold": "12:00",
+      "before": "13:29",
+      "firstAfter": "12:00",
+      "retained": false,
+      "pages": [
+        3,
+        5
+      ]
+    },
+    {
+      "route": "123",
+      "from": "Sanda",
+      "to": "Kvarnen",
+      "threshold": "15:00",
+      "before": "15:59",
+      "firstAfter": "17:10",
+      "retained": false,
+      "pages": [
+        4,
+        7
+      ]
+    },
+    {
+      "route": "123",
+      "from": "Sanda",
+      "to": "Kvarnen",
+      "threshold": "17:00",
+      "before": "17:58",
+      "firstAfter": "17:10",
+      "retained": false,
+      "pages": [
+        4,
+        7
+      ]
+    },
+    {
+      "route": "123",
+      "from": "Sanda",
+      "to": "Kvarnen",
+      "threshold": "20:00",
+      "before": "22:04",
+      "firstAfter": "20:17",
+      "retained": false,
+      "pages": [
+        5,
+        7
+      ]
+    },
+    {
+      "route": "123",
+      "from": "Kvarnen",
+      "to": "Sanda",
+      "threshold": "07:00",
+      "before": "10:42",
+      "firstAfter": "08:15",
+      "retained": false,
+      "pages": [
+        10,
+        14
+      ],
+      "note": "The 09:00 search finds this same July 10:42 boarding. Its first August option is 11:14 on page 15. Count the July boarding once."
+    },
+    {
+      "route": "123",
+      "from": "Kvarnen",
+      "to": "Sanda",
+      "threshold": "12:00",
+      "before": "12:42",
+      "firstAfter": "13:14",
+      "retained": false,
+      "pages": [
+        11,
+        16
+      ]
+    },
+    {
+      "route": "123",
+      "from": "Kvarnen",
+      "to": "Sanda",
+      "threshold": "15:00",
+      "before": "15:02",
+      "firstAfter": "15:12",
+      "retained": false,
+      "pages": [
+        11,
+        17
+      ],
+      "note": "The August restriction on 10–16 August concerns a ferry connection. The bus itself lists Kvarnen at 15:12 and Sanda at 15:25."
+    },
+    {
+      "route": "123",
+      "from": "Kvarnen",
+      "to": "Sanda",
+      "threshold": "17:00",
+      "before": "17:09",
+      "firstAfter": "17:14",
+      "retained": false,
+      "pages": [
+        12,
+        18
+      ]
+    },
+    {
+      "route": "123",
+      "from": "Kvarnen",
+      "to": "Sanda",
+      "threshold": "20:00",
+      "before": "21:41",
+      "firstAfter": "20:23",
+      "retained": false,
+      "pages": [
+        13,
+        19
+      ]
+    }
+  ]
+}
