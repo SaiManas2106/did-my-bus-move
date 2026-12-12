@@ -18,13 +18,33 @@ export type BoardingResult = {
 const normalize = (s:string) => s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
 const windowSeconds = 120 * 60
 
-// An operator publication may shorten a stop name. The only approved shorthand
-// requires corroborating IDs and ordered calls in each source. See LINE5.md.
+// Publication-specific names require corroborating IDs and ordered calls in
+// each source, independent of any departure time. See LINE5.md and LINE123.md.
 function dalby(trips:RecordSide[]) {
   return trips.some(({trip:t})=>t.calls.some(([name],i)=>
     normalize(name)==='nättraby dalby' && t.stopIds?.[i]==='740011165' &&
     t.stopIds[i+1]==='740025541' && normalize(t.calls[i+1][0])==='nättraby kyrka' &&
     t.stopIds.indexOf('740023372',i+2)>=0))
+}
+
+function kvarnen(trips:RecordSide[], reverse:boolean) {
+  // Orient the evidence in the Sanda to Kvarnen direction. Some journeys
+  // continue round a loop via Sturkö skola and some skip Bredavik brygga.
+  return trips.some(({trip})=>{
+    const ids=trip.stopIds!
+    const step=reverse?-1:1
+    const i=sole(trip,'740031984'), j=sole(trip,'740000469')
+    if (i<0 || j<0 || (j-i)*step<4) return false
+    const matches=(k:number,id:string,name:string)=>ids[k]===id && normalize(trip.calls[k][0])===name
+    const direct=(j-i)*step===4
+    return matches(i,'740031984','sanda') &&
+      matches(i+step,'740031983','tockatorp') &&
+      matches(i+2*step,'740031982','sturköhallen') &&
+      matches(i+3*step,'740031977','hålan') &&
+      (direct || matches(j-step,'740031978','sturkö skola')) &&
+      matches(j,'740000469','sturkö kvarnen') &&
+      (matches(j+step,'740031976','bredavik') || matches(j+step,'740072446','bredavik brygga'))
+  })
 }
 
 // A public name must map to one raw stop identifier in each file and back again.
@@ -136,7 +156,6 @@ function scan(trips:RecordSide[], from:string, to:string, at:number, blocked:Set
   }
   const exact=times.get(at)??[]
   if (exact.length>1) reason='multiple'
-  if (partial && exact.length) reason='partial'
   const options = [...times.keys()].filter(time=>time!==at && times.get(time)!.length===1 && !unsafe.has(time))
   return {exact,options,partial,reason}
 }
@@ -149,8 +168,7 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery):BoardingRe
   } as Omit<BoardingResult,'decision'|'reason'>
   const finish = (decision:BoardingDecision, reason:BoardingReason):BoardingResult=>({...result,decision,reason})
   const {agency,route,oldDate,newDate,at}=q
-  let from=normalize(q.from)
-  const to=normalize(q.to)
+  let from=normalize(q.from), to=normalize(q.to)
   if (!agency.trim() || !route.trim() || !from || !to || from===to ||
       !Number.isInteger(at) || at<0 || at>=360000 ||
       !report.pairs.some(([a,b])=>a===oldDate && b===newDate)) return finish('held','scope')
@@ -179,6 +197,13 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery):BoardingRe
     result.mapping='Nättraby Dalby'
     from=normalize(result.mapping)
   }
+  if (agency==='Blekingetrafiken' && route==='123' &&
+      ((from==='sanda' && to==='kvarnen') || (from==='kvarnen' && to==='sanda')) &&
+      [before,after].every(trips=>identity(trips,'kvarnen')===null && kvarnen(trips,from==='kvarnen'))) {
+    result.mapping='Sturkö Kvarnen'
+    if (from==='kvarnen') from=normalize(result.mapping)
+    else to=normalize(result.mapping)
+  }
   for (const field of ['originId','destinationId'] as const) {
     const name=field==='originId'?from:to
     const left=identity(before,name), right=identity(after,name)
@@ -187,20 +212,25 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery):BoardingRe
     result[field]=left
   }
   const a=result.originId!, b=result.destinationId!
-  if (a===b || (result.mapping && (a!=='740011165' || b!=='740023372'))) return finish('held','identity')
+  if (a===b || (result.mapping==='Nättraby Dalby' && (a!=='740011165' || b!=='740023372')) ||
+      (result.mapping==='Sturkö Kvarnen' && ![a,b].every(id=>['740031984','740000469'].includes(id))))
+    return finish('held','identity')
   const old=scan(before,a,b,at,blocked), current=scan(after,a,b,at,blocked)
   result.anchors=old.exact.length
   result.sameMinute=current.exact.length
   if (old.exact.length===1) result.oldId=old.exact[0].id
   if (current.exact.length===1) result.newId=current.exact[0].id
   if (old.reason) return finish('held',old.reason)
-  if (old.partial) {
+  // A separate short turn cannot remove a direct departure proven on both
+  // dates. Never infer absence from a record ending short of the destination.
+  const retained=old.exact.length===1 && current.exact.length===1
+  if (old.partial && !retained) {
     result.split=handoff(old.partial,before,'before',a,b)
     return finish('held',result.split?'split':'partial')
   }
   if (!old.exact.length) return finish('missing','unavailable')
   if (current.reason) return finish('held',current.reason)
-  if (current.partial) {
+  if (current.partial && !retained) {
     result.split=handoff(current.partial,after,'after',a,b)
     return finish('held',result.split?'split':'partial')
   }

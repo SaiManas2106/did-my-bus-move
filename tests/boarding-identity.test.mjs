@@ -168,3 +168,125 @@ test('no evidence may be borrowed from another date pair, line or operator', () 
     }
   }
 })
+
+// Synthetic line 123 calls. The helper spaces them by three minutes, so the
+// reverse boarding clock is measured at Kvarnen rather than at the first stop.
+const sanda = ['Sanda','740031984']
+const tockatorp = ['Tockatorp','740031983']
+const hall = ['Sturköhallen','740031982']
+const halan = ['Hålan','740031977']
+const school = ['Sturkö skola','740031978']
+const kvarnen = ['Sturkö Kvarnen','740000469']
+const jetty = ['Bredavik brygga','740072446']
+const bredavik = ['Bredavik','740031976']
+const direct123 = [sanda,tockatorp,hall,halan,kvarnen,bredavik]
+const route123 = {...query, route:'123', from:'Sanda', to:'Kvarnen'}
+
+test('Kvarnen in both directions survives a different trip, school loop or jetty call', () => {
+  for (const reverse of [false,true]) {
+    const scope = reverse ? {...route123, from:'Kvarnen', to:'Sanda'} : route123
+    const origin = reverse ? kvarnen : sanda
+    const destination = reverse ? sanda : kvarnen
+    const old = reverse ? direct123.toReversed() : direct123
+    for (const loop of [[],[school]]) for (const pier of [[],[jetty]]) {
+      const updated = [sanda,tockatorp,hall,halan,...loop,kvarnen,...pier,bredavik]
+      if (reverse) updated.reverse()
+      for (const shift of [-420,0,180]) {
+        const rows = [
+          row('outgoing','before',old,{scope, at:query.at - old.indexOf(origin)*180}),
+          row('reissued','after',updated,{scope, at:query.at + shift - updated.indexOf(origin)*180}),
+        ]
+        const result = checkBoarding(report(rows), scope)
+        assert.equal(result.mapping, kvarnen[0])
+        assert.equal(result.originId, origin[1])
+        assert.equal(result.destinationId, destination[1])
+        assert.equal(result.decision, shift ? 'warn' : 'quiet')
+        assert.equal(result.earlier, shift < 0 ? query.at+shift : null)
+        assert.equal(result.later, shift > 0 ? query.at+shift : null)
+      }
+    }
+  }
+})
+
+test('Kvarnen shorthand requires its operator, line and opposite endpoint', () => {
+  for (const change of [{route:'23'}, {agency:'Other operator'}, {from:tockatorp[0], at:query.at+180}]) {
+    const scope = {...route123, ...change}
+    const rows = pair(direct123,direct123,scope)
+    assert.equal(checkBoarding(report(rows), {...scope,to:kvarnen[0]}).decision, 'quiet')
+    assert.equal(unresolved(rows,scope).mapping, null)
+  }
+})
+
+test('both editions must corroborate the Kvarnen sequence in the requested direction', () => {
+  const invalid = [
+    direct123.toReversed(),
+    [sanda,hall,tockatorp,halan,kvarnen,bredavik],
+    [sanda,tockatorp,hall,halan,other,kvarnen,bredavik],
+    [sanda,tockatorp,hall,halan,kvarnen],
+    [sanda,tockatorp,hall,halan,kvarnen,other,bredavik],
+  ]
+  for (const variant of [direct123,[sanda,tockatorp,hall,halan,school,kvarnen,jetty]]) {
+    for (const [i,[name,id]] of variant.entries()) {
+      invalid.push(variant.with(i,[name,'wrong-id']), variant.with(i,['Another stop',id]))
+    }
+  }
+  for (const wrong of invalid) {
+    for (const rows of [pair(wrong,direct123,route123),pair(direct123,wrong,route123)]) {
+      assert.equal(unresolved(rows,route123).mapping, null)
+    }
+  }
+  const reverse = {...route123,from:'Kvarnen',to:'Sanda',at:query.at+180}
+  for (const side of ['before','after']) {
+    const rows = [
+      row('good',side,direct123.toReversed(),{scope:reverse}),
+      row('wrong',side === 'before' ? 'after' : 'before',direct123,{scope:reverse}),
+    ]
+    assert.equal(unresolved(rows,reverse).mapping, null)
+  }
+})
+
+test('a literal Kvarnen or conflicting raw stop identity in either edition prevents substitution', () => {
+  for (const side of ['before','after']) {
+    for (const stop of [[' Kvarnen ','literal'], [kvarnen[0],'different'], ['Another stop',kvarnen[1]]]) {
+      const rows = [...pair(direct123,direct123,route123),
+        row('elsewhere',side,[sanda,stop],{scope:route123,at:query.at+1800})]
+      const result = unresolved(rows,route123)
+      if (stop[1] === 'literal') assert.equal(result.mapping, null)
+      else assert.equal(result.reason, 'identity')
+    }
+  }
+})
+
+// C22 shape. A second bus shares the origin and minute but turns short.
+test('a short turn beside one clear direct journey on each date leaves the boarding quiet', () => {
+  const scope = {...query, from:city[0], to:church[0]}
+  const direct = [city,other,dalby,church]
+  for (const sides of [['before'],['after'],['before','after']]) {
+    const rows = pair(direct,direct,scope)
+    for (const side of sides) rows.push(row('short',side,[city,other],{scope}))
+    for (const order of [rows,rows.toReversed()]) {
+      const result = checkBoarding(report(order), scope)
+      assert.equal(result.decision, 'quiet')
+      assert.equal(result.anchors, 1)
+      assert.equal(result.sameMinute, 1)
+      assert.equal(result.oldId, 'old')
+      assert.equal(result.newId, 'new')
+    }
+  }
+})
+
+test('without a retained direct departure a same-minute short turn still requires review', () => {
+  const scope = {...query, from:city[0], to:church[0]}
+  const direct = [city,other,dalby,church]
+  for (const side of ['before','after']) {
+    const rows = [
+      row('old','before',direct,{scope}),
+      row('later','after',direct,{scope,at:query.at+60}),
+      row('short',side,[city,other],{scope}),
+    ]
+    const result = unresolved(rows,scope)
+    assert.equal(result.decision, 'held')
+    assert.equal(result.sameMinute, 0)
+    assert.equal(result.anchors, 1)
+  }
+})
