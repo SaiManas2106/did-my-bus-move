@@ -1,0 +1,1891 @@
+{
+  "format": "north/1",
+  "baseline": "a25ea7cca604ff9a805b2d1a78026328efdf7735",
+  "fixtures": {
+    "20260730": "538544a0a8beb1d45584177ce6d409efe16c035cde479a72f3662fe006521305",
+    "20261119": "731fc14604b653d4cb9fbe8835e04eecd7f03b48a2e2e4ba83edf5007dc630cb",
+    "20261203": "6fa64952fcd0c81d1753ae66b34ba601d1f9e2c35791c7e1ab9be6e19aef6837"
+  },
+  "printedSha256": "f006197baf9b7f509a290a05570e101871184e3e3f7e5cb6dab9ed4f07d23964",
+  "firstSha256": "8f46810144e5625d8bece9ae7c90dc8e4616f34a10632b8a710e3347dc6ff0e0",
+  "northChange": {
+    "dates": [
+      "2026-07-31",
+      "2026-11-20"
+    ],
+    "snapshots": [
+      "20260730",
+      "20261119"
+    ],
+    "sources": {
+      "120": [
+        {
+          "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_120_260729_260801.pdf",
+          "sha256": "b147e3b6db8f80907472bdd3b519a0c54212643685ceed90a764d985d7f1bbad",
+          "accessible": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_120_260729_260801_tillganglig.pdf",
+          "accessibleSha256": "412e37c0c11ec1a0151c8993e35d6df5b7436d80af66858ca84edbe1e28fd08b"
+        },
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_120_260810_270613.pdf",
+          "sha256": "4958bc4450f242f307adf72a7055ebcc6de6c472e6df05a6bcdfd55f4f0d1f60",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_120_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "5680892aae621968b04ab67a56f50b7d2aa2b34a0c67d66ae3e9a700a5760955"
+        }
+      ],
+      "172": [
+        {
+          "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801.pdf",
+          "sha256": "efa78b360f1ae2d2a77856b08d641a8c25ce0fff16a3849114da799336b61e0a",
+          "accessible": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801_tillganglig.pdf",
+          "accessibleSha256": "15403bd25dd7ea826ec3f03b8d13f43dbf9672c96047b48b28704ecb266bec7a"
+        },
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613.pdf",
+          "sha256": "4423af967bd0d223efd74aa5d732ab105de89bd13e33bb9f7216ddcd29638b5f",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "925a32f3c3d42ec88893678f866cf94021890f9c92f2a93c6d2c703d9ecfcbc1"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "route": "120",
+        "from": "Torsås torg",
+        "to": "Brömsebro",
+        "before": "05:13",
+        "threshold": "05:13",
+        "retained": true,
+        "firstAfter": "05:13",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000932",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N01",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Brömsebro",
+          "station": "Brömsebro E22",
+          "code": "740000597"
+        }
+      },
+      {
+        "route": "120",
+        "from": "Brömsebro",
+        "to": "Jämjö Parkvägen",
+        "before": "05:28",
+        "threshold": "05:28",
+        "retained": true,
+        "firstAfter": "05:28",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N02",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Brömsebro",
+          "station": "Brömsebro E22",
+          "code": "740000597"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "05:27",
+        "threshold": "05:27",
+        "retained": true,
+        "firstAfter": "05:27",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N03",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "06:47",
+        "threshold": "06:47",
+        "retained": false,
+        "firstAfter": "09:54",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N04",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "09:54",
+        "threshold": "09:54",
+        "retained": true,
+        "firstAfter": "09:54",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N05",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "13:54",
+        "threshold": "13:54",
+        "retained": true,
+        "firstAfter": "13:54",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N06",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "16:54",
+        "threshold": "16:54",
+        "retained": false,
+        "firstAfter": "16:59",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N07",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "05:44",
+        "threshold": "05:44",
+        "retained": true,
+        "firstAfter": "05:44",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "07:06",
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "22587172000001",
+        "newId": "100172000001000003",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "north",
+        "id": "N08",
+        "first": [
+          "05:44",
+          "05:44"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "07:04",
+        "threshold": "07:04",
+        "retained": false,
+        "firstAfter": "07:56",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "05:44",
+        "later": "07:06",
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "22587172010001",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "north",
+        "id": "N09",
+        "first": [
+          "07:04",
+          "07:06"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "10:10",
+        "threshold": "10:10",
+        "retained": true,
+        "firstAfter": "10:10",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "11:10",
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "22587172000005",
+        "newId": "100172000009000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "north",
+        "id": "N10",
+        "first": [
+          "10:10",
+          "10:10"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "14:10",
+        "threshold": "14:10",
+        "retained": true,
+        "firstAfter": "14:10",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "22587172000007",
+        "newId": "100172000013000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "north",
+        "id": "N11",
+        "first": [
+          "14:10",
+          "14:10"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "17:10",
+        "threshold": "17:10",
+        "retained": false,
+        "firstAfter": "17:15",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "17:15",
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "22587172000009",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "north",
+        "id": "N12",
+        "first": [
+          "17:10",
+          "17:15"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "08:25",
+        "threshold": "08:25",
+        "retained": false,
+        "firstAfter": "09:23",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unavailable",
+        "sample": "north",
+        "id": "N13",
+        "first": [
+          "08:26",
+          "09:23"
+        ],
+        "outcome": "missing",
+        "review": {
+          "nearby": [
+            {
+              "trip": "22587172000004",
+              "at": "08:26"
+            }
+          ]
+        }
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "12:27",
+        "threshold": "12:27",
+        "retained": false,
+        "firstAfter": "15:30",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unavailable",
+        "sample": "north",
+        "id": "N14",
+        "first": [
+          "12:28",
+          "15:30"
+        ],
+        "outcome": "missing",
+        "review": {
+          "nearby": [
+            {
+              "trip": "22587172000006",
+              "at": "12:28"
+            }
+          ]
+        }
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "15:27",
+        "threshold": "15:27",
+        "retained": false,
+        "firstAfter": "15:30",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unavailable",
+        "sample": "north",
+        "id": "N15",
+        "first": [
+          "15:28",
+          "15:30"
+        ],
+        "outcome": "missing",
+        "review": {
+          "nearby": [
+            {
+              "trip": "22587172000008",
+              "at": "15:28"
+            }
+          ]
+        }
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "16:28",
+        "threshold": "16:28",
+        "retained": false,
+        "firstAfter": "17:03",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": "15:30",
+        "later": "17:10",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": "22587172010005",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "north",
+        "id": "N16",
+        "first": [
+          "16:28",
+          "17:10"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "18:25",
+        "threshold": "18:25",
+        "retained": false,
+        "firstAfter": null,
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unavailable",
+        "sample": "north",
+        "id": "N17",
+        "first": [
+          "18:26",
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "nearby": [
+            {
+              "trip": "22587172000012",
+              "at": "18:26"
+            }
+          ]
+        }
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "22:50",
+        "threshold": "22:50",
+        "retained": false,
+        "firstAfter": null,
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unavailable",
+        "sample": "north",
+        "id": "N18",
+        "first": [
+          "22:51",
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "nearby": [
+            {
+              "trip": "22587172000814",
+              "at": "22:51"
+            }
+          ]
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "08:37",
+        "threshold": "08:37",
+        "retained": false,
+        "firstAfter": "09:35",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N19",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "12:39",
+        "threshold": "12:39",
+        "retained": false,
+        "firstAfter": "15:42",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N20",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "15:39",
+        "threshold": "15:39",
+        "retained": false,
+        "firstAfter": "15:42",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N21",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "16:39",
+        "threshold": "16:39",
+        "retained": false,
+        "firstAfter": "18:33",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N22",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "18:37",
+        "threshold": "18:37",
+        "retained": false,
+        "firstAfter": null,
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "north",
+        "id": "N23",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      }
+    ],
+    "scores": {
+      "all": {
+        "hit": 3,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 3,
+        "held": 0,
+        "missing": 17,
+        "disputed": 0,
+        "changed": 15,
+        "heldChanged": 0,
+        "missingChanged": 12,
+        "retained": 8,
+        "heldRetained": 0,
+        "missingRetained": 5,
+        "decided": 6,
+        "labelled": 23,
+        "firstMatches": 13,
+        "firstTotal": 43,
+        "disputedWarnings": 0
+      },
+      "120": {
+        "hit": 0,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 0,
+        "held": 0,
+        "missing": 2,
+        "disputed": 0,
+        "changed": 0,
+        "heldChanged": 0,
+        "missingChanged": 0,
+        "retained": 2,
+        "heldRetained": 0,
+        "missingRetained": 2,
+        "decided": 0,
+        "labelled": 2,
+        "firstMatches": 0,
+        "firstTotal": 4,
+        "disputedWarnings": 0
+      },
+      "172": {
+        "hit": 3,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 3,
+        "held": 0,
+        "missing": 15,
+        "disputed": 0,
+        "changed": 15,
+        "heldChanged": 0,
+        "missingChanged": 12,
+        "retained": 6,
+        "heldRetained": 0,
+        "missingRetained": 3,
+        "decided": 6,
+        "labelled": 21,
+        "firstMatches": 13,
+        "firstTotal": 39,
+        "disputedWarnings": 0
+      }
+    }
+  },
+  "northControl": {
+    "dates": [
+      "2026-11-20",
+      "2026-12-04"
+    ],
+    "snapshots": [
+      "20261119",
+      "20261203"
+    ],
+    "sources": {
+      "120": [
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_120_260810_270613.pdf",
+          "sha256": "4958bc4450f242f307adf72a7055ebcc6de6c472e6df05a6bcdfd55f4f0d1f60",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_120_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "5680892aae621968b04ab67a56f50b7d2aa2b34a0c67d66ae3e9a700a5760955"
+        },
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_120_260810_270613.pdf",
+          "sha256": "4958bc4450f242f307adf72a7055ebcc6de6c472e6df05a6bcdfd55f4f0d1f60",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_120_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "5680892aae621968b04ab67a56f50b7d2aa2b34a0c67d66ae3e9a700a5760955"
+        }
+      ],
+      "172": [
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613.pdf",
+          "sha256": "4423af967bd0d223efd74aa5d732ab105de89bd13e33bb9f7216ddcd29638b5f",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "925a32f3c3d42ec88893678f866cf94021890f9c92f2a93c6d2c703d9ecfcbc1"
+        },
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613.pdf",
+          "sha256": "4423af967bd0d223efd74aa5d732ab105de89bd13e33bb9f7216ddcd29638b5f",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "925a32f3c3d42ec88893678f866cf94021890f9c92f2a93c6d2c703d9ecfcbc1"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "route": "120",
+        "from": "Torsås torg",
+        "to": "Brömsebro",
+        "before": "05:13",
+        "threshold": "05:13",
+        "retained": true,
+        "firstAfter": "05:13",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000932",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z01",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Brömsebro",
+          "station": "Brömsebro E22",
+          "code": "740000597"
+        }
+      },
+      {
+        "route": "120",
+        "from": "Brömsebro",
+        "to": "Jämjö Parkvägen",
+        "before": "05:28",
+        "threshold": "05:28",
+        "retained": true,
+        "firstAfter": "05:28",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z02",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Brömsebro",
+          "station": "Brömsebro E22",
+          "code": "740000597"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "05:27",
+        "threshold": "05:27",
+        "retained": true,
+        "firstAfter": "05:27",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z03",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "09:54",
+        "threshold": "09:54",
+        "retained": true,
+        "firstAfter": "09:54",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z04",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "10:54",
+        "threshold": "10:54",
+        "retained": true,
+        "firstAfter": "10:54",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z05",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "13:54",
+        "threshold": "13:54",
+        "retained": true,
+        "firstAfter": "13:54",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z06",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Holmsjö",
+        "to": "Spjutsbygd",
+        "before": "16:59",
+        "threshold": "16:59",
+        "retained": true,
+        "firstAfter": "16:59",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": null,
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z07",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "05:44",
+        "threshold": "05:44",
+        "retained": true,
+        "firstAfter": "05:44",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "07:06",
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "100172000001000003",
+        "newId": "100172000001000003",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z08",
+        "first": [
+          "05:44",
+          "05:44"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "07:56",
+        "threshold": "07:56",
+        "retained": true,
+        "firstAfter": "07:56",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "07:06",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "100172000007000009",
+        "newId": "100172000007000009",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z09",
+        "first": [
+          "07:56",
+          "07:56"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "10:10",
+        "threshold": "10:10",
+        "retained": true,
+        "firstAfter": "10:10",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "11:10",
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "100172000009000002",
+        "newId": "100172000009000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z10",
+        "first": [
+          "10:10",
+          "10:10"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "11:10",
+        "threshold": "11:10",
+        "retained": true,
+        "firstAfter": "11:10",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "10:10",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "100172000011000002",
+        "newId": "100172000011000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z11",
+        "first": [
+          "11:10",
+          "11:10"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "14:10",
+        "threshold": "14:10",
+        "retained": true,
+        "firstAfter": "14:10",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "100172000013000001",
+        "newId": "100172000013000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z12",
+        "first": [
+          "14:10",
+          "14:10"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Rödeby centrum",
+        "before": "17:15",
+        "threshold": "17:15",
+        "retained": true,
+        "firstAfter": "17:15",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": "740000521",
+        "oldId": "100172000015000006",
+        "newId": "100172000015000007",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z13",
+        "first": [
+          "17:15",
+          "17:15"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "08:23",
+        "threshold": "08:23",
+        "retained": true,
+        "firstAfter": "08:23",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": "09:23",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": "100172000004000002",
+        "newId": "100172000004000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z14",
+        "first": [
+          "08:23",
+          "08:23"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "09:23",
+        "threshold": "09:23",
+        "retained": true,
+        "firstAfter": "09:23",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": "08:23",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": "100172000006000001",
+        "newId": "100172000006000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z15",
+        "first": [
+          "09:23",
+          "09:23"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "12:23",
+        "threshold": "12:23",
+        "retained": true,
+        "firstAfter": "12:23",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": "100172000008000001",
+        "newId": "100172000008000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z16",
+        "first": [
+          "12:23",
+          "12:23"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "15:30",
+        "threshold": "15:30",
+        "retained": true,
+        "firstAfter": "15:30",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": "17:10",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": "100172000010000002",
+        "newId": "100172000010000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z17",
+        "first": [
+          "15:30",
+          "15:30"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "17:03",
+        "threshold": "17:03",
+        "retained": true,
+        "firstAfter": "17:03",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unavailable",
+        "sample": "northcontrol",
+        "id": "Z18",
+        "first": [
+          "17:10",
+          "17:10"
+        ],
+        "outcome": "missing",
+        "review": {
+          "nearby": [
+            {
+              "trip": "100172000014000001",
+              "at": "17:10"
+            }
+          ]
+        }
+      },
+      {
+        "route": "172",
+        "from": "Rödeby centrum",
+        "to": "Spjutsbygd",
+        "before": "18:23",
+        "threshold": "18:23",
+        "retained": true,
+        "firstAfter": "18:23",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": "17:10",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740011462",
+        "oldId": "100172000016000002",
+        "newId": "100172000016000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "northcontrol",
+        "id": "Z19",
+        "first": [
+          "18:23",
+          "18:23"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "08:35",
+        "threshold": "08:35",
+        "retained": true,
+        "firstAfter": "08:35",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z20",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "09:35",
+        "threshold": "09:35",
+        "retained": true,
+        "firstAfter": "09:35",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z21",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "12:35",
+        "threshold": "12:35",
+        "retained": true,
+        "firstAfter": "12:35",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z22",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "15:42",
+        "threshold": "15:42",
+        "retained": true,
+        "firstAfter": "15:42",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z23",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      },
+      {
+        "route": "172",
+        "from": "Spjutsbygd",
+        "to": "Holmsjö",
+        "before": "18:33",
+        "threshold": "18:33",
+        "retained": true,
+        "firstAfter": "18:33",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740011462",
+        "destinationId": null,
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unknown_stop",
+        "sample": "northcontrol",
+        "id": "Z24",
+        "first": [
+          null,
+          null
+        ],
+        "outcome": "missing",
+        "review": {
+          "printed": "Holmsjö",
+          "station": "Holmsjö station",
+          "code": "740000771"
+        }
+      }
+    ],
+    "scores": {
+      "all": {
+        "hit": 0,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 11,
+        "held": 0,
+        "missing": 13,
+        "disputed": 0,
+        "changed": 0,
+        "heldChanged": 0,
+        "missingChanged": 0,
+        "retained": 24,
+        "heldRetained": 0,
+        "missingRetained": 13,
+        "decided": 11,
+        "labelled": 24,
+        "firstMatches": 22,
+        "firstTotal": 48,
+        "disputedWarnings": 0
+      },
+      "120": {
+        "hit": 0,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 0,
+        "held": 0,
+        "missing": 2,
+        "disputed": 0,
+        "changed": 0,
+        "heldChanged": 0,
+        "missingChanged": 0,
+        "retained": 2,
+        "heldRetained": 0,
+        "missingRetained": 2,
+        "decided": 0,
+        "labelled": 2,
+        "firstMatches": 0,
+        "firstTotal": 4,
+        "disputedWarnings": 0
+      },
+      "172": {
+        "hit": 0,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 11,
+        "held": 0,
+        "missing": 11,
+        "disputed": 0,
+        "changed": 0,
+        "heldChanged": 0,
+        "missingChanged": 0,
+        "retained": 22,
+        "heldRetained": 0,
+        "missingRetained": 11,
+        "decided": 11,
+        "labelled": 22,
+        "firstMatches": 22,
+        "firstTotal": 44,
+        "disputedWarnings": 0
+      }
+    }
+  }
+}

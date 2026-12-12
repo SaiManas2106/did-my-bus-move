@@ -6,6 +6,7 @@ import re
 import sqlite3
 from urllib.parse import urlsplit
 
+from .lag import publication_lag
 from .store import encode, IntegrityError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +64,10 @@ def server(port, store, status, *, dist=ROOT / "dist"):
                 return None
             path = urlsplit(self.path).path
             if path == "/monitor/current.json":
-                return encode(status()), ".json"
+                data = status()
+                if data["mode"] == "local":
+                    data = {**data, "publicationLag": publication_lag(data)}
+                return encode(data), ".json"
             if match := REPORT.fullmatch(path):
                 report = store.report(match[1])
                 if report is not None:

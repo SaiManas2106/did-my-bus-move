@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight, ArrowUpRight, Bell, BusFront, CalendarDays, CalendarCheck2, ChartColumn, Check,
-  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown, GitCompareArrows, ArrowLeft, ClipboardCheck, Activity
+  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, GitCompareArrows, ArrowLeft, ClipboardCheck, Activity
 } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import './styles.css'
@@ -30,7 +30,7 @@ const loadSelection = () => readSelection(location.href, navigator.language)
 
 type Panel = { view: 'about' } | { view: 'share' | 'sources' | 'preview', item: Change }
 function External({ href, children, title, label }: { href: string, children: ReactNode, title?: string, label?: string }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" title={title} aria-label={label}>
+  return <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={0} title={title} aria-label={label}>
     {children}<ArrowUpRight size={16} aria-hidden />
   </a>
 }
@@ -69,10 +69,10 @@ function Ticket({ item: c, lang, today, day, open }: Common & { item: Change, op
       {travelDate && <div className="days"><CalendarDays size={18}/><time dateTime={day}>{travelDate}</time></div>}
     </div>
     <div className="ticket-end">
-      <button className="preview" aria-label={name(t.alert)} onClick={() => open({view:'preview', item:c})}><Bell size={17}/>{t.alert}</button>
+      <External href={planner} title={t.plannerHint} label={name(t.check)}>{t.check}</External>
       <div className="row">
         <button className="text-button" aria-label={name(t.sources)} onClick={() => open({view:'sources', item:c})}><Info size={15}/>{t.sources}</button>
-        <External href={planner} title={t.plannerHint} label={name(t.check)}>{t.check}</External>
+        <button className="text-button" aria-label={name(t.alert)} onClick={() => open({view:'preview', item:c})}><Bell size={15}/>{t.alert}</button>
       </div>
     </div>
   </article>
@@ -200,7 +200,9 @@ function App() {
 
   const items = changes.filter(c => (!id || c.id === id) && (!day || verifiedOn(c, day)))
   const badDate = day === 'unknown'
-  const invalidRoute = id && !changes.some(c => c.id === id)
+  const selected = changes.find(c => c.id === id)
+  const alternateDays = !badDate && selected && !items.length ? pilotDays.filter(d => verifiedOn(selected,d)) : []
+  const alternate = alternateDays.find(d => d > day) ?? alternateDays.at(-1)
 
   return <>
     <button className="skip" onClick={() => document.getElementById('departures')?.focus()}>{toolView ? viewLabel : t.skip}</button>
@@ -208,19 +210,10 @@ function App() {
       <div className="wrap row">
         <a className="brand" href={'/?lang=' + lang}><img src="/bus.svg" alt="" width="41" height="41"/>Did My Bus Move?</a>
         <div className="settings">
-          {!monitoring && <a className="compare-link monitor-link" href={'/?view=monitor&lang='+lang+'&mode='+monitorMode}>
-            <Activity size={17}/><span>{monitorLabel}</span><span className="compact">{lang==='en'?'Monitor':'Bevakning'}</span>
+          {!monitoring && <a className="compare-link monitor-link" title={monitorLabel} tabIndex={0} href={'/?view=monitor&lang='+lang+'&mode='+monitorMode}>
+            <Activity aria-hidden size={17}/><span>{monitorLabel}</span><span className="compact">{lang==='en'?'Monitor':'Bevakning'}</span>
           </a>}
-          {!toolView && <a className="compare-link accuracy-link" href={'/?view=accuracy&lang=' + lang} aria-label={accuracyLabel}>
-            <ChartColumn size={17} aria-hidden/><span>{accuracyLabel}</span><span className="compact">{lang==='en'?'Accuracy':'Träffsäkerhet'}</span>
-          </a>}
-          {!toolView && <a className="compare-link quality-link" href={'/?view=quality&lang=' + lang}>
-            <ClipboardCheck size={17}/><span>{qualityLabel}</span><span className="compact">{lang==='en'?'Review':'Granska'}</span>
-          </a>}
-          <a className="compare-link" href={toolView ? '/?lang=' + lang : '/?view=compare&lang=' + lang}>
-            {toolView ? <ArrowLeft size={17}/> : <GitCompareArrows size={17}/>}
-            {toolView ? pilotLabel : <><span>{compareLabel}</span><span className="compact">{lang==='en'?'Compare':'Jämför'}</span></>}
-          </a>
+          {toolView && <a className="compare-link" href={'/?lang=' + lang}><ArrowLeft size={17}/>{pilotLabel}</a>}
           {!toolView && <button className="about" aria-label={t.about} onClick={() => setPanel({view:'about'})}>
             <CircleHelp size={18}/><span>{t.about}</span>
           </button>}
@@ -235,7 +228,7 @@ function App() {
       <section className="hero">
         <div className="wrap">
           <div className="intro">
-            <div className="region"><MapPin size={16} strokeWidth={2.5}/>{t.region}</div>
+            <div className="region"><MapPin size={16} strokeWidth={2.5}/>{t.region} · {t.unofficial}</div>
             <h1>{t.title}</h1>
             <p>{today < effective ? t.intro : t.pastIntro}</p>
           </div>
@@ -253,27 +246,42 @@ function App() {
             {changes.map(c => <button key={c.id} className={c.color} onClick={() => navigate(c.id, day)}
               aria-label={t.route + ' ' + c.route} aria-pressed={id === c.id}><i/>{c.route}</button>)}
           </div>
-          <label className="date-filter">
-            <CalendarDays size={17} aria-hidden />
-            <select aria-label={t.date} value={day} onChange={event => navigate(id, event.target.value)}>
-              {badDate && <option disabled value="unknown">{t.unknownDay}</option>}
-              <option value="">{t.allDays}</option>
-              {pilotDays.map(d => <option key={d} value={d}>{dateLabel(d, lang, true)}</option>)}
-            </select>
-            <ChevronDown size={16} aria-hidden />
-          </label>
-          <div className="coverage"><span>{t.unofficial}</span> <b>·</b> <span role="status">{t.count(items.length)}</span></div>
+          <div className="travel-week" role="radiogroup" aria-label={t.date}>
+            <label>
+              <input type="radio" name="travel" value="" checked={!day} onChange={() => navigate(id,'')} aria-label={t.wholeWeek+' · '+t.allDays}/>
+              <span>{t.wholeWeek}</span>
+            </label>
+            {pilotDays.map(d => <label key={d}>
+              <input type="radio" name="travel" value={d} checked={day===d} onChange={() => navigate(id,d)} aria-label={dateLabel(d,lang,true)}/>
+              <span>{dateLabel(d,lang).split(' ')[0]}<b>{d.slice(-2)}</b></span>
+            </label>)}
+          </div>
         </div>
-        <div className="grid">
+        <div className="coverage">
+          <span><CalendarDays size={16} aria-hidden/>{badDate?t.unknownDay:day?dateLabel(day,lang,true):t.allDays}</span>
+          <span role="status" aria-atomic="true">
+            <span className="sr">{selected && t.route+' '+selected.route+' · '}{badDate?t.unknownDay:day?dateLabel(day,lang,true):t.allDays} · </span>
+            {t.count(items.length)}
+          </span>
+        </div>
+        <div className={'grid'+(items.length===1?' single-ticket':'')}>
           {items.map(item => <Ticket key={item.id} item={item} lang={lang} today={today} day={day} open={setPanel}/>)}
         </div>
         {!items.length && <div className="empty">
           <h2>{t.missing}</h2>
-          <p>{badDate ? t.missingDate : invalidRoute ? t.coverage : t.dateMismatch}</p>
-          <button onClick={() => navigate('', '')}>{t.reset}</button>
-          <External href={planner}>{t.planner}</External>
+          <p>{badDate ? t.missingDate : !selected ? t.coverage : t.dateMismatch(selected.route, t[selected.service])}</p>
+          <div className="empty-options">
+            {alternate && <button onClick={()=>navigate(id,alternate)}>{t.showDate} {dateLabel(alternate,lang)}<ArrowRight size={16}/></button>}
+            <button onClick={() => navigate('', '')}>{t.reset}</button>
+            {!archived && <External href={planner}>{t.planner}</External>}
+          </div>
         </div>}
         <footer><Info size={17}/><div>{t.disclaimer} {t.local} <External href={holiday}>{t.exceptions}</External></div></footer>
+        <nav className="pilot-tools" aria-label={t.tools}>
+          <a tabIndex={0} href={'/?view=compare&lang=' + lang}><GitCompareArrows size={17}/>{compareLabel}</a>
+          <a tabIndex={0} href={'/?view=accuracy&lang=' + lang}><ChartColumn size={17}/>{accuracyLabel}</a>
+          <a tabIndex={0} href={'/?view=quality&lang=' + lang}><ClipboardCheck size={17}/>{qualityLabel}</a>
+        </nav>
       </div>
     </main>}
     {panel && <Dialog panel={panel} day={day} lang={lang} today={today} close={() => setPanel(null)} />}

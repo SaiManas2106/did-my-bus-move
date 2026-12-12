@@ -9,6 +9,7 @@ const results = {
   ronneby:['ronneby/result','ronneby/direction'],
   sunday:['sunday/result'],
   west:['west/result'],
+  north:['north/result'],
   original:['accuracy/observed'],
 }
 

@@ -10,7 +10,7 @@ import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
 const studies = ['summer','city','extra','stable','regional','karlshamn','ronneby','november','saturday',
-  'sunday','sundays','school','holiday','west','westcontrol'] as const
+  'sunday','sundays','school','holiday','west','westcontrol','north','northcontrol'] as const
 const archives = ['revision', 'december', 'october', 'launch', ...studies] as const
 const isStudy = (source:Source) => studies.some(id=>id===source)
 type Archive = typeof archives[number]
@@ -34,6 +34,8 @@ const labels = {
       saturday:'11 July to 14 November 2026 · Saturday · 150',
       sunday:'12 July to 15 November 2026 · Sunday · 150',
       sundays:'15 to 22 November 2026 · Sunday control · 150',
+      north:'31 July to 20 November 2026 · Lines 120, 172',
+      northcontrol:'20 November to 4 December 2026 · Control · 120, 172',
       west:'17 July to 13 November 2026 · Lines 350, 370',
       westcontrol:'13 to 20 November 2026 · Control · 350, 370',
       school:'20 and 27 November 2026 · School days · 250',
@@ -50,6 +52,8 @@ const labels = {
       saturday:'Two Saturday schedules for line 150. Buses in opposite directions can leave at the same minute.',
       sunday:'Two Sunday schedules on line 150. At Listerby, use the order of the stops to check the direction.',
       sundays:'Two November Sundays in the same timetable. This comparison checks for false warnings.',
+      north:'A festival Friday and a regular Friday. Check line changes at Rödeby and the printed regional stop names.',
+      northcontrol:'Two Fridays in the same timetable. Some printed times cannot be verified in the archive.',
       west:'Festival Friday and a regular Friday. Check the boarding stop and direction on lines 350 and 370.',
       westcontrol:'Two November Fridays with the same printed times. Check whether each departure still serves both stops.',
       school:'The school calendar and the archived 07:24 trip from Bräkne Hoby need separate checks.',
@@ -99,6 +103,8 @@ const labels = {
       saturday:'11 juli till 14 november 2026 · Lördag · 150',
       sunday:'12 juli till 15 november 2026 · Söndag · 150',
       sundays:'15 till 22 november 2026 · Söndagskontroll · 150',
+      north:'31 juli till 20 november 2026 · Linjerna 120, 172',
+      northcontrol:'20 november till 4 december 2026 · Kontroll · 120, 172',
       west:'17 juli till 13 november 2026 · Linjerna 350, 370',
       westcontrol:'13 till 20 november 2026 · Kontroll · 350, 370',
       school:'20 och 27 november 2026 · Skoldagar · 250',
@@ -115,6 +121,8 @@ const labels = {
       saturday:'Två lördagstidtabeller för linje 150. Bussar i olika riktningar kan avgå samma minut.',
       sunday:'Två söndagstidtabeller för linje 150. Kontrollera hållplatsernas ordning för att se riktningen i Listerby.',
       sundays:'Två söndagar i november med samma tidtabell. Jämförelsen söker efter falska varningar.',
+      north:'En festivalfredag och en vanlig fredag. Kontrollera linjebyten i Rödeby och de tryckta hållplatsnamnen.',
+      northcontrol:'Två fredagar i samma tidtabell. Vissa tryckta tider kan inte bekräftas i arkivet.',
       west:'Festivalfredag och vanlig fredag. Kontrollera påstigning och riktning för linjerna 350 och 370.',
       westcontrol:'Två fredagar i november med samma tryckta tider. Kontrollera om varje tur fortfarande trafikerar båda hållplatserna.',
       school:'Skolans kalender och den arkiverade avgången kl. 07:24 från Bräkne Hoby behöver granskas separat.',
@@ -378,6 +386,7 @@ export function Comparison({lang,today,quality,setQuality}:{
         <div className="report-note"><span>{t.notes[source]}</span>
           <a href={'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+
             (source==='school'||source==='holiday'?'calendar':source==='sunday'||source==='sundays'?'sunday':
+              source==='north'||source==='northcontrol'?'north':source==='west'||source==='westcontrol'?'west':
               source==='ronneby'||source==='november'||source==='saturday'?'ronneby':source==='karlshamn'?'extension':isStudy(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
         </div>
         <BoardingCheck key={serial.current} report={report} lang={lang} sample={source} ride={linkedRide(source)}/>

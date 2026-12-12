@@ -65,16 +65,27 @@ header .wrap { height: 74px }
 h1 { font-size: clamp(40px, 4.65vw, 58px); letter-spacing: -.055em; font-weight: 825; line-height: 1.06; margin: 13px 0 }
 .intro p { max-width: 470px; color: #385362; line-height: 1.52; font-size: 17px; font-weight: 480; text-wrap: pretty }
 .scene { width: 65%; pointer-events: none; position: absolute; bottom: 0; left: 44% }
-.toolbar { padding: 27px 0 22px; gap: 16px }
-.date-filter { position: relative; display: flex; align-items: center; margin-right: auto }
-.date-filter svg { position: absolute; pointer-events: none; left: 14px; color: #37576a }
-.date-filter svg:last-child { left: auto; right: 12px }
-.date-filter select {
-  appearance: none; background: white; border: 1px solid #c7d3d5; border-radius: 22px;
-  min-height: 40px; padding: 0 34px 0 39px; color: var(--ink);
-  font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
+.toolbar { padding: 22px 0 0; gap: 16px }
+.travel-week {
+  display:grid; grid-template-columns:1.55fr repeat(7,minmax(0,1fr)); gap:4px;
+  width:min(55%,565px); border:1px solid #d5dedf; background:white;
+  border-radius:16px; padding:4px;
 }
-.date-filter select:hover { border-color: var(--ink) }
+.travel-week label { position:relative }
+.travel-week input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.travel-week span {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-weight:650; color:#385362; font-size:13px; border-radius:11px;
+  min-height:46px; text-align:center; line-height:1.22;
+}
+.travel-week b { font-size:17px; color:var(--ink); font-weight:790 }
+.travel-week input:hover + span { background:var(--sky) }
+.travel-week input:checked + span { background:#07665f; color:white }
+.travel-week input:checked + span b { color:inherit }
+.travel-week input:focus-visible + span { outline:3px solid #1977b1; outline-offset:1px }
+@media (forced-colors:active) {
+  .travel-week input:checked + span { border:2px solid Highlight }
+}
 .archive { padding: 14px 18px; margin-top: 21px; border-radius: 12px; background: #ffeedb; color: #67300a; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 15px; line-height: 1.5 }
 .archive a { text-decoration: underline }
 .filters { gap: 9px }
@@ -87,14 +98,15 @@ h1 { font-size: clamp(40px, 4.65vw, 58px); letter-spacing: -.055em; font-weight:
   font-size: 14px;
   font-weight: 700;
   min-width: 67px;
+  min-height: 44px;
   border: 1px solid #d5dedf;
   background: white;
 }
 .filters button:hover { border-color: var(--ink) }
 .filters i { background: var(--route); width: 9px; height: 9px; border-radius: 100% }
 .filters [aria-pressed=true] i { box-shadow: 0 0 0 1px #ffffff90 }
-.coverage { color: var(--muted); font-size: 14px; font-weight: 550; gap: 9px }
-.coverage b { color: #73909d }
+.coverage { color: var(--muted); font-size: 14px; font-weight: 600; justify-content:space-between; margin:14px 0 10px }
+.coverage > span:first-child { display:inline-flex; gap:6px; align-items:center }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px }
 .ticket {
   position: relative;
@@ -107,7 +119,7 @@ h1 { font-size: clamp(40px, 4.65vw, 58px); letter-spacing: -.055em; font-weight:
 }
 .ticket-main { padding: 23px var(--pad) 22px }
 .badge { color: white; border-radius: 9px; background: var(--route); font-size: 20px; font-weight: 850; height: 37px; padding: 0 12px; gap: 7px; letter-spacing: -.5px }
-.share, .text-button, .ticket-end a { color: #425e6d; font-size: 14px }
+.share, .text-button { color: #425e6d; font-size: 14px }
 .stops { margin: 18px 0 3px; display: grid; gap: 9px; position: relative; padding-left: 24px; letter-spacing: -.45px; font-weight: 735; font-size: 18px; line-height: 1.3 }
 .stops > div { position: relative; overflow-wrap: anywhere }
 .stops div::before {
@@ -144,7 +156,7 @@ h1 { font-size: clamp(40px, 4.65vw, 58px); letter-spacing: -.055em; font-weight:
 }
 .ticket-end::before { left: -1px; border-left: none; border-radius: 0 10px 10px 0 }
 .ticket-end::after { right: -1px; border-right: none; border-radius: 10px 0 0 10px }
-.preview, .actions button, .empty button {
+.ticket-end a, .actions button, .empty button {
   background: #edf3f5;
   color: #173c50;
   gap: 9px;
@@ -155,8 +167,8 @@ h1 { font-size: clamp(40px, 4.65vw, 58px); letter-spacing: -.055em; font-weight:
   padding: 8px 14px;
   border-radius: 11px;
 }
-.preview { width: 100%; margin-bottom: 7px }
-.preview:hover, .actions button:hover, .empty button:hover { background: #d9e8ed }
+.ticket-end a { width:100%; margin-bottom:7px; color:#005750; background:#e2f4ee }
+.ticket-end a:hover, .actions button:hover, .empty button:hover { background: #d9e8ed }
 .ticket-end a, .text-button, footer a { gap: 5px }
 footer { margin: 24px auto 36px; display: flex; align-items: flex-start; justify-content: center; gap: 9px; color: var(--muted); font-size: 14px; line-height: 1.6 }
 footer > svg { margin-top: 3px }
@@ -181,7 +193,26 @@ dialog::backdrop { background: #0a233675 }
 textarea { min-height: 115px }
 .empty { padding: 28px; background: white; border: 1px solid var(--line); border-radius: 18px }
 .empty p { margin: 8px 0 18px; color: var(--muted) }
-.empty button { margin-right: 22px }
+.empty-options, .pilot-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px }
+.empty-options > button:has(svg) { background:var(--ink); color:white }
+.empty-options > button:has(svg):hover { background:#22566e }
+.pilot-tools { padding:14px 0 20px; border-top:1px solid var(--line); font-size:14px; color:#155e62; justify-content:center; gap:6px 32px }
+@media (min-width: 676px) {
+  .grid.single-ticket { grid-template-columns:minmax(0,1fr) }
+  .single-ticket .ticket { display:grid; grid-template-columns:1fr minmax(240px,30%) }
+  .single-ticket .ticket-end { border-top:0; border-left:1px dashed #cbd6d8; display:flex; flex-direction:column; justify-content:center }
+  .single-ticket .ticket-end::before,.single-ticket .ticket-end::after { display:none }
+  .single-ticket .ticket-end .row { flex-direction:column }
+  .single-ticket .ticket-end .text-button { width:100% }
+}
+@media (min-width: 821px) {
+  .single-ticket .ticket-main { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 12px }
+  .single-ticket .ticket-main > .row { grid-column:1/-1 }
+  .single-ticket .stops, .single-ticket .arrival { grid-column:1 }
+  .single-ticket .times { grid-column:2; grid-row:2; align-self:end }
+  .single-ticket .delta { width:fit-content; grid-column:2; grid-row:3; margin-top:5px }
+  .single-ticket .days { grid-column:1/-1 }
+}
 
 @media (min-width: 1320px) {
   .hero .wrap::after {
@@ -209,12 +240,12 @@ textarea { min-height: 115px }
   .intro { padding-block: 29px }
   .intro p { max-width: 94% }
   .scene { width: 70%; left: 43% }
-  .coverage { flex-flow: column; align-items: end; gap: 0; font-size: 13px }
-  .coverage b { display: none }
   .filters button { padding: 0 15px }
   .toolbar { flex-wrap: wrap; gap: 10px }
-  .coverage { margin-left: auto }
-  .date-filter { margin-right: 0 }
+  .travel-week { width:100%; max-width:475px; flex:auto }
+}
+@media (min-width:676px) and (max-width:945px) {
+  .travel-week { flex:1; gap:1px; min-width:330px }
 }
 @media (max-width: 675px) {
   .wrap { width: calc(100% - 36px); max-width: 490px }
@@ -227,19 +258,20 @@ textarea { min-height: 115px }
   .languages { padding: 2px }
   .languages button { min-height: 30px; width: 35px; font-size: 12px }
   .hero .wrap { align-items: start }
-  .intro { width: 100%; padding: 22px 0 125px }
+  .intro { width: 100%; padding: 18px 0 97px }
   .region { font-size: 10px; letter-spacing: 1.2px; gap: 4px }
   .region svg { width: 14px }
   h1 { font-size: clamp(30px,8.75vw,39px); margin: 8px 0 }
   .intro p { max-width: 95%; font-size: 14px; line-height: 1.38 }
-  .scene { width: 365px; left: auto; right: calc(50% - 50vw - 20px); max-width: 115% }
-  .toolbar { padding: 15px 0; gap: 9px }
+  .scene { width: 300px; left: auto; right: calc(50% - 50vw - 18px); max-width: 115% }
+  .toolbar { padding: 14px 0 0; gap: 9px }
   .filters { gap: 7px; width: 100% }
   .filters button { flex: auto; min-width: auto; padding: 0 10px; gap: 6px; font-size: 14px }
-  .coverage { font-size: 13px }
-  .date-filter select { padding-left: 32px; padding-right: 25px; font-size: 13px }
-  .date-filter svg { left: 10px }
-  .date-filter svg:last-child { right: 7px }
+  .coverage { font-size: 13px; margin:10px 0 }
+  .travel-week { gap:1px; max-width:none; padding:3px }
+  .travel-week span { font-size:12px; min-height:44px }
+  .travel-week b { font-size:16px }
+  .travel-week label:first-child span { padding-inline:4px }
   .grid { grid-template-columns: minmax(0,1fr) }
   .ticket-main { padding-block: 17px 18px }
   .stops { font-size: 18px; margin: 14px 0 3px }
@@ -247,7 +279,11 @@ textarea { min-height: 115px }
   .delta { margin: 7px 0 16px }
   .days + .days { margin-top: 5px }
   .ticket-end { padding-block: 16px 9px }
-  .preview { margin-bottom: 4px }
+  .ticket-end a { margin-bottom:4px }
+  .empty { padding:18px }
+  .empty-options { gap:6px }
+  .empty-options a,.empty-options button { width:100% }
+  .pilot-tools { flex-direction:column; align-items:start; gap:3px }
   footer { margin-top: 18px; font-size: 13px }
   .dialog-body { padding: 18px 20px 24px }
 }
@@ -257,6 +293,7 @@ textarea { min-height: 115px }
   .brand img { width: 27px }
   .filters button { font-size: 13px; padding-inline: 5px }
   .ticket { --pad: 18px }
+  .ticket-end .text-button { font-size:13px }
   .stops { font-size: 17px }
   .times { font-size: 36px }
 }
@@ -266,4 +303,24 @@ textarea { min-height: 115px }
 @media (min-width: 676px) and (max-width: 760px) {
   .filters { gap: 6px }
   .filters button { padding: 0 10px; min-width: 48px }
+}
+@media (max-width:740px) {
+  header.pilot-header .wrap.row { padding:8px 0; min-height:58px; column-gap:5px }
+  header.pilot-header .wrap.row::after { display:none }
+  header.pilot-header .settings .monitor-link:only-of-type {
+    order:0; flex:0 0 34px; min-height:40px; justify-content:center
+  }
+  header.pilot-header .settings .monitor-link svg { display:block }
+  header.pilot-header .settings .monitor-link .compact { display:none }
+  header.pilot-header .settings .monitor-link span:first-of-type {
+    display:block; position:absolute; width:1px; height:1px; padding:0;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap
+  }
+}
+@media (max-width:389px) {
+  header.pilot-header .wrap.row { column-gap:1px }
+  .pilot-header .brand { font-size:15px; gap:4px }
+  .pilot-header .brand img { width:24px }
+  .pilot-header .languages button { width:32px }
+  header.pilot-header .settings .monitor-link:only-of-type { flex-basis:30px }
 }

@@ -17,6 +17,8 @@ const latest = study==='latest'
 const ronneby = study==='ronneby'
 const sunday = study==='sunday'
 const west = study==='west'
+const north = study==='north'
+const hasControlLink = sunday || west || north
 const retest = west && search.get('run')==='retest'
 type Original = typeof import('../validation/accuracy/observed.json')
 type Score = Original['transition']['scores']['all']
@@ -27,6 +29,7 @@ const groups = {
   ronneby:['changeFirst','changeRetest','stableFirst','stableRetest','saturday','saturdayRetest'],
   sunday:['sundayChange','sundayControl'],
   west:['westChange','westControl'],
+  north:['northChange','northControl'],
 } as const
 type Phase = typeof groups[Study][number]
 const comparisons:Partial<Record<Phase,{study:Study,prefix:string,retest:boolean}>> = {
@@ -46,6 +49,7 @@ type Entry = {
   originId?:string|null, destinationId?:string|null,
   split?:{stop:string, at:string, incoming:string, outgoing:string}|null
   directions?:{towards:string, alreadyPassed:string}
+  review?:{printed?:string,station?:string,code?:string,nearby?:{trip:string,at:string}[]}
   opposite?:{towards:string, alreadyPassed:string, reachesAt:number, passedAt:number}
 }
 type Sources = Record<string,{url:string}[]>
@@ -56,6 +60,7 @@ type CalendarCheck = typeof import('../validation/ronneby/result.json')['calenda
 type Report = Partial<Record<Phase,Group>> & {sources?:Sources,format?:string, review?:SplitReview,other?:OtherReview,calendar?:CalendarCheck,
   conflict?:Conflict, connections?:{cases:NonNullable<SplitReview['connections']>}}
 async function loadReport():Promise<Report> {
+  if (north) return (await import('../validation/north/result.json')).default
   if (west) return (await import('../validation/west/result.json')).default
   if (sunday) return (await import('../validation/sunday/result.json')).default
   if (ronneby) {
@@ -177,6 +182,19 @@ function Evidence({report, phase, entry:c, lang, t}: {
     {sunday && c.originalOutcome && <p className="acc-note acc-previous">{t.priorDirection} · <b>{t.outcomes[c.originalOutcome]}</b>
       {c.sameSaturdayRequest && <><br/>{t.repeatedRequest}</>}</p>}
     {c.mapping && <p className="acc-note">{t.mapped} · <b>{c.mapping}</b></p>}
+    {north && c.review && <section className="west-conflict north-review">
+      <h4>{lang==='en'?'After scoring · Still unresolved':'Efter testet · Fortfarande oklart'}</h4>
+      {c.review.station && <>
+        <p>{lang==='en'?'Both archives list a possible match. The name alone cannot establish that it is the same stop.'
+          :'Båda arkiven visar en möjlig träff. Namnet räcker inte för att bekräfta att det är samma hållplats.'}</p>
+        <small>{t.printed} · <b>{c.review.printed}</b><br/>{t.archive} · <b>{c.review.station}</b> · {c.review.code}</small>
+      </>}
+      {c.review.nearby && <>
+        <p>{lang==='en'?'The original archive has a different time for this stop pair. The checker requires the exact boarding minute.'
+          :'Ursprungsarkivet har en annan tid för hållplatsparet. Kontrollen kräver exakt avgångsminut.'}</p>
+        {c.review.nearby.map(v=><small key={v.trip}>{t.printed} · <b>{c.before}</b><br/>{t.archive} · <b>{v.at}</b> · {v.trip}</small>)}
+      </>}
+    </section>}
     {west && report.conflict?.affected.includes(c.id) && <ClockConflict evidence={report.conflict} lang={lang}/>}
     {phase==='saturday' && c.directions && <section className="stop-time-note direction-review">
       <strong>{lang==='en'?'Two directions at ':'Två riktningar kl. '}{c.before}</strong>
@@ -262,7 +280,7 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   const [direct] = useState(()=>new URLSearchParams(location.search).get('case') || '')
   const phases:readonly Phase[] = groups[study]
   const [phase,setPhase] = useState<Phase>(()=>phases.find(p=>report[p]?.cases.some(c=>c.id===direct)) ??
-    (search.get('phase')==='control' && (sunday || west) ? phases[1] : phases[0]))
+    (search.get('phase')==='control' && hasControlLink ? phases[1] : phases[0]))
   const [line,setLine] = useState('all')
   const [outcome,setOutcome] = useState('')
   const [query,setQuery] = useState('')
@@ -280,9 +298,11 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     stableFirst:t.stableFirstHint, stableRetest:t.stableRetestHint,
     saturday:t.saturdayHint, saturdayRetest:t.saturdayRetestHint,
     sundayChange:t.sundayChangeHint, sundayControl:t.sundayControlHint,
+    northChange:t.northChangeHint, northControl:t.northControlHint,
     westChange:t.westChangeHint, westControl:t.westControlHint,
   }
   function period(id:Phase) {
+    if (id==='northChange'||id==='northControl') return t.northDates[id==='northChange'?0:1]
     if (id==='westChange'||id==='westControl') return t.westDates[id==='westChange'?0:1]
     if (id==='sundayChange'||id==='sundayControl') return t.sundayDates[id==='sundayChange'?0:1]
     if (id==='saturday'||id==='saturdayRetest') return t.saturdayDates
@@ -313,12 +333,12 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     if (direct) evidence.current?.scrollIntoView({block:'start'})
   },[direct])
   function clearRequest(nextPhase=phase) {
-    if (!requested && (!(sunday || west) || nextPhase===phase)) return
+    if (!requested && (!hasControlLink || nextPhase===phase)) return
     const url = new URL(location.href)
     url.searchParams.delete('case')
-    if (latest || ronneby || sunday || west) url.searchParams.set('study',study)
-    if (sunday || west) {
-      if (nextPhase==='sundayControl' || nextPhase==='westControl') url.searchParams.set('phase','control')
+    if (latest || ronneby || hasControlLink) url.searchParams.set('study',study)
+    if (hasControlLink) {
+      if (nextPhase==='sundayControl' || nextPhase==='westControl' || nextPhase==='northControl') url.searchParams.set('phase','control')
       else url.searchParams.delete('phase')
     }
     history.replaceState(null,'',url)
@@ -379,6 +399,9 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
       {phase !== 'transition' ? <div className="acc-callout"><Info size={17} aria-hidden/>
         <span>{hints[phase]} {sunday && data.journeys!==undefined && t.journeyCount(data.cases.length,data.journeys)}{' '}
           {sunday && data.overlap!==undefined && t.overlap(data.overlap,data.cases.length)}
+          {north && phase==='northChange' && line!=='120' &&
+            <a className="acc-direction-link" href={address(lang,'north')+'&case=N13'}>
+              {lang==='en'?'Compare 08:25 and 08:26':'Jämför 08:25 och 08:26'} · N13 <ArrowRight size={15}/></a>}
           {west && phase==='westChange' && line!=='370' && conflict &&
             <a className="acc-direction-link" href={westUrl(lang,retest,phase,'W25')}>
               {lang==='en'?'Compare the 06:42':'Jämför 06:42'} · W25<ArrowRight size={14} aria-hidden/></a>}
@@ -390,7 +413,7 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     </section>
     <div className="acc-explain">
       <details><summary>{t.method}</summary>
-        <p>{west?t.methodWest:sunday?t.methodSunday:weekend?t.methodSaturday:ronneby?t.methodRonneby:t.methodDetails}</p>
+        <p>{north?t.methodNorth:west?t.methodWest:sunday?t.methodSunday:weekend?t.methodSaturday:ronneby?t.methodRonneby:t.methodDetails}</p>
         {sunday && <p>{t.sundaySelection}</p>}
         {latest && <p>{t.methodNew}</p>}
         {!legacy && <p>{t.approach}</p>}
@@ -398,7 +421,7 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
         <p>{t.caveat}</p>
         <a href={legacy?plan:guide} target="_blank" rel="noopener noreferrer">{legacy?t.plan:t.methodGuide}<ArrowUpRight size={15}/></a>
       </details>
-      {west || sunday ? <button onClick={()=>save(report,study+'.json')}><ArrowDownToLine size={16}/>{west?t.saveWest:t.saveSunday} · JSON</button>
+      {hasControlLink ? <button onClick={()=>save(report,study+'.json')}><ArrowDownToLine size={16}/>{north?t.saveNorth:west?t.saveWest:t.saveSunday} · JSON</button>
         : phase==='saturdayRetest' && saturdayRetest
         ? <button onClick={()=>save(saturdayRetest,'ronneby-direction.json')}><ArrowDownToLine size={16}/>{t.saveRetest} · JSON</button>
         : <button onClick={()=>save(studies)}><ArrowDownToLine size={16}/>{ronneby?t.saveRonneby:latest?t.saveNew:legacy?t.save:t.saveAll} · JSON</button>}
@@ -467,6 +490,7 @@ export function Accuracy({lang}:{lang:Language}) {
         <a aria-current={latest?'page':undefined} href={address(lang,'latest')}>{t.latest}</a>
         <a aria-current={ronneby?'page':undefined} href={address(lang,'ronneby')}>Ronneby</a>
         <a aria-current={sunday?'page':undefined} href={address(lang,'sunday')}>{t.sunday}</a>
+        <a aria-current={north?'page':undefined} href={address(lang,'north')}>120 &amp; 172</a>
         <a aria-current={west?'page':undefined} href={address(lang,'west')}>350 &amp; 370</a>
         <a aria-current={legacy?'page':undefined} href={address(lang,'original')}>{t.pairing}</a>
       </nav>

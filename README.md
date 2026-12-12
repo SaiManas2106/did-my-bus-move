@@ -21,6 +21,10 @@ npm run dev
 
 Open the loopback address printed by Vite. Startup verifies the included [archive samples](validation/archive/SOURCES.md) and [accuracy evidence](validation/accuracy/SOURCES.md) and builds the comparison reports. No API key or feed download is needed. Stop the local server with Ctrl+C.
 
+### Check a bus and travel day
+
+Select a route and a date from 14 to 20 December, in either order. The card shows the previous time, new time and first affected date. If the selected day has no verified example for that bus, keep your date and open the planner or select a suggested day with evidence. **All days** clears the date filter. The comparison, historical studies and quality review are below the cards.
+
 ### Check a departure
 
 Select **Historical accuracy** and search for **T19**. Choose **Recheck this departure** to open the two dated schedules. On line 2 from Karlskrona centrum to Jämjö Parkvägen the old 07:00 disappears. You can see the nearest earlier and later options separately. Change the stops, time or line to investigate another journey.
@@ -38,6 +42,12 @@ The first Saturday run detected **21 of 28 changes**. Checking the order of the 
 The Friday tests show what improved. After verifying station names, IDs and stop order, the checker found **33 of 33 changes** and stayed quiet on **33 of 33 unchanged departures**. Before that work it found 14 changes and confirmed 28 unchanged departures. These are retests on the same examples. A school-day exception remains outside the score.
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
+
+### Where the published rules stopped working
+
+Open **Historical accuracy → 120 & 172** for a [fresh test of the unchanged checker](validation/north/README.md). It found **3 of 15** changed departures, confirmed three of eight unchanged times and left 17 questions unanswered. In a separate same-timetable comparison, it correctly stayed quiet on 11 of 24 questions. Thirteen had no answer. Those gaps prevent a general reliability claim.
+
+Choose **N13**. The July timetable gives 08:25 at Rödeby centrum while the archive gives 08:26. Five questions show that one-minute difference. Twelve more involve two printed stop names that the checker cannot verify. Each unresolved case shows what a reviewer can check next. [English example](examples/North-en.png) · [Swedish phone](examples/North-sv.png)
 
 ### Two new lines and a ten-minute discrepancy
 
@@ -97,6 +107,8 @@ npm run monitor
 ```
 
 Open [local checks](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en) while the process runs. Stop it with Ctrl+C. The default interval is six hours. The first file establishes a baseline. No alerts are sent. [Monitoring guide and limits](MONITOR.md) · [Swedish phone example](examples/Monitor-sv.png)
+
+Expand [Publication timing](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#publication) for the actual check history and a downloadable record. `npm run monitor:lag` reads the existing checkpoint without contacting the source. It separates checks before and after the timetable transition in Stockholm. A gap between observations cannot establish an exact upload time.
 
 ### Follow a departure on this computer
 
@@ -191,6 +203,7 @@ $env:BROWSER_CHANNEL = 'webkit'
 npm run check
 ```
 
+- `npm run north` reproduces the [independent boarding test](validation/north/README.md) during startup and builds. `npm run readiness` checks the existing production output against an independent build and the approved file inventory. [What the audit checks](validation/readiness/README.md). The full check includes both.
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.
 - `npm run continuity` compares the [11 split journeys](validation/continuity/README.md) on two pairs of editions and checks all 36 printed journeys against the frozen evidence. It also runs before development and production builds. Rechecking the original national and regional archive files is a separate, optional source audit.

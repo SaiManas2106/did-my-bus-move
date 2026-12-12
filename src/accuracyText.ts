@@ -18,6 +18,16 @@ export function accuracyText(lang: Language) {
     saveRetest: en ? 'Download Saturday retest' : 'Hämta lördagens omtest',
     saturdayDay: en ? 'Saturday' : 'Lördag',
     sunday: en ? 'Sunday' : 'Söndag',
+    northChange: en ? 'New routes' : 'Nya linjer',
+    northControl: en ? 'Same timetable' : 'Samma tidtabell',
+    northDates: en ? ['31 Jul – 20 Nov 2026','20 Nov – 4 Dec 2026'] : ['31 juli – 20 nov 2026','20 nov – 4 dec 2026'],
+    northChangeHint: en ? 'We tested the published rules on two new lines. Across both lines, 12 questions have an unrecognised stop name and five have a one-minute discrepancy.'
+      : 'Vi testade de publicerade reglerna på två nya linjer. Totalt har 12 frågor ett okänt hållplatsnamn och fem har en minuts tidsskillnad.',
+    northControlHint: en ? 'All 24 printed times stayed the same. A warning here would be a false alarm. An unanswered question still counts in the total.'
+      : 'Alla 24 tryckta tider var oförändrade. En varning här vore ett falsklarm. Även obesvarade frågor ingår i summan.',
+    methodNorth: en ? 'We recorded weekday departures from 05:00 to 22:59 for four stop pairs in both directions where available. We saved the predictions before scoring. The checker received only the operator, line, printed stops, old minute and service dates. Each question covers a boarding. Several can refer to the same bus.'
+      : 'Vi noterade vardagsavgångar från 05:00 till 22:59 för fyra hållplatspar i båda riktningarna där det fanns trafik. Vi sparade svaren före bedömningen. Kontrollen fick bara operatör, linje, tryckta hållplatser, tidigare avgångstid och resdagar. Flera frågor kan gälla samma buss.',
+    saveNorth: en ? 'Download both tests' : 'Hämta båda testerna',
     westChange: en ? 'Festival to regular' : 'Från festival till vardag',
     westControl: en ? 'November control' : 'Novemberkontroll',
     westFirst: en ? 'First test' : 'Första testet',

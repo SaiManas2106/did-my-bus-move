@@ -143,6 +143,11 @@ class Service(unittest.TestCase):
         self.assertEqual(headers["Cache-Control"], "no-store")
         self.assertIn("default-src 'self'", headers["Content-Security-Policy"])
         self.assertEqual(json.loads(body)["events"], [event])
+        lag = json.loads(body)["publicationLag"]
+        self.assertEqual(lag["format"], "publication-lag/1")
+        self.assertEqual((lag["checks"], lag["missingSignals"]), (1, 1))
+        self.assertEqual(lag["editions"], [])
+        self.assertEqual(lag["transition"]["date"], "2026-12-14")
         report = "/monitor/reports/" + event["id"] + ".json"
         self.assertEqual(get(report)[2], payload)
         self.assertEqual(get(report, "HEAD")[2], b"")

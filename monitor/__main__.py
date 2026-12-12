@@ -8,6 +8,7 @@ import sys
 import threading
 import time
 
+from .lag import read_lag, TRANSITION
 from .run import ClockRollback, check, iso, next_due, utcnow
 from .server import server, ROOT
 from .store import IntegrityError, Store
@@ -61,7 +62,8 @@ class Poller:
 
 def main(args=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command", choices=["once", "status", "watch", "serve", "rebaseline"])
+    cli.add_argument("command", choices=["once", "status", "watch", "serve", "rebaseline", "lag"])
+    cli.add_argument("--service-date", help="Stockholm service date for the lag report, YYYY-MM-DD")
     cli.add_argument("--directory", type=Path, default=ROOT / "reports" / "monitor")
     cli.add_argument("--port", type=int, default=5187)
     cli.add_argument("--interval-minutes", type=int, default=DEFAULT_INTERVAL)
@@ -73,6 +75,12 @@ def main(args=None):
     folder = opts.directory.resolve()
     if any(folder.is_relative_to(ROOT / reserved) for reserved in ("dist", "public")):
         cli.error("Keep the monitor database outside public and dist.")
+    if opts.command == "lag":
+        target = opts.service_date if opts.service_date is not None else TRANSITION
+        print(json.dumps(read_lag(folder, target), ensure_ascii=False, indent=2))
+        return 0
+    if opts.service_date is not None:
+        cli.error("--service-date applies only to the lag report.")
     store = Store(folder)
     if opts.command in {"once", "rebaseline"}:
         event = check(store, rebaseline=opts.command == "rebaseline")

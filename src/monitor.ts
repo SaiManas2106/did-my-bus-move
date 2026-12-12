@@ -22,6 +22,8 @@ export interface MonitorData {
   nextCheck:string|null
   retrying?:boolean
   latestPublication?:string
+  publicationLag?:unknown
+  historyPruned?:unknown
   events:Check[]
 }
 
@@ -131,6 +133,73 @@ export function monitorReport(value:unknown, event:Check, routes:string[]):Sched
     throw new Error('Report outside monitor scope')
   }
   return report
+}
+
+// Independently reconstruct the downloadable evidence from validated events.
+// Reject even a plausible stale summary without disabling the rest of the monitor.
+function sameEvidence(expected:unknown, supplied:unknown):boolean {
+  if (Array.isArray(expected)) return Array.isArray(supplied) && expected.length===supplied.length &&
+    expected.every((value,i)=>sameEvidence(value,supplied[i]))
+  if (!object(expected)) return expected===supplied
+  return object(supplied) && Object.keys(expected).length===Object.keys(supplied).length &&
+    Object.keys(expected).every(key=>Object.hasOwn(supplied,key) && sameEvidence(expected[key],supplied[key]))
+}
+
+export function checkedPublicationLag(data:MonitorData) {
+  if (data.mode!=='local' || !object(data.publicationLag) ||
+      ('historyPruned' in data && typeof data.historyPruned!=='boolean')) return null
+  const target='2026-12-14'
+  const seconds=(a:string,b:string)=>(Date.parse(b)-Date.parse(a))/1000
+  const rows=data.events.slice().reverse().map(e=>{
+    const localDate=stockholmDay(new Date(e.checked))
+    const acceptedVersion=e.issue===null ? e.version : null
+    const coversDate=!!acceptedVersion && e.start<=target && target<=e.end && !e.skipped.includes(target)
+    return {checked:e.checked,localDate,status:e.status,issue:e.issue,published:e.published,acceptedVersion,
+      coversDate,currentForDate:coversDate && !!e.published && !!acceptedVersion && acceptedVersion>=e.published}
+  })
+  let lastSignal='',lastVersion='',longestGapSeconds=0
+  const dates=new Set<string>()
+  for(const [i,row] of rows.entries()){
+    if(i) longestGapSeconds=Math.max(longestGapSeconds,seconds(rows[i-1].checked,row.checked))
+    if(row.published){
+      if(row.published<lastSignal || row.published>row.localDate) return null
+      dates.add(row.published)
+      lastSignal=row.published
+    }
+    if(row.acceptedVersion){
+      if(row.acceptedVersion<lastVersion || row.acceptedVersion>row.localDate) return null
+      lastVersion=row.acceptedVersion
+    }
+  }
+  if(data.latestPublication){
+    if(data.latestPublication<lastSignal || (rows.length && data.latestPublication>rows.at(-1)!.localDate)) return null
+    dates.add(data.latestPublication)
+  }
+  const editions=Array.from(dates).sort().reverse().map(published=>{
+    const i=rows.findIndex(r=>r.published===published)
+    const observed=i<0?[]:rows.slice(i)
+    const firstSignal=observed[0]?.checked??null
+    const end=observed.findIndex(r=>r.acceptedVersion && r.acceptedVersion>=published)
+    const prior=(end<0?observed:observed.slice(0,end)).filter(r=>r.acceptedVersion)
+    const lastBehind=prior.at(-1)?.checked??null
+    const acceptedAt=observed[end]?.checked??null
+    const acceptedVersion=observed[end]?.acceptedVersion??null
+    const outcome=acceptedVersion ? (acceptedVersion===published?'accepted' as const:'superseded' as const)
+      : lastBehind?'pending' as const:'unknown' as const
+    return {published,firstSignal,lastBehind,acceptedAt,acceptedVersion,outcome,behindChecks:prior.length,
+      spanSeconds:lastBehind?seconds(firstSignal,lastBehind):null,
+      waitSeconds:lastBehind && outcome==='accepted'?seconds(firstSignal,acceptedAt):null}
+  })
+  const before=rows.filter(r=>r.localDate<target)
+  const current=rows.filter(r=>r.currentForDate)
+  const report={format:'publication-lag/1',checks:rows.length,firstCheck:rows[0]?.checked??null,
+    lastCheck:rows.at(-1)?.checked??null,longestGapSeconds,missingSignals:rows.filter(r=>!r.published).length,
+    unusableChecks:rows.filter(r=>!r.acceptedVersion).length,historyPruned:data.historyPruned===true,editions,
+    transition:{date:target,checksBefore:before.length,checksOnOrAfter:rows.length-before.length,
+      lastBefore:before.at(-1)?.checked??null,firstOnOrAfter:rows[before.length]?.checked??null,
+      coveringChecks:rows.filter(r=>r.coversDate).length,currentChecks:current.length,firstCurrent:current[0]?.checked??null},
+    observations:rows}
+  return sameEvidence(report,data.publicationLag)?report:null
 }
 
 export function selectedCheck(data:MonitorData, selected:string) {

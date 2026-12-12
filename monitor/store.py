@@ -132,20 +132,26 @@ class Store:
     def status(self, *, mode="local", interval=None, due=None):
         with closing(self.connect()) as db:
             db.execute("BEGIN")
-            events = self.history(db)
-            try:
-                progress = self.progress(db) if mode == "local" else None
-            except IntegrityError:
-                # The last recorded failure must remain visible for diagnosis.
-                if not events or events[0].get("issue") != "integrity":
-                    raise
-                progress = None
+            return self.snapshot(db, mode=mode, interval=interval, due=due)
+
+    @staticmethod
+    def snapshot(db, *, mode="local", interval=None, due=None):
+        events = Store.history(db)
+        try:
+            progress = Store.progress(db) if mode == "local" else None
+        except IntegrityError:
+            # The last recorded failure must remain visible for diagnosis.
+            if not events or events[0].get("issue") != "integrity":
+                raise
+            progress = None
         for event in events:
             event.setdefault("inputs", None)
         data = {"format": "bus-monitor/1", "mode": mode, "routes": list(ROUTES), "days": DAYS,
                 "intervalMinutes": interval, "nextCheck": due, "events": events}
         if progress and progress["published"]:
             data["latestPublication"] = progress["published"]
+        if mode == "local" and events and db.execute("SELECT MIN(seq) FROM checks").fetchone()[0] > 1:
+            data["historyPruned"] = True
         return data
 
     def report(self, event_id):

@@ -80,6 +80,35 @@ The [Trafiklab GTFS Sverige 2 documentation](https://www.trafiklab.se/api/gtfs-d
 
 On 12 December 2026, the public version file reported **11 December**, while the newest available archive was **10 December**. A repeat conditional request returned HTTP 304. The monitor recorded the gap and produced no invented comparison. The first observation shown on the dashboard is the earliest matching reading in retained history. A date printed on a release cannot establish the exact time it was published. The day count in the comparison is relative to the selected check and the first difference in that seven-day window.
 
+### Measure the 14 December transition
+
+Open [Publication timing](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#publication) or [Publicering och arkiv](http://127.0.0.1:5187/?view=monitor&mode=local&lang=sv#publication) while the local monitor is running. The summary shows the newest advertised edition. If more than one has been recorded, choose an edition to inspect its observations. Expand **Retained checks** for a chronological record in Stockholm time. **Download timing report** saves the full report with UTC timestamps, without passenger data. The [browser checks](tests/lag.spec.mjs) cover keyboard navigation, both languages, mobile widths and the export.
+
+The [browser](src/monitor.ts) independently reconstructs the report from retained checks. If the optional summary is inconsistent, only the timing panel and its download become unavailable. Saved journey decisions never use these measurements.
+
+Run this command from the project folder containing your local monitor history. It reads a consistent snapshot of the existing database without contacting the source, polling, changing the schedule or creating a missing database.
+
+```sh
+python -X utf8 -m monitor lag --service-date 2026-12-14
+```
+
+The [report](monitor/lag.py) uses 14 December 2026 by default. Choose another ISO date to inspect a different service day. While the monitor runs, the [local status endpoint](http://127.0.0.1:5187/monitor/current.json) includes the same default report as `publicationLag`. All timestamps are UTC check completions. The transition boundary is midnight in Stockholm. The offline archive replay has a simulated clock and never supplies this report.
+
+| Report field | Interpretation |
+| --- | --- |
+| `checksBefore`, `checksOnOrAfter` | All retained checks on either side of the Stockholm date, including attempts that failed or were held. The two nearest check timestamps show the observation gap around midnight. |
+| `coveringChecks`, `currentChecks` | Accepted windows that include the target date without skipping it, and the subset with a fresh version reading and an accepted edition at least that new. A counted window does not guarantee a departure on every line or establish whether a warning is safe. |
+| `firstSignal`, `lastBehind`, `spanSeconds` | Earliest retained advertisement of this edition, last subsequent check accepting an older file, and elapsed seconds between them. The clock stops at the last such observation. A missing signal cannot erase an outstanding edition. |
+| `acceptedAt`, `acceptedVersion`, `waitSeconds` | First check at or after the signal accepting the target edition or a newer one. A measured wait requires an older accepted file at or after that signal and a later exact match. A match at first sight, skipped edition or missing reading gives no measured wait. |
+| `missingSignals`, `unusableChecks`, `longestGapSeconds` | Missing version readings, checks without an accepted file, and longest interval between any two consecutive checks. The first two counts can overlap. |
+| `historyPruned` | Older checks have expired. All times and counts describe only retained observations. A remembered signal with no surviving check has no inferred start time. |
+
+An edition stays **pending** after an older file is observed. A matching acceptance closes it as **accepted**. A jump past it closes it as **superseded** and leaves its wait unknown. A signal without any usable observation is **unknown**. A held file never closes a gap. A later matching file can close one even if its own signal is missing, but that check does not count towards `currentChecks`.
+
+The interval from the last older reading to the first qualifying acceptance brackets a change in the monitor's observations. A delayed download, validation failure, or a pause between checks can all widen it. No result here establishes when the provider uploaded a file, continuous archive unavailability, actual journeys, or guaranteed notice. Several advertised editions can overlap, so their times must not be added together. Same-day reissues share the date label. The version signal alone cannot identify a file correction.
+
+Run `python -m unittest engine.tests.test_monitor_lag engine.tests.test_monitor_service` for the [observation and retention tests](engine/tests/test_monitor_lag.py) and the [local HTTP checks](engine/tests/test_monitor_service.py).
+
 ## Safeguards and limits
 
 | Situation | What happens |

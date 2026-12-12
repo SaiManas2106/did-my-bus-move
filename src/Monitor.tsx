@@ -14,6 +14,7 @@ import type { ScheduleReport } from './report.ts'
 import './monitor.css'
 import { StopChanges } from './StopChanges.tsx'
 import { SavedJourneys } from './SavedJourneys.tsx'
+import { PublicationLag } from './PublicationLag.tsx'
 
 type Props = {lang:Language, today:string}
 type Context = Props & {data:MonitorData, entry:Check}
@@ -206,6 +207,7 @@ function Overview({data,lang,today}:Props & {data:MonitorData}) {
   }
   return <>
     <StatusBar data={data} lang={lang}/>
+    {data.mode==='local' && data.publicationLag!==undefined && <PublicationLag data={data} lang={lang}/>}
     <SavedJourneys lang={lang} mode={data.mode} data={data} entry={entry} report={report}
       loading={!!entry?.report && !file}/>
     {entry && <div className="mon-grid">

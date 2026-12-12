@@ -112,7 +112,7 @@ test('Sunday comparison and all study links fit narrow screens in both languages
         const {left,right}=el.getBoundingClientRect()
         return left>=0 && right<=innerWidth && el.scrollWidth<=el.clientWidth
       }))
-      expect(fit).toEqual([true,true,true,true,true,true])
+      expect(fit).toEqual(Array(7).fill(true))
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w)
     }
   }
