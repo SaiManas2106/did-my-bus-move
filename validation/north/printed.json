@@ -1,0 +1,111 @@
+{
+  "sources": {
+    "120": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_120_260729_260801.pdf",
+        "sha256": "b147e3b6db8f80907472bdd3b519a0c54212643685ceed90a764d985d7f1bbad",
+        "accessible": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_120_260729_260801_tillganglig.pdf",
+        "accessibleSha256": "412e37c0c11ec1a0151c8993e35d6df5b7436d80af66858ca84edbe1e28fd08b"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_120_260810_270613.pdf",
+        "sha256": "4958bc4450f242f307adf72a7055ebcc6de6c472e6df05a6bcdfd55f4f0d1f60",
+        "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_120_260810_270613_Tillganglig.pdf",
+        "accessibleSha256": "5680892aae621968b04ab67a56f50b7d2aa2b34a0c67d66ae3e9a700a5760955"
+      }
+    ],
+    "172": [
+      {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801.pdf",
+        "sha256": "efa78b360f1ae2d2a77856b08d641a8c25ce0fff16a3849114da799336b61e0a",
+        "accessible": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801_tillganglig.pdf",
+        "accessibleSha256": "15403bd25dd7ea826ec3f03b8d13f43dbf9672c96047b48b28704ecb266bec7a"
+      },
+      {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613.pdf",
+        "sha256": "4423af967bd0d223efd74aa5d732ab105de89bd13e33bb9f7216ddcd29638b5f",
+        "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613_Tillganglig.pdf",
+        "accessibleSha256": "925a32f3c3d42ec88893678f866cf94021890f9c92f2a93c6d2c703d9ecfcbc1"
+      }
+    ]
+  },
+  "grids": {
+    "120": {
+      "stops": [
+        "Torsås torg",
+        "Brömsebro",
+        "Jämjö Parkvägen"
+      ],
+      "inbound": [
+        {
+          "page": 1,
+          "trips": [
+            "05:13 05:28 05:45"
+          ]
+        },
+        {
+          "page": 1,
+          "trips": [
+            "05:13 05:28 05:44"
+          ]
+        }
+      ]
+    },
+    "172": {
+      "stops": [
+        "Holmsjö",
+        "Spjutsbygd",
+        "Rödeby centrum"
+      ],
+      "inbound": [
+        {
+          "page": 1,
+          "trips": [
+            "05:27 05:44 05:55",
+            "06:47 07:04 07:15",
+            "09:54 10:10 10:22",
+            "13:54 14:10 14:22",
+            "16:54 17:10 17:22"
+          ]
+        },
+        {
+          "page": 1,
+          "trips": [
+            "05:27 05:44 05:55",
+            "06:55 - 07:20",
+            "- 07:56 08:11",
+            "09:54 10:10 10:22",
+            "10:54 11:10 11:22",
+            "13:54 14:10 14:22",
+            "16:59 17:15 17:27"
+          ]
+        }
+      ],
+      "outbound": [
+        {
+          "page": 4,
+          "trips": [
+            "08:25 08:37 08:54",
+            "12:27 12:39 12:56",
+            "15:27 15:39 15:56",
+            "16:28 16:39 16:56",
+            "18:25 18:37 18:54",
+            "22:50 23:02 23:19"
+          ]
+        },
+        {
+          "page": 3,
+          "trips": [
+            "08:23 08:35 08:53",
+            "09:23 09:35 09:53",
+            "12:23 12:35 12:53",
+            "15:30 15:42 16:00",
+            "17:03 17:21 -",
+            "17:10 - 17:34",
+            "18:23 18:33 18:51"
+          ]
+        }
+      ]
+    }
+  }
+}
