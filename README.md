@@ -4,7 +4,7 @@
 
 The Saturday 06:08 from Kallinge torg moves to 06:00 on 19 December 2026. A rider arriving at the usual time could miss the bus by eight minutes. The announcement applies from Monday 14 December, but this particular change first matters on Saturday.
 
-This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has two views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **Compare schedules** uses an offline Python engine to review real bus timetable files from two different releases. It explains which records could be paired and which need a human check.
+This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has three views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **Compare schedules** uses an offline Python engine to compare bus timetables. **[Quality review](QUALITY.md)** groups unresolved records, pinpoints conflicting stops and lets a reviewer document the evidence.
 
 ![Three timetable changes in Blekinge, including the eight-minute earlier departure on line 150](examples/English.png)
 
@@ -20,6 +20,14 @@ npm run dev
 ```
 
 Open the loopback address printed by Vite. The first step builds comparison reports from five small [Trafiklab archive samples](validation/archive/SOURCES.md) included in the repository. No API key or feed download is needed. Stop the local server with Ctrl+C.
+
+### Investigate a timetable discrepancy
+
+Select **Quality review**. Three line 150 records agree on the departure and arrival, yet two call at Silleboda and the third calls at Rosenholm at 06:37. Select **600** to see how one missing day in a file can make 44 trips appear new. Check the original trip IDs, record a decision and export the evidence. Passenger cards stay separate from the review.
+
+![Review queue showing the two conflicting stops on line 150](examples/Quality-en.png)
+
+[One-minute walkthrough and safeguards](QUALITY.md) · [Swedish phone example](examples/Quality-sv.png) · [Independent PDF comparison](validation/first_departures/README.md)
 
 ### Try the automated comparison
 
@@ -44,7 +52,7 @@ Open the loopback address printed by Vite. The first step builds comparison repo
 - **Preview alert** shows a sample message. No notifications are scheduled. **Share** copies a summary or a link. A local link requires the same computer and running server. A summary includes public source links.
 - After 20 December in Stockholm the page and shared summaries identify this release as an archive. Always consult the operator for current travel.
 
-The interface reads precomputed comparisons and can open a local JSON report in memory. The Python engine runs offline. Reports never change passenger cards automatically. There are no accounts, location requests, subscriptions, analytics or live vehicle data. External links lead to third-party sites. This project has no affiliation with Blekingetrafiken.
+The interface reads precomputed comparisons and can open a local JSON report in memory. The Python engine runs offline. Saved review decisions and evidence notes stay in browser storage, tied to that report. You can export or clear them. There are no accounts, location requests, subscriptions, analytics or live vehicle data. External links lead to third-party sites. This project has no affiliation with Blekingetrafiken.
 
 ## What the pilot demonstrates
 
@@ -96,4 +104,4 @@ npm run check
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.
 - To update the case study, verify dated results first, record the observations separately, then update the checked dates, records, translated copy and fixtures. Retain the December examples as historical evidence. Re-run checks before changing coverage.
 
-The next evaluation needs an independently labelled set of changed and unchanged trips across the same route, direction and boarding stop. Public announcements cover selected changes, so they cannot measure the overall rate of false warnings. Whether passengers want proactive warnings remains open.
+The [July and August check](validation/first_departures/README.md) records six pairs of PDF journeys before comparing two further archived schedules. Eight of twelve dated journeys agree on both times. All four differences involve line 5 and remain in the regression suite. The next evaluation needs independently labelled changed and unchanged trips across the same route, direction and boarding stop. Public announcements cover selected changes, so they cannot measure the overall rate of false warnings. Whether passengers want proactive warnings remains open.

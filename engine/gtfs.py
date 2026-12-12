@@ -33,6 +33,9 @@ class StopCall:
     pickup: bool = True
     dropoff: bool = True
     exact: bool = True
+    # Matching may use a parent station. Keep the actual GTFS call identifier
+    # available to an operator comparing platforms or disputed stop records.
+    source_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,8 +104,19 @@ def _day(value: str) -> date:
 _WEEK = "monday tuesday wednesday thursday friday saturday sunday".split()
 
 
+@dataclass(slots=True)
+class FeedInfo:
+    """Source declarations only. Calendar bounds are not publication dates."""
+    version: str | None = None
+    start: date | None = None
+    end: date | None = None
+
+    def coverage(self) -> list[str | None]:
+        return [day.isoformat() if day else None for day in (self.start, self.end)]
+
+
 def _calendar(
-    feed: ZipFile, required: set[date], optional: set[date],
+    feed: ZipFile, required: set[date], optional: set[date], metadata: FeedInfo,
 ) -> tuple[dict[str, set[date]], list[date]]:
     """Resolve the base calendar first, then explicit additions and removals."""
     days = sorted(required | optional)
@@ -144,10 +158,11 @@ def _calendar(
     for index, info in enumerate(_rows(feed, "feed_info", "", optional=True)):
         if index:
             raise FeedError("Multiple feed_info.txt records")
+        metadata.version = info.get("feed_version") or None
         if info.get("feed_start_date"):
-            first = _day(info["feed_start_date"])
+            metadata.start = first = _day(info["feed_start_date"])
         if info.get("feed_end_date"):
-            last = _day(info["feed_end_date"])
+            metadata.end = last = _day(info["feed_end_date"])
     if first > last:
         raise FeedError("Invalid feed_info.txt date range")
     for day in days:
@@ -264,6 +279,7 @@ def _calls(
             stop_id, name, arrival, departure, lat, lon,
             _regular(row.get("pickup_type", "")), _regular(row.get("drop_off_type", "")),
             marker != "0" and (arrival is not None or departure is not None),
+            point if point != stop_id else None,
         )
         calls[trip].append((int(seq), call))
     return calls
@@ -289,19 +305,24 @@ def _ordered(trip: str, calls: list[tuple[int, StopCall]]) -> tuple[StopCall, ..
 def read_feed(
     path: str | Path, dates: set[date], routes: set[str] | None = None, *,
     agency: str | None = None, optional_dates: set[date] | None = None,
+    metadata: FeedInfo | None = None,
 ) -> dict[date, list[Journey]]:
     """Read bus trips by service day and optional public route labels and operator name/ID.
 
     An in-range day with no matching service has an empty list. Out-of-range
     optional dates are omitted. An out-of-range required date or an unsupported
-    active trip raises FeedError.
+    active trip raises FeedError. Optional metadata receives only the declared
+    feed_info fields from this same read, with absent fields set to None.
     """
     optional_dates = optional_dates or set()
     if not dates or any(type(day) is not date for day in dates | optional_dates):
         raise FeedError("Provide at least one service date as a datetime.date")
     try:
         with ZipFile(path) as feed:
-            services, days = _calendar(feed, dates, optional_dates)
+            info = FeedInfo()
+            services, days = _calendar(feed, dates, optional_dates, info)
+            if metadata is not None:
+                metadata.version, metadata.start, metadata.end = info.version, info.start, info.end
             result: dict[date, list[Journey]] = {d: [] for d in days}
             buses, known_routes = _bus_routes(feed, routes, agency)
             trips = {}

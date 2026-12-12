@@ -1,0 +1,18 @@
+{
+  "dates": [
+    "2026-07-31",
+    "2026-08-14"
+  ],
+  "snapshots": [
+    "20260724",
+    "20260807"
+  ],
+  "cases": [
+    {"route": "1", "from": "Lyckeby Slottsbacken", "to": "Saltö", "before": {"pdf": ["05:00", "05:34"], "times": [["05:00", "05:34"]], "records": 1, "agrees": true}, "after": {"pdf": ["05:00", "05:36"], "times": [["05:00", "05:36"]], "records": 1, "agrees": true}, "decision": "paired/stop_pattern"},
+    {"route": "1", "from": "Saltö", "to": "Lyckeby Slottsbacken", "before": {"pdf": ["05:13", "05:47"], "times": [["05:13", "05:47"]], "records": 1, "agrees": true}, "after": {"pdf": ["05:19", "05:55"], "times": [["05:19", "05:55"]], "records": 1, "agrees": true}, "decision": "paired/later"},
+    {"route": "5", "from": "Dalby", "to": "Karlskrona centrum", "before": {"pdf": ["05:18", "05:47"], "times": [], "records": 0, "agrees": false}, "after": {"pdf": ["05:10", "05:38"], "times": [], "records": 0, "agrees": false}, "decision": "missing"},
+    {"route": "5", "from": "Karlskrona centrum", "to": "Nättraby hörnet", "before": {"pdf": ["05:22", "05:54"], "times": [["00:05", "00:28"]], "records": 1, "agrees": false}, "after": {"pdf": ["05:53", "06:25"], "times": [["15:00", "15:16"]], "records": 1, "agrees": false}, "decision": "separate/removed/review"},
+    {"route": "6", "from": "Verkö färjeterminalen", "to": "Karlskrona centrum", "before": {"pdf": ["05:18", "05:47"], "times": [["05:18", "05:47"]], "records": 1, "agrees": true}, "after": {"pdf": ["05:14", "05:43"], "times": [["05:14", "05:43"]], "records": 1, "agrees": true}, "decision": "paired/earlier"},
+    {"route": "6", "from": "Karlskrona centrum", "to": "Verkö färjeterminalen", "before": {"pdf": ["05:15", "05:42"], "times": [["05:15", "05:42"]], "records": 1, "agrees": true}, "after": {"pdf": ["05:12", "05:39"], "times": [["05:12", "05:39"]], "records": 1, "agrees": true}, "decision": "paired/earlier"}
+  ]
+}

@@ -19,7 +19,7 @@ ROUTES = {
 DATES = ("20241009", "20241017", "20261203", "20261210", "20241021")
 
 
-def freeze(stamp, local, directory):
+def freeze(stamp, local, directory, *, labels=None):
     name = f"blekinge-{stamp}.zip"
     archive = local / name
     output = directory / name
@@ -33,7 +33,8 @@ def freeze(stamp, local, directory):
 
             keep("feed_info", "feed_version", {date.fromisoformat(stamp).isoformat()})
             keep("agency", "agency_id", {"258"})
-            labels = ROUTES[stamp[:4]]
+            if labels is None:
+                labels = ROUTES[stamp[:4]]
             routes, found, agencies = keep(
                 "routes", "route_short_name", labels,
                 "route_id", "route_short_name", "agency_id",

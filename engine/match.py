@@ -103,7 +103,9 @@ def _pair_route(old: list[Journey], new: list[Journey]) -> list[Result]:
     names = {id(j): tuple(normal(s.name) for s in j.stops) for j in old + new}
     def key(j):
         labels = names[id(j)]
-        return normal(j.agency), labels[0], labels[-1], j.stops[0].departure
+        # Line-level coverage and review cases retain the exact source
+        # operator and line labels. Keep their identity consistent here.
+        return j.agency, j.route, labels[0], labels[-1], j.stops[0].departure
 
     def duplicates(group):
         counts = Counter(map(key, group))
@@ -138,7 +140,7 @@ def _pair_route(old: list[Journey], new: list[Journey]) -> list[Result]:
                 if left[0] == right[0] or left[-1] == right[-1]:
                     uncertain.add((i, k))
                 continue
-            if normal(a.agency) == normal(b.agency):
+            if a.agency == b.agency and a.route == b.route:
                 candidate = _candidate(a, b, left, right)
                 if candidate is not None:
                     edges[i, k] = candidate

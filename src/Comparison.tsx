@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, ChevronDown, FileUp, GitCompareArrows, Search } from 'lucide-react'
+import { ArrowDown, ArrowRight, ChevronDown, FileUp, GitCompareArrows, Search, ClipboardCheck } from 'lucide-react'
+import { QualityReview } from './QualityReview.tsx'
+import { qualityText } from './qualityText.ts'
+import { clock } from './reviews.ts'
+import './quality.css'
 import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
@@ -89,12 +93,6 @@ const labels = {
     source:'Data och metod', localTime:'Tiderna följer trafikdygnet. 24:10 betyder 00:10 nästa dag.', focus:'Påstigning', route:'Buss',
   },
 } satisfies Record<Language, {reasons: Record<Reason, string>, [key:string]:unknown}>
-
-function clock(value: number | null | undefined) {
-  if (value == null) return '—'
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return pad(Math.floor(value/3600)) + ':' + pad(Math.floor(value/60)%60) + (value%60 ? ':' + pad(value%60) : '')
-}
 
 function JourneyTable({lang, side, title}: {lang:Language, side:Side, title:string}) {
   const t = labels[lang]
@@ -190,16 +188,41 @@ function Results({lang, report}: {lang:Language, report:ScheduleReport}) {
   </>
 }
 
-export function Comparison({lang}:{lang:Language}) {
+function initialSource(quality: boolean): Archive {
+  const sample = new URLSearchParams(location.search).get('sample')
+  return archives.find(key=>key === sample) ?? (quality ? 'december' : 'revision')
+}
+
+export function Comparison({lang,today,quality,setQuality}:{
+  lang:Language, today:string, quality:boolean, setQuality:(v:boolean)=>void
+}) {
   const t = labels[lang]
-  const [source, setSource] = useState<Source>('revision')
+  const q = qualityText[lang]
+  const [source, setSource] = useState<Source>(()=>initialSource(quality))
   const [report, setReport] = useState<ScheduleReport>()
   const [failed, setFailed] = useState(false)
   const picker = useRef<HTMLInputElement>(null)
   const serial = useRef(0)
+  const dirty = useRef(false)
+  function writeURL(active: boolean, selection: Source) {
+    const params = new URLSearchParams({view:active ? 'quality' : 'compare',lang})
+    if (selection !== 'file') params.set('sample',selection)
+    if (location.search !== '?' + params) history.replaceState(null,'','/?'+params)
+  }
+  function switchView(active: boolean) {
+    if (active === quality || (dirty.current && !window.confirm(q.reset))) return
+    dirty.current = false
+    setQuality(active)
+    writeURL(active,source)
+  }
 
   async function load(choice:Source, file?:File) {
+    if (dirty.current && !window.confirm(q.reset)) return
+    dirty.current = false
     const current = ++serial.current
+    // Files are transient. Preserve the last public archive URL so opening a
+    // private report never triggers navigation or a browser favicon refresh.
+    if (choice !== 'file') writeURL(quality,choice)
     setSource(choice)
     setReport(undefined)
     setFailed(false)
@@ -216,13 +239,19 @@ export function Comparison({lang}:{lang:Language}) {
       if (serial.current === current) setReport(parseReport(raw))
     } catch { if (serial.current === current) setFailed(true) }
   }
-  useEffect(()=>{void load('revision'); return ()=>{serial.current++}},[])
-  return <main className="comparison" id="departures" tabIndex={-1}>
+  useEffect(()=>{void load(initialSource(quality)); return ()=>{serial.current++}},[])
+  return <main className={'comparison'+(quality?' quality':'')} id="departures" tabIndex={-1}>
     <section className="review-head"><div className="wrap">
-      <div className="region"><GitCompareArrows size={17}/>{t.region}</div>
-      <h1>{t.title}</h1>
-      <p className="review-description">{t.subtitle}</p>
-      <p className="mobile-description">{lang === 'en' ? 'For analysis only. Check the planner before travel.' : 'Endast för analys. Kontrollera resan i reseplaneraren.'}</p>
+      <div className="analysis-heading">
+        <h1>{quality ? q.title : t.title}</h1>
+        <div className="analysis-nav" role="group" aria-label={q.nav}>
+          <button aria-pressed={!quality} onClick={()=>switchView(false)}><GitCompareArrows size={16}/>{t.title}</button>
+          <button aria-pressed={quality} onClick={()=>switchView(true)}><ClipboardCheck size={16}/>{q.title}
+            {report?.quality && <span aria-hidden>{report.quality.cases.length}</span>}</button>
+        </div>
+      </div>
+      <p className="review-description">{quality ? q.subtitle : t.subtitle}</p>
+      <p className="mobile-description">{quality ? q.noAlert : lang === 'en' ? 'For analysis only. Check the planner before travel.' : 'Endast för analys. Kontrollera resan i reseplaneraren.'}</p>
       <div className="report-picker">
         <select value={source} aria-label={t.input} onChange={e=>void load(e.target.value as Archive)}>
           {source==='file' && <option value="file" disabled>{t.local}</option>}
@@ -238,7 +267,8 @@ export function Comparison({lang}:{lang:Language}) {
       </div>
     </div></section>
     <div className="wrap review-main">
-      {failed ? <p role="alert">{t.error}</p> : !report ? <p role="status">{t.loading}</p> : <>
+      {failed ? <p role="alert">{t.error}</p> : !report ? <p role="status">{t.loading}</p> : quality ?
+        <QualityReview key={serial.current} report={report} lang={lang} today={today} imported={source==='file'} dirty={dirty}/> : <>
         <div className="report-note"><span>{t.notes[source]}</span>
           <a href="https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/archive" target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
         </div>

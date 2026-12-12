@@ -1,0 +1,160 @@
+.analysis-heading,.analysis-nav,.qa-top,.qa-tools,.qa-count,.qa-action,.qa-choices,.qa-save,.qa-confirm,
+.qa-item-top,.qa-case-top,.qa-search,.qa-variant-top,.qa-at,.qa-trip-detail summary,.qa-provenance summary,.qa-evidence h3 {
+  display:flex; align-items:center; gap:9px
+}
+.analysis-heading,.qa-top { justify-content:space-between; flex-wrap:wrap }
+.analysis-nav {
+  border-radius:14px; background:#fff; border:1px solid #c9dedf; padding:4px; gap:3px
+}
+.analysis-nav button { gap:7px; padding:7px 14px; font-size:14px; border-radius:10px; min-height:38px }
+.analysis-nav button[aria-pressed=true],.qa-action.dark,.qa-switch button[aria-pressed=true] {
+  background:#143849; color:white
+}
+.analysis-nav button span { font-size:12px; background:#d8ecef; color:var(--ink); padding:2px 6px; border-radius:10px }
+.analysis-nav button:hover,.qa button:hover { box-shadow:inset 0 0 0 2px #4c858a }
+.quality .review-head { padding:18px 0 22px }
+.quality .review-main { padding-top:18px }
+.quality .report-picker { margin-top:15px }
+.qa { font-size:14px; line-height:1.5; overflow-wrap:anywhere; --border:#d6e0e1; --deep:#075f57 }
+.qa h2,.qa h3,.qa p { margin:0 }
+.qa-top { margin-bottom:12px }
+.qa-count { color:var(--muted) }
+.qa-count strong { font-size:18px; letter-spacing:-.4px; color:var(--ink) }
+.qa-count svg { color:var(--deep) }
+.qa-count progress { accent-color:var(--deep); height:12px; width:115px; margin-left:4px }
+.qa-tools,.qa-options,.qa-confirm,.qa-save { flex-wrap:wrap }
+.qa-action,.qa-options button,.qa-choices button {
+  min-height:40px; border-radius:10px; border:1px solid var(--border); background:white; padding:8px 13px;
+  font-size:14px; gap:7px; line-height:1.25
+}
+.qa button:disabled { opacity:.55; cursor:default; box-shadow:none }
+.qa-options { display:flex; gap:9px; margin:0 0 12px; border-radius:14px; padding:15px; background:#ecf3f5 }
+.qa-options p,.qa-confirm { flex-basis:100% }
+.qa-options .qa-remove { color:#983437 }
+.qa-confirm { padding:10px; background:#ffe9e6; border-radius:10px }
+.qa-provenance { font-size:13px; background:#ebf1f3; color:#344f5e; border-radius:11px; margin-bottom:18px }
+.qa-provenance summary,.qa-trip-detail summary { cursor:pointer; padding:12px 15px; border-radius:10px; list-style:none }
+.qa summary::-webkit-details-marker { display:none }
+.qa-provenance summary span:last-of-type { margin-left:auto; font-weight:740; flex-shrink:0 }
+.qa-provenance[open] summary > svg:last-child,.qa-trip-detail[open] summary > svg:last-child { transform:rotate(180deg) }
+.qa-provenance>div,.qa-variants { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr)); gap:10px }
+.qa-provenance>div,.qa-provenance>p,.qa-provenance>a { margin:0 14px 8px }
+.qa-provenance section { background:white; padding:12px; border-radius:10px }
+.qa code { font-size:12px; overflow-wrap:anywhere }
+.qa a,.qa-return,.qa-empty button { color:var(--deep); gap:5px; text-decoration:underline; text-underline-offset:3px }
+.qa-layout { display:grid; grid-template-columns:minmax(286px,30fr) minmax(0,70fr); gap:20px; align-items:start }
+.qa-queue,.qa-detail,.qa-empty { background:white; border:1px solid var(--border); border-radius:18px; min-width:0; scroll-margin-top:12px }
+.qa-queue { padding:17px }
+.qa-queue h2 { font-size:19px; letter-spacing:-.6px; margin:0 0 13px }
+.qa-queue h2 span { padding:2px 8px; background:#e7f2f1; color:var(--deep); font-size:14px; border-radius:9px; margin-left:4px }
+.qa-search { position:relative }
+.qa-search svg { position:absolute; left:12px; color:var(--muted) }
+.comparison .qa-search input[type=search] { width:100%; padding-left:36px }
+.qa-search input::placeholder { color:var(--muted) }
+.qa-search svg { pointer-events:none }
+.qa-switch { display:flex; margin:11px 0 15px; padding:3px; border-radius:11px; background:#eff4f5; gap:3px }
+.qa-switch button { font-size:13px; min-height:34px; flex:auto; padding:4px 7px }
+.qa-items { display:grid; gap:9px; max-height:610px; overflow-y:auto; padding:5px; margin:-5px }
+.qa-items>button {
+  background:white; border-radius:12px; text-align:left; padding:14px; display:grid; gap:4px; width:100%;
+  justify-content:stretch; border:1px solid #dfe6e7; color:#415b6a; font-size:13px; font-weight:540; line-height:1.45
+}
+.qa-items>button[aria-pressed=true] { border-color:#177d73; box-shadow:inset 0 0 0 1px #177d73; background:#edf8f6 }
+.qa-items>button strong { color:var(--ink); font-size:15px; letter-spacing:-.25px }
+.qa-item-top { color:var(--deep); font-weight:700; margin-bottom:4px; gap:5px }
+.qa-item-top>svg:last-child { margin-left:auto }
+.qa-line { padding:4px 10px; border-radius:7px; background:#174e61; color:white; font-size:14px; font-weight:800; margin-right:4px; line-height:1.4 }
+.qa-items>button[aria-pressed=true] .qa-line { background:var(--deep) }
+.qa-empty { padding:18px }
+.qa-empty button { display:flex; margin-top:6px; font-size:14px }
+.qa-detail { padding:clamp(16px,2.1vw,28px) }
+.qa-case-top { font-size:13px; font-weight:620; color:var(--muted); flex-wrap:wrap }
+.qa-status { display:inline-flex; margin-left:auto; border-radius:8px; background:#e4f2ee; color:#075446; font-size:13px; padding:5px 10px; font-weight:750 }
+.qa-status.open { color:#80400b; background:#ffedd6 }
+.qa-status.confirmed { color:#842829; background:#ffebea }
+.qa-detail h2 { font-size:clamp(23px,2.3vw,30px); letter-spacing:-.8px; font-weight:795; margin-top:11px }
+.qa-dates { font-weight:630; color:var(--muted) }
+.qa p.qa-why { margin:10px 0 15px; color:#385362 }
+.qa h3 { font-size:16px; letter-spacing:-.35px; margin-bottom:4px }
+.qa-evidence { background:#f0f5f6; padding:16px; border-radius:13px; color:#355160 }
+.qa-evidence h3 { color:var(--ink) }
+.qa-evidence a { min-height:34px; margin-top:4px }
+.qa-variants { margin-top:13px }
+.qa-variants>div { background:#fff; padding:14px; border-radius:11px; border:1px solid #d6e2e4; color:#435f6e; font-size:13px }
+.qa-variant-top { font-size:16px; font-weight:770; color:#114956; gap:5px; flex-wrap:wrap }
+.qa-variant-top small { font-size:12px; font-weight:700; color:#1e6057; border-radius:6px; padding:3px 6px; background:#e1f3ef; margin-left:auto }
+.qa-at { font-size:25px; font-weight:800; color:var(--ink); letter-spacing:-.55px; margin:3px 0 }
+.qa table { font-size:14px; width:100%; border-collapse:collapse; text-align:right }
+.qa caption { text-align:left; color:var(--ink); font-size:16px; font-weight:750; margin-bottom:10px }
+.qa th,.qa td { padding:7px 8px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums }
+.qa thead th { background:#e0ecef; color:#274957 }
+.qa th:first-child { text-align:left }
+.qa td { white-space:nowrap; font-weight:670 }
+.qa th small { display:block; font-size:12px; font-weight:520 }
+.qa .qa-coverage { background:white; margin-bottom:8px }
+.qa-missing,.qa-highlight { color:#903519; background:#ffebd4 }
+.qa-trip-detail { margin-top:11px }
+.qa-trip-detail summary { color:#205969; border:1px solid var(--border); font-weight:700 }
+.qa-trip-detail summary svg:last-child { margin-left:auto }
+.qa-trip-detail label { display:grid; margin:12px 0; gap:5px; font-weight:660 }
+.qa-trip-detail select { width:100% }
+.qa-call-list { max-height:320px; overflow:auto; margin:10px 0 }
+.qa-call-list thead { position:sticky; top:0 }
+.qa-decision { border-top:1px solid var(--border); margin-top:18px; padding-top:16px }
+.qa-decision ol { padding:0; list-style:none; margin:12px 0 }
+.qa-decision li { margin-bottom:8px; background:#f2f6f7; border-radius:10px; padding:12px 14px }
+.qa-decision li p { white-space:pre-wrap; margin-top:6px }
+.qa-decision time { font-size:12px; color:var(--muted); margin-left:8px }
+.qa-choices { margin:10px 0; flex-wrap:wrap }
+.qa-choices [aria-pressed=true] { border-color:#0e7065; color:#10574f; background:#dff4ef; box-shadow:inset 0 0 0 1px #0e7065 }
+.qa-decision label { display:block; font-weight:680; margin-top:12px }
+.qa textarea { margin-top:5px; min-height:78px; height:auto; padding:10px 12px; border:1px solid #adbec1; border-radius:10px; font:inherit; font-weight:490; resize:vertical; color:var(--ink) }
+.qa textarea::placeholder { color:var(--muted) }
+.qa-save { margin-top:11px; gap:14px }
+.qa-save small { color:#405c6a; flex:1 1 270px; font-size:12px }
+.qa-result:not(:empty) { margin:10px 0; color:var(--deep); font-weight:670 }
+.qa-result[role=alert] { color:#972d2d }
+.qa-return { display:none }
+@media(max-width:900px) {
+  .analysis-heading { gap:6px; margin-bottom:12px }
+  .analysis-nav button { padding-inline:9px; font-size:13px }
+  .qa-layout { gap:12px; grid-template-columns:minmax(236px,31fr) minmax(0,69fr) }
+  .qa-queue { padding:11px }
+  .qa-items>button { padding:11px }
+  .qa-switch button { padding-inline:5px }
+  header .settings { gap:12px }
+}
+@media(max-width:740px) {
+  .analysis-nav { width:100%; gap:4px; align-items:stretch }
+  .analysis-nav button { flex:1; padding-inline:4px; line-height:1.2; gap:4px }
+  .analysis-nav button svg { display:none }
+  .analysis-nav button span { display:none }
+  .quality .review-head { padding:11px 0 14px }
+  header .compare-link { width:auto; flex:1 1 43%; font-size:13px }
+  header .settings > .compare-link:only-of-type { flex:1 0 100%; justify-content:flex-start }
+  header .quality-link { order:5; justify-content:flex-end }
+  header .quality-link+ .compare-link { order:4 }
+  .qa-layout { grid-template-columns:minmax(0,1fr) }
+  .qa-queue { padding:13px }
+  .qa-tools { gap:6px; width:100% }
+  .qa-tools button { flex:1; padding-inline:6px; font-size:13px }
+  .qa-provenance summary { padding:10px; flex-wrap:wrap; gap:6px }
+  .qa-provenance summary span:first-of-type { flex:1 }
+  .qa-provenance summary span:last-of-type { width:92%; text-align:right }
+  .qa-detail { padding:14px }
+  .qa-items { display:flex; overflow:auto; scroll-snap-type:x proximity }
+  .qa-items>button { flex:0 0 min(87%,285px); scroll-snap-align:center; font-size:12px }
+  .qa-queue h2 { margin:0 0 8px }
+  .qa-evidence { padding:11px; font-size:13px }
+  .qa table { font-size:12px }
+  .qa th,.qa td { padding:5px 3px }
+  .qa th small { font-size:11px }
+  .qa-choices button { width:100% }
+  .qa-return { margin:14px auto 0; display:flex }
+}
+@media(max-width:410px) {
+  .brand { font-size:16px; gap:4px }
+  .brand img { width:29px; height:auto }
+  header .compare-link:not(:only-of-type) svg { display:none }
+  .qa-count progress { max-width:76px }
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from engine.report import compare_feeds
 from engine.match import normal
+from validation.archive.notice import notice_cases
 
 HERE = Path(__file__).parent
 RELEASES = {
@@ -77,11 +78,15 @@ def outcome(case, rows):
 
 def evaluate(root, release):
     filename, earlier, later = RELEASES[release]
-    cases = json.loads((HERE / filename).read_text(encoding="utf-8"))["cases"]
+    notice = json.loads((HERE / filename).read_text(encoding="utf-8"))
+    cases = notice["cases"]
     pairs = sorted({(date.fromisoformat(c[2]), date.fromisoformat(c[3])) for c in cases})
     report = compare_feeds(root / f"blekinge-{earlier}.zip", root / f"blekinge-{later}.zip", pairs,
                            routes={c[0] for c in cases}, agency="Blekingetrafiken")
-    return report, [(c, *outcome(c, report["rows"])) for c in cases]
+    results = [(c, *outcome(c, report["rows"])) for c in cases]
+    if report.get("quality") is not None:
+        report["quality"]["cases"].extend(notice_cases(results, report["rows"], notice["source"], at))
+    return report, results
 
 
 def main():

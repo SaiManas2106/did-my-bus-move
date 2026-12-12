@@ -23,6 +23,8 @@ The Python command compares all journeys on the selected lines, prints the resul
 
 Run `npm run dev` and select **Compare schedules**. The build prepares the same four reports from the ZIPs. Use **All records** to investigate specific departures, including those with no detected change. Each candidate is a journey record. A review involving three possible matches and one earlier record can produce four rows. Counts across the two file choices overlap.
 
+Open **[Quality review](../../QUALITY.md)** for the same selected comparison. The 3 and 10 December files yield 52 withheld records grouped into three cases plus a separate unconfirmed notice for Kallinge F17. Each October report includes six notice disagreements. The added cases leave the original matching scores unchanged.
+
 ## October 2024
 
 The [answer key](holdout.json) records the twelve examples with explicit clock times in the operator notice, before the first October comparison. The line 150 paragraph had no precise time pair and is excluded. We compared Monday 14 with Monday 21 October. This is a separate historical timetable release from the one used to design the rider pilot.

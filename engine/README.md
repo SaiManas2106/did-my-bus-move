@@ -30,7 +30,9 @@ The default target is `reports/comparison.json`. Successful runs replace the sel
 
 ## Reading the JSON
 
-Each report contains a version, SHA-256 digests of the two input ZIPs, compared dates, optional boarding filter, category totals and rows. Each row gives the schedule dates, line, classification, reason and the two journey records when available. Stop tuples contain name, arrival seconds, departure seconds, regular pickup, regular drop-off and whether the time is exact. A missing time is null. The interface accepts at most 32 MiB, 20,000 rows and 500 stops per trip. Narrow large reports by operator, route or date.
+Each report contains a version, SHA-256 digests of the two input ZIPs, compared dates, optional boarding filter, category totals and rows. Each row gives the schedule dates, line, classification, reason and the two journey records when available. Stop tuples contain name, arrival seconds, departure seconds, regular pickup, regular drop-off and whether the time is exact. A missing time is null. The parallel `stopIds` array retains the source stop ID at each position. The interface accepts at most 32 MiB, 20,000 rows and 500 stops per trip. Narrow large reports by operator, route or date.
+
+The `quality` section holds the feed versions, declared coverage dates and [grouped cases](../QUALITY.md). Each case references zero-based row indices for one operator, route and date pair. A conflict points to the first differing call within a duplicate departure group. Its index is zero-based in JSON and one-based on screen. Coverage counts are ordered by service date, then file A and file B. A null count means that day was unavailable. The engine groups unresolved trips before applying `--board`, so a filter on Rosenholm retains the competing Silleboda records. Coverage cases retain the selected journeys and full-line counts. Only the separate archive replay attaches curated notice disagreements. Review decisions are stored separately by the browser.
 
 | Category | Meaning |
 | --- | --- |
@@ -41,7 +43,7 @@ Each report contains a version, SHA-256 digests of the two input ZIPs, compared 
 | `review` | A confident pairing was withheld. At most five example counterpart IDs are shown. |
 | `unchanged` | The matched stops, access and times agree in these files. Later operator corrections may exist. |
 
-The initial implementation handles bus types 3 and 700–799. It rejects active frequency-based schedules and unsupported on-demand windows. It uses parent stations where available, so platform changes may be invisible. Renumbering, operator changes, partially populated feeds and short-turn services can lead to incorrect or missed pairings. A whole day with no selected service is rejected. Compare several active lines together to inspect a line that appears only on one side. The cross-file gap check cannot detect every missing trip.
+The engine handles bus types 3 and 700–799. It rejects active frequency-based schedules and unsupported on-demand windows. It uses parent stations where available, so platform changes can be missed during pairing. Renumbering, operator changes, partially populated feeds and short-turn services can lead to incorrect or missed pairings. A whole day with no selected service is rejected unless overlapping snapshots establish a coverage discrepancy for every affected line. In that case all affected records go to review. The cross-file gap check cannot detect every missing trip.
 
 ## Verification
 

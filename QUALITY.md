@@ -1,0 +1,51 @@
+# Reviewing timetable evidence
+
+**Can an operator trace a suspicious change to the original records before it reaches passengers?** The December example shows why departure and arrival times alone can be misleading. Three journeys agree about both ends of a trip, yet disagree about an intermediate stop.
+
+![Review of the competing 06:37 stops on line 150](examples/Quality-en.png)
+
+[Swedish mobile view](examples/Quality-sv.png) · [Run locally](README.md#try-it-locally) · [Engine reference](engine/README.md) · [Data provenance](validation/archive/SOURCES.md)
+
+## A one-minute review
+
+1. Open **Quality review** in the local pilot. The December 3 and 10 comparison opens with four cases. Select **150**. For Saturday 19 December, two 06:00 departures from Kallinge torg list **Silleboda** at 06:37. The third lists **Rosenholm**. Stop 29 is the first difference. The files alone cannot tell a rider which of those stops to use.
+2. Expand **Trip IDs and stop times**. Select the earlier journey and each of the three later records. The table highlights the differing call on the relevant trips and preserves the original stop IDs. Search the queue for `740032108` to see why filtering for Rosenholm must keep the alternatives.
+3. Clear the search and select **600**. The first file has zero journeys for 7 December. The second has 44 for that very same day. Both files list 44 on 14 December. This produces one coverage case. Calling the 44 records new services would be unsupported.
+4. Select **Confirm issue** to record that the files disagree. For a sample note, use “On 7 December file A lists zero line 600 trips and file B lists 44. Verify the earlier release.” Save the decision, then open **Export review**. Download the text report to read the evidence or save the JSON to resume on another browser. A decision only changes the local review history.
+5. Choose the **10 December** comparison. Its two covered Mondays show the 05:30 → 05:28 shift under **Compare schedules**. The earlier review stays with its original report. Switch back to see it again.
+
+## What enters the queue
+
+| Finding | Evidence to inspect | Appropriate next check |
+| --- | --- | --- |
+| Conflicting stops or times | The earliest differing call among records with the same departure and endpoints in one file. Arrival, departure, stop ID, boarding, alighting and exactness all matter. | Check the specific stop and service day with the operator. Other calls may differ too. |
+| Duplicate departure | Same departure and endpoints with no differing call in the duplicate group. | Verify whether records represent distinct services. |
+| Missing service data | Full-line counts from both snapshots on both dates, before boarding filters. A dash means the optional day is unavailable. | Compare another release and check the service calendar. A zero in one file cannot prove cancellation. |
+| Notice disagreement | Manually transcribed published times, source link and any unique unchanged journey supporting the previous time. | Confirm stop, direction, date and timing in a separate source. A blank record list means no unique retained match was found. |
+| Uncertain match or timing issue | Candidate IDs, trip sequences, missing or repeated boarding stops, estimated times and access restrictions. | Review the full trip before using a time. |
+
+Every row classified as `review` belongs to one case. A separate notice case can refer to an unchanged record or have no linked row. The [archive replay](validation/archive/replay.py) adds these cases for its curated notice examples. An ordinary local comparison has no announcement source. Cases do not cover every possible error. **Compare schedules** still shows added, removed and changed records requiring judgement even when the queue is empty.
+
+## Source and decision safeguards
+
+- Expand **Source files** for the versions, declared coverage, service dates, SHA-256 hashes of both ZIPs and report fingerprint. The engine checks both inputs again after reading. The browser validates the structure, counts, case membership, first difference and linked boarding evidence. Use known sources. A hash cannot authenticate a publisher.
+- The date check uses the Stockholm calendar. Expired declared coverage or past comparison dates take priority. Missing or non-date versions are unknown. Future or reversed dates warrant investigation. A later ISO version over seven days old prompts an update check. Seven days is an advisory choice for this pilot. A version date cannot prove exactly when a file became available.
+- **Confirm issue** records a discrepancy. **Mark explained** records why the reviewer considers it understood. Both require 8–1,200 characters of evidence. **Reopen case** adds a reason and keeps the previous decision. No outcome changes a passenger card or approves an alert.
+- Saved decisions use this browser's local storage on this origin. The review contains case IDs, outcomes, device timestamps, notes, source hashes and a SHA-256 fingerprint of the parsed report, including field order. The report itself stays in memory. Keep personal information out of notes. On a shared computer, clear the local decisions under **Export review** after saving any needed backup.
+- The text export includes all cases, trip IDs and relevant differences. The JSON backup contains decisions and requires the same report. Import rejects a different fingerprint, invalid history, unknown case, incompatible prior entries or a file over 4 MiB. It cannot verify the author's identity. Use trusted backups.
+- If storage is unavailable, export before leaving. If another tab changes the review, copy unsaved notes and export saved decisions before reloading. The checks detect stale writes. This is a local, single-reviewer tool with no shared database, access controls or signed audit log.
+- The file picker accepts comparison JSON up to 32 MiB. Older reports without quality evidence remain readable under **Compare schedules**. Regenerate them with the current engine for review. Fingerprinting requires localhost or HTTPS. External links open the cited websites only when followed.
+
+## Reproduce the checks
+
+Run `npm run check` after [setup](README.md#try-it-locally). The suite runs the engine, imports actual CLI output into the browser parser, replays archived schedules, checks the passenger examples and exercises the production build. [Browser tests](tests/quality.spec.mjs) cover exports, restore, data changes, damaged storage, conflicting edits, keyboard access and small screens. CI repeats the browser tests in WebKit.
+
+The development and production builds check all seven distributed archive ZIPs against [recorded SHA-256 values](validation/integrity.py) before generating examples. Run `python -m validation.integrity` for this check alone. Keep rebuilt ZIPs in a separate folder because compression differences can change the digest even for identical tables.
+
+| Evidence | Outcome | Interpretation |
+| --- | --- | --- |
+| [October and December releases](validation/archive/README.md) | 6/12 October examples in each comparison. 4/7 and 5/7 December examples. | Some published changes remain unresolved. The comparisons overlap. |
+| [First weekday departures](validation/first_departures/README.md) | 8/12 exact departure and arrival pairs across two dates. Four differences on line 5. | The PDF times were recorded before the replay. Literal naming and the single-trip requirement matter. |
+| [Rider pilot](validation/README.md) | Nine dated times agree with schedule records. Two service dates have multiple matching records. | Agreement at the selected endpoints cannot certify intermediate stops. |
+
+These are offline regression checks. Passing means the results, including the disagreements, are reproducible. Measuring false warnings requires independently labelled changed and unchanged trips across more releases. A live trial would also need time-stamped ingestion, correction handling and monitoring. No alerts, deployment or rider feedback are part of this evaluation.

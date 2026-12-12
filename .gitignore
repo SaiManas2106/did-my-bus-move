@@ -15,6 +15,7 @@ __pycache__/
 *.py[cod]
 *.zip
 !validation/archive/fixtures/blekinge-????????.zip
+!validation/first_departures/fixtures/blekinge-????????.zip
 reports/
 public/comparisons/
 .venv/

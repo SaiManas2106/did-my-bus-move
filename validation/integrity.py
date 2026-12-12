@@ -1,0 +1,44 @@
+"""Verify the exact distributed archive slices before using recorded results."""
+from hashlib import file_digest
+from pathlib import Path
+
+
+ROOT = Path(__file__).parent
+# Values transcribed from archive/SOURCES.md and first_departures/README.md.
+SNAPSHOTS = {
+    "archive": {
+        "20241009": "42e3a6ffeaf3ad1f11e84595a28ec5b5230f89b25dd0e790737a01538eb8f71a",
+        "20241017": "1d60d6a4e392fad08bff3c9488a5f72972a806e362d23aaed0bc0332f07c7ad5",
+        "20241021": "3bdb434be0dd6f21309bf683971c742361d69cb2f5736ec46ead6463cf79e383",
+        "20261203": "9574b61e7d2af48317cf9e7abf838dfcff99d51780e8f9804c2eb396c35f95ce",
+        "20261210": "7b9b7d1365d183da6b66b9c8ea7c0138a78b061e6a6fa50a515fee1ef75513c6",
+    },
+    "first_departures": {
+        "20260724": "c02a9f0915d5e2d0f1cb22954d80c0a3c2e3fbb175412d10c6ec8116a997ae18",
+        "20260807": "bf0c8501fc5c7c9995c72054f7b50f1a7acf74738128def33a3f0a8222cd62d8",
+    },
+}
+
+
+def verify(directory, expected):
+    for stamp, digest in expected.items():
+        path = directory / f"blekinge-{stamp}.zip"
+        if not path.is_file():
+            raise ValueError(f"{path.name} is missing. Restore the distributed archive fixture.")
+        with path.open("rb") as stream:
+            actual = file_digest(stream, "sha256").hexdigest()
+        if actual != digest:
+            raise ValueError(f"{path.name} differs from its recorded SHA-256. Check the source before replay.")
+
+
+def main():
+    for suite, expected in SNAPSHOTS.items():
+        try:
+            verify(ROOT / suite / "fixtures", expected)
+        except (OSError, ValueError) as error:
+            raise SystemExit(str(error)) from error
+        print(f"{suite}: {len(expected)} distributed snapshots verified against SHA-256")
+
+
+if __name__ == "__main__":
+    main()

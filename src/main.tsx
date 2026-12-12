@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight, ArrowUpRight, Bell, BusFront, CalendarDays, CalendarCheck2, Check,
-  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown, GitCompareArrows, ArrowLeft
+  CircleHelp, Clock3, Copy, Info, Link2, MapPin, Plus, Share2, X, ChevronDown, GitCompareArrows, ArrowLeft, ClipboardCheck
 } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import './styles.css'
@@ -17,7 +17,8 @@ import { Comparison } from './Comparison.tsx'
 import './comparison.css'
 
 const site = publicOrigin(import.meta.env.VITE_PUBLIC_ORIGIN)
-const comparing = new URLSearchParams(location.search).get('view') === 'compare'
+const startingView = new URLSearchParams(location.search).get('view')
+const comparing = startingView === 'compare' || startingView === 'quality'
 const loadSelection = () => readSelection(location.href, navigator.language)
 
 type Panel = { view: 'about' } | { view: 'share' | 'sources' | 'preview', item: Change }
@@ -142,7 +143,9 @@ function App() {
   const [today, setToday] = useState(() => stockholmDay())
   const t = words[lang]
   const archived = today > lastDay
-  const compareLabel = lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
+  const [quality, setQuality] = useState(startingView === 'quality')
+  const qualityLabel = lang === 'en' ? 'Quality review' : 'Kvalitetsgranskning'
+  const compareLabel = quality ? qualityLabel : lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
   const pilotLabel = lang === 'en' ? 'Back to pilot' : 'Till piloten'
 
   useLayoutEffect(() => {
@@ -178,7 +181,8 @@ function App() {
 
   function navigate(nextId: string, nextDay: string, nextLang = lang) {
     if (nextId === id && nextDay === day && nextLang === lang) return
-    const url = comparing ? '/?view=compare&lang=' + nextLang : cardUrl(location.href, nextLang, nextId, nextDay)
+    const url = comparing ? new URL(location.href) : new URL(cardUrl(location.href, nextLang, nextId, nextDay))
+    url.searchParams.set('lang', nextLang)
     if (nextLang === lang) history.pushState(null, '', url)
     else history.replaceState(null, '', url)
     setSelection(loadSelection())
@@ -194,6 +198,9 @@ function App() {
       <div className="wrap row">
         <a className="brand" href={'/?lang=' + lang}><img src="/bus.svg" alt="" width="41" height="41"/>Did My Bus Move?</a>
         <div className="settings">
+          {!comparing && <a className="compare-link quality-link" href={'/?view=quality&lang=' + lang}>
+            <ClipboardCheck size={17}/>{qualityLabel}
+          </a>}
           <a className="compare-link" href={comparing ? '/?lang=' + lang : '/?view=compare&lang=' + lang}>
             {comparing ? <ArrowLeft size={17}/> : <GitCompareArrows size={17}/>}
             {comparing ? pilotLabel : compareLabel}
@@ -208,7 +215,7 @@ function App() {
         </div>
       </div>
     </header>
-    {comparing ? <Comparison lang={lang}/> : <main>
+    {comparing ? <Comparison lang={lang} today={today} quality={quality} setQuality={setQuality}/> : <main>
       <section className="hero">
         <div className="wrap">
           <div className="intro">

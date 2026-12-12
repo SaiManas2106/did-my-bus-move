@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "reports": "python -X utf8 -m validation.archive.replay --output public/comparisons --check",
+    "reports": "python -m validation.integrity && python -X utf8 -m validation.archive.replay --output public/comparisons --check",
     "predev": "npm run reports",
     "prebuild": "npm run reports",
     "dev": "vite --host 127.0.0.1",
@@ -13,7 +13,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "benchmark": "node --experimental-strip-types validation/benchmark.mjs",
-    "test:engine": "python -m unittest discover -s engine/tests && python -m unittest validation.challenge.test_scoring && python -m validation.challenge",
+    "test:engine": "python -m unittest discover -s engine/tests && python -m unittest validation.challenge.test_scoring && python -m validation.challenge && python -X utf8 -m validation.first_departures --check",
     "check": "npm test && npm run test:engine && npm run benchmark && npm run build && npm run test:browser"
   },
   "dependencies": {

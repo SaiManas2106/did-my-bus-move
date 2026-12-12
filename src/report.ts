@@ -20,6 +20,7 @@ export interface Side {
   time: number
   arrival: number
   calls: Call[]
+  stopIds?: string[]
 }
 
 export interface ReportRow {
@@ -33,6 +34,28 @@ export interface ReportRow {
   alternatives: string[]
 }
 
+type Bounds = [start: string | null, end: string | null]
+const caseKinds = ['conflict', 'duplicate', 'coverage', 'ambiguous', 'timing', 'notice'] as const
+
+export interface QualityCase {
+  id: string
+  kind: typeof caseKinds[number]
+  route: string
+  agency: string
+  oldDate: string
+  newDate: string
+  rows: number[]
+  conflict: {side: 'before' | 'after', index: number} | null
+  counts: [number, number | null, number | null, number] | null
+  notice: {stop: string, previous: string | null, time: string, url: string} | null
+}
+
+export interface ReportQuality {
+  versions: [string | null, string | null]
+  coverage: [Bounds, Bounds]
+  cases: QualityCase[]
+}
+
 export interface ScheduleReport {
   format: 'did-my-bus-move/1'
   source: 'local' | 'synthetic' | 'archive'
@@ -41,6 +64,7 @@ export interface ScheduleReport {
   pairs: [string, string][]
   counts: Partial<Record<Kind, number>>
   rows: ReportRow[]
+  quality?: ReportQuality
 }
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -71,6 +95,10 @@ function validSide(side: unknown): side is Side {
       !oneOf(side.direction, ['', '0', '1']) || !text(side.from) || !text(side.to) ||
       !seconds(side.time) || !seconds(side.arrival) || !Array.isArray(side.calls) ||
       side.calls.length < 2 || side.calls.length > 500) return false
+  if ('stopIds' in side) {
+    if (!Array.isArray(side.stopIds) || side.stopIds.length !== side.calls.length) return false
+    for (const id of side.stopIds) if (!text(id)) return false
+  }
   let latest = 0
   for (const call of side.calls) {
     if (!Array.isArray(call) || call.length !== 6 || !text(call[0]) ||
@@ -134,7 +162,201 @@ function validReport(data: unknown): data is ScheduleReport {
   return true
 }
 
+function bounds(value: unknown): value is Bounds {
+  return Array.isArray(value) && value.length === 2 &&
+    (value[0] === null || day(value[0])) && (value[1] === null || day(value[1])) &&
+    (!value[0] || !value[1] || value[0] <= value[1])
+}
+
+function covers([first, last]: Bounds, date: string) {
+  return (!first || first <= date) && (!last || date <= last)
+}
+
+function validNotice(value: unknown): value is NonNullable<QualityCase['notice']> {
+  const clock = (v: unknown) => text(v) && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v)
+  return object(value) && text(value.stop) && (value.previous === null || clock(value.previous)) &&
+    clock(value.time) && text(value.url) &&
+    /^https:\/\/(?:www\.)?blekingetrafiken\.se\/[^?#\\\s]+$/.test(value.url)
+}
+
+function label(name:string) {
+  return name.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()
+}
+
+// These public stop names differ in the announcement and GTFS. Keep the
+// explicit aliases in sync with validation/archive/replay.py. Never use a
+// substring or the nearest departure to justify attaching a journey.
+const aliases = new Map([
+  ['Ryd bussterminal','Ryd terminal'], ['Karlshamn','Karlshamn Resecentrum'],
+  ['Karlshamns resecentrum','Karlshamn station'], ['Sölvesborgs resecentrum','Sölvesborg station'],
+  ['Verkö färjeterminal','Verkö färjeterminalen'], ['Hasslö Horn','Hasslö Horn kyrka'],
+  ['Fur','Fur sjukhus'], ['Ronneby resecentrum','Ronneby station'],
+  ['Bräkne-Hoby','Bräkne-Hoby station'], ['Hörviks hamn','Hörvik hamn'],
+])
+
+function validNoticeLink(rows: ReportRow[], notice: NonNullable<QualityCase['notice']>) {
+  if (!rows.length) return true
+  if (!notice.previous || rows.length !== 1 || rows[0].kind !== 'unchanged') return false
+  const [hours, minutes] = notice.previous.split(':').map(Number)
+  const clock = hours * 3600 + minutes * 60
+  const stop = label(notice.stop)
+  const alias = label(aliases.get(notice.stop) ?? notice.stop)
+  return [rows[0].before, rows[0].after].every(trip => trip && trip.calls.some(
+    ([name,,dep,pickup,,exact], i) => i < trip.calls.length - 1 && pickup && exact && dep === clock &&
+      (label(name) === stop || label(name) === alias)))
+}
+
+// A single connected review case can contain several duplicate departures
+// and other unpaired trips. Compare calls only within a single departure.
+function duplicateEvidence(rows: ReportRow[]) {
+  let first: {side:'before'|'after', index:number, group:Side[]} | null = null
+  for (const side of ['before', 'after'] as const) {
+    const groups = new Map<string, Side[]>()
+    for (const row of rows) {
+      if (row.reason !== 'duplicate') continue
+      if (row.before && row.after) return null
+      const current = row[side]
+      if (!current) continue
+      const key = JSON.stringify([label(current.from), label(current.to), current.time])
+      const group = groups.get(key)
+      if (group) group.push(current)
+      else groups.set(key, [current])
+    }
+    // Visit the groups in engine order, preferring the earlier file on ties.
+    for (const group of groups.values()) {
+      if (group.length < 2) return null
+      const ref = group.reduce((a,b) => a.calls.length >= b.calls.length ? a : b)
+      for (const current of group) {
+        if (current === ref) continue
+        for (let i = 0; i < ref.calls.length && (!first || i < first.index); i++) {
+          if (!current.calls[i] || ref.stopIds![i] !== current.stopIds![i] ||
+              ref.calls[i].some((value, j) => current.calls[i][j] !== value)) {
+            first = {side, index:i, group}
+            break
+          }
+        }
+      }
+    }
+  }
+  return {first}
+}
+
+export function conflictMembers(report: ScheduleReport, item: QualityCase): Side[] {
+  if (!item.conflict) return []
+  const found = duplicateEvidence(item.rows.map(i => report.rows[i]))?.first
+  return found && found.side === item.conflict.side && found.index === item.conflict.index ? found.group : []
+}
+
+type LineCounts = [before: number, after: number]
+
+function validCoverage(counts:unknown, observed:LineCounts, filtered:boolean,
+                       start:string, end:string, oldBounds:Bounds, newBounds:Bounds) {
+  const count = (n: unknown) => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0
+  if (!Array.isArray(counts) || counts.length !== 4) return false
+  const [oldStart, newStart, oldEnd, newEnd] = counts
+  if (!count(oldStart) || !count(newEnd) || (newStart !== null && !count(newStart)) ||
+      (oldEnd !== null && !count(oldEnd))) return false
+  if (filtered ? oldStart < observed[0] || newEnd < observed[1]
+    : oldStart !== observed[0] || newEnd !== observed[1]) return false
+  // Null denotes unavailable evidence, never a count of zero. Partial feed
+  // bounds do not establish that an optional day was covered.
+  const plausible = (span:Bounds, date:string, value:number|null) =>
+    value === null ? span.includes(null) || !covers(span, date) : covers(span, date)
+  if (!plausible(oldBounds, end, oldEnd) || !plausible(newBounds, start, newStart)) return false
+  if ((oldStart === 0) === (newEnd === 0)) return false
+  if (start === end) return oldStart === oldEnd && newStart === newEnd
+  return oldStart === 0 ? newStart > 0 && oldEnd !== 0 : oldEnd > 0 && newStart !== 0
+}
+
+function validQuality(data: unknown, report: ScheduleReport): data is ReportQuality {
+  if (!object(data) || !Array.isArray(data.versions) || data.versions.length !== 2 ||
+      !Array.isArray(data.coverage) || data.coverage.length !== 2 ||
+      !bounds(data.coverage[0]) || !bounds(data.coverage[1]) ||
+      !Array.isArray(data.cases) || data.cases.length > 20_000) return false
+  for (const version of data.versions) if (version !== null && !text(version)) return false
+  const [oldBounds, newBounds] = data.coverage
+  const sameFile = report.hashes[0] === report.hashes[1]
+  if (sameFile && (data.versions[0] !== data.versions[1] ||
+      oldBounds[0] !== newBounds[0] || oldBounds[1] !== newBounds[1])) return false
+  const pairs = new Set<string>()
+  for (const [start, end] of report.pairs) {
+    if (!covers(oldBounds, start) || !covers(newBounds, end)) return false
+    pairs.add(start + '/' + end)
+  }
+
+  const trips = new Set<string>()
+  const counts = new Map<string, LineCounts>()
+  const outstanding = new Set<number>()
+  for (const [index, row] of report.rows.entries()) {
+    if (row.kind === 'review') outstanding.add(index)
+    if (row.before && row.after) {
+      if (row.before.agency !== row.after.agency) return false
+      if (row.reason === 'same_stops' && (row.before.calls.length !== row.after.calls.length ||
+          row.before.calls.some((c,i)=>label(c[0]) !== label(row.after!.calls[i][0])))) return false
+    }
+    for (const side of ['before','after'] as const) {
+      const trip = row[side]
+      if (!trip) continue
+      const id = JSON.stringify([row.oldDate, row.newDate, side, trip.id])
+      if (!trip.stopIds || trips.has(id)) return false
+      trips.add(id)
+      const line = JSON.stringify([row.oldDate, row.newDate, row.route, trip.agency])
+      const totals = counts.get(line) ?? [0, 0]
+      totals[side === 'before' ? 0 : 1]++
+      counts.set(line, totals)
+    }
+  }
+
+  const ids = new Set<string>()
+  for (const item of data.cases) {
+    if (!object(item) || !oneOf(item.kind, caseKinds) ||
+        !text(item.id) || ids.has(item.id) || !text(item.route) || !text(item.agency, true) ||
+        !text(item.oldDate) || !text(item.newDate) || !pairs.has(item.oldDate + '/' + item.newDate) ||
+        !Array.isArray(item.rows) || item.rows.length > report.rows.length) return false
+    const notice = item.kind === 'notice'
+    if (!(notice ? /^n[1-9]\d{0,6}$/ : /^c[1-9]\d{0,6}$/).test(item.id)) return false
+    ids.add(item.id)
+    if ((!notice && item.notice !== null) ||
+        (item.kind === 'conflict' ? !object(item.conflict) : item.conflict !== null) ||
+        (item.kind !== 'coverage' && item.counts !== null)) return false
+
+    const rows: ReportRow[] = []
+    const seen = new Set<number>()
+    for (const index of item.rows) {
+      if (!Number.isInteger(index) || index < 0 || index >= report.rows.length || seen.has(index)) return false
+      seen.add(index)
+      const row = report.rows[index]
+      if (row.route !== item.route || row.oldDate !== item.oldDate || row.newDate !== item.newDate ||
+          (row.before && row.before.agency !== item.agency) || (row.after && row.after.agency !== item.agency)) return false
+      if (!notice && !outstanding.delete(index)) return false
+      rows.push(row)
+    }
+    if (notice) {
+      if (!validNotice(item.notice) || !validNoticeLink(rows, item.notice)) return false
+      continue
+    }
+    if (!rows.length) return false
+    const reasons = new Set(rows.map(row => row.reason))
+    if (reasons.has('coverage_gap')) {
+      const key = JSON.stringify([item.oldDate, item.newDate, item.route, item.agency])
+      if (sameFile || item.kind !== 'coverage' || reasons.size !== 1 ||
+          !validCoverage(item.counts, counts.get(key)!, !!report.board,
+                         item.oldDate, item.newDate, oldBounds, newBounds)) return false
+    } else if (reasons.has('duplicate')) {
+      const evidence = duplicateEvidence(rows)
+      if (!evidence) return false
+      if (evidence.first) {
+        if (item.kind !== 'conflict' || !object(item.conflict) || item.conflict.index !== evidence.first.index ||
+            item.conflict.side !== evidence.first.side) return false
+      } else if (item.kind !== 'duplicate') return false
+    } else if (item.kind !== (reasons.size === 1 && reasons.has('unreliable_time') ? 'timing' : 'ambiguous')) return false
+  }
+  return outstanding.size === 0
+}
+
 export function parseReport(input: unknown): ScheduleReport {
-  if (!validReport(input)) throw new Error('Invalid or unsupported timetable comparison report')
+  if (!validReport(input) || ('quality' in input && !validQuality(input.quality, input))) {
+    throw new Error('Invalid or unsupported timetable comparison report')
+  }
   return input
 }

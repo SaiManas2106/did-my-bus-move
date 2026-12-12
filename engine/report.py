@@ -5,8 +5,9 @@ from datetime import date
 from hashlib import file_digest
 from pathlib import Path
 
-from .gtfs import FeedError, Journey, read_feed
+from .gtfs import FeedError, FeedInfo, Journey, read_feed
 from .match import Result, classify, match, normal, same_place
+from .quality import coverage_gaps, review_day
 
 
 def _digest(path: Path) -> str:
@@ -21,6 +22,7 @@ def _side(j: Journey | None):
         "id": j.trip_id, "agency": j.agency, "direction": j.direction, "headsign": j.headsign,
         "from": j.stops[0].name, "to": j.stops[-1].name,
         "time": j.stops[0].departure, "arrival": j.stops[-1].arrival,
+        "stopIds": [s.source_id or s.stop_id for s in j.stops],
         "calls": [[s.name, s.arrival, s.departure, s.pickup, s.dropoff, s.exact] for s in j.stops],
     }
 
@@ -64,9 +66,12 @@ def compare_feeds(old_path: str | Path, new_path: str | Path, pairs: list[tuple[
     hashes = [_digest(p) for p in paths]
     earlier = {p[0] for p in pairs}
     later = {p[1] for p in pairs}
-    old = read_feed(paths[0], earlier, routes, agency=agency, optional_dates=later)
-    new = (old if hashes[0] == hashes[1] and later <= old.keys() else
-           read_feed(paths[1], later, routes, agency=agency, optional_dates=earlier))
+    left, right = FeedInfo(), FeedInfo()
+    old = read_feed(paths[0], earlier, routes, agency=agency, optional_dates=later, metadata=left)
+    if hashes[0] == hashes[1] and later <= old.keys():
+        new, right = old, left
+    else:
+        new = read_feed(paths[1], later, routes, agency=agency, optional_dates=earlier, metadata=right)
     if hashes != [_digest(p) for p in paths]:
         raise FeedError("A feed changed during comparison. Run again with fixed copies")
     if routes:
@@ -74,43 +79,45 @@ def compare_feeds(old_path: str | Path, new_path: str | Path, pairs: list[tuple[
         missing = routes - active
         if missing:
             raise FeedError(f"No active trips on either side for {', '.join(sorted(missing))}")
-    rows = []
+    rows, cases = [], []
     for start, end in sorted(pairs):
+        gaps = coverage_gaps(old, new, start, end)
         if not old[start] or not new[end]:
-            raise FeedError(f"No active selected service on {start if not old[start] else end}. "
-                            "Check dates, agency and coverage or include other active routes")
-        # A whole line can be missing in one download even though the other
-        # file has service on precisely that day. Don't call those trips new.
-        def lines(trips):
-            return {(j.agency, j.route) for j in trips}
-        if start == end:
-            gaps = lines(old[start]) ^ lines(new[end])
-        else:
-            # Distinguish a missing day on a line present in both feeds
-            # from a whole line added to or removed from the schedule.
-            shared = lines(new.get(start, [])) & lines(old.get(end, []))
-            gaps = (shared - lines(old[start])) | (shared - lines(new[end]))
-            if end not in old:
-                gaps |= lines(new.get(start, [])) - lines(old[start])
-            if start not in new:
-                gaps |= lines(old.get(end, [])) - lines(new[end])
+            # An empty day is only interpretable if overlapping snapshots
+            # demonstrate a coverage gap on every active line. All its
+            # records must go to review, never to additions or removals.
+            active_lines = {(j.agency, j.route) for j in (old[start] or new[end])}
+            if not active_lines or not active_lines.issubset(gaps):
+                raise FeedError(f"No active selected service on {start if not old[start] else end}. "
+                                "Check dates, agency and coverage or include other active routes")
+        daily = []
         for pair in match(old[start], new[end]):
             trip = pair.before or pair.after
-            if (trip.agency, trip.route) in gaps and pair.kind in ("added", "removed"):
+            if (trip.agency, trip.route) in gaps:
                 pair = replace(pair, kind="review", reason="coverage_gap")
-            row = _focus(pair, board) if board else pair
+            # Narrow a matched trip to the boarding stop, but never trim the
+            # evidence in a review case or discard a missing alternative.
+            row = _focus(pair, board) if board and pair.kind != "review" else pair
             if row is None:
                 continue
-            rows.append({
+            daily.append({
                 "oldDate": start.isoformat(), "newDate": end.isoformat(),
                 "route": (row.before or row.after).route, "kind": row.kind, "reason": row.reason,
                 "before": _side(row.before), "after": _side(row.after),
                 "alternatives": list(row.alternatives),
             })
+        retained, groups = review_day(daily, gaps, board, len(rows), len(cases))
+        rows.extend(retained)
+        cases.extend(groups)
     if not rows:
         raise FeedError("No matching boarding stop. Use the exact stop name from the feed")
     return {
         "format": "did-my-bus-move/1", "source": "local", "hashes": hashes, "board": board,
+        "quality": {
+            "versions": [left.version, right.version],
+            "coverage": [left.coverage(), right.coverage()],
+            "cases": cases,
+        },
         "pairs": [[s.isoformat(), e.isoformat()] for s, e in sorted(pairs)],
         "counts": dict(sorted(Counter(r["kind"] for r in rows).items())), "rows": rows,
     }
