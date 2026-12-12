@@ -4,6 +4,7 @@ import type { Language } from './schedule.ts'
 import { accuracyText } from './accuracyText.ts'
 import { boardingExplanation } from './boardingText.ts'
 import { SplitEvidence, disagrees, type SplitReview } from './SplitEvidence.tsx'
+import { OtherEvidence, type OtherReview } from './OtherEvidence.tsx'
 import './accuracy.css'
 
 // Load only the requested, prebuild-verified study. No data chunk on the rider page.
@@ -24,13 +25,14 @@ type Entry = {
 }
 type Sources = Record<string,{url:string}[]>
 type Group = {cases:Entry[], dates:string[], snapshots:string[], scores:Record<string,Score>, originalScores?:Record<string,Score>, sources?:Sources}
-type Report = Partial<Record<Phase,Group>> & {sources?:Sources,format?:string, review?:SplitReview}
+type Report = Partial<Record<Phase,Group>> & {sources?:Sources,format?:string, review?:SplitReview,other?:OtherReview}
 async function loadReport():Promise<Report> {
   if (latest) {
-    const [frozen,retest,review] = await Promise.all([import('../validation/extension/result.json'),
-      import('../validation/extension/reconciled.json'),import('../validation/continuity/review.json')])
+    const [frozen,retest,review,other] = await Promise.all([import('../validation/extension/result.json'),
+      import('../validation/extension/reconciled.json'),import('../validation/continuity/review.json'),
+      import('../validation/continuity/other.json')])
     return {format:'boarding-followup/2',firstTown:frozen.default.karlshamn,stations:retest.default,
-      regional:frozen.default.regional,review:review.default as SplitReview}
+      regional:frozen.default.regional,review:review.default as SplitReview,other:other.default}
   }
   return legacy ? (await import('../validation/accuracy/observed.json')).default
     : (await import('../validation/boarding/result.json')).default
@@ -77,6 +79,8 @@ function Evidence({report, phase, entry:c, lang, t}: {
   const isFirst = phase==='firstTown' || phase==='verification'
   const disputed = c.retained === null
   const splitReview=phase==='stations' && !!report.review?.cases[c.id]
+  const cityReview=phase==='stations' && !!report.other?.city[c.id]
+  const throughReview=splitReview || cityReview
   const kept = c.outcome === 'correctQuiet' || c.outcome === 'miss'
   const options = [c.earlier,c.later].filter(Boolean).join(' · ')
   // A post-test inspection is an explicit choice, never part of the score.
@@ -93,10 +97,10 @@ function Evidence({report, phase, entry:c, lang, t}: {
       aria-label={t.route+' '+c.route+' · '+c.id+' · '+t.permalink} title={t.permalink}>{t.route} {c.route} · {c.id}<Link2 size={15}/></a>
       <span className={'acc-chip '+c.outcome}>{t.outcomes[c.outcome]}</span></div>
     <h3 id="acc-journey">{c.from} <span>→</span> {c.to}</h3>
-    <div className={splitReview?'acc-clocks split-clocks':'acc-clocks'}>
+    <div className={throughReview?'acc-clocks split-clocks':'acc-clocks'}>
       <div>{t.old}<strong>{c.before}</strong></div><ArrowRight size={19} aria-hidden/>
       {legacy ? <div>{t.paired}<strong>{c.paired ?? '—'}</strong></div>
-        : splitReview ? <div>{lang==='en'?'Through ride':'Direktresa'}<strong>{lang==='en'?'Unconfirmed':'Obekräftad'}</strong></div>
+        : throughReview ? <div>{lang==='en'?'Through ride':'Direktresa'}<strong>{lang==='en'?'Unconfirmed':'Obekräftad'}</strong></div>
         : <div>{kept?t.listed:t.options}<strong>{kept ? c.before : options || '—'}</strong></div>}
       <div>{t.printed}<strong>{disputed ? t.outcomes.disputed : c.retained ? t.retained : t.changed}</strong></div>
     </div>
@@ -105,8 +109,9 @@ function Evidence({report, phase, entry:c, lang, t}: {
     {manual && <p className="acc-note">{t.horn}</p>}
     {c.split && <p className="acc-note"><b>{c.split.stop} · {c.split.at}</b><br/>{t.record} · {c.split.incoming} / {c.split.outgoing}</p>}
     {splitReview && report.review && <SplitEvidence review={report.review} id={c.id} lang={lang}/>}
+    {phase==='stations' && report.other && <OtherEvidence review={report.other} id={c.id} lang={lang}/>}
     <table>
-      <caption>{t.after} {c.threshold}{splitReview && <small className="split-caption">
+      <caption>{t.after} {c.threshold}{throughReview && <small className="split-caption">
         {lang==='en'?'The archive column below counts only trips recorded from start to destination in one record.'
           :'Arkivkolumnen nedan visar bara turer där båda hållplatserna finns i samma turpost.'}
       </small>}</caption>
@@ -156,14 +161,15 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   const score = scores[line]
   const prior = data.originalScores?.[line]
   const scoped = data.cases.filter(c => line === 'all' || c.route === line)
-  const {review,...studies}=report
+  const {review,other,...studies}=report
   const splits=phase==='stations' && review ? scoped.filter(c=>review.cases[c.id]) : []
   const differences=splits.filter(c=>review!.cases[c.id].entries.some(disagrees))
   const missing=splits.filter(c=>review!.cases[c.id].stopTime.status==='absent')
   const filtered=outcome==='split'?splits:outcome==='clocks'?differences:scoped.filter(c=>!outcome || c.outcome===outcome)
   const term = query.trim().normalize('NFC').toLowerCase()
   const matches = filtered.filter(c => (!requested || c.id === requested) &&
-    [c.id,c.from,c.to,c.before,c.firstAfter,c.paired,c.mapping,c.earlier,c.later,c.split?.stop,c.split?.at]
+    [c.id,c.from,c.to,c.before,c.firstAfter,c.paired,c.mapping,c.earlier,c.later,c.split?.stop,c.split?.at,
+      other?.city[c.id]?'City Gross':null,other?.city[c.id]?.junction]
       .some(v=>v?.toLowerCase().includes(term)))
   const index = Math.max(0, matches.findIndex(c=>c.id === selected))
   const entry = matches[index]

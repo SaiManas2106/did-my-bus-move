@@ -6,7 +6,7 @@ In the local app open **Historical accuracy → New tests → Karlshamn · Retes
 
 ![Printed and archived clocks for line 2 at Mörrum Bygatan](../../examples/Split-en.png)
 
-[Swedish phone example](../../examples/Split-sv.png) · [Results and sources](review.json) · [Printed readings](printed.json) · [Transfer rules](transfers.json) · [Regional observations](regional.json)
+[Swedish phone example](../../examples/Split-sv.png) · [Results and sources](review.json) · [Printed readings](printed.json) · [Transfer rules](transfers.json) · [Regional observations](regional.json) · [The other seven held journeys](OTHER.md)
 
 ## What changed at the boarding stop?
 

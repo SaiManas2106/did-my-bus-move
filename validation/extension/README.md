@@ -29,6 +29,8 @@ The missing in-seat evidence was also checked in the **original national files b
 
 The [follow-up investigation](../continuity/README.md) examines all eleven split journeys with two additional national editions and a December regional file. The old boarding minute disappears in eight cases and remains listed in three. The investigation also identifies three one-minute discrepancies. These are separate observations about individual stops. All eleven full journeys remain held.
 
+The [remaining seven cases](../continuity/OTHER.md) include six meetings between lines 2 and 1 at City Gross with zero time to change. The ordinary minimum is five minutes. In the last case the timetable lists 23:50 at Ronneby, while the July archive allows alighting only. These observations explain the holds without changing any scores.
+
 ### Why stop identity now works on these cases
 
 A [reviewed registry](../../src/stopIdentity.ts) scopes each published shorthand or rename to one operator, line, ordered counterpart and named stop IDs. Each edition must independently show the expected order of stops. A competing name or changed ID prevents substitution. No global fuzzy matching, time-based guess or nearest-coordinate guess is used. IDs refer to stop areas in the archive and do not identify a specific boarding platform.

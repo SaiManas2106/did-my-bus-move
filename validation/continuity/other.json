@@ -1,0 +1,53 @@
+{
+  "city": {
+    "S13": {
+      "departure": "07:04",
+      "junction": "07:27",
+      "arrival": "07:37",
+      "incoming": "100032000013000001",
+      "outgoing": "100031000506000001"
+    },
+    "S14": {
+      "departure": "09:04",
+      "junction": "09:27",
+      "arrival": "09:37",
+      "incoming": "100032000031000001",
+      "outgoing": "100031000514000001"
+    },
+    "S15": {
+      "departure": "12:04",
+      "junction": "12:27",
+      "arrival": "12:37",
+      "incoming": "100032000057000001",
+      "outgoing": "100031000526000001"
+    },
+    "S16": {
+      "departure": "15:04",
+      "junction": "15:27",
+      "arrival": "15:37",
+      "incoming": "100032000081000001",
+      "outgoing": "100031000538000001"
+    },
+    "S17": {
+      "departure": "17:03",
+      "junction": "17:26",
+      "arrival": "17:37",
+      "incoming": "100032000095000001",
+      "outgoing": "100031000092000002"
+    },
+    "S18": {
+      "departure": "20:04",
+      "junction": "20:26",
+      "arrival": "20:37",
+      "incoming": "100032000107000001",
+      "outgoing": "100031000114000001"
+    }
+  },
+  "festival": {
+    "id": "S25",
+    "departure": "23:50",
+    "arrival": "00:20",
+    "trip": "22583600000817",
+    "pickupType": 1
+  }
+}

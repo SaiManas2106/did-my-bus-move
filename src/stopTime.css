@@ -1,9 +1,14 @@
-.stop-time-note {
+:is(.stop-time-note, .other-evidence) {
   padding:12px 14px; margin-top:12px; background:#edf6f6; border-left:3px solid #347a7c;
   border-radius:0 10px 10px 0; color:#153c48; line-height:1.45; font-size:14px
 }
-.stop-time-note strong { font-size:14px; font-weight:760 }
-.stop-time-note p, .boarding-result .stop-time-note p, .accuracy .stop-time-note p {
+:is(.stop-time-note, .other-evidence) strong { font-size:14px; font-weight:760 }
+.stop-time-note p, .boarding-result .stop-time-note p, .accuracy :is(.stop-time-note, .other-evidence) p {
   margin:4px 0 0; font-size:14px; color:#193e4e
 }
-.stop-time-note small { display:block; font-size:13px; margin-top:6px; color:#435f6b }
+:is(.stop-time-note, .other-evidence) small { display:block; font-size:13px; margin-top:6px; color:#435f6b }
+.other-evidence { overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.other-evidence.restricted { border-color:#a56816; background:#fff6e3 }
+.other-evidence .city-calls { margin:10px 0; padding:0; list-style:none }
+.city-calls li { display:grid; grid-template-columns:48px 1fr; padding:3px 0 }
+.city-calls li + li { border-top:1px solid #cce2e1 }

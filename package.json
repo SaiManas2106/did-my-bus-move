@@ -21,7 +21,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "benchmark": "node --experimental-strip-types validation/benchmark.mjs",
-    "test:engine": "python -m unittest discover -s engine/tests && python -m unittest validation.challenge.test_scoring validation.accuracy.test_scoring validation.accuracy.test_evaluation validation.boarding.test_evaluation validation.extension.test_evaluation validation.continuity.test_transfers validation.continuity.test_regional validation.continuity.test_trace && python -m validation.challenge && python -X utf8 -m validation.first_departures --check",
+    "test:engine": "python -m unittest discover -s engine/tests && python -m unittest validation.challenge.test_scoring validation.accuracy.test_scoring validation.accuracy.test_evaluation validation.boarding.test_evaluation validation.extension.test_evaluation validation.continuity.test_transfers validation.continuity.test_regional validation.continuity.test_trace validation.continuity.test_other validation.continuity.test_city_sources && python -m validation.challenge && python -X utf8 -m validation.first_departures --check",
     "check": "npm test && npm run test:engine && npm run benchmark && npm run build && npm run boarding:audit && npm run test:browser"
   },
   "dependencies": {

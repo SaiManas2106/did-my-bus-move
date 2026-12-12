@@ -41,6 +41,8 @@ Open **Historical accuracy → New tests** for the [Karlshamn evaluation](valida
 
 The [11-case investigation](validation/continuity/README.md) found eight missing boarding minutes, three remaining and three one-minute differences between printed and archived times. Both national comparisons reproduced these findings. The study keeps the original scores intact. [Desktop example](examples/Split-en.png) · [Swedish phone example](examples/Split-sv.png)
 
+The [other seven held journeys](validation/continuity/OTHER.md) include six cases where line 2 ends just as line 1 starts at City Gross. The archive requires five minutes for an ordinary transfer. Search for **City Gross** to review them, or **S25** to see a printed departure where the archive rules out boarding.
+
 ![Historical evaluation with separate counts for detections, wrong decisions and unresolved journeys](examples/Boarding-accuracy-en.png)
 
 [All four samples and limitations](validation/boarding/README.md) · [Frozen plan](validation/boarding/PLAN.md) · [Original study](validation/accuracy/README.md) · [Swedish phone example](examples/Boarding-accuracy-sv.png)
