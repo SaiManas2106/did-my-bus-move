@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity, Archive, ArrowRight, ArrowUpRight, CalendarDays, CheckCircle2, ChevronDown, ChevronRight,
   Clock3, ClipboardCheck, Database, GitCompareArrows, Monitor as Desktop, RefreshCw, ShieldAlert,
@@ -18,6 +18,10 @@ import { SavedJourneys } from './SavedJourneys.tsx'
 type Props = {lang:Language, today:string}
 type Context = Props & {data:MonitorData, entry:Check}
 const docs = 'https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/'
+// This replay is independent of the selected check. Keep its data out of local monitoring.
+const ReleaseReview = lazy(()=>import('./ReleaseReview.tsx').catch(()=>({
+  default:({lang}:{lang:Language})=><p role="alert">{labels[lang].failed}</p>,
+})))
 
 function stamp(value:string, lang:Language) {
   return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'sv-SE', {
@@ -82,18 +86,17 @@ function StatusBar({data,lang}:{data:MonitorData, lang:Language}) {
   const waiting = pendingPublication(data)
   const edition = waiting ? dateLabel(waiting, lang, true)+' '+t.waiting :
     !last?.published ? t.missing : !last.version ? t.unknown : last.version===last.published ? t.even : t.ahead
-  const flagged = firstSeen || delayed || (local && last && !last.published) || last?.status==='held' || last?.status==='failed'
+  const flagged = data.retrying || waiting || delayed || (local && last && !last.published) || last?.status==='held' || last?.status==='failed'
   return <section className="mon-overview" aria-label={t.status}>
     <div className={'mon-state'+(flagged ? ' warn':'')} role="status">
       {flagged ? <ShieldAlert size={20}/> : <Database size={19}/>}
-      <strong>{last ? t.tags[last.status] : t.starting}</strong>
+      <strong>{data.retrying ? t.retrying : last ? t.tags[last.status] : t.starting}</strong>
       {local && <span>{pending ? t.active : t.inactive}</span>}
       {last?.issue && <span>{t.problems[last.issue]}</span>}
       {last?.version && <span>{t.file} · {dateLabel(last.version,lang,true)}</span>}
       {local && <span>{edition}{firstSeen && <><br/><small>
         {t.firstSeen} <time dateTime={firstSeen}>{stamp(firstSeen,lang)}</time> · {t.zone}
-        {!last?.published && <><br/>{t.missing}</>}
-      </small></>}</span>}
+      </small></>}{waiting && !last?.published && <><br/><small>{t.missing}</small></>}</span>}
     </div>
     <dl>
       <div><dt>{t.scope} · {data.days} {t.days}</dt><dd>{data.routes.join(' · ')}</dd></div>
@@ -284,6 +287,7 @@ export function Monitor({lang,today}:Props) {
         <SavedJourneys lang={lang} mode={mode}/>
         <Setup lang={lang}/>
       </> : <Feed {...{mode,lang,today}}/>}
+      {mode==='demo' && <Suspense fallback={null}><ReleaseReview lang={lang}/></Suspense>}
       <div className="mon-foot">
         <span><Clock3 size={15}/>{t.zone}</span>
         <a href={docs} target="_blank" rel="noopener noreferrer">{t.source}<ArrowUpRight size={15}/></a>

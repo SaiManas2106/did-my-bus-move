@@ -17,6 +17,10 @@ from engine.report import compare_feeds
 AGENCY = "Blekingetrafiken"
 
 
+class IncompleteWindow(ValueError):
+    """A verified snapshot has no active service on a required line in this window."""
+
+
 def _window(start: date, days: int, routes: set[str]) -> list[date]:
     if type(start) is not date or type(days) is not int or not 1 <= days <= 20_000:
         raise ValueError("Use a service date and a positive day count within the report's 20,000-pair limit")
@@ -76,12 +80,15 @@ def _require_service(routes: set[str], *snapshots: dict) -> None:
     active = {route for snapshot in snapshots for counts in snapshot["daily"].values()
               for route, total in counts.items() if total}
     if missing := routes - active:
-        raise ValueError(f"No active {AGENCY} service in this window for routes {', '.join(sorted(missing))}")
+        raise IncompleteWindow(f"No active {AGENCY} service in this window for routes {', '.join(sorted(missing))}")
 
 
-def inspect_snapshot(path: Path, start: date, days: int, routes: set[str]) -> dict:
+def inspect_snapshot(path: Path, start: date, days: int, routes: set[str], *,
+                     expected_version: str | None = None) -> dict:
     """Return version and complete date/route counts, including zero days."""
     snapshot, _ = _inspect(path, _window(start, days, routes), routes)
+    if expected_version is not None and snapshot["version"] != expected_version:
+        raise ValueError("Snapshot version does not match the archive date")
     _require_service(routes, snapshot)
     return snapshot
 

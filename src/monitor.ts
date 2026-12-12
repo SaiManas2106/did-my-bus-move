@@ -20,6 +20,8 @@ export interface MonitorData {
   days:number
   intervalMinutes:number|null
   nextCheck:string|null
+  retrying?:boolean
+  latestPublication?:string
   events:Check[]
 }
 
@@ -91,6 +93,8 @@ function manifest(value:unknown, mode:Mode): value is MonitorData {
       !Array.isArray(value.events) || value.events.length > 60) return false
   if ((value.nextCheck===null)!==(value.intervalMinutes===null) ||
       (mode==='demo' && value.nextCheck!==null)) return false
+  if ('retrying' in value && (typeof value.retrying!=='boolean' || !value.nextCheck)) return false
+  if ('latestPublication' in value && (mode!=='local' || !iso(value.latestPublication))) return false
   const routes = new Set<string>()
   for (const route of value.routes) {
     if (typeof route !== 'string' || !route.trim() || route.length > 100 || routes.has(route)) return false
@@ -133,11 +137,12 @@ export function selectedCheck(data:MonitorData, selected:string) {
   return data.events.find(e=>e.id===selected) ?? data.events.find(e=>e.report) ?? data.events[0]
 }
 
-export function pendingPublication({mode,events}:MonitorData) {
+export function pendingPublication({mode,events,latestPublication}:MonitorData) {
   const version = events[0]?.version
   if (mode!=='local' || !version) return null
   // Missing metadata cannot clear a previously observed publication gap.
-  const published = events.find(e=>e.published)?.published
+  const recent = events.find(e=>e.published)?.published
+  const published = latestPublication && (!recent || latestPublication>recent) ? latestPublication : recent
   return published && published>version ? published : null
 }
 

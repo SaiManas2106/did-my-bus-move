@@ -10,6 +10,7 @@ export const labels = {
     activity:'Check history', service:'Service dates', prev:'Previous file', next:'New file',
     last:'Last check', upcoming:'Next check', scope:'Routes monitored', days:'days',
     off:'Off', starting:'Waiting for the first check', late:'Check overdue', active:'Automatic checks on', inactive:'Automatic checks off',
+    retrying:'Check interrupted · waiting to retry',
     load:'Reading schedule checks…', failed:'Could not read the schedule checks.', retry:'Retry',
     stopped:'No local monitor connection', start:'Start the local monitor',
     help:'From the project directory, run the following commands. Open the local monitor in the browser and keep the terminal running.',
@@ -37,7 +38,7 @@ export const labels = {
     tags:{baseline:'Baseline saved', updated:'New version', reissued:'File reissued', unchanged:'Same file', held:'On hold', failed:'Check failed'},
     problems:{
       source:'Source unavailable.', invalid:'The timetable file could not be read.', outdated:'The source file is too old.',
-      future:'The file is dated in the future.', reversed:'The archive returned an older version.',
+      future:'The file is dated in the future.', reversed:'The archive returned an older or superseded file.',
       coverage:'Service coverage needs review.', integrity:'A saved file failed verification.',
       comparison:'Comparison failed.', storage:'Could not save this check.',
     },
@@ -54,6 +55,7 @@ export const labels = {
     activity:'Kontrollhistorik', service:'Trafikdagar', prev:'Tidigare fil', next:'Ny fil',
     last:'Senaste kontroll', upcoming:'Nästa kontroll', scope:'Bevakade linjer', days:'dagar',
     off:'Av', starting:'Väntar på första kontrollen', late:'Kontrollen är försenad', active:'Automatiska kontroller på', inactive:'Automatiska kontroller av',
+    retrying:'Kontrollen avbröts · väntar på nytt försök',
     load:'Läser kontroller…', failed:'Kunde inte läsa kontrollerna.', retry:'Försök igen',
     stopped:'Ingen anslutning till lokal bevakning', start:'Starta lokal bevakning',
     help:'Kör följande kommandon i projektmappen. Öppna den lokala bevakningen i webbläsaren och låt terminalen vara igång.',
@@ -81,7 +83,7 @@ export const labels = {
     tags:{baseline:'Startversion sparad', updated:'Ny version', reissued:'Ny filversion', unchanged:'Samma fil', held:'Pausad', failed:'Kontroll misslyckades'},
     problems:{
       source:'Källan är inte tillgänglig.', invalid:'Tidtabellsfilen kunde inte läsas.', outdated:'Källfilen är för gammal.',
-      future:'Filen har ett framtida datum.', reversed:'Arkivet gav en äldre version.',
+      future:'Filen har ett framtida datum.', reversed:'Arkivet gav en äldre eller redan ersatt fil.',
       coverage:'Trafikunderlaget behöver granskas.', integrity:'En sparad fil klarade inte verifieringen.',
       comparison:'Jämförelsen misslyckades.', storage:'Kontrollen kunde inte sparas.',
     },

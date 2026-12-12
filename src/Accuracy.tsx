@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, ChartColumn, ChevronLeft, ChevronRight, Info, Link2, Search } from 'lucide-react'
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, CalendarDays, ChartColumn, ChevronLeft, ChevronRight, Info, Link2, Search } from 'lucide-react'
 import type { Language } from './schedule.ts'
 import { accuracyText } from './accuracyText.ts'
 import { boardingExplanation } from './boardingText.ts'
@@ -9,11 +9,34 @@ import './accuracy.css'
 
 // Load only the requested, prebuild-verified study. No data chunk on the rider page.
 const search = new URLSearchParams(location.search)
-const legacy = search.get('method') === 'original'
-const latest = !legacy && (search.get('study')==='latest' || /^[SKR]\d{2}$/.test(search.get('case')??''))
+type Study = 'boarding' | 'original' | 'latest' | 'ronneby'
+function selectedStudy():Study {
+  if (search.get('method')==='original') return 'original'
+  const requested = search.get('study')
+  if (requested==='latest' || requested==='ronneby') return requested
+  const id = search.get('case')??''
+  if (/^[ABDEF]\d{2}$/.test(id)) return 'ronneby'
+  return /^[SKR]\d{2}$/.test(id) ? 'latest' : 'boarding'
+}
+const study = selectedStudy()
+const legacy = study==='original'
+const latest = study==='latest'
+const ronneby = study==='ronneby'
 type Original = typeof import('../validation/accuracy/observed.json')
 type Score = Original['transition']['scores']['all']
-type Phase = 'transition' | 'control' | 'holdout' | 'verification' | 'firstTown' | 'stations' | 'regional'
+const groups = {
+  boarding:['transition','control','holdout','verification'],
+  original:['transition','control'],
+  latest:['firstTown','stations','regional'],
+  ronneby:['changeFirst','changeRetest','stableFirst','stableRetest','saturday'],
+} as const
+type Phase = typeof groups[Study][number]
+const comparisons:Partial<Record<Phase,{study:Study,prefix:string,retest:boolean}>> = {
+  firstTown:{study:'latest',prefix:'S',retest:true}, stations:{study:'latest',prefix:'K',retest:false},
+  verification:{study:'latest',prefix:'R',retest:true}, regional:{study:'boarding',prefix:'V',retest:false},
+  changeFirst:{study:'ronneby',prefix:'B',retest:true}, changeRetest:{study:'ronneby',prefix:'A',retest:false},
+  stableFirst:{study:'ronneby',prefix:'E',retest:true}, stableRetest:{study:'ronneby',prefix:'D',retest:false},
+}
 type Entry = {
   id:string, route:string, from:string, to:string, before:string, threshold:string, retained:boolean|null,
   firstAfter:string|null, first:(string|null)[], pages:number[], outcome:string, reason:string,
@@ -22,11 +45,14 @@ type Entry = {
   sample?:string, earlier?:string|null, later?:string|null, mapping?:string|null,
   originId?:string|null, destinationId?:string|null,
   split?:{stop:string, at:string, incoming:string, outgoing:string}|null
+  directions?:{towards:string, alreadyPassed:string}
 }
 type Sources = Record<string,{url:string}[]>
 type Group = {cases:Entry[], dates:string[], snapshots:string[], scores:Record<string,Score>, originalScores?:Record<string,Score>, sources?:Sources}
-type Report = Partial<Record<Phase,Group>> & {sources?:Sources,format?:string, review?:SplitReview,other?:OtherReview}
+type CalendarCheck = typeof import('../validation/ronneby/result.json')['calendar']
+type Report = Partial<Record<Phase,Group>> & {sources?:Sources,format?:string, review?:SplitReview,other?:OtherReview,calendar?:CalendarCheck}
 async function loadReport():Promise<Report> {
+  if (ronneby) return (await import('../validation/ronneby/result.json')).default
   if (latest) {
     const [frozen,retest,review,other] = await Promise.all([import('../validation/extension/result.json'),
       import('../validation/extension/reconciled.json'),import('../validation/continuity/review.json'),
@@ -39,14 +65,17 @@ async function loadReport():Promise<Report> {
 }
 type Words = ReturnType<typeof accuracyText>
 const plan = 'https://github.com/SaiManas2106/did-my-bus-move/blob/606437e674d25ad254f9614925229f96aef2a533/validation/accuracy/PROTOCOL.md'
-const guide = 'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+(latest?'extension':'boarding')
-const address = (lang:Language,original:boolean,newTest=false)=>'/?view=accuracy&lang='+lang+
-  (original?'&method=original':newTest?'&study=latest':'')
+const guide = 'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+(ronneby?'ronneby':latest?'extension':'boarding')
+const schoolCalendar = 'https://www.ronneby.se/forskola--skola/grundskola-och-anpassad-grundskola/lasarstider--ledighet/lasarstider-grundskola.html'
+const address = (lang:Language,method:Study)=>'/?view=accuracy&lang='+lang+
+  (method==='original'?'&method=original':method==='boarding'?'':'&study='+method)
+const shortDate = (d:string,lang:Language) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'sv-SE',
+  {day:'numeric', month:'short', timeZone:'UTC'}).format(new Date(d))
 
 function save(report: object, filename?:string) {
   const blob = new Blob([JSON.stringify(report, null, 2) + '\n'], {type:'application/json'})
   const link = document.createElement('a')
-  link.download = filename ?? (latest ? 'blekinge-followup.json' : legacy ? 'karlskrona-historical-accuracy.json' : 'karlskrona-boarding-check.json')
+  link.download = filename ?? (ronneby ? 'ronneby.json' : latest ? 'blekinge-followup.json' : legacy ? 'karlskrona-historical-accuracy.json' : 'karlskrona-boarding-check.json')
   link.href = URL.createObjectURL(blob)
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 5000)
@@ -75,8 +104,7 @@ function Evidence({report, phase, entry:c, lang, t}: {
 }) {
   const data = report[phase]!
   const source = (data.sources??report.sources!)[c.route]
-  const otherTest = ({firstTown:'S',stations:'K',verification:'R',regional:'V'} as Record<string,string>)[phase]
-  const isFirst = phase==='firstTown' || phase==='verification'
+  const otherTest = comparisons[phase]
   const disputed = c.retained === null
   const splitReview=phase==='stations' && !!report.review?.cases[c.id]
   const cityReview=phase==='stations' && !!report.other?.city[c.id]
@@ -88,12 +116,10 @@ function Evidence({report, phase, entry:c, lang, t}: {
   const [a,b] = manual ? [c.from,c.to].map(s=>s==='Horn'?'740010554':s==='Näsvägen'?'740024855':null)
     : [c.originId,c.destinationId]
   const ride = a && b && (manual || c.anchors || c.split) ? [c.route,a,b,c.before].join('-') : ''
-  const date = (d:string) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'sv-SE',
-    {day:'numeric', month:'short', timeZone:'UTC'}).format(new Date(d))
   const extra = c.id === 'T31' ? t.earlier : disputed ? t.disputed :
     c.route === '5' && c.reason === 'no_anchor' ? c.from === 'Dalby' ? t.dalby : t.beyond : ''
   return <article className="acc-evidence" aria-labelledby="acc-journey">
-    <div className="acc-tagline"><a href={address(lang,legacy,latest)+'&case='+c.id}
+    <div className="acc-tagline"><a href={address(lang,study)+'&case='+c.id}
       aria-label={t.route+' '+c.route+' · '+c.id+' · '+t.permalink} title={t.permalink}>{t.route} {c.route} · {c.id}<Link2 size={15}/></a>
       <span className={'acc-chip '+c.outcome}>{t.outcomes[c.outcome]}</span></div>
     <h3 id="acc-journey">{c.from} <span>→</span> {c.to}</h3>
@@ -106,6 +132,13 @@ function Evidence({report, phase, entry:c, lang, t}: {
     </div>
     {!splitReview && <p>{legacy ? t.reasons[c.reason] : boardingExplanation(c.reason,lang)} {extra}</p>}
     {c.mapping && <p className="acc-note">{t.mapped} · <b>{c.mapping}</b></p>}
+    {phase==='saturday' && c.directions && <section className="stop-time-note direction-review">
+      <strong>{lang==='en'?'Two directions at ':'Två riktningar kl. '}{c.before}</strong>
+      <p>{lang==='en'?'One July bus calls at Bergåsa after Listerby. The other has already passed Bergåsa. The checker withheld the decision.'
+        :'I juli stannar den ena bussen vid Bergåsa efter Listerby. Den andra har redan passerat Bergåsa. Kontrollen kunde inte ge besked.'}</p>
+      <small>{lang==='en'?'Towards Bergåsa':'Mot Bergåsa'} · {c.directions.towards}<br/>
+        {lang==='en'?'From Bergåsa':'Från Bergåsa'} · {c.directions.alreadyPassed}</small>
+    </section>}
     {manual && <p className="acc-note">{t.horn}</p>}
     {c.split && <p className="acc-note"><b>{c.split.stop} · {c.split.at}</b><br/>{t.record} · {c.split.incoming} / {c.split.outgoing}</p>}
     {splitReview && report.review && <SplitEvidence review={report.review} id={c.id} lang={lang}/>}
@@ -115,14 +148,15 @@ function Evidence({report, phase, entry:c, lang, t}: {
         {lang==='en'?'The archive column below counts only trips recorded from start to destination in one record.'
           :'Arkivkolumnen nedan visar bara turer där båda hållplatserna finns i samma turpost.'}
       </small>}</caption>
-      <thead><tr><th scope="col">{lang === 'en' ? 'Friday' : 'Fredag'}</th><th scope="col">{t.printed}</th><th scope="col">{t.archive}</th></tr></thead>
+      <thead><tr><th scope="col">{phase==='saturday' ? t.saturdayDay : lang === 'en' ? 'Friday' : 'Fredag'}</th><th scope="col">{t.printed}</th><th scope="col">{t.archive}</th></tr></thead>
       <tbody>{data.dates.map((day,i) => {
         const printed = i ? c.firstAfter : c.before
+        const date = shortDate(day,lang)
         const url = source[phase === 'control' ? 1 : i].url + '#page=' + c.pages[i]
         return <tr key={day}>
-          <th scope="row"><time dateTime={day}>{date(day)}</time></th>
+          <th scope="row"><time dateTime={day}>{date}</time></th>
           <td><a href={url} target="_blank" rel="noopener noreferrer"
-            aria-label={t.pdf+' · '+date(day)+' · '+(printed ?? t.unlisted)+' · '+t.page+' '+c.pages[i]}>
+            aria-label={t.pdf+' · '+date+' · '+(printed ?? t.unlisted)+' · '+t.page+' '+c.pages[i]}>
             {printed ?? t.unlisted} <small>{t.page} {c.pages[i]}</small><ArrowUpRight size={14} aria-hidden/></a></td>
           <td className={printed === c.first[i] ? '' : 'acc-diff'}>{c.first[i] ?? t.none}</td>
         </tr>
@@ -139,16 +173,34 @@ function Evidence({report, phase, entry:c, lang, t}: {
     <div className="acc-links">
       {c.sample && <a className="acc-source" href={'/?view=compare&lang='+lang+'&sample='+c.sample+
         (ride?'&ride='+encodeURIComponent(ride):'')}>{manual?t.manual:ride?t.recheck:t.sourceReport}<ArrowRight size={15}/></a>}
-      {otherTest && <a className="acc-source" href={address(lang,false,otherTest!=='V')+'&case='+otherTest+c.id.slice(1)}>
-        {isFirst?t.compareLater:t.compareFirst}<ArrowRight size={15}/></a>}
+      {otherTest && <a className="acc-source" href={address(lang,otherTest.study)+'&case='+otherTest.prefix+c.id.slice(1)}>
+        {otherTest.retest?t.compareLater:t.compareFirst}<ArrowRight size={15}/></a>}
     </div>
   </article>
 }
 
+function CalendarNote({check,t,lang}:{check:CalendarCheck,t:Words,lang:Language}) {
+  return <aside className="acc-calendar" aria-labelledby="calendar-title">
+    <div>
+      <h2 id="calendar-title"><CalendarDays size={18} aria-hidden/>{t.calendarTitle}</h2>
+      <strong>{t.route} {check.route} · {check.before} · {check.from} → {check.to}</strong>
+      <p>{t.calendarNote}</p>
+      <a href={schoolCalendar} target="_blank" rel="noopener noreferrer">{t.calendarLink}<ArrowUpRight size={14} aria-hidden/></a>
+    </div>
+    <div>
+      <strong>{t.directRecords}</strong>
+      <dl>
+        {check.dates.map((day,i)=><div key={day}>
+          <dt><time dateTime={day}>{shortDate(day,lang)}</time></dt><dd>{i===0?check.anchors:check.sameMinute}</dd>
+        </div>)}
+      </dl>
+    </div>
+  </aside>
+}
+
 function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   const [direct] = useState(()=>new URLSearchParams(location.search).get('case') || '')
-  const phases:Phase[] = latest ? ['firstTown','stations','regional'] :
-    legacy ? ['transition','control'] : ['transition','control','holdout','verification']
+  const phases:readonly Phase[] = groups[study]
   const [phase,setPhase] = useState<Phase>(()=>phases.find(p=>report[p]?.cases.some(c=>c.id===direct)) ?? phases[0])
   const [line,setLine] = useState('all')
   const [outcome,setOutcome] = useState('')
@@ -159,6 +211,20 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   const data = report[phase]!
   const scores:Record<string,Score> = data.scores
   const score = scores[line]
+  const hints = {
+    firstTown:t.firstTownHint, stations:t.stationsHint, regional:t.regionalHint,
+    control:t.controlHint, holdout:t.retestHint, verification:t.verificationHint,
+    changeFirst:t.changeFirstHint, changeRetest:t.changeRetestHint,
+    stableFirst:t.stableFirstHint, stableRetest:t.stableRetestHint,
+    saturday:t.saturdayHint,
+  }
+  function period(id:Phase) {
+    if (id==='saturday') return t.saturdayDates
+    if (id==='changeFirst'||id==='changeRetest') return t.ronnebyChange
+    if (id==='stableFirst'||id==='stableRetest') return t.ronnebyStable
+    if (id==='firstTown'||id==='stations') return t.winter
+    return t.dates[id==='control'?1:0]
+  }
   const prior = data.originalScores?.[line]
   const scoped = data.cases.filter(c => line === 'all' || c.route === line)
   const {review,other,...studies}=report
@@ -182,7 +248,7 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     if (!requested) return
     const url = new URL(location.href)
     url.searchParams.delete('case')
-    if (latest) url.searchParams.set('study','latest')
+    if (latest || ronneby) url.searchParams.set('study',study)
     history.replaceState(null,'',url)
     setRequested('')
   }
@@ -201,10 +267,10 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
   }
   return <div className="wrap acc-main">
     <div className="acc-picker">
-      <div className={'acc-switch'+(legacy?'':latest?' acc-three':' acc-four')} role="group" aria-label={t.sample}>
+      <div className={'acc-switch'+(legacy?'':latest?' acc-three':ronneby?' acc-five':' acc-four')} role="group" aria-label={t.sample}>
         {phases.map(id=>
           <button key={id} aria-pressed={phase===id} onClick={()=>{setPhase(id);reset()}}>
-            {t[id]}<small>{id==='firstTown'||id==='stations'?t.winter:t.dates[id==='control'?1:0]}</small>
+            {t[id]}<small>{period(id)}</small>
           </button>)}
       </div>
       <div className="acc-routes" role="group" aria-label={t.route}>
@@ -224,22 +290,23 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
         <Breakdown t={t} score={score} changed={false}/>
       </div>
       {phase !== 'transition' ? <div className="acc-callout"><Info size={17} aria-hidden/>
-        {phase==='firstTown'?t.firstTownHint:phase==='stations'?t.stationsHint:phase==='regional'?t.regionalHint:
-          phase==='control' ? t.controlHint : phase==='holdout' ? t.retestHint : t.verificationHint}</div>
+        {hints[phase]}</div>
         : (line === 'all' || line === '5') && <div className="acc-callout acc-gap"><Info size={17} aria-hidden/>
           <span>{legacy?t.routeGap:t.heldGap}</span><button onClick={showGaps}>{t.seeGaps}<ArrowRight size={15}/></button></div>}
     </section>
     <div className="acc-explain">
       <details><summary>{t.method}</summary>
-        <p>{t.methodDetails}</p>
+        <p>{phase==='saturday'?t.methodSaturday:ronneby?t.methodRonneby:t.methodDetails}</p>
         {latest && <p>{t.methodNew}</p>}
         {!legacy && <p>{t.approach}</p>}
         <p><strong>{score.firstMatches} / {score.firstTotal}</strong> {t.firstMatches}</p>
         <p>{t.caveat}</p>
         <a href={legacy?plan:guide} target="_blank" rel="noopener noreferrer">{legacy?t.plan:t.methodGuide}<ArrowUpRight size={15}/></a>
       </details>
-      <button onClick={()=>save(studies)}><ArrowDownToLine size={16}/>{latest?t.saveNew:legacy?t.save:t.saveAll} · JSON</button>
+      <button onClick={()=>save(studies)}><ArrowDownToLine size={16}/>{ronneby?t.saveRonneby:latest?t.saveNew:legacy?t.save:t.saveAll} · JSON</button>
     </div>
+    {ronneby && phase!=='saturday' && report.calendar && (line==='all' || line===report.calendar.route) &&
+      <CalendarNote check={report.calendar} t={t} lang={lang}/>}
     {!!splits.length && review && <section className="split-filter" aria-label={t.splitFilter}>
       <p>{t.stopSummary(splits.length,missing.length,differences.length)}</p>
       <button onClick={()=>{reset(line); setOutcome('split'); evidence.current?.focus()}}>
@@ -292,12 +359,13 @@ export function Accuracy({lang}:{lang:Language}) {
   },[])
   return <main className="accuracy" id="departures" tabIndex={-1}>
     <div className="review-head"><div className="wrap">
-      <div className="region"><ChartColumn size={17} aria-hidden/> {latest?'Blekinge':'Karlskrona'} · 2026</div>
+      <div className="region"><ChartColumn size={17} aria-hidden/> {ronneby?'Ronneby':latest?'Blekinge':'Karlskrona'} · 2026</div>
       <h1>{t.title}</h1><p>{t.intro}</p>
       <nav className="acc-method" aria-label={t.methods}>
-        <a aria-current={!legacy&&!latest?'page':undefined} href={address(lang,false)}>{t.boarding}</a>
-        <a aria-current={latest?'page':undefined} href={address(lang,false,true)}>{t.latest}</a>
-        <a aria-current={legacy?'page':undefined} href={address(lang,true)}>{t.pairing}</a>
+        <a aria-current={study==='boarding'?'page':undefined} href={address(lang,'boarding')}>{t.boarding}</a>
+        <a aria-current={latest?'page':undefined} href={address(lang,'latest')}>{t.latest}</a>
+        <a aria-current={ronneby?'page':undefined} href={address(lang,'ronneby')}>Ronneby</a>
+        <a aria-current={legacy?'page':undefined} href={address(lang,'original')}>{t.pairing}</a>
       </nav>
     </div></div>
     {report ? <Board report={report} lang={lang} t={t}/> :

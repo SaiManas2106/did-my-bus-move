@@ -37,6 +37,8 @@ class Store:
                 CREATE TABLE IF NOT EXISTS candidate(
                     id INTEGER PRIMARY KEY CHECK(id=1), meta TEXT NOT NULL,
                     payload BLOB NOT NULL, checksum TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS progress(
+                    id INTEGER PRIMARY KEY CHECK(id=1), state TEXT NOT NULL, checksum TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS checks(
                     seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, event TEXT NOT NULL,
                     report BLOB, checksum TEXT);
@@ -73,6 +75,25 @@ class Store:
                    (meta.decode(), payload, digest(meta + payload)))
 
     @staticmethod
+    def progress(db):
+        record = db.execute("SELECT state, checksum FROM progress WHERE id=1").fetchone()
+        if not record:
+            return None
+        state, checksum = record
+        if digest(state.encode()) != checksum:
+            raise IntegrityError("Stored source history failed verification")
+        return json.loads(state)
+
+    @staticmethod
+    def save_progress(db, progress):
+        raw = encode(progress)
+        db.execute("INSERT OR REPLACE INTO progress VALUES(1,?,?)", (raw.decode(), digest(raw)))
+
+    @staticmethod
+    def history(db):
+        return [json.loads(row[0]) for row in db.execute("SELECT event FROM checks ORDER BY seq DESC")]
+
+    @staticmethod
     def save(db, event, raw=None, replacement=None):
         if replacement:
             Store.checkpoint(db, replacement)
@@ -85,11 +106,22 @@ class Store:
 
     def status(self, *, mode="local", interval=None, due=None):
         with closing(self.connect()) as db:
-            events = [json.loads(row[0]) for row in db.execute("SELECT event FROM checks ORDER BY seq DESC")]
+            db.execute("BEGIN")
+            events = self.history(db)
+            try:
+                progress = self.progress(db) if mode == "local" else None
+            except IntegrityError:
+                # The last recorded failure must remain visible for diagnosis.
+                if not events or events[0].get("issue") != "integrity":
+                    raise
+                progress = None
         for event in events:
             event.setdefault("inputs", None)
-        return {"format": "bus-monitor/1", "mode": mode, "routes": list(ROUTES), "days": DAYS,
+        data = {"format": "bus-monitor/1", "mode": mode, "routes": list(ROUTES), "days": DAYS,
                 "intervalMinutes": interval, "nextCheck": due, "events": events}
+        if progress and progress["published"]:
+            data["latestPublication"] = progress["published"]
+        return data
 
     def report(self, event_id):
         with closing(self.connect()) as db:

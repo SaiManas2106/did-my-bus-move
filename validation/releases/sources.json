@@ -1,0 +1,30 @@
+{
+  "20261203": {
+    "sha256": "522fe58684c4916a9ac03a1641afa3f3e7e8dfc561647ce9e68fa7ad21c699f7",
+    "metadataOnly": false
+  },
+  "20261204": {
+    "sha256": "8db03ec132d79cc3f6bf1ee9dad395cc2dedfdf144cc09c0ef2e032092c3b5e8",
+    "metadataOnly": false
+  },
+  "20261206": {
+    "sha256": "1eb22be876bab90fa00861b902b10610427ebc5305b81d60bbb6b8e4ce9e27d4",
+    "metadataOnly": false
+  },
+  "20261207": {
+    "sha256": "b4ea56b2e8f0f71e29e2749b3ac42e4158ecc8af87067d54713169a7bf9b6ea6",
+    "metadataOnly": true
+  },
+  "20261208": {
+    "sha256": "6d28a968079c91df3e6ea1cf9dbc331b9e8bfefd3ee63d4a49437919051fec20",
+    "metadataOnly": true
+  },
+  "20261209": {
+    "sha256": "0cab5142567f86b00976c8fc9bcb3e0abba9e82a1a73447b1a093b71a26b8821",
+    "metadataOnly": false
+  },
+  "20261210": {
+    "sha256": "ba6f49a115dec6ffd271af72c6e013905d9de06d9be4fb81b953f884c377a80d",
+    "metadataOnly": false
+  }
+}

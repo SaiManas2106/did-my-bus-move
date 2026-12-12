@@ -10,6 +10,10 @@
 
 **Archive replay** works offline after [setup](README.md#try-it-locally). Run `npm run dev` and select **Timetable monitor**. The app uses the actual 3 and 10 December 2026 files for the week of 14–20 December. Three simulated check times demonstrate the initial reference, a new release and an unchanged response. These times do not establish when the files first appeared online.
 
+Expand **Archive checks · Line 150** in the replay to [follow a single journey across seven files](validation/releases/README.md). For travel on 14 December, Karlskrona Kungsplan changed from 06:42 to 06:41 in the file dated 4 December. The archive index listed no file for the 5th during collection. The 7 and 8 December filenames disagreed with the dates inside the files. Both were held. The monitor resumed on the 9th using the 6th as its reference. The check times are simulated.
+
+An additional run starts the seven-day window on 11 December. For that Friday, the first edition had no line 600 trips and the second had 44. The monitor flagged incomplete coverage and withheld the comparison from saved journeys.
+
 **Local checks** need internet access and a running Python process. From the repository root with Node.js 22.13+ and Python 3.11+ available as `python`, run the following.
 
 ```sh
@@ -67,18 +71,22 @@ On 12 December 2026, the public version file reported **11 December**, while the
 
 | Situation | What happens |
 | --- | --- |
-| Same file | Conditional requests reuse the stored version indicator. An identical national SHA-256 also suppresses a duplicate comparison. The rolling service window is checked again. |
-| Same version with different bytes | The new contents are compared with the accepted reference and labelled a reissue. The selected routes can still be identical. |
-| Unexpected data | A future version, a file over seven days old, a reversal or an invalid source cannot replace the reference. A missing published-version reading is marked unavailable. |
+| Same file | Conditional requests reuse the stored validators when available. A matching national SHA-256 suppresses a duplicate comparison. Every check revalidates the rolling service window. A conflicting HTTP 304 fails the check. |
+| Same version with different bytes | A new file that passes the checks is compared with the accepted reference and labelled a reissue. The selected routes can still be identical. The monitor rejects a return to a superseded hash or an earlier known modification time for the same edition. |
+| Unexpected data | A future version, a file over seven days old, a reversal or an invalid source cannot replace the reference. Missing, regressing and future publication readings are marked unavailable. The last known publication gap survives restarts and history pruning. |
 | Coverage warning | A line missing from one file on the same day, or a daily count that halves or doubles, holds the candidate for review. The comparison remains accessible. A day with no service in either source is listed separately. |
-| Failed transfer or interruption | Bounded retries handle transient responses. The SQLite transaction commits the check, report and reference together. An interruption before commit leaves the previous complete state readable. |
+| Failed transfer or interruption | Bounded retries handle transient responses. SQLite commits the check, report, source history and reference together. If the checkpoint is busy or the clock moves backwards during a check, the watcher flags the interrupted check and blocks saved journey results until it records a new check. |
 | Retention | The latest 60 checks, compressed reports and the accepted reference are kept under `reports/monitor`. One pending candidate can be cached separately for conditional rechecks. Checksums are verified on read. Old comparison links expire when pruned. |
 
-The seven-day age and count thresholds are conservative engineering choices. A real service change can also trigger a hold. Smaller data gaps can escape them. The monitor only inspects the newest available archive entry in the current or prior month. A change to an older archive after a newer edition appears may go unnoticed.
+When the same edition stays current, the first eligible check after 24 hours requests the full file even if the server still offers the same validators. This can catch a correction under a reused version or ETag. Failed forced requests also count toward the 24-hour limit. If the server supplies no usable validator, a regular check may need the full file. The monitor only inspects the newest available archive entry in the current or prior month. A change to an older archive after a newer edition appears may go unnoticed. Same-version corrections are tested with simulated responses. The December replay shows a change across dated versions.
+
+The seven-day age and count thresholds are conservative engineering choices. A real service change can also trigger a hold. Smaller data gaps can escape them. If a valid first file has no trips for a required line across the window, the monitor keeps it for rechecking without accepting a baseline. An older edition cannot replace it.
 
 The initial download is a national ZIP. The 10 December check transferred about 70 MB. The source reader limits downloads to 128 MiB and declared expanded contents to 1.5 GiB, filters the selected lines and discards temporary downloads during normal cleanup. It checks the agency, feed version, schedules, stop references and calendars. Hashes detect data changes but cannot authenticate a publisher. The database and review exports are ignored by Git and excluded from the build. If the project is in a synced folder, select an unsynced local folder with `--directory` to keep the checkpoint out of that sync.
 
 ## Operations and recovery
+
+On the first check after upgrading, the monitor rebuilds source history from the accepted file, any pending file and up to 60 retained checks. It cannot reconstruct earlier discarded observations. Keep the existing monitor directory. No manual reset is needed. The dashboard can still show a pending version after the first observation has expired, without claiming a detection time.
 
 | Command | Effect |
 | --- | --- |
@@ -91,5 +99,7 @@ The initial download is a national ZIP. The 10 December check transferred about 
 Stop the watcher before manual recovery. If a valid candidate was held because the previous calendar no longer covers the selected dates, inspect the files first. The rebaseline command checks the incoming file and records the former reference date without claiming a change across the gap. If a checkpoint fails its checksum, preserve it for inspection and use a new directory. No action here sends a message to riders.
 
 ## Verification
+
+`npm run releases` reproduces [the seven-file replay](validation/releases/README.md) without a network request. [Recovery tests](engine/tests/test_monitor_recovery.py) cover restarts, invalid validators, older files, repeated hashes, publication gaps and forced downloads.
 
 Run `npm run check`. The [source tests](engine/tests/test_monitor_source.py) simulate HTTP failures, repeated responses, invalid ZIPs and partial files. [Comparison tests](engine/tests/test_monitor_compare.py) include both real December windows. [Transition tests](engine/tests/test_monitor_run.py) cover cached holds, reissues, recovery, corruption, interruption and retention. [Scheduler tests](engine/tests/test_monitor_service.py) use a controlled clock and an actual loopback server. [Browser tests](tests/monitor.spec.mjs) cover publication lag, connection loss, evidence links, stop filters, keyboard navigation and automated accessibility checks. The build replays committed data offline. CI does not poll the live archive or deploy the site.

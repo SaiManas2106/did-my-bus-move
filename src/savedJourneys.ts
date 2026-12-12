@@ -115,6 +115,7 @@ export function recheck(j:SavedJourney, context:SavedContext, now=Date.now()):Fi
   const hold=(issue:Hold, result:BoardingResult|null=null):Finding=>({decision:'held',date,issue,result})
   if (loading) return hold('loading')
   if (!data || mode!==data.mode) return hold('offline')
+  if (mode==='local' && data.retrying) return hold('stale')
   if (j.agency!=='Blekingetrafiken' || !data.routes.includes(j.route)) return hold('unsupported')
   const latest=data.events[0]
   if (!latest) return hold('waiting')

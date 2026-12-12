@@ -108,7 +108,19 @@ test('a late local check withholds the result while the dated demo stays separat
   await page.goto(local)
   await expect(list(page)).toContainText('Local monitor')
   await expect(cards(page)).toHaveAttribute('data-decision','warn',{timeout:20000})
+  data.retrying=true
+  await page.reload()
+  await expect(page.locator('.mon-state')).toContainText('Check interrupted')
+  await expect(cards(page)).toHaveAttribute('data-decision','held')
+  await expect(cards(page)).not.toContainText('06:41')
+  delete data.retrying
   data.events[0].published=null
+  data.latestPublication='2026-12-11'
+  await page.reload()
+  await expect(cards(page)).toContainText('waiting for the archive',{timeout:20000})
+  await expect(page.locator('.mon-state time')).toHaveCount(0)
+  await expect(page.locator('.mon-state')).toContainText('Publication date unavailable')
+  delete data.latestPublication
   data.events[1].published='2026-12-11'
   await page.reload()
   await expect(cards(page)).toContainText('waiting for the archive',{timeout:20000})

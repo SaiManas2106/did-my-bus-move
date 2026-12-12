@@ -219,6 +219,11 @@ test('Stockholm service dates, stale checks, publication age and interrupted pol
   held(context,'coverage',saved,midnight)
   held(context,'stale',saved,now+86400000)
   held(context,'stale',saved,now-3600000)
+  context.data.retrying=true
+  context.data.nextCheck='2026-12-14T11:00:00Z'
+  held(context,'stale')
+  context.data.retrying=false
+  assert.equal(recheck(saved,context,now).decision,'quiet')
   context.data.nextCheck='2026-12-14T08:01:00Z'
   held(context,'stale')
   const old = comparison()

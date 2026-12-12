@@ -9,8 +9,9 @@ import './quality.css'
 import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
-const archives = ['revision', 'december', 'october', 'launch', 'summer', 'city', 'extra', 'stable', 'regional','karlshamn'] as const
-const studies = ['summer','city','extra','stable','regional','karlshamn']
+const studies = ['summer','city','extra','stable','regional','karlshamn','ronneby','november','saturday'] as const
+const archives = ['revision', 'december', 'october', 'launch', ...studies] as const
+const isStudy = (source:Source) => studies.some(id=>id===source)
 type Archive = typeof archives[number]
 type Source = Archive | 'file' | 'monitor'
 type RowFilter = 'times' | 'stops' | 'one' | 'review' | 'same' | 'all'
@@ -27,6 +28,9 @@ const labels = {
     help:'Open a JSON report from the comparison engine, up to 32 MB. The file stays in this tab.',
     loading:'Reading schedules…', error:'This report could not be opened. Check the file format and size, or select a built-in comparison.',
     revisions:{
+      ronneby:'10 July to 20 November 2026 · Ronneby · 150, 250',
+      november:'13 to 20 November 2026 · Ronneby · 150, 250',
+      saturday:'11 July to 14 November 2026 · Saturday · 150',
       regional:'July to August 2026 · 122, 154', karlshamn:'July to December 2026 · Karlshamn · 1, 2, 600',
       summer:'July to August 2026 · 1, 5, 6', city:'July to August 2026 · 2, 3, 4',
       extra:'July to August 2026 · 7, 8, 123', stable:'August to December 2026 · 2, 3, 4',
@@ -34,6 +38,9 @@ const labels = {
       october:'October 2024 · 9 and 17 Oct files', launch:'October 2024 · 9 and 21 Oct files',
     },
     notes:{
+      ronneby:'The 9 July and 19 November archive files cover the Tosia festival on 10 July and regular service on 20 November.',
+      november:'The 12 and 19 November archive files cover 13 and 20 November. Both Fridays share a published timetable.',
+      saturday:'Two Saturday schedules for line 150. Buses in opposite directions can leave at the same minute.',
       regional:'Line 154 uses the longer stop names Hasslö Horn kyrka and Hasslö Näsvägen. The original test is preserved.',
       karlshamn:'The archive renamed Karlshamn station to Karlshamn Resecentrum. The check verifies the stop ID and the order of stops on both dates.',
       summer:'Festival and regular Fridays. A trip ending at Dalby may continue in print. Check both stops before drawing conclusions.',
@@ -74,6 +81,9 @@ const labels = {
     help:'Öppna en JSON-rapport från jämförelseverktyget, högst 32 MB. Filen stannar i fliken.',
     loading:'Läser tidtabeller…', error:'Rapporten kunde inte öppnas. Kontrollera format och storlek eller välj en inbyggd jämförelse.',
     revisions:{
+      ronneby:'10 juli till 20 november 2026 · Ronneby · 150, 250',
+      november:'13 till 20 november 2026 · Ronneby · 150, 250',
+      saturday:'11 juli till 14 november 2026 · Lördag · 150',
       regional:'Juli till augusti 2026 · 122, 154', karlshamn:'Juli till december 2026 · Karlshamn · 1, 2, 600',
       summer:'Juli till augusti 2026 · 1, 5, 6', city:'Juli till augusti 2026 · 2, 3, 4',
       extra:'Juli till augusti 2026 · 7, 8, 123', stable:'Augusti till december 2026 · 2, 3, 4',
@@ -81,6 +91,9 @@ const labels = {
       october:'Oktober 2024 · filer från 9 och 17 okt', launch:'Oktober 2024 · filer från 9 och 21 okt',
     },
     notes:{
+      ronneby:'Arkivfilerna från 9 juli och 19 november visar trafiken under Tosia den 10 juli och ordinarie trafik den 20 november.',
+      november:'Arkivfilerna från 12 och 19 november visar trafiken den 13 och 20 november. Samma tidtabell gäller båda fredagarna.',
+      saturday:'Två lördagstidtabeller för linje 150. Bussar i olika riktningar kan avgå samma minut.',
       regional:'På linje 154 används namnen Hasslö Horn kyrka och Hasslö Näsvägen. En manuell kontroll av hållplatserna ändrar inte testresultatet.',
       karlshamn:'Karlshamn station bytte namn till Karlshamn Resecentrum i arkivet. Kontrollen jämför hållplats-ID och hållplatsföljd båda datumen.',
       summer:'Fredag under festivalen och en vanlig fredag. En tur som slutar vid Dalby kan fortsätta i tidtabellen. Kontrollera båda hållplatserna.',
@@ -255,7 +268,7 @@ export function Comparison({lang,today,quality,setQuality}:{
     const ride = params.get('ride') || ''
     return {sample:params.get('sample'), ride:/^\d{1,3}-\d{9}-\d{9}-\d\d:[0-5]\d$/.test(ride)?ride:undefined}
   })
-  const linkedRide = (s:Source) => studies.includes(s) && linked.sample===s ? linked.ride : undefined
+  const linkedRide = (s:Source) => isStudy(s) && linked.sample===s ? linked.ride : undefined
   function writeURL(active: boolean, selection: Source) {
     const params = new URLSearchParams({view:active ? 'quality' : 'compare',lang})
     if (selection === 'monitor' && monitorId) {
@@ -339,7 +352,7 @@ export function Comparison({lang,today,quality,setQuality}:{
         <QualityReview key={serial.current} report={report} lang={lang} today={today} imported={source==='file'} dirty={dirty}/> : <>
         <div className="report-note"><span>{t.notes[source]}</span>
           <a href={'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+
-            (source==='karlshamn'?'extension':studies.includes(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
+            (source==='ronneby'||source==='november'||source==='saturday'?'ronneby':source==='karlshamn'?'extension':isStudy(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
         </div>
         <BoardingCheck key={serial.current} report={report} lang={lang} ride={linkedRide(source)}/>
         <Results key={serial.current} report={report} lang={lang}/>

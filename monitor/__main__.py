@@ -8,7 +8,7 @@ import sys
 import threading
 import time
 
-from .run import check, iso, utcnow
+from .run import ClockRollback, check, iso, utcnow
 from .server import server, ROOT
 from .store import Store
 
@@ -32,9 +32,15 @@ class Poller:
         self.store, self.interval, self.now = store, interval, now
         history = store.status()["events"]
         self.due = next_due(history[0], interval) if history else now()
+        self.retrying = False
 
     def status(self):
-        return self.store.status(interval=self.interval, due=iso(self.due))
+        retrying = self.retrying
+        due = self.due
+        data = self.store.status(interval=self.interval, due=iso(due))
+        if retrying or self.retrying:
+            data["retrying"] = True
+        return data
 
     def step(self):
         """One due check at most, including after sleep or restart."""
@@ -43,10 +49,16 @@ class Poller:
                 event = check(self.store)
                 log_event(event)
                 self.due = next_due(event, self.interval)
+                self.retrying = False
+            except ClockRollback:
+                print("Clock moved backwards. Retrying in 30 minutes.", file=sys.stderr, flush=True)
+                self.retrying = True
+                self.due = self.now() + timedelta(minutes=30)
             except (OSError, sqlite3.Error):
                 # If the checkpoint itself is unavailable there is nowhere
                 # safe to commit an event. Keep the old checkpoint intact.
                 print("Checkpoint unavailable or busy. Retrying in 30 minutes.", file=sys.stderr, flush=True)
+                self.retrying = True
                 self.due = self.now() + timedelta(minutes=30)
         return min(30, max(1, (self.due - self.now()).total_seconds()))
 

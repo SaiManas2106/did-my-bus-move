@@ -7,10 +7,11 @@ from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from . import source
-from .compare import inspect_snapshot, compare
+from .compare import IncompleteWindow, inspect_snapshot, compare
 from .store import DAYS, ROUTES, MAX_REPORT, Store, IntegrityError, digest, encode
 
 MAX_AGE = 7
+REVALIDATE = timedelta(hours=24)
 
 
 def utcnow():
@@ -43,6 +44,72 @@ class Hold(Exception):
     """No checkpoint advancement for a questionable input."""
 
 
+class ClockRollback(OSError):
+    """Do not append out-of-order observations to the public history."""
+
+
+def _day(value):
+    try:
+        return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
+def _identity(version, fingerprint):
+    return (_day(version) and isinstance(fingerprint, str)
+            and bool(re.fullmatch("[a-f0-9]{64}", fingerprint)))
+
+
+def _valid_checkpoint(meta):
+    return (isinstance(meta, dict) and meta.get("scope") == list(ROUTES)
+            and _identity(meta.get("date"), meta.get("sha256")))
+
+
+def _published(progress, signal, today):
+    # A missing/regressing version signal cannot cancel a previously seen gap.
+    # Never present the previous reading as a fresh response.
+    if _day(signal) and progress["published"] <= signal <= today.isoformat():
+        progress["published"] = signal
+        return signal
+    return None
+
+
+def _observe(progress, version, fingerprint):
+    # Remember only hashes for the newest edition. Older dates are blocked by
+    # date alone. Include a held candidate so a stale cache cannot erase it.
+    if version > progress["archive"]:
+        progress.update(archive=version, hashes=[])
+    if version == progress["archive"]:
+        if fingerprint in progress["hashes"]:
+            progress["hashes"].remove(fingerprint)
+        progress["hashes"].append(fingerprint)
+
+
+def _restore_progress(history, old, cached, today):
+    """First check after an upgrade. Retained events may predate the checkpoints."""
+    progress = {"published": "", "archive": "", "hashes": [], "probe": None}
+    for event in reversed(history):
+        _published(progress, event.get("published"), today)
+        if (event.get("status") in {"baseline", "updated", "reissued", "unchanged"}
+                and _identity(event.get("version"), event.get("digest"))):
+            _observe(progress, event["version"], event["digest"])
+    for meta in (old, cached):
+        if meta:
+            _observe(progress, meta["date"], meta["sha256"])
+    return progress
+
+
+def _request_metadata(progress, previous, when):
+    # Validators are cheap but can be reused incorrectly after a correction.
+    # Limit forced requests even through restart, failed downloads and holds.
+    if previous and (previous.get("etag") or previous.get("modified")):
+        probe = progress["probe"]
+        if not probe or when - datetime.fromisoformat(probe) >= REVALIDATE:
+            progress["probe"] = iso(when)
+            return {**previous, "refresh": True}
+    return previous
+
+
 def _validate_report(report, old, new, previous, version):
     if (report["hashes"] != [digest(old), digest(new)] or
             report["quality"]["versions"] != [previous, version]):
@@ -57,22 +124,39 @@ def _validate_report(report, old, new, previous, version):
 
 def _metadata(incoming):
     metadata = {k: incoming.get(k) for k in ("date", "url", "sha256", "etag", "modified")}
+    if incoming.get("modifiedFloor"):
+        metadata["modifiedFloor"] = incoming["modifiedFloor"]
     return {**metadata, "scope": list(ROUTES)}
 
 
-def _evaluate(event, old, baseline, incoming, today, start, scratch, rebaseline):
-    if (not isinstance(incoming, dict) or not isinstance(incoming.get("date"), str)
-            or not isinstance(incoming.get("sha256"), str) or "path" not in incoming
+def _resolve_download(incoming, cached, cached_zip, scratch):
+    """Rehydrate a pending file only when the response confirms its identity."""
+    if (not isinstance(incoming, dict) or not _identity(incoming.get("date"), incoming.get("sha256"))
+            or "path" not in incoming
             or (incoming["path"] is not None and not isinstance(incoming["path"], Path))):
         raise Hold("invalid")
+    downloaded = incoming["path"] is not None
+    if not cached or downloaded and incoming["sha256"] != cached["sha256"]:
+        return incoming, downloaded
+    if incoming["sha256"] != cached["sha256"] or incoming["date"] != cached["date"]:
+        raise Hold("integrity")
+    if downloaded:
+        if incoming["path"].read_bytes() != cached_zip:
+            raise Hold("integrity")
+    else:
+        incoming = {**incoming, "path": scratch / "pending.zip"}
+        incoming["path"].write_bytes(cached_zip)
+    return incoming, downloaded
+
+
+def _evaluate(event, old, baseline, incoming, today, start, scratch, rebaseline, progress):
     version, fingerprint = incoming["date"], incoming["sha256"]
     released = date.fromisoformat(version)
-    if released.isoformat() != version or not re.fullmatch("[a-f0-9]{64}", fingerprint):
-        raise Hold("invalid")
     event.update(version=version, digest=fingerprint)
     if released > today:
         raise Hold("future")
-    if old and version < old["date"]:
+    superseded = version == progress["archive"] and fingerprint in progress["hashes"][:-1]
+    if superseded or version < progress["archive"] or old and version < old["date"]:
         raise Hold("reversed")
     if (today - released).days > MAX_AGE:
         raise Hold("outdated")
@@ -91,9 +175,12 @@ def _evaluate(event, old, baseline, incoming, today, start, scratch, rebaseline)
     metadata = _metadata(incoming)
     raw = None
     if not old or same or rebaseline:
-        inspected = inspect_snapshot(new_path, start, DAYS, set(ROUTES))
-        if inspected["version"] != version:
-            raise Hold("invalid")
+        try:
+            inspected = inspect_snapshot(new_path, start, DAYS, set(ROUTES), expected_version=version)
+        except IncompleteWindow as exc:
+            # A verified but incomplete file still establishes chronology. Recheck
+            # it as the window rolls, without inventing a comparison or a baseline.
+            raise Hold("comparison") from exc
         event["skipped"] = [s for s, counts in inspected["daily"].items() if not any(counts.values())]
         if old and rebaseline and not same:
             event.update(resetFrom=old["date"], previous=None)
@@ -127,38 +214,49 @@ def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, re
     event = {"status": "failed", "version": None, "published": None, "previous": None,
              "digest": None, "start": start.isoformat(), "end": (start + timedelta(days=DAYS-1)).isoformat(),
              "issue": None, "report": False, "inputs": None, "skipped": [], "diagnostics": []}
-    raw = replacement = None
+    raw = replacement = progress = None
     with store.writer() as db:
+        history = store.history(db)
+        if history and iso(when) < history[0].get("checked", ""):
+            raise ClockRollback("Clock behind the last recorded check")
         try:
             old, baseline = store.baseline(db)
-            if old:
-                if old["scope"] != list(ROUTES):
+            if old is not None:
+                if not _valid_checkpoint(old):
                     raise Hold("integrity")
                 event["previous"] = old["date"]
-            event["published"] = (advertised or source.read_published)()
             # A rejected download may validate again on the next service day.
             # Keep its conditional request headers independent of the reference.
             try:
                 cached, cached_zip = store.baseline(db, candidate=True)
+                if cached is not None and not _valid_checkpoint(cached):
+                    raise IntegrityError("Stored candidate is outside the monitored scope")
             except IntegrityError:
                 db.execute("DELETE FROM candidate")
-                cached = None
+                cached, cached_zip = None, None
+            progress = store.progress(db)
+            if progress is None:
+                progress = _restore_progress(history, old, cached, today)
+            event["published"] = _published(progress, (advertised or source.read_published)(), today)
             with TemporaryDirectory(dir=store.directory) as tmp:
                 scratch = Path(tmp)
-                incoming = (fetch or source.fetch_latest)(scratch, today, previous=cached or old, routes=set(ROUTES))
-                if cached and isinstance(incoming, dict) and incoming.get("path") is None:
-                    if (incoming.get("sha256"), incoming.get("date")) != (cached["sha256"], cached["date"]):
-                        raise Hold("integrity")
-                    incoming = {**incoming, "path": scratch / "pending.zip"}
-                    incoming["path"].write_bytes(cached_zip)
+                previous = _request_metadata(progress, cached or old, when)
+                incoming = (fetch or source.fetch_latest)(scratch, today, previous=previous, routes=set(ROUTES))
+                incoming, downloaded = _resolve_download(incoming, cached, cached_zip, scratch)
                 try:
-                    raw, replacement = _evaluate(event, old, baseline, incoming, today, start, scratch, rebaseline)
+                    raw, replacement = _evaluate(event, old, baseline, incoming, today, start, scratch,
+                                                 rebaseline, progress)
                 except Hold as exc:
-                    if str(exc) in {"outdated", "comparison"} and incoming["path"] is not None:
-                        store.checkpoint(db, (_metadata(incoming), incoming["path"].read_bytes()), candidate=True)
-                    raise
-                if event["issue"] == "coverage":
+                    if str(exc) not in {"outdated", "comparison"} or incoming["path"] is None:
+                        raise
+                    event.update(status="held", issue=str(exc))
+                if event["status"] == "held":
                     store.checkpoint(db, (_metadata(incoming), incoming["path"].read_bytes()), candidate=True)
+                _observe(progress, event["version"], event["digest"])
+                if downloaded:
+                    progress["probe"] = iso(when)
+        except source.ReversedSource as exc:
+            event.update(status="held", issue="reversed", version=exc.version)
         except source.InvalidSource:
             event.update(status="held", issue="invalid")
         except source.SourceError:
@@ -175,6 +273,10 @@ def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, re
             raw = replacement = None
             event.update(report=False, inputs=None, skipped=[], diagnostics=[])
         event["checked"] = iso(now or utcnow())
+        if event["checked"] < iso(when):
+            raise ClockRollback("Clock moved backwards during the check")
+        if progress is not None:
+            store.save_progress(db, progress)
         seq = db.execute("SELECT COALESCE(MAX(seq),0)+1 FROM checks").fetchone()[0]
         event["id"] = digest(encode([seq, event, digest(raw) if raw else None]))[:24]
         store.save(db, event, raw, replacement)

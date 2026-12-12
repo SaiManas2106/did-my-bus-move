@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { calendarOffset, firstPendingObservation, parseMonitor, monitorReport, selectedCheck, summarize } from '../src/monitor.ts'
+import { calendarOffset, firstPendingObservation, pendingPublication, parseMonitor, monitorReport, selectedCheck, summarize } from '../src/monitor.ts'
 import { labels } from '../src/monitorText.ts'
 
 const start = '2026-12-14'
@@ -64,6 +64,17 @@ test('only a pending local publication shows its earliest retained observation, 
   for (const change of [{version:null},{published:repeat.version},{published:'2026-12-08'}]) {
     assert.equal(firstPendingObservation({...live,events:[{...pending,...change},first]}),null)
   }
+})
+
+test('a pending publication survives history pruning without inventing a first observation',()=>{
+  const data = parseMonitor({...live,latestPublication:'2026-12-11',retrying:true},'local')
+  assert.equal(pendingPublication(data),'2026-12-11')
+  assert.equal(firstPendingObservation(data),null)
+  assert.equal(pendingPublication({...data,latestPublication:repeat.version}),null)
+  assert.throws(()=>parseMonitor({...live,latestPublication:'2026-02-29'},'local'))
+  assert.throws(()=>parseMonitor({...live,retrying:'false'},'local'))
+  assert.throws(()=>parseMonitor({...replay,retrying:true},'demo'))
+  assert.throws(()=>parseMonitor({...replay,latestPublication:repeat.version},'demo'))
 })
 
 test('service dates are offset from the selected Stockholm check day, including midnight and DST', () => {

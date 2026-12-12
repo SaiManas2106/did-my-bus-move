@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from monitor.__main__ import Poller, main
-from monitor.run import iso, stockholm_day
+from monitor.run import ClockRollback, iso, stockholm_day
 from monitor.server import server
 from monitor.store import Store, encode
 
@@ -68,11 +68,48 @@ class Service(unittest.TestCase):
             poller.step()
             self.assertEqual(poller.due, self.now + timedelta(minutes=30))
 
+    def test_unrecorded_failures_block_last_success_until_the_next_commit(self):
+        event = self.record()
+        poller = self.poller()
+        self.now += timedelta(hours=6)
+        with patch("monitor.__main__.check", side_effect=sqlite3.OperationalError()), patch("sys.stderr", new=StringIO()):
+            for _ in range(2):
+                poller.step()
+                state = poller.status()
+                self.assertEqual(state["events"], [event])
+                self.assertTrue(state["retrying"])
+                self.now += timedelta(minutes=30)
+                self.assertEqual(state["nextCheck"], iso(self.now))
+        success = {**event, "checked": iso(self.now)}
+        with patch("monitor.__main__.check", return_value=success), patch("sys.stdout", new=StringIO()):
+            poller.step()
+        self.assertNotIn("retrying", poller.status())
+        self.assertEqual(poller.due, self.now + timedelta(hours=6))
+
+    def test_status_distinguishes_an_older_advertisement_from_a_new_reading(self):
+        self.record()
+        with self.store.writer() as db:
+            self.store.save_progress(db, {"archive": "2026-12-10", "published": "2026-12-11",
+                                          "hashes": [], "probe": None})
+        state = self.poller().status()
+        self.assertEqual(state["latestPublication"], "2026-12-11")
+        self.assertIsNone(state["events"][0]["published"])
+        self.assertNotIn("latestPublication", self.store.status(mode="demo"))
+
     def test_stockholm_dates_are_independent_of_host_zone(self):
         for month, hour in ((1, 23), (7, 22)):
             moment = NOW.replace(month=month, hour=hour)
             self.assertEqual(stockholm_day(moment).day, 13)
             self.assertEqual(stockholm_day(moment - timedelta(seconds=1)).day, 12)
+
+    def test_clock_adjustment_during_a_check_schedules_a_retry_without_an_event(self):
+        poller = self.poller()
+        with patch("monitor.__main__.check", side_effect=ClockRollback()), patch("sys.stderr", new=StringIO()) as log:
+            poller.step()
+        self.assertIn("Clock moved backwards", log.getvalue())
+        self.assertTrue(poller.status()["retrying"])
+        self.assertEqual(poller.due, self.now + timedelta(minutes=30))
+        self.assertEqual(self.store.status()["events"], [])
 
     def test_no_write_to_site_and_no_aggressive_schedule(self):
         for options in (["--directory", "public/db"], ["--directory", "dist/db"],

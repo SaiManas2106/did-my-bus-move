@@ -29,6 +29,16 @@ Select **Historical accuracy** and search for **T19**. Choose **Recheck this dep
 
 On line 3 a new 07:00 departure appeared while the 07:20 was still available. Search for **T31** to see why a new earlier option alone should never trigger a warning.
 
+### Try the Ronneby test
+
+Open **Historical accuracy → Ronneby → Saturday test** and search for **F15**. The July timetable lists two line 150 departures from Listerby E22 at 06:41. One trip reaches Bergåsa later. The other has already passed it. The app shows both trip IDs and holds the comparison. Click **Recheck this departure** to inspect the archived stops.
+
+The revised checker detected **21 of 28 changes** on the new Saturday sample. It held seven for review. The 28 checks cover 14 July journeys. Every selected minute changed, so this sample cannot measure false warnings.
+
+The Friday tests show what improved. After verifying station names, IDs and stop order, the checker found **33 of 33 changes** and stayed quiet on **33 of 33 unchanged departures**. Before that work it found 14 changes and confirmed 28 unchanged departures. These are retests on the same examples. A school-day exception remains outside the score.
+
+[Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
+
 ### Check what the engine gets right
 
 The original trip matcher detected **41 of 64 changed departure minutes** on six city lines. Checking the boarding time across all trips detected **59 of 64** on the same data. The five unresolved cases remain in the denominator. Select **Inspect gaps** to see why the app cannot promise a through ride on line 5.
@@ -50,6 +60,8 @@ The [other seven held journeys](validation/continuity/OTHER.md) include six case
 ### Watch for new timetable files
 
 Select **Timetable monitor** for an offline replay. It compares two archived editions for the same seven service dates. Try **Find time changes by stop** and select Karlskrona Kungsplan. Among 105 changed visits to this stop, 51 departures moved earlier and 54 moved later. The version dates and the days passengers travel are separate.
+
+Expand **Archive checks · Line 150** to follow [seven December archive files](validation/releases/README.md) for one travel date. The time at Kungsplan moved from 06:42 to 06:41 while the times at both ends stayed the same. The monitor held two files whose internal dates disagreed with their names, then resumed from the last accepted edition.
 
 ![Timetable monitor with seven service dates and a line 150 change at an intermediate stop](examples/Monitor-en.png)
 
@@ -150,6 +162,7 @@ npm run check
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.
 - `npm run continuity` compares the [11 split journeys](validation/continuity/README.md) on two pairs of editions and checks all 36 printed journeys against the frozen evidence. It also runs before development and production builds. Rechecking the original national and regional archive files is a separate, optional source audit.
+- `npm run ronneby` reproduces the [Friday and Saturday checks](validation/ronneby/README.md). `npm run releases` replays the [December archive sequence](validation/releases/README.md) through the local monitor. Both run offline during development startup and production builds.
 - `npm run build` writes the static site to `dist/`. `npm run preview` serves the build on loopback. `npm run test:browser` checks the latest build, including mobile widths, keyboard navigation, archived and unknown dates, copy fallback, browser history and automated axe checks. Automated checks provide partial accessibility coverage.
 - [GitHub Actions](.github/workflows/check.yml) runs the full check in Chromium and repeats the browser tests in WebKit against the same build. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.

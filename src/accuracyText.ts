@@ -9,6 +9,35 @@ export function accuracyText(lang: Language) {
     transition: en ? 'Timetable change' : 'Tidtabellsskifte',
     boarding: en ? 'Boarding time' : 'Påstigningstid',
     latest: en ? 'New tests' : 'Nya tester',
+    changeFirst: en ? 'Change · First test' : 'Skifte · Första testet',
+    changeRetest: en ? 'Change · Retest' : 'Skifte · Omtest',
+    stableFirst: en ? 'Control · First test' : 'Kontroll · Första testet',
+    stableRetest: en ? 'Control · Retest' : 'Kontroll · Omtest',
+    saturday: en ? 'Saturday test' : 'Lördagstest',
+    saturdayDay: en ? 'Saturday' : 'Lördag',
+    saturdayDates: en ? '11 Jul – 14 Nov 2026' : '11 juli – 14 nov 2026',
+    saturdayHint: en ? 'We tested the revised rules on new Saturday departures. In seven cases the July timetable lists two departures from Listerby E22 at the same minute in opposite directions. Those cases remain under review.'
+      : 'Vi testade de ändrade reglerna på nya lördagsavgångar. I sju fall visar julitidtabellen två avgångar från Listerby E22 samma minut åt olika håll. Dessa fall behöver granskas.',
+    methodSaturday: en ? 'The revised rules were fixed before this test. We checked the first departure from 06, 08, 11, 14, 16, 19 and 21, before 23:00. The 28 boarding checks cover 14 July journeys. Every selected minute changed, so this sample cannot measure false warnings.'
+      : 'Reglerna fastställdes före testet. Vi kontrollerade första avgången från kl. 06, 08, 11, 14, 16, 19 och 21, före kl. 23. De 28 kontrollerna gäller 14 turer i juli. Alla valda tider ändrades, så urvalet kan inte mäta falska varningar.',
+    ronnebyChange: en ? '10 Jul – 20 Nov 2026' : '10 juli – 20 nov 2026',
+    ronnebyStable: en ? '13 – 20 Nov 2026' : '13 – 20 nov 2026',
+    changeFirstHint: en ? 'The first test compares the Tosia festival timetable in July with regular Friday service in November. The original results stay separate from the retest.'
+      : 'Första testet jämför tidtabellen under Tosia i juli med den vanliga fredagstrafiken i november. Det första resultatet redovisas separat från omtestet.',
+    changeRetestHint: en ? 'We checked the same July and November departures again after verifying stop names against stop IDs. The retest adds no new journeys to the sample.'
+      : 'Vi kontrollerade samma avgångar i juli och november igen efter att ha jämfört hållplatsnamnen med hållplats-ID. Omtestet tillför inga nya resor.',
+    stableFirstHint: en ? 'Both Fridays in November use the same published timetable. This first check looks for false warnings. Its results are separate from the timetable change.'
+      : 'Samma tidtabell gäller båda fredagarna i november. Den första kontrollen söker efter falska varningar och redovisas separat från tidtabellsskiftet.',
+    stableRetestHint: en ? 'We repeated the November control after verifying stop names against stop IDs. Compare these results with the first control without adding the counts together.'
+      : 'Vi upprepade novemberkontrollen efter att ha jämfört hållplatsnamnen med hållplats-ID. Jämför med första kontrollen utan att summera resultaten.',
+    saveRonneby: en ? 'Download Ronneby' : 'Hämta Ronneby',
+    methodRonneby: en ? 'For each stop pair we checked the first eligible departure at or after 06, 07, 09, 12, 15, 17 and 20, before 23:00. We counted each departure once per pair. Two pairs on line 150 can describe the same bus. A time is kept if the same line serves both stops in order at that boarding minute. Each retest repeats the original cases. Keep the four results separate.'
+      : 'För varje hållplatspar kontrollerade vi den första möjliga avgången från kl. 06, 07, 09, 12, 15, 17 och 20, före kl. 23. Varje avgång räknades en gång per hållplatspar. Två par på linje 150 kan gälla samma buss. Tiden räknas som kvar om samma linje trafikerar båda hållplatserna i rätt ordning vid samma avgångsminut. Omtesten gäller samma fall. Håll isär de fyra resultaten.',
+    calendarTitle: en ? 'School calendar check · Unscored' : 'Kontroll av skoldagar · Utanför resultatet',
+    calendarNote: en ? 'The timetable marks this as a school-day departure. Ronneby lists 27 November as a teacher training day. Both Friday archives list the trip, but they cannot confirm whether the bus ran.'
+      : 'Enligt tidtabellen går turen på skoldagar. Ronneby anger 27 november som studiedag. Turen finns i arkivet för båda fredagarna, men uppgifterna kan inte bekräfta om bussen körde.',
+    calendarLink: en ? 'Ronneby school calendar' : 'Läsårstider i Ronneby',
+    directRecords: en ? 'Matching direct records' : 'Matchande direktturer',
     firstTown: en ? 'Karlshamn · First test' : 'Karlshamn · Första testet',
     stations: en ? 'Karlshamn · Retest' : 'Karlshamn · Omtest',
     regional: en ? 'Retest · 122, 154' : 'Omtest · 122, 154',

@@ -31,6 +31,7 @@ MAX_EXPANDED = 1536 * 1024**2
 ATTEMPTS = 3
 HEADER_LIMIT = 192
 TEMPORARY = {408, 429, 500, 502, 503, 504}
+HEADERS = {"User-Agent": "DidMyBusMove/1.0", "Accept-Encoding": "identity", "Cache-Control": "no-cache"}
 
 
 class SourceError(RuntimeError):
@@ -39,6 +40,14 @@ class SourceError(RuntimeError):
 
 class InvalidSource(SourceError):
     """A completed download contains an unusable timetable."""
+
+
+class ReversedSource(SourceError):
+    """Discovery or the same archive's modification date moved backwards."""
+
+    def __init__(self, version):
+        super().__init__("Archive discovery returned an older version")
+        self.version = version
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -123,7 +132,7 @@ def _version(data):
 
 def read_published() -> str | None:
     """Optional keyless version signal only. Never substitute it for archive data."""
-    request = Request(PUBLISHED, headers={"User-Agent": "DidMyBusMove/1.0", "Accept-Encoding": "identity"})
+    request = Request(PUBLISHED, headers=HEADERS)
     try:
         deadline = time.monotonic() + 8
         with _open(request, timeout=6) as response:
@@ -141,7 +150,7 @@ def read_published() -> str | None:
 
 def _get(url, target, *, index=False, previous=None):
     """Retry transient HTTP and transport errors. Never retry a policy violation."""
-    headers = {"User-Agent": "DidMyBusMove/1.0", "Accept-Encoding": "identity"}
+    headers = HEADERS.copy()
     if previous:
         etag = _validator(previous.get("etag"), etag=True)
         modified = _validator(previous.get("modified"))
@@ -172,6 +181,14 @@ def _get(url, target, *, index=False, previous=None):
                 if index and exc.code == 404:
                     return None
                 if exc.code == 304 and previous and (etag or modified):
+                    # Check both known validators even when only the ETag was sent.
+                    validators = (("ETag", etag), ("Last-Modified", modified))
+                    if exc.geturl() != url or (exc.headers and any(
+                            expected and exc.headers.get(field, expected) != expected
+                            for field, expected in validators)):
+                        raise SourceError("Inconsistent archive validation") from None
+                    if not modified and exc.headers:
+                        modified = _validator(exc.headers.get("Last-Modified"))
                     return {"sha256": previous["sha256"], "etag": etag, "modified": modified}
                 failure = f"Archive request failed (HTTP {exc.code})"
                 if exc.code not in TEMPORARY:
@@ -293,7 +310,7 @@ def fetch_latest(directory: Path, today: date, *, previous: dict | None = None,
         name = f"sweden-{date_key}.zip"
         url = BASE + day.strftime("%Y/%m/") + name
         if not stamp and previous and isinstance(previous.get("date"), str) and previous["date"] > version:
-            raise SourceError("Archive discovery returned an older version")
+            raise ReversedSource(version)
         if not (previous and previous.get("date") == version and previous.get("url") == url
                 and re.fullmatch("[0-9a-f]{64}", str(previous.get("sha256", "")))):
             previous = None
@@ -303,8 +320,19 @@ def fetch_latest(directory: Path, today: date, *, previous: dict | None = None,
             scratch = Path(work)
             raw = scratch / name
             with raw.open("wb") as target:
-                metadata = _get(url, target, previous=previous)
+                # Keep the prior digest and modification date for comparison
+                # even when this check must retrieve the bytes unconditionally.
+                conditional = previous if previous and not previous.get("refresh") else None
+                metadata = _get(url, target, previous=conditional)
             result = {"date": version, "url": url, "path": None, **metadata}
+            if previous:
+                # A missing header must neither erase chronology nor cause an
+                # old validator to be sent for newly downloaded bytes.
+                floor = _validator(previous.get("modified")) or _validator(previous.get("modifiedFloor"))
+                if floor and not metadata["modified"]:
+                    result["modifiedFloor"] = floor
+                elif floor and parsedate_to_datetime(metadata["modified"]) < parsedate_to_datetime(floor):
+                    raise ReversedSource(version)
             if previous and metadata["sha256"] == previous["sha256"]:
                 return result
             subset = _subset(raw, day, scratch, routes)

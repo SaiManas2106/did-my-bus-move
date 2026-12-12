@@ -1,0 +1,101 @@
+{
+  "format": "archive-revisions/1",
+  "service": "2026-12-14",
+  "events": [
+    {
+      "day": "2026-12-03",
+      "version": "2026-12-03",
+      "status": "baseline",
+      "issue": null,
+      "baseline": "2026-12-03",
+      "diagnostics": [],
+      "time": "06:42",
+      "arrival": "06:44",
+      "calls": 42,
+      "trip": "102150000001000001"
+    },
+    {
+      "day": "2026-12-04",
+      "version": "2026-12-04",
+      "status": "updated",
+      "issue": null,
+      "baseline": "2026-12-04",
+      "diagnostics": [],
+      "time": "06:41",
+      "arrival": "06:44",
+      "calls": 42,
+      "trip": "102150000001000001"
+    },
+    {
+      "day": "2026-12-06",
+      "version": "2026-12-06",
+      "status": "updated",
+      "issue": null,
+      "baseline": "2026-12-06",
+      "diagnostics": [],
+      "time": "06:41",
+      "arrival": "06:44",
+      "calls": 42,
+      "trip": "102150000001000001"
+    },
+    {
+      "day": "2026-12-07",
+      "version": "2026-12-06",
+      "status": "held",
+      "issue": "invalid",
+      "baseline": "2026-12-06",
+      "diagnostics": [],
+      "time": null
+    },
+    {
+      "day": "2026-12-08",
+      "version": "2026-12-07",
+      "status": "held",
+      "issue": "invalid",
+      "baseline": "2026-12-06",
+      "diagnostics": [],
+      "time": null
+    },
+    {
+      "day": "2026-12-09",
+      "version": "2026-12-09",
+      "status": "updated",
+      "issue": null,
+      "baseline": "2026-12-09",
+      "diagnostics": [],
+      "time": "06:41",
+      "arrival": "06:44",
+      "calls": 42,
+      "trip": "102150000001000001"
+    },
+    {
+      "day": "2026-12-10",
+      "version": "2026-12-10",
+      "status": "updated",
+      "issue": null,
+      "baseline": "2026-12-10",
+      "diagnostics": [],
+      "time": "06:41",
+      "arrival": "06:44",
+      "calls": 42,
+      "trip": "102150000001000001"
+    }
+  ],
+  "earlierWindow": {
+    "day": "2026-12-04",
+    "version": "2026-12-04",
+    "status": "held",
+    "issue": "coverage",
+    "baseline": "2026-12-03",
+    "diagnostics": [
+      {
+        "kind": "missing",
+        "date": "2026-12-11",
+        "route": "600",
+        "old": 0,
+        "new": 44
+      }
+    ],
+    "time": null
+  }
+}
