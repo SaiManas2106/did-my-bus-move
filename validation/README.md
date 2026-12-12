@@ -60,4 +60,18 @@ Both holiday results disagree with a simple Monday-to-Friday rule. The [operator
 2. Record the expected stops, dates, times and source URLs from the official planner before updating the implementation. Keep omissions and disagreements in the record.
 3. Compare the output against the recorded cases. Count incorrect matches and withheld results separately. An ambiguous pairing must stay unverified. Report how many days in advance a new schedule first appeared only if that publication was actually observed.
 
-That exercise can test whether the process works on a new release. Claims about rider behavior still need direct evidence.
+### How to judge the next release
+
+Keep the expected answers in a dated file before changing the comparison logic. Record the operator, route, direction, boarding and destination stops, service dates before and after the change, times, source links and observation time. For a new trip, leave the prior time empty. For a disputed match, record both candidates and the reason a reviewer would need to decide. Keep this file separate from any input to the comparison.
+
+| Include in the test | Expected result |
+| --- | --- |
+| A retimed journey and a nearby additional journey | Pair only the original departure. Identify the addition separately. |
+| A route number shared by two places or directions | Match only the correct stop pair and direction. |
+| A holiday and an ordinary day of the same weekday | Follow the actual service calendar for each date. |
+| Two equally plausible matches or missing evidence | Withhold the comparison and record why. |
+| An unchanged control journey | Produce no change warning. |
+
+Report the number of cases in each category, correct warnings, incorrect warnings, missed changes and cases withheld for review. Count withheld confirmed changes among missed changes as well, so withholding everything cannot look successful. Where dated snapshots exist, report the time between first observation of each change and its first affected departure. An observation only establishes when the change was visible to the tester.
+
+Any incorrect or unsupported warning on these examples should block automatic delivery. Inspect every miss before expanding coverage. A clean run is evidence about the tested journeys only. Whether riders want a warning remains an open question.

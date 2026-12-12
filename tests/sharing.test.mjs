@@ -1,7 +1,23 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cardUrl, changes, pilotDays, publicOrigin, readSelection, verifiedOn } from '../src/schedule.ts'
+import { cardUrl, changes, dateLabel, pilotDays, publicOrigin, readSelection, verifiedOn } from '../src/schedule.ts'
 import { shareText } from '../src/messages.ts'
+
+test('shared messages include each checked travel date, without duplicate or unverified dates', () => {
+  for (const c of changes) {
+    for (const lang of ['en', 'sv']) {
+      for (const day of c.verifiedDates) {
+        const text = shareText(c, lang, '2026-12-12', day)
+        assert.ok(text.includes(dateLabel(c.first, lang, true)))
+        assert.equal(text.split(dateLabel(day, lang, true)).length, 2)
+      }
+      const base = shareText(c, lang, '2026-12-12')
+      for (const day of ['unknown', '2026-12-24', c.service === 'weekends' ? '2026-12-14' : '2026-12-20']) {
+        assert.equal(shareText(c, lang, '2026-12-12', day), base)
+      }
+    }
+  }
+})
 
 test('language and date links survive a round trip, without secrets or arbitrary paths', () => {
   for (const lang of ['sv', 'en']) {

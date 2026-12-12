@@ -1,4 +1,4 @@
-import { dateLabel, difference, lastDay, notice, planner, type Change, type Language } from './schedule.ts'
+import { dateLabel, difference, lastDay, notice, planner, verifiedOn, type Change, type Language } from './schedule.ts'
 
 export const words = {
   en: {
@@ -24,7 +24,7 @@ export const words = {
     explain: 'This is a sample alert. No reminders are set and nothing will be sent.',
     introAbout: 'Did My Bus Move? compares three planned bus departures in Blekinge. Select a route, compare the times and preview the message you could receive before a change.',
     coverage: 'Other departures may also change.',
-    local: 'Times are local to Blekinge. Check your travel date in the planner.',
+    local: 'Times are local to Blekinge. In the planner, enter both stops, your travel date and a time just before departure.',
     exceptions: 'Holiday timetables', by: 'A project by Sai Manas Masetty',
     privacy: 'This independent pilot has no live updates, accounts, subscriptions or tracking. It is unaffiliated with Blekingetrafiken. Links to other sites open in a new tab.',
     missing: 'No verified change in this pilot', planner: 'Open trip planner',
@@ -57,7 +57,7 @@ export const words = {
     explain: 'Det här är ett exempel. Ingen bevakning har skapats och inga notiser skickas.',
     introAbout: 'Did My Bus Move? visar tre planerade bussavgångar i Blekinge. Välj en linje, jämför tiderna och se ett exempel på en notis inför en ändring.',
     coverage: 'Även andra avgångar kan ändras.',
-    local: 'Alla tider är lokala för Blekinge. Kontrollera ditt resdatum i reseplaneraren.',
+    local: 'Alla tider är lokala för Blekinge. Ange båda hållplatserna, resdatumet och en tid strax före avgång i reseplaneraren.',
     exceptions: 'Helgtrafik', by: 'Ett projekt av Sai Manas Masetty',
     privacy: 'Piloten saknar realtidsdata, konton, prenumerationer och spårning. Den är fristående från Blekingetrafiken. Externa länkar öppnas i en ny flik.',
     missing: 'Ingen bekräftad ändring i den här piloten', planner: 'Öppna reseplaneraren',
@@ -76,7 +76,12 @@ export function dateText(c: Change, lang: Language, today: string) {
   return prefix + ' ' + dateLabel(c.first, lang, true)
 }
 
-export function summary(c: Change, lang: Language, today: string) {
+export function travelDateText(c: Change, lang: Language, day: string) {
+  if (!day || day === c.first || !verifiedOn(c, day)) return ''
+  return words[lang].date + ' · ' + dateLabel(day, lang, true)
+}
+
+export function summary(c: Change, lang: Language, today: string, day = '') {
   const t = words[lang]
   const old = c.kind === 'moved' ? c.previous + ' → ' : ''
   const arrival = c.arrival ? ' · ' + t.arrival + ' ' + c.arrival : ''
@@ -84,14 +89,15 @@ export function summary(c: Change, lang: Language, today: string) {
     `${t.route} ${c.route} · ${c.from} → ${c.alightingStop?.plannerName ?? c.to}${arrival}`,
     `${old}${c.time} · ${difference(c, lang)}`,
     `${t[c.service]} · ${dateText(c, lang, today)}`,
-  ].join('\n')
+    travelDateText(c, lang, day),
+  ].filter(Boolean).join('\n')
 }
 
-export function shareText(c: Change, lang: Language, today: string) {
+export function shareText(c: Change, lang: Language, today: string, day = '') {
   const t = words[lang]
   return [
     today > lastDay ? t.archive : t.unofficial + ' · Blekinge',
-    summary(c, lang, today),
+    summary(c, lang, today, day),
     today > lastDay ? t.historical + ' ' + t.unofficial : t.disclaimer,
     t.check + ' ' + planner,
     t.official + ' ' + notice,

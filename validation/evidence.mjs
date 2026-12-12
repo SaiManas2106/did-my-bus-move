@@ -46,12 +46,17 @@ export function evaluate(cards = changes, onDate = verifiedOn) {
   const rows = []
   let datedMatches = 0
   let withheld = 0
+  if (cards.length !== observations.length) errors.push('Expected one card per documented departure')
   for (const trip of observations) {
     const candidates = cards.filter(c => c.route === trip.route && sameStop(c.from, trip.from))
     const card = candidates.length === 1 ? candidates[0] : undefined
     const destination = card?.alightingStop?.plannerName ?? card?.to
     const directionOK = sameStop(destination, trip.destination)
     if (!directionOK) errors.push(`${trip.route} needs one unambiguous card from ${trip.from} to ${trip.destination}`)
+    if (card && (card.verifiedDates.length !== trip.dates.length ||
+        trip.dates.some((day, i) => day !== card.verifiedDates[i]))) {
+      errors.push(`${trip.route} verified dates must exactly match the recorded dates in order`)
+    }
 
     const expected = { ...trip, first: trip.dates[0] }
     const before = card?.kind === 'moved' ? card.previous

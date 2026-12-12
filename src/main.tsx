@@ -12,7 +12,7 @@ import {
   type Change, type Language,
 } from './schedule.ts'
 
-import { words, dateText, summary, shareText } from './messages.ts'
+import { words, dateText, travelDateText, summary, shareText } from './messages.ts'
 
 const site = publicOrigin(import.meta.env.VITE_PUBLIC_ORIGIN)
 const loadSelection = () => readSelection(location.href, navigator.language)
@@ -24,9 +24,10 @@ function External({ href, children, title, label }: { href: string, children: Re
   </a>
 }
 
-type Common = { lang: Language, today: string }
-function Ticket({ item: c, lang, today, open }: Common & { item: Change, open: (p: Panel) => void }) {
+type Common = { lang: Language, today: string, day: string }
+function Ticket({ item: c, lang, today, day, open }: Common & { item: Change, open: (p: Panel) => void }) {
   const t = words[lang]
+  const travelDate = travelDateText(c, lang, day)
   const name = (action: string) => action + ' · ' + t.route + ' ' + c.route
   return <article className={'ticket ' + c.color} id={c.id} aria-labelledby={c.id + '-title'}>
     <div className="ticket-main">
@@ -54,6 +55,7 @@ function Ticket({ item: c, lang, today, open }: Common & { item: Change, open: (
       </span>
       <div className="days"><CalendarDays size={18}/>{t[c.service]}</div>
       <div className="days"><CalendarCheck2 size={18}/><time dateTime={c.first}>{dateText(c,lang,today)}</time></div>
+      {travelDate && <div className="days"><CalendarDays size={18}/><time dateTime={day}>{travelDate}</time></div>}
     </div>
     <div className="ticket-end">
       <button className="preview" aria-label={name(t.alert)} onClick={() => open({view:'preview', item:c})}><Bell size={17}/>{t.alert}</button>
@@ -65,14 +67,14 @@ function Ticket({ item: c, lang, today, open }: Common & { item: Change, open: (
   </article>
 }
 
-function Dialog({ panel, lang, today, day, close }: Common & { panel: Panel, day: string, close: () => void }) {
+function Dialog({ panel, lang, today, day, close }: Common & { panel: Panel, close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [copied, setCopied] = useState('')
   const [fallback, setFallback] = useState('')
   const t = words[lang]
   const item = panel.view === 'about' ? null : panel.item
   const label = { about: t.about, sources: t.notes, preview: t.alert, share: t.message }[panel.view]
-  const body = item ? summary(item, lang, today) : ''
+  const body = item ? summary(item, lang, today, day) : ''
   useLayoutEffect(() => {
     const dialog = ref.current!
     const opener = document.activeElement
@@ -91,7 +93,7 @@ function Dialog({ panel, lang, today, day, close }: Common & { panel: Panel, day
     } catch { setFallback(value) }
   }
   const link = item ? cardUrl(site || location.href, lang, item.id, day) : ''
-  const text = item ? shareText(item, lang, today) : ''
+  const text = item ? shareText(item, lang, today, day) : ''
   const archived = today > lastDay
   return <dialog ref={ref} aria-labelledby="modal-title" onCancel={close}
     onClick={e => { if (e.target === e.currentTarget) close() }}>
@@ -225,7 +227,7 @@ function App() {
           <div className="coverage"><span>{t.unofficial}</span> <b>·</b> <span role="status">{t.count(items.length)}</span></div>
         </div>
         <div className="grid">
-          {items.map(item => <Ticket key={item.id} item={item} lang={lang} today={today} open={setPanel}/>)}
+          {items.map(item => <Ticket key={item.id} item={item} lang={lang} today={today} day={day} open={setPanel}/>)}
         </div>
         {!items.length && <div className="empty">
           <h2>{t.missing}</h2>

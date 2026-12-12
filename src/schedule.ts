@@ -10,6 +10,7 @@ export type Change = {
   arrival?: Time
   service: 'weekdays' | 'weekends'
   first: LocalDay
+  verifiedDates: readonly LocalDay[]
   time: Time
   color: 'teal' | 'violet' | 'blue'
   timetable: string
@@ -18,18 +19,16 @@ export type Change = {
 } & ({ kind: 'moved', previous: Time } | { kind: 'new', previous?: never })
 
 export const effective = '2026-12-14'
-// Only these dates were checked in the planner. Never extrapolate service
-// to another week, especially across the holiday timetable.
-const verifiedDays = {
-  weekdays: ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18'],
-  weekends: ['2026-12-19', '2026-12-20'],
-} satisfies Record<Change['service'], LocalDay[]>
-export const pilotDays: readonly string[] = [...verifiedDays.weekdays, ...verifiedDays.weekends]
+// The filter describes the release window. Each departure separately records
+// the dates checked for its boarding stop and direction.
+export const pilotDays: readonly string[] = [
+  '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17',
+  '2026-12-18', '2026-12-19', '2026-12-20',
+]
 export const lastDay = pilotDays[pilotDays.length - 1]
 
 export function verifiedOn(change: Change, day: string) {
-  const checked: readonly string[] = verifiedDays[change.service]
-  return day >= change.first && checked.includes(day)
+  return day >= change.first && pilotDays.includes(day) && change.verifiedDates.some(date => date === day)
 }
 
 export const notice = 'https://www.blekingetrafiken.se/om-oss/nyheter-och-pressmeddelanden/ny-tidtabell/'
@@ -44,6 +43,7 @@ export const changes: Change[] = [
     from: 'Kallinge torg', to: 'Bergåsa station', arrival: '06:43',
     kind: 'moved', previous: '06:08', time: '06:00',
     service: 'weekends', first: '2026-12-19',
+    verifiedDates: ['2026-12-19', '2026-12-20'],
     timetable: 'https://www.lanstrafik.se/linje/blekinge-150/',
     pdf: 'https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_150_260810_270613_Tillganglig.pdf',
     evidence: {
@@ -57,6 +57,7 @@ export const changes: Change[] = [
     alightingStop: { short: 'Kungsplan', plannerName: 'Kungsplan Karlskrona centrum' },
     kind: 'moved', previous: '05:30', time: '05:28',
     service: 'weekdays', first: '2026-12-14',
+    verifiedDates: ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18'],
     timetable: 'https://www.lanstrafik.se/hallplats/ronneby-resecentrum/',
     pdf: 'https://www.blekingetrafiken.se/Print4Web/Kustbussen/260810_270613/Kustbussen_600_260810_270613_Tillganglig.pdf',
     evidence: {
@@ -69,6 +70,7 @@ export const changes: Change[] = [
     from: 'Lyckeby Slottsbacken', to: 'Saltö', arrival: '05:48',
     kind: 'new', time: '05:16',
     service: 'weekends', first: '2026-12-19',
+    verifiedDates: ['2026-12-19', '2026-12-20'],
     timetable: 'https://www.lanstrafik.se/linje/blekinge-1/',
     pdf: 'https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_1_260810_270613_Tillganglig.pdf',
     evidence: {

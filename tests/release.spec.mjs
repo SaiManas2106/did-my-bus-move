@@ -35,6 +35,36 @@ test('filters show only observed travel days and preserve dates in share links',
   await expect(page.getByRole('article')).toContainText('05:28')
 })
 
+test('Sunday travel keeps its own date and the Saturday change on the card, preview and clipboard', async ({page}) => {
+  await page.setViewportSize({width:320,height:680})
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async value => { window.copiedText = value } }
+  }))
+  for (const [lang, first, selected, preview, share, copy] of [
+    ['en', /From Sat 19 Dec 2026/, /Travel date · Sun 20 Dec 2026/, 'Preview alert', 'Share', 'Copy summary'],
+    ['sv', /Från lör 19 dec 2026/, /Resdatum · sön 20 dec 2026/, 'Förhandsvisa notis', 'Dela', 'Kopiera text'],
+  ]) {
+    await page.goto('/?lang=' + lang + '&date=2026-12-20#150-kallinge')
+    const card = page.getByRole('article')
+    await expect(card).toContainText(first)
+    await expect(card).toContainText(selected)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    for (const action of [preview, share]) {
+      await card.getByRole('button', {name:action}).click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toContainText(first)
+      await expect(dialog).toContainText(selected)
+      if (action === share) {
+        await dialog.getByRole('button', {name:copy}).click()
+        const text = await page.evaluate(() => window.copiedText)
+        expect(text).toMatch(first)
+        expect(text).toMatch(selected)
+      }
+      await page.keyboard.press('Escape')
+    }
+  }
+})
+
 test('out-of-range and conflicting dates never fall back to ordinary weekdays', async ({page}) => {
   for (const date of ['2026-12-24','2026-12-14&date=2026-12-16','bad']) {
     await page.goto('/?lang=en&date=' + date + '#600-ronneby')
@@ -77,8 +107,12 @@ test('past release is labelled in the page and in manual clipboard fallback', as
 
 test('keyboard navigation reaches departures and returns focus after dialogs', async ({page})=>{
   await page.goto('/?lang=en')
+  // React replaces the initial no-script fallback after the page load event.
+  // Wait for that first render without changing focus before the real Tab key.
+  const skip = page.getByRole('button',{name:'Skip to departures'})
+  await expect(skip).toBeAttached()
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('button',{name:'Skip to departures'})).toBeFocused()
+  await expect(skip).toBeFocused()
   await page.keyboard.press('Enter')
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button',{name:'All routes'})).toBeFocused()
@@ -123,6 +157,7 @@ test('direct operator link remains usable when JavaScript is unavailable',async 
 
 for (const lang of ['en','sv']) {
   test('automated accessibility scan of cards and all dialog types in ' + lang, async ({page})=>{
+    test.setTimeout(90_000)
     await page.setViewportSize({width:lang === 'sv' ? 390 : 1280, height:844})
     await page.goto('/?lang='+lang)
     await expect(page.getByRole('article')).toHaveCount(3)

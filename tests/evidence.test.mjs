@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { changes } from '../src/schedule.ts'
+import { changes, verifiedOn } from '../src/schedule.ts'
 import { evaluate } from '../validation/evidence.mjs'
 
 test('the three pilot records match the frozen December evidence', () => {
@@ -28,4 +28,17 @@ test('publishing all dates as verified fails even when all nine observed times m
   assert.equal(report.datedMatches, 9)
   assert.equal(report.withheld, 0)
   assert.equal(report.errors.length, 7)
+})
+
+test('verification is specific to a departure and extra dates require evidence', () => {
+  const edited = structuredClone(changes)
+  const saturdayOnly = edited.find(c => c.route === '150')
+  saturdayOnly.verifiedDates.pop()
+  assert.equal(verifiedOn(saturdayOnly, '2026-12-20'), false)
+  assert.equal(verifiedOn(edited.find(c => c.route === '1'), '2026-12-20'), true)
+  assert.equal(evaluate(edited).datedMatches, 8)
+  saturdayOnly.verifiedDates.push('2026-12-20', '2026-12-27')
+  assert.equal(verifiedOn(saturdayOnly, '2026-12-27'), false)
+  assert.ok(evaluate(edited).errors.some(e => e.includes('150 verified dates')))
+  assert.ok(evaluate([...changes, {...saturdayOnly, route:'999'}]).errors.length > 0)
 })

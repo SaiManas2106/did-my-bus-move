@@ -19,7 +19,15 @@ npm ci
 npm run dev
 ```
 
-Open the loopback address printed by Vite. Choose a language and travel date, then select a bus. Try line 150 on Saturday 19 December, and switch to Monday 14 December to see what the pilot does when a departure is outside its evidence. Stop the local server with Ctrl+C.
+Open the loopback address printed by Vite. Stop the local server with Ctrl+C.
+
+### A 30-second walkthrough
+
+1. Select **150** and **Sunday 20 December**. The bus leaves Kallinge torg at 06:00, eight minutes earlier than before. The first affected day is Saturday 19 December. Sunday is the selected travel date.
+2. Open **Share** and copy the summary. It keeps both dates so the recipient can tell when the change starts and which day you chose. If the dates coincide, the message shows the date once.
+3. Switch to **Monday 14 December**. The network timetable starts on Monday, but the pilot has no verified Monday change for that departure. Select **Open trip planner** to check other journeys with the operator.
+
+### Reading the results
 
 - **Route and date** narrow the list to dated examples checked for 14–20 December 2026. An empty result says the pilot could not verify a matching change. Other services may be running.
 - **Sources** explains the checks for each card. **Check trip** opens the official journey planner. Enter the stops, travel date and a time just before departure.
@@ -74,7 +82,7 @@ npm run check
 
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run build` writes the static site to `dist/`. `npm run preview` serves the build on loopback. `npm run test:browser` checks the latest build, including mobile widths, keyboard navigation, archived and unknown dates, copy fallback, browser history and automated axe checks. Automated checks provide partial accessibility coverage.
-- [GitHub Actions](.github/workflows/check.yml) runs checks only. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
+- [GitHub Actions](.github/workflows/check.yml) runs the full check in Chromium and repeats the browser tests in WebKit against the same build. The repository has no publish step. Optional hosting headers are defined in [vercel.json](vercel.json) and applied to the test preview. No hosting account or API key is required.
 - Local runs use local links. A future public build can supply its root HTTPS origin as `VITE_PUBLIC_ORIGIN` for copied links. Leave this unset for local tests. The copied URL contains only the origin, language, optional checked date and public card ID.
 - To update the case study, verify dated results first, record the observations separately, then update the checked dates, records, translated copy and fixtures. Retain the December examples as historical evidence. Re-run checks before changing coverage.
 
