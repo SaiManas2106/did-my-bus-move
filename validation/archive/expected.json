@@ -1,0 +1,14 @@
+{
+  "source": "https://www.blekingetrafiken.se/om-oss/nyheter-och-pressmeddelanden/ny-tidtabell/",
+  "notice_date": "2026-11-19",
+  "description": "Boarding-stop checks for the December change. Old and new times must refer to the same stop. Boarding labels are search terms, not official GTFS IDs. Only the original three have a separate planner check.",
+  "cases": [
+    ["150", "Kallinge torg", "2026-12-12", "2026-12-19", "06:08", "06:00"],
+    ["600", "Ronneby resecentrum", "2026-12-07", "2026-12-14", "05:30", "05:28"],
+    ["1", "Lyckeby Slottsbacken", "2026-12-12", "2026-12-19", null, "05:16"],
+    ["682", "Ryd bussterminal", "2026-12-07", "2026-12-14", "17:00", "17:05"],
+    ["630", "Norra Vilboken", "2026-12-07", "2026-12-14", "06:55", "06:52"],
+    ["5", "Karlshamn", "2026-12-07", "2026-12-14", null, "16:00"],
+    ["1", "Kallinge F17", "2026-12-07", "2026-12-14", "07:36", "07:43"]
+  ]
+}
