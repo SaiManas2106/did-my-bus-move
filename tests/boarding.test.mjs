@@ -55,6 +55,34 @@ function undecided(result) {
   assert.ok(result.reason)
 }
 
+test('a different second in the same printed minute cannot trigger a warning',()=>{
+  for(const [old,later] of [[at,at+1],[at,at+59],[at+42,at+1]]) {
+    const data=report([row(trip('old',old),trip('later',later))])
+    const result=checkBoarding(data,{...query,at:old})
+    assert.equal(result.decision,'held')
+    assert.equal(result.reason,'uncertain')
+  }
+})
+
+test('an untimed or estimated boarding anywhere in the displayed minute blocks an absence warning',()=>{
+  for (const [low,high,old,decision] of [
+    [1,59,0,'held'],[59,90,0,'held'],[-30,0,42,'held'],[9,9,59,'held'],
+    [-60,-1,42,'warn'],[60,90,0,'warn'],
+  ]) for(const estimate of [false,true]) {
+    const t=trip('unknown')
+    t.time=t.calls[0][1]=t.calls[0][2]=at+low
+    t.calls[1][1]=t.calls[1][2]=estimate?at+high:null
+    t.calls[1][5]=false
+    t.calls[2][1]=t.calls[2][2]=at+high
+    const rows=[row(trip('old',at+old),trip('later',at+600)),row(null,t)]
+    for(const ordered of [rows,rows.toReversed()]) {
+      const result=checkBoarding(report(ordered),{...query,at:at+old})
+      assert.equal(result.decision,decision)
+      assert.equal(result.reason,decision==='held'?'uncertain':'absent')
+    }
+  }
+})
+
 test('even a one-minute change at the boarding stop matters', () => {
   const later = checkBoarding(report([row(trip('old'), trip('new', at+60))]), query)
   assert.equal(later.decision, 'warn')
@@ -358,6 +386,52 @@ function through(side='after',delay=0) {
   data.through=[{...scope,side,incoming:'leg1',outgoing:'leg2',stopId:'d'}]
   return data
 }
+
+function circuit(file) {
+  const {first,second}=splitTrips()
+  second.stopIds.splice(2,0,'d','k')
+  second.calls.splice(2,0,
+    [first.to,at+1320,at+1320,true,true,true],
+    [query.from,at+1440,at+1440,true,true,true])
+  const data=report(file==='after' ? [row(trip('old'),null),row(null,first),row(null,second)]
+    : [row(first,null),row(second,null),row(null,trip('next',at+120))])
+  data.through=[{...scope,side:file,incoming:first.id,outgoing:second.id,stopId:'d'}]
+  return {data,first,second}
+}
+
+test('a type 4 circuit can reach the requested stop before revisiting its junction',()=>{
+  for (const file of ['before','after']) {
+    const {data}=circuit(file)
+    const result=checkBoarding(parseReport(data),query)
+    assert.equal(result.decision,file==='after'?'quiet':'warn')
+    assert.deepEqual(result.through,[{side:file,incoming:'leg1',outgoing:'leg2',
+      stop:'Nättraby Dalby',at:at+900,onward:at+900,boarding:at}])
+    delete data.through
+    undecided(checkBoarding(parseReport(data),query))
+  }
+})
+
+test('a timed loop cannot justify continuing beyond the junction or through an uncertain stop',()=>{
+  for (const file of ['before','after']) {
+    for (const edit of [
+      t=>{t.calls[0][4]=true},t=>{t.calls[0][3]=false},t=>{t.calls[1][5]=false},
+      t=>{t.calls[2][5]=false},t=>{t.stopIds[3]='d'},t=>{t.calls[2][0]='Another station'},
+      t=>{t.calls[2][1]=t.calls[2][2]=at+900},
+    ]) {
+      const {data,second}=circuit(file)
+      edit(second)
+      assert.throws(()=>parseReport(data))
+    }
+    const {data,second}=circuit(file)
+    undecided(checkBoarding(parseReport(data),{...query,to:second.to}))
+    second.calls[1][4]=false
+    undecided(checkBoarding(parseReport(data),query))
+    const {data:back,second:loop}=circuit(file)
+    ;[loop.calls[1][0],loop.calls[3][0]]=[loop.calls[3][0],loop.calls[1][0]]
+    ;[loop.stopIds[1],loop.stopIds[3]]=[loop.stopIds[3],loop.stopIds[1]]
+    undecided(checkBoarding(parseReport(back),query))
+  }
+})
 
 test('a validated through ride can retain or change a departure even without permission to reboard',()=>{
   for (const delay of [0,600,1800]) {

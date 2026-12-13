@@ -7,6 +7,7 @@ export type DistantEvidence = {
   departures:{id:string,at:number}[]
   grid:string
   notice:string
+  service?:'saturdayNoNight'
 }
 
 type Pattern = {terminal:string,step:1|-1,clocks:string,minutes:number[]}
@@ -16,6 +17,8 @@ type Line = {
   unrestricted:[number,number]
   endpoints:string[]
   stops:[string,string][]
+  returnStops?:[string,string][]
+  regionalCounts?:[number,number]
   before:Pattern[]
   after:Pattern[]
 }
@@ -28,7 +31,8 @@ function endpoint(line:Line,id:string,name:string) {
   if (pos<0 || !line.endpoints.includes(id)) return -1
   const label=normalize(name)
   // Caller resolves printed names independently before reaching this check.
-  if (label===normalize(line.stops[pos][1]) || (id==='740000488' && label==='jämshög')) return pos
+  if (label===normalize(line.stops[pos][1]) || (id==='740000488' && label==='jämshög') ||
+      (id==='740078425' && label==='norra kämpaslätten')) return pos
   return -1
 }
 
@@ -53,10 +57,12 @@ function complete(line:Line,patterns:Pattern[],trips:Side[]) {
         trip.from!==trip.calls[0][0] || trip.to!==trip.calls.at(-1)![0] ||
         trip.arrival!==trip.calls.at(-1)![1]) return false
     expected.delete(key)
-    const start=line.stops.findIndex(([id])=>id===pattern.terminal)
+    const reversePath=pattern.step===-1 && line.returnStops
+    const path=reversePath || line.stops
+    const start=path.findIndex(([id])=>id===pattern.terminal)
     for (const [i,minutes] of pattern.minutes.entries()) {
-      const index=start+i*pattern.step
-      const station=line.stops[index]
+      const index=start+i*(reversePath?1:pattern.step)
+      const station=path[index]
       const [name,arr,dep,pickup,dropoff,exact]=trip.calls[i]
       const canBoard=i<trip.calls.length-1 && (pattern.step===1 ? index<=last : index>=first)
       const canLeave=i>0 && (pattern.step===1 ? index>=first : index<=last)
@@ -119,19 +125,38 @@ function inventory(report:ScheduleReport,q:BoardingQuery) {
   return trips
 }
 
-/** Extra evidence for the published Christmas comparison only. The caller
+// Sölvesborg shares line numbers with several towns. Confirm the full regional
+// record count and retain every trip touching any local stop by ID or name.
+// A foreign record using a local identifier must pass the same complete check.
+function town(line:Line,trips:Side[],index:0|1) {
+  if (!line.regionalCounts) return trips
+  if (trips.length!==line.regionalCounts[index]) return null
+  const stops=[...line.stops,...(line.returnStops??[])]
+  const ids=new Set(stops.map(([id])=>id))
+  const names=new Set(stops.map(([,name])=>normalize(name)))
+  if (ids.has('740078425')) names.add('norra kämpaslätten')
+  return trips.filter(t=>!t.stopIds || t.stopIds.length!==t.calls.length ||
+    t.calls.some((c,i)=>ids.has(t.stopIds![i]) || names.has(normalize(c[0]))))
+}
+
+/** Extra evidence for the two published Christmas comparisons only. The caller
  * supplies a parsed, unfiltered report after all ordinary boarding checks.
  * Return every verified daytime departure in the requested direction, or none.
  */
 export function distantBoarding(report:ScheduleReport,q:BoardingQuery,originId:string,
                                 destinationId:string):DistantEvidence|null {
-  const line=q.route==='500' ? line500 : q.route==='630' ? line630 : null
+  const line=q.route==='500' ? line500 : q.route==='630' ? line630 :
+    q.route==='1' ? solvesborg1 : q.route==='3' ? solvesborg3 : null
+  const eve=q.route==='1' || q.route==='3'
   const {quality}=report
-  if (!line || q.agency!=='Blekingetrafiken' || q.oldDate!=='2026-12-18' || q.newDate!=='2026-12-25' ||
-      holidayService(q.agency,q.oldDate) || holidayService(q.agency,q.newDate)!=='sundayWithNight' ||
+  if (!line || q.agency!=='Blekingetrafiken' ||
+      q.oldDate!==(eve?'2026-12-17':'2026-12-18') || q.newDate!==(eve?'2026-12-24':'2026-12-25') ||
+      holidayService(q.agency,q.oldDate) ||
+      holidayService(q.agency,q.newDate)!==(eve?'saturdayNoNight':'sundayWithNight') ||
       !Number.isInteger(q.at) || !daytime(q.at) || q.at%60!==0 ||
       report.source!=='archive' || report.board!==null || report.hashes[0]===report.hashes[1] ||
-      !quality || quality.versions[0]!=='2026-12-03' || quality.versions[1]!=='2026-12-10' ||
+      !quality || quality.versions[0]!==(eve?'2026-11-25':'2026-12-03') ||
+      quality.versions[1]!==(eve?'2026-12-09':'2026-12-10') ||
       report.pairs.length!==1 || report.pairs[0][0]!==q.oldDate || report.pairs[0][1]!==q.newDate ||
       report.through?.some(link=>link.route===q.route)) return null
   // The national extracts have no feed-wide bounds. Full dated line inventories
@@ -142,8 +167,11 @@ export function distantBoarding(report:ScheduleReport,q:BoardingQuery,originId:s
   }
   const from=endpoint(line,originId,q.from), to=endpoint(line,destinationId,q.to)
   if (from<0 || to<0 || from===to) return null
-  const trips=inventory(report,q)
-  if (!trips || !complete(line,line.before,trips.before) || !complete(line,line.after,trips.after)) return null
+  const all=inventory(report,q)
+  if (!all) return null
+  const before=town(line,all.before,0), after=town(line,all.after,1)
+  if (!before || !after || !complete(line,line.before,before) || !complete(line,line.after,after)) return null
+  const trips={before,after}
 
   const departures:DistantEvidence['departures']=[]
   let original=0
@@ -165,14 +193,67 @@ export function distantBoarding(report:ScheduleReport,q:BoardingQuery,originId:s
     }
   }
   if (original!==1 || !departures.length || new Set(departures.map(d=>d.at)).size!==departures.length) return null
-  return {departures:departures.sort((a,b)=>a.at-b.at), notice,
+  return {departures:departures.sort((a,b)=>a.at-b.at), notice,...(eve?{service:'saturdayNoNight' as const}:{}),
     grid:line.grid+'#page='+line.pages[from<to ? 0 : 1]}
 }
 
 // Service evidence, independent of trip IDs and boarding questions. Canonical
 // stops run from one end of the line to the other. Each pattern names its
 // terminal, traversal direction, terminal departure clocks and the elapsed
-// minutes to each successive call. See validation/independent/DISTANT.md.
+// minutes to each successive call. See validation/independent/DISTANT.md
+// and validation/holdout26/GAPS.md.
+
+// 17 to 24 December, Sölvesborg. The line 1 loop has a single published
+// direction. Line 3 returns via a distinct sequence, including two visits
+// to Hästtorget. None of the tested endpoints is repeated on a journey.
+const solvesborg1:Line={
+  grid:'https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_04Solvesborg_1_260810_270613.pdf',
+  pages:[1,1], unrestricted:[0,16], regionalCounts:[408,254],
+  endpoints:['740035431','740035437'],
+  stops:[
+    ['740000079','Sölvesborg Resecentrum'],['740037259','Cirkusplatsen'],
+    ['740065458','Falkvikskyrkan'],['740035425','Svingelvägen'],
+    ['740035426','Bernalyckevägen'],['740035429','Lövängsvägen'],
+    ['740035431','Valjeviken'],['740035429','Lövängsvägen'],
+    ['740037716','Sommarvägen'],['740035433','Taggsvampsvägen'],
+    ['740035435','Falkviksgården'],['740035437','Nexövägen'],
+    ['740035438','Vävaregatan'],['740035439','Bancks väg'],
+    ['740037259','Cirkusplatsen'],['740032646','Hästtorget'],['740000079','Sölvesborg Resecentrum'],
+  ],
+  before:[{terminal:'740000079',step:1,
+    clocks:'05:25 06:30 07:30 08:30 09:30 10:30 11:30 12:30 13:06 14:06 15:06 16:06 17:06 18:06 19:06 20:06 21:06',
+    minutes:[0,1,2,3,4,5,7,8,10,11,12,14,14,15,16,17,19]}],
+  after:[{terminal:'740000079',step:1,clocks:'08:32 10:32 13:06 15:06 17:06 19:06 21:06',
+    minutes:[0,1,2,2,3,4,6,6,8,9,10,12,12,13,14,15,17]}],
+}
+
+const solvesborg3:Line={
+  grid:'https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_04Solvesborg_3_260810_270613.pdf',
+  pages:[1,3], unrestricted:[0,10], regionalCounts:[132,67],
+  endpoints:['740032694','740032695','740078425'],
+  stops:[
+    ['740032694','Hjortakrokskolan'],['740032695','Furulundsgymnasiet'],
+    ['740072029','Nicolaigatan'],['740000079','Sölvesborg Resecentrum'],
+    ['740037259','Cirkusplatsen'],['740072914','Skånevägen'],
+    ['740078426','Södra Kämpaslätten'],['740078425','Norra Kämpaslätten Sölvesborg'],
+  ],
+  returnStops:[
+    ['740078425','Norra Kämpaslätten Sölvesborg'],['740078426','Södra Kämpaslätten'],
+    ['740072914','Skånevägen'],['740032697','Bokelundskolan'],
+    ['740037259','Cirkusplatsen'],['740032646','Hästtorget'],
+    ['740000079','Sölvesborg Resecentrum'],['740032646','Hästtorget'],
+    ['740072029','Nicolaigatan'],['740032695','Furulundsgymnasiet'],['740032694','Hjortakrokskolan'],
+  ],
+  before:[
+    {terminal:'740032694',step:1,clocks:'09:46 10:46 11:46 16:46 17:46',minutes:[0,4,5,8,9,12,14,16]},
+    {terminal:'740078425',step:-1,clocks:'11:10 12:10 13:10 18:10 19:10',minutes:[0,0,3,4,6,8,10,10,11,13,17]},
+  ],
+  after:[
+    {terminal:'740032694',step:1,clocks:'10:00 11:00 12:00 13:00',minutes:[0,4,5,8,9,12,14,16]},
+    {terminal:'740078425',step:-1,clocks:'11:30 12:30 13:30 14:30',minutes:[0,0,3,4,6,8,10,10,11,13,17]},
+  ],
+}
+
 const line500:Line = {
   grid:'https://www.blekingetrafiken.se/Print4Web/Kustbussen/260810_270613/Kustbussen_500_260810_270613.pdf',
   pages:[4,8], unrestricted:[4,21],

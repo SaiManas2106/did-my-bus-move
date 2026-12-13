@@ -151,6 +151,16 @@ function boardings(rows:ReportRow[], from:string, links:ScheduleReport['through'
     // Stop at a return to the origin instead of reusing its earlier boarding.
     const boundaries=new Set<string>()
     for (let leg=next.get(before.id);leg;leg=next.get(leg.id)) {
+      const ids=leg.stopIds!
+      const back=ids.indexOf(ids[0],1)
+      if (back!==-1) {
+        if (boundaries.size || next.has(leg.id) || leg.calls.slice(0,back).some(c=>normalize(c[0])===from)) break
+        for (const c of leg.calls.slice(1,back)) {
+          const key=normalize(c[0])
+          if (dropoff(c)) direct.set(key,Math.min(first,direct.get(key)??first))
+        }
+        break
+      }
       if (leg.calls.some(c=>normalize(c[0])===from) ||
           leg.stopIds!.some(id=>boundaries.has(id))) break
       boundaries.add(leg.stopIds![0])

@@ -132,10 +132,24 @@ function held(context,issue,journey=saved,time=now) {
 
 test('rechecks the original departure at second resolution instead of following a nearby trip',()=>{
   assert.equal(recheck(saved,comparison(),now).decision,'quiet')
-  const moved = recheck(saved,comparison({shift:-1}),now)
-  assert.equal(moved.decision,'warn')
-  assert.equal(moved.result.earlier,query.at-1)
-  assert.equal(moved.date,date)
+  // The saved time is 07:00:02. Any other second within the displayed
+  // minute fails the exact check but cannot justify a passenger warning.
+  for (let second=0;second<60;second++) {
+    const shift=second-query.at%60
+    if (!shift) continue
+    const uncertain=recheck(saved,comparison({shift}),now)
+    assert.equal(uncertain.decision,'held')
+    assert.equal(uncertain.issue,'unresolved')
+    assert.equal(uncertain.result.reason,'uncertain')
+    assert.equal(uncertain.result.earlier,null)
+    assert.equal(uncertain.result.later,null)
+  }
+  for (const shift of [-60,-3,58,60]) {
+    const moved=recheck(saved,comparison({shift}),now)
+    assert.equal(moved.decision,'warn')
+    assert.equal(moved.result[shift<0?'earlier':'later'],query.at+shift)
+    assert.equal(moved.date,date)
+  }
   held(comparison({at:query.at-1}),'unresolved')
   held(comparison({ids:['new-origin','b']}),'identity')
   held(comparison({ids:['a','new-destination']}),'identity')

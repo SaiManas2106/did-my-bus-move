@@ -37,8 +37,8 @@ test('new pairs keep coverage, accuracy and the original evidence separate from 
   for(const detail of ['77.06%','299 / 388','299 / 299','0 of 114 retained','388 / 388','89 questions had no decision',
     '205 dated timetable columns','224 were detected and 50 were unresolved','75 were confirmed and 39 were unresolved'])
     await expect(stats).toContainText(detail)
-  await expect(page.locator('.west-rounds')).toHaveCount(0)
-  await expect(page.locator('.acc-links a[href*="run=retest"]')).toHaveCount(0)
+  await expect(page.locator('.west-rounds nav a')).toHaveCount(2)
+  await expect(page.locator('.acc-links a[href*="run=retest"]')).toHaveAttribute('href',url+'&run=retest&case=H001')
   const refs=await stats.locator('.study-plan a').evaluateAll(nodes=>nodes.map(a=>a.href))
   expect(refs).toEqual([
     'b1c688adbb99c1034878d44a852df525eb47ec6f/validation/holdout26/PLAN.md',
@@ -82,7 +82,7 @@ test('direct case links select the dated source pages and only offer rides with 
       const ride=[c.route,c.originId,c.destinationId,c.before].join('-')
       await expect(recheck).toHaveAttribute('href','/?view=compare&lang=en&sample='+c.sample+'&ride='+encodeURIComponent(ride))
       await recheck.click()
-      await expect(page.locator('.boarding-result')).toHaveAttribute('data-decision',c.decision)
+      await expect(page.locator('.boarding-result')).toHaveAttribute('data-decision', ['H066','H226'].includes(id)?'warn':c.decision)
     }else{
       await expect(recheck).toHaveCount(0)
       await link(page,'Explore these schedules').click()

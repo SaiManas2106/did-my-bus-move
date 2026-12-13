@@ -33,10 +33,9 @@ const independent=study==='independent'
 const holdout26=study==='holdout26'
 const pooled=independent || holdout26
 const hasControlLink = sunday || west || north || fresh || pooled
-const hasRounds = north || west || fresh || independent
-const hasReview = hasRounds || holdout26
+const hasRounds = north || west || fresh || pooled
 const retest = hasRounds && search.get('run')==='retest'
-const reviewing = hasReview && search.get('review')==='1'
+const reviewing = hasRounds && search.get('review')==='1'
 type Original = typeof import('../validation/accuracy/observed.json')
 type Score = Original['transition']['scores']['all']
 const groups = {
@@ -81,7 +80,8 @@ type Report = Partial<Record<Phase,Group>> & {sources?:Sources,format?:string, r
   summary?:{replayed:number,journeys:number,firstDecided?:number},notices?:Record<string,{url:string}>,
   conflict?:Conflict, connections?:{cases:NonNullable<SplitReview['connections']>}}
 async function loadReport():Promise<Report> {
-  if (holdout26) return (await import('../validation/holdout26/result.json')).default
+  if (holdout26) return retest ? (await import('../validation/holdout26/retest.json')).default
+    : (await import('../validation/holdout26/result.json')).default
   if (independent) return retest ? (await import('../validation/independent/retest.json')).default
     : (await import('../validation/independent/result.json')).default
   if (fresh) return retest ? (await import('../validation/fresh/retest.json')).default
@@ -184,14 +184,14 @@ function Evidence({report, phase, entry:c, lang, t}: {
   const disputed = c.retained === null
   const splitReview=phase==='stations' && !!report.review?.cases[c.id]
   const cityReview=phase==='stations' && !!report.other?.city[c.id]
-  const throughReview=splitReview || cityReview
+  const throughReview=splitReview || cityReview || !!c.throughReview
   const kept = c.outcome === 'correctQuiet' || c.outcome === 'miss'
   const options = [c.earlier,c.later].filter(Boolean).join(' · ')
   // A post-test inspection is an explicit choice, never part of the score.
   const manual = c.route==='154' && c.reason==='unknown_stop' && phase==='verification'
   const [a,b] = manual ? [c.from,c.to].map(s=>s==='Horn'?'740010554':s==='Näsvägen'?'740024855':null)
     : [c.originId,c.destinationId]
-  const ride = a && b && (manual || c.anchors || c.split) ? [c.route,a,b,c.before].join('-') : ''
+  const ride = a && b && (manual || c.anchors || c.split || c.throughReview) ? [c.route,a,b,c.before].join('-') : ''
   const extra = c.id === 'T31' ? t.earlier : disputed ? t.disputed :
     c.route === '5' && c.reason === 'no_anchor' ? c.from === 'Dalby' ? t.dalby : t.beyond : ''
   return <article className="acc-evidence" aria-labelledby="acc-journey">
@@ -219,7 +219,7 @@ function Evidence({report, phase, entry:c, lang, t}: {
     {sunday && c.originalOutcome && <p className="acc-note acc-previous">{t.priorDirection} · <b>{t.outcomes[c.originalOutcome]}</b>
       {c.sameSaturdayRequest && <><br/>{t.repeatedRequest}</>}</p>}
     {c.mapping && <p className="acc-note">{t.mapped} · <b>{c.mapping}</b>
-      {(north || fresh || independent) && retest && <><br/>{t.stopIds} · {c.originId} → {c.destinationId}<br/>
+      {(north || fresh || pooled) && retest && <><br/>{t.stopIds} · {c.originId} → {c.destinationId}<br/>
         <a className="acc-source" href={guide.replace('/tree/','/blob/')+'/STOPS.md'} target="_blank" rel="noopener noreferrer">
           {lang==='en'?'How we checked the stops':'Så kontrollerade vi hållplatserna'}<ArrowUpRight size={14} aria-hidden/>
         </a></>}
@@ -300,7 +300,7 @@ function Evidence({report, phase, entry:c, lang, t}: {
         (ride?'&ride='+encodeURIComponent(ride):'')}>{manual?t.manual:ride?t.recheck:t.sourceReport}<ArrowRight size={15}/></a>}
       {otherTest && <a className="acc-source" href={address(lang,otherTest.study)+'&case='+otherTest.prefix+c.id.slice(1)}>
         {otherTest.retest?t.compareLater:t.compareFirst}<ArrowRight size={15}/></a>}
-      {hasReview && !reviewing && needsReview(c) && <a className="acc-source" href={reviewUrl(lang,c.id)}>
+      {hasRounds && !reviewing && needsReview(c) && <a className="acc-source" href={reviewUrl(lang,c.id)}>
         {lang==='en'?'Review this case':'Granska detta fall'}<ArrowRight size={15} aria-hidden/></a>}
       {hasRounds && <a className="acc-source" href={roundUrl(lang,!retest,phase,c.id)}>
         {retest?t.compareFirst:t.compareLater}<ArrowRight size={15} aria-hidden/></a>}
@@ -431,13 +431,13 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
       <nav aria-label={lang==='en'?'Test round':'Testomgång'}>
         {[false,true].map(round=><a key={Number(round)} aria-current={round===retest?'page':undefined}
             href={roundUrl(lang,round,phase,requested)}>
-          {round?(independent?t.independentRetest:west?t.westRetest:t.northRetest):t.westFirst}
+          {round?(holdout26?t.holdoutRetest:independent?t.independentRetest:west?t.westRetest:t.northRetest):t.westFirst}
         </a>)}
       </nav>
-      <p>{independent?(retest?t.independentRevised:t.independentLocked):retest?(north?t.northRevised:fresh?t.freshRevised:t.westRevised):t.westLocked}</p>
+      <p>{pooled?(retest?(holdout26?t.holdoutRevised:t.independentRevised):t.independentLocked):retest?(north?t.northRevised:fresh?t.freshRevised:t.westRevised):t.westLocked}</p>
     </div>
   return <div className="wrap acc-main">
-    {independent && rounds}
+    {pooled && rounds}
     {pooled && report.summary && <StudyTargets {...report.summary} study={study} retest={retest} groups={phases.map(p=>report[p]!)} lang={lang}/>}
     <div className="acc-picker">
       <div className={'acc-switch'+(phases.length===2?'':latest?' acc-three':ronneby?' acc-six':' acc-four')} role="group" aria-label={t.sample}>
@@ -451,7 +451,7 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
           onClick={()=>reset(r)} aria-label={r==='all'?t.all:t.route+' '+r}>{r==='all'?t.all:r}</button>)}
       </div>
     </div>
-    {!independent && rounds}
+    {!pooled && rounds}
     <section className="acc-panel" aria-label={t[phase]}>
       <div className="acc-scores">
         <div className="acc-total"><h2>{t.coverage}</h2><strong>{score.decided} <span>/ {score.labelled}</span></strong>
@@ -490,16 +490,16 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     </section>
     <div className="acc-explain">
       <details><summary>{t.method}</summary>
-        <p>{holdout26?t.methodHoldout:independent?(retest?t.methodRevised:t.methodIndependent):fresh?t.methodFresh:north?t.methodNorth:west?t.methodWest:sunday?t.methodSunday:weekend?t.methodSaturday:ronneby?t.methodRonneby:t.methodDetails}</p>
+        <p>{holdout26?(retest?t.methodHoldoutRetest:t.methodHoldout):independent?(retest?t.methodRevised:t.methodIndependent):fresh?t.methodFresh:north?t.methodNorth:west?t.methodWest:sunday?t.methodSunday:weekend?t.methodSaturday:ronneby?t.methodRonneby:t.methodDetails}</p>
         {sunday && <p>{t.sundaySelection}</p>}
         {latest && <p>{t.methodNew}</p>}
-        {!legacy && !(independent && retest) && <p>{t.approach}</p>}
+        {!legacy && !(pooled && retest) && <p>{t.approach}</p>}
         <p><strong>{score.firstMatches} / {score.firstTotal}</strong> {t.firstMatches}</p>
         <p>{t.caveat}</p>
-        <a href={legacy?plan:independent && retest?guide.replace('/tree/','/blob/')+'/RETEST.md':guide} target="_blank" rel="noopener noreferrer">{legacy?t.plan:t.methodGuide}<ArrowUpRight size={15}/></a>
+        <a href={legacy?plan:pooled && retest?guide.replace('/tree/','/blob/')+'/RETEST.md':guide} target="_blank" rel="noopener noreferrer">{legacy?t.plan:t.methodGuide}<ArrowUpRight size={15}/></a>
       </details>
-      {hasReview && <a className="acc-source study-work" href={reviewUrl(lang)}>{lang==='en'?'Review discrepancies':'Granska avvikelser'}<ArrowRight size={16} aria-hidden/></a>}
-      {hasControlLink ? <button onClick={()=>save(report,study+(!west && retest?'-retest':'')+'.json')}><ArrowDownToLine size={16}/>{pooled?(retest?t.saveRevised:t.saveIndependent):fresh||north?t.saveNorth:west?t.saveWest:t.saveSunday} · JSON</button>
+      {hasRounds && <a className="acc-source study-work" href={reviewUrl(lang)}>{lang==='en'?'Review discrepancies':'Granska avvikelser'}<ArrowRight size={16} aria-hidden/></a>}
+      {hasControlLink ? <button onClick={()=>save(report,study+(!west && retest?'-retest':'')+'.json')}><ArrowDownToLine size={16}/>{pooled?(retest?(holdout26?t.saveHoldoutRetest:t.saveRevised):t.saveIndependent):fresh||north?t.saveNorth:west?t.saveWest:t.saveSunday} · JSON</button>
         : phase==='saturdayRetest' && saturdayRetest
         ? <button onClick={()=>save(saturdayRetest,'ronneby-direction.json')}><ArrowDownToLine size={16}/>{t.saveRetest} · JSON</button>
         : <button onClick={()=>save(studies)}><ArrowDownToLine size={16}/>{ronneby?t.saveRonneby:latest?t.saveNew:legacy?t.save:t.saveAll} · JSON</button>}
@@ -562,7 +562,7 @@ export function Accuracy({lang}:{lang:Language}) {
   return <main className="accuracy" id="departures" tabIndex={-1}>
     <div className="review-head"><div className="wrap">
       <div className="region"><ChartColumn size={17} aria-hidden/> {ronneby || sunday?'Ronneby':latest || west || north || fresh || pooled?'Blekinge':'Karlskrona'} · {holdout26?'2026–2027':'2026'}</div>
-      <h1>{pooled?t.independentTitle:t.title}</h1><p>{holdout26?t.holdoutIntro:independent?(retest?t.independentRetestIntro:t.independentIntro):t.intro}</p>
+      <h1>{pooled?t.independentTitle:t.title}</h1><p>{holdout26?(retest?t.independentRetestIntro:t.holdoutIntro):independent?(retest?t.independentRetestIntro:t.independentIntro):t.intro}</p>
       <nav className="acc-method" aria-label={t.methods}>
         <a aria-current={study==='boarding'?'page':undefined} href={address(lang,'boarding')}>{t.boarding}</a>
         <a aria-current={holdout26?'page':undefined} href={address(lang,'holdout26')}>{t.holdout26}</a>

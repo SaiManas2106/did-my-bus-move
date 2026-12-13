@@ -13,7 +13,7 @@
     "north": "python -X utf8 -m validation.north --check --reports public/comparisons && python -X utf8 -m validation.north.retest --check",
     "discrepancies": "python -X utf8 -m validation.discrepancies --check",
     "independent": "python -X utf8 -m validation.independent --check --reports public/comparisons && python -X utf8 -m validation.independent.retest --check",
-    "holdout26": "python -X utf8 -m validation.holdout26 --check --reports public/comparisons",
+    "holdout26": "python -X utf8 -m validation.holdout26.retest --check --reports public/comparisons",
     "conflicts": "python -X utf8 -m validation.conflicts --check",
     "monitor:assessment": "python -X utf8 -m monitor transition --assessment",
     "monitor:transition": "python -X utf8 -m monitor transition",
@@ -24,7 +24,7 @@
     "continuity": "python -X utf8 -m validation.continuity --check",
     "extension": "python -X utf8 -m validation.extension --check --reports public/comparisons",
     "boarding": "python -X utf8 -m validation.boarding --check --reports public/comparisons",
-    "boarding:audit": "node --experimental-strip-types validation/boarding/audit.mjs && node --experimental-strip-types validation/independent/audit.mjs && node --experimental-strip-types validation/independent/regression.mjs && node --experimental-strip-types validation/holdout26/audit.mjs",
+    "boarding:audit": "node --experimental-strip-types validation/boarding/audit.mjs && node --experimental-strip-types validation/independent/audit.mjs && node --experimental-strip-types validation/independent/regression.mjs && node --experimental-strip-types validation/holdout26/audit.mjs && node --experimental-strip-types validation/holdout26/regression.mjs",
     "accuracy": "python -X utf8 -m validation.accuracy --check",
     "monitor": "python -X utf8 -m monitor watch",
     "monitor:once": "python -X utf8 -m monitor once",
@@ -37,7 +37,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "benchmark": "node --experimental-strip-types validation/benchmark.mjs",
-    "test:engine": "python -m unittest discover -s engine/tests && python -m unittest validation.challenge.test_scoring validation.accuracy.test_scoring validation.accuracy.test_evaluation validation.boarding.test_evaluation validation.extension.test_evaluation validation.continuity.test_transfers validation.continuity.test_regional validation.continuity.test_trace validation.continuity.test_other validation.continuity.test_city_sources validation.ronneby.test_replay validation.releases.test_replay validation.sunday.test_study validation.west.test_study validation.north.test_study validation.north.test_retest validation.fresh.test_study validation.fresh.test_retest validation.discrepancies.test_review validation.independent.test_study validation.independent.test_retest validation.independent.test_pairs validation.holdout26.test_study validation.holdout26.test_archives validation.conflicts.test_review validation.continuity.test_connections && python -m validation.challenge && python -X utf8 -m validation.first_departures --check",
+    "test:engine": "python -m unittest discover -s engine/tests && python -m unittest validation.challenge.test_scoring validation.accuracy.test_scoring validation.accuracy.test_evaluation validation.boarding.test_evaluation validation.extension.test_evaluation validation.continuity.test_transfers validation.continuity.test_regional validation.continuity.test_trace validation.continuity.test_other validation.continuity.test_city_sources validation.ronneby.test_replay validation.releases.test_replay validation.sunday.test_study validation.west.test_study validation.north.test_study validation.north.test_retest validation.fresh.test_study validation.fresh.test_retest validation.discrepancies.test_review validation.independent.test_study validation.independent.test_retest validation.independent.test_pairs validation.holdout26.test_study validation.holdout26.test_archives validation.holdout26.test_retest validation.holdout26.test_extended validation.conflicts.test_review validation.continuity.test_connections && python -m validation.challenge && python -X utf8 -m validation.first_departures --check",
     "check": "npm test && npm run test:engine && npm run endurance && npm run benchmark && npm run build && npm run readiness && npm run boarding:audit && npm run test:browser"
   },
   "dependencies": {

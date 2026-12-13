@@ -22,6 +22,27 @@ class Link:
     stop_id: str
 
 
+def _outgoing_platform(trip: Journey, point: str) -> bool:
+    """A type 4 link starts at the first call, never at the return visit."""
+    stops = trip.stops
+    ids = [s.source_id or s.stop_id for s in stops]
+    if ids.count(point) == 1:
+        return True
+    # Allow one fully timed circuit before the service continues. The
+    # pickup-only initial platform cannot be mistaken for the later visit.
+    last = ids.index(point, 1)
+    if (last < 2 or last == len(ids) - 1 or len(set(ids)) != len(ids) - 1
+            or not stops[0].pickup or stops[0].dropoff or stops[0].name != stops[last].name):
+        return False
+    previous = -1
+    for call in stops[:last + 1]:
+        if (not call.exact or call.arrival is None or call.departure is None
+                or call.arrival < previous or call.departure < call.arrival):
+            return False
+        previous = call.departure
+    return stops[last].arrival > stops[0].departure
+
+
 def _boundary(row: dict[str, str], a: Journey, b: Journey, routes: dict[str, str],
               non_platforms: set[str]) -> str | None:
     route = routes[a.trip_id]
@@ -33,10 +54,11 @@ def _boundary(row: dict[str, str], a: Journey, b: Journey, routes: dict[str, str
     if (point in non_platforms or point != (start.source_id or start.stop_id) or end.name != start.name
             or not end.exact or not start.exact or end.arrival is None or start.departure is None):
         return None
-    for side, trip in (("from", a), ("to", b)):
+    if sum((s.source_id or s.stop_id) == point for s in a.stops) != 1 or not _outgoing_platform(b, point):
+        return None
+    for side in ("from", "to"):
         if (row.get(side + "_route_id", "") not in ("", route) or
-                row.get(side + "_stop_id", "") not in ("", point) or
-                sum((s.source_id or s.stop_id) == point for s in trip.stops) != 1):
+                row.get(side + "_stop_id", "") not in ("", point)):
             return None
     gap = start.departure - end.arrival
     minimum = row.get("min_transfer_time") or "0"

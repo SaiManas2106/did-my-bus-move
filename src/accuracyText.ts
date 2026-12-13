@@ -41,6 +41,12 @@ export function accuracyText(lang: Language) {
       : 'Vi testade den publicerade kontrollen på nya hållplatspar. Testet gäller planerade resor, även på framtida datum. Ett rätt svar innebär att beskedet stämmer med den tryckta tidtabellen.',
     independentRetestIntro: en ? 'We tested the revised rules on the same questions. A correct answer means agreement with the printed timetable. The study does not measure what actually ran.'
       : 'Vi testade de ändrade reglerna på samma frågor. Rätt svar innebär att beskedet stämmer med den tryckta tidtabellen. Testet mäter inte vilka turer som faktiskt kördes.',
+    holdoutRetest: en ? 'Stop pair retest' : 'Omtest av hållplatspar',
+    holdoutRevised: en ? 'We used these cases to improve stop identification, check route direction and examine holiday service. This retest uses the same questions as the first run.'
+      : 'Vi använde dessa fall för att bättre identifiera hållplatser, kontrollera riktningen och granska helgtrafiken. Omtestet använder samma frågor som det första testet.',
+    methodHoldoutRetest: en ? 'Both files must agree on stop IDs and order. The Christmas Eve check requires the full Saturday pattern for the selected corridor. Three Monday departures lack a matching original trip. Two records meeting at Mörrums kyrka cannot establish permission to stay aboard. Unresolved cases reduce coverage. Accuracy counts decisions only.'
+      : 'Hållplats-id och ordning måste stämma i båda filerna. På julafton kontrolleras hela lördagstrafiken på sträckan. Tre måndagsavgångar saknar en motsvarande ursprunglig tur. Att två turer möts vid Mörrums kyrka bekräftar inte att du får sitta kvar. Obesvarade frågor minskar täckningen. Träffsäkerheten gäller bara lämnade besked.',
+    saveHoldoutRetest: en ? 'Download stop pair retest' : 'Hämta omtestet av hållplatspar',
     independentRetest: en ? 'Seven-line retest' : 'Omtest av sju linjer',
     independentLocked: en ? 'We saved these answers before scoring. The retest shows what changed after we reviewed the gaps.'
       : 'Vi sparade svaren före poängsättningen. Omtestet visar vad som ändrades efter granskningen.',

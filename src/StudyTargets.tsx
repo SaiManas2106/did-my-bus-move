@@ -37,7 +37,8 @@ export function StudyTargets({study,groups,lang,replayed,journeys,firstDecided,r
     {label:tr('Reproduced','Återskapade'),value:rate(replayed,s.total),goal:'100%',passed:replayed===s.total,detail:replayed+' / '+s.total}
   ]
   return <section className="study-targets" aria-labelledby="sample-title">
-    <div><h2 id="sample-title">{holdout?tr('First test across eight corridors','Första testet på åtta sträckor'):
+    <div><h2 id="sample-title">{holdout&&retest?tr('Retest on the same eight corridors','Omtest på samma åtta sträckor'):
+      holdout?tr('First test across eight corridors','Första testet på åtta sträckor'):
       retest?tr('Retest on the same seven lines','Omtest på samma sju linjer'):tr('First test across seven lines','Första testet på sju linjer')}</h2>
       <div className="study-plan">{documents.map(([commit,file,label])=>
         <a key={file} href={'https://github.com/SaiManas2106/did-my-bus-move/blob/'+commit+'/validation/'+study+'/'+file}

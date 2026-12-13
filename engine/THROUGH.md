@@ -52,9 +52,10 @@ These are the pilot's limits. GTFS can express more complex service.
   exceptions. The trips must be distinct and share a nonempty operator, public
   line and raw route ID. Their service IDs may differ.
 - The incoming last call and outgoing first call must use the same raw stop
-  or platform ID. The boundary must occur exactly once in each trip. Two
-  platforms sharing a station do not qualify. Supplied route and stop
-  references must agree with the trips.
+  or platform ID. The incoming trip must visit it once. Two platforms sharing
+  a station do not qualify. Supplied route and stop references must agree with
+  the trips. The outgoing trip normally visits the boundary once. A verified
+  returning loop has the additional requirements below.
 - The last arrival and first departure must be exact and zero to 30 minutes
   apart, inclusive. Supplied dwell times cannot overlap. Any declared minimum
   transfer duration must also fit. A time of `25:10` stays on its service day.
@@ -71,6 +72,21 @@ These are the pilot's limits. GTFS can express more complex service.
   `uncertain_match` with alternatives may still supply a link if the review
   group contains only ordinary pairing ambiguity. Boarding and alighting at
   the queried stops must still be checked separately.
+
+### When an outgoing trip returns to the same platform
+
+A type 4 declaration may link to the pickup-only start of a circuit that
+returns to that same platform exactly once before continuing. All calls up
+to the return must have exact, complete, nondecreasing times. The return
+must be strictly later than the initial departure. All other stop IDs must be
+unique. The engine and the report reader check these conditions separately.
+
+For a boarding across this boundary the destination must occur **before**
+the return. The origin may recur only after it. Only a single link qualifies
+and another onward link prevents this exception. A matching clock, a common
+public line number, or two consecutive records cannot substitute for explicit
+permission. [The Karlshamn review](../validation/holdout26/THROUGH.md) has
+32 such cases without confirmed permission. They remain open.
 
 The archive filters preserve relevant declarations at both the agency and
 line selection stages. If filtering cuts a competing branch, they withhold

@@ -429,7 +429,7 @@ export function Comparison({lang,today,quality,setQuality}:{
         {independent||holdout ? (lang==='en'?'Review all four comparisons':'Granska alla fyra jämförelser') :
           lang==='en'?'Review boarding discrepancies in both comparisons':'Granska avvikelser vid påstigning i båda jämförelserna'}<ArrowRight size={15} aria-hidden/>
       </a>}
-      {quality && independent && <a className="qa-operator" href={'/?view=accuracy&lang='+lang+'&study=independent&run=retest&review=1'}>
+      {quality && (independent||holdout) && <a className="qa-operator" href={'/?view=accuracy&lang='+lang+'&study='+reviewStudy+'&run=retest&review=1'}>
         {lang==='en'?'Review unresolved retest cases':'Granska återstående fall efter omtestet'}<ArrowRight size={15} aria-hidden/>
       </a>}
     </div></section>

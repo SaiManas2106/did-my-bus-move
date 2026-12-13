@@ -3,6 +3,7 @@ import argparse
 from datetime import date
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -14,7 +15,6 @@ from validation.extension.__main__ import query, score
 from validation.independent.__main__ import options, require_identical, targets
 from validation.integrity import SNAPSHOTS, verify
 from validation.north.__main__ import locked
-from validation.ronneby.replay import run
 
 HERE = Path(__file__).parent
 FILES = SNAPSHOTS["holdout26"]
@@ -46,7 +46,14 @@ def questions(grids):
                     yield {"route": route, "from": start, "to": end, "before": minute}, direction, i, page, column
 
 
-def predict(key, directory, checker=run):
+def frozen_checker(batches):
+    runner = HERE / "frozen/validation/boarding/run.mjs"
+    return json.loads(subprocess.check_output(
+        ["node", "--experimental-strip-types", str(runner)],
+        input=json.dumps(batches).encode(), timeout=100))
+
+
+def predict(key, directory, checker=frozen_checker):
     verify(HERE / "fixtures", FILES)
     paths = [HERE / "fixtures" / f"blekinge-{s}.zip" for s in STAMPS]
     batches, reports = [], {}
@@ -103,6 +110,10 @@ def evaluate(directory):
     frozen = locked(HERE / "first.json", FIRST)
     answers, reports = predict(key, directory)
     require_identical(answers, frozen, "First-run prediction drift. Keep changes separate from this study.")
+    return summarize(key, answers, reports)
+
+
+def summarize(key, answers, reports):
     study = {"format": "holdout26/1", "baseline": BASELINE, "fixtures": FILES, "notices": NOTICES,
              "printedSha256": KEY, "secondSha256": SECOND, "firstSha256": FIRST}
     all_cases, dated, unrestricted = [], set(), set()

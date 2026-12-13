@@ -300,9 +300,47 @@ const trensumToSportsGround=[
 const towardsChurch=[junction,school,careHome,junction,...trensumToSportsGround]
 const towardsSchool=[...trensumToSportsGround].reverse().concat(school,careHome,junction)
 
-function directions(route:string,from:Endpoint,to:Endpoint,forward:Endpoint[],backward=[...forward].reverse()) {
+type Segment = {calls:Endpoint[], initial?:boolean, final?:boolean}
+function variants(route:string,from:Endpoint,to:Endpoint,forward:Segment[],backward:Segment[]) {
   return [{route,from,to,forward,backward},{route,from:to,to:from,forward:backward,backward:forward}]
 }
+function directions(route:string,from:Endpoint,to:Endpoint,forward:Endpoint[],backward=[...forward].reverse()) {
+  return variants(route,from,to,[{calls:forward}],[{calls:backward}])
+}
+
+// Sölvesborg. These three printed names are specific to their line and
+// counterpart. See validation/holdout26/STOPS.md for both operator directions
+// and the separate stop IDs at the pier, the southern stop and the junction.
+const harbour=stop('740001257','Nogersund hamn','Nogersunds hamn')
+const hanohus=stop('740032616','Hanöhus')
+const shore=[stop('740032712','Rökerivägen'),stop('740032640','Bygdegården'),stop('740032639','Strandvallen')]
+const fromHarbour=[harbour,...shore,stop('740032638','Skogshagen'),stop('740032617','Havsbadet'),hanohus]
+const toHarbour=[...fromHarbour].reverse()
+// The two continuing trips turn at the harbour. Only the three intervening
+// calls recur, and only in this order on the onward branch to Hörvik.
+const toHorvik=[...toHarbour,...shore,stop('740032622','Listershuvud'),stop('740032623','Markasträtet'),
+  stop('740032624','Hörviks skola'),stop('740010694','Hörvik hamn')]
+const furulund=stop('740032695','Furulundsgymnasiet')
+const nicolaigatan=stop('740072029','Nicolaigatan')
+const centre=stop(solvesborg.id,'Sölvesborg Resecentrum',solvesborg.printed)
+const hasttorget=stop('740032646','Hästtorget')
+const cirkus=stop('740037259','Cirkusplatsen')
+const skanevagen=stop('740072914','Skånevägen')
+const south=stop('740078426','Södra Kämpaslätten')
+const north=stop('740078425','Norra Kämpaslätten Sölvesborg','Norra Kämpaslätten')
+const istaby=stop('740010708','Istaby')
+const ljungaviken=stop('740059489','Sölvesborg Ljungaviken','Ljungaviken')
+const viaLjungaviken=[istaby,stop('740032613','Hjärthalla'),stop('740032612','Mörby'),stop('740032611','Mörby Backe'),
+  stop('740032709','Siretorp'),ljungaviken,stop('740059473','Sölve')]
+const solvesborgPairs=[
+  ...variants('2',harbour,hanohus,[{calls:fromHarbour,initial:true}],
+    [{calls:toHarbour,final:true},{calls:toHorvik,final:true}]),
+  ...variants('3',furulund,north,
+    [{calls:[furulund,nicolaigatan,centre,cirkus,skanevagen,south,north],final:true}],
+    [{calls:[north,south,skanevagen,stop('740032697','Bokelundskolan'),cirkus,hasttorget,
+      centre,hasttorget,nicolaigatan,furulund],initial:true}]),
+  ...directions('433',istaby,ljungaviken,viaLjungaviken),
+]
 const reviewed=[
   ...directions('630',vilboken,jamshog,vilbokenToPukavik),
   ...directions('630',vilboken,kylinge,vilbokenToPukavik),
@@ -312,6 +350,7 @@ const reviewed=[
   ...directions('320',school,church,towardsChurch,towardsSchool),
   ...directions('320',skogsborg,church,[...skogsborgToKopprarp,...towardsChurch],
     [...towardsSchool,...[...skogsborgToKopprarp].reverse()]),
+  ...solvesborgPairs,
 ]
 function reviewedPairs(agency:string,route:string) {
   return agency==='Blekingetrafiken'?reviewed.filter(p=>p.route===route):[]
@@ -320,12 +359,18 @@ function reviewedPairs(agency:string,route:string) {
 function reviewedWitness(trips:RecordSide[],pair:typeof reviewed[number]) {
   const labels=new Map<string,string>()
   const names=new Map<string,string>()
-  for (const s of pair.forward) {
+  // An intermediate call may appear on just one direction or one branch.
+  // Guard its name and ID even on trips that cannot serve as witnesses.
+  for (const path of [...pair.forward,...pair.backward]) for (const s of path.calls) {
     labels.set(normalize(s.printed),s.id)
     labels.set(normalize(s.name),s.id)
     names.set(s.id,s.name)
   }
   const seen=new Set<string>()
+  // On these three corridors every dated trip serving either endpoint
+  // serves both. A substituted nearby stop must invalidate the mapping
+  // even when a different trip still carries the original pair.
+  const requireBoth=solvesborgPairs.includes(pair)
   let eligible=false
   for (const {trip} of trips) {
     const ids=trip.stopIds
@@ -340,14 +385,18 @@ function reviewedWitness(trips:RecordSide[],pair:typeof reviewed[number]) {
       if (names.has(ids[i]) && names.get(ids[i])!==name) return false
     }
     const a=sole(trip,pair.from.id), b=sole(trip,pair.to.id)
-    if (a===-2 || b===-2) return false
+    if (a===-2 || b===-2 || (requireBoth && (a<0)!==(b<0))) return false
     if (a<0 || b<0) continue
     // No joining partial trips. Require every trip carrying both endpoints
     // to show the full segment, including the exact visit count at the junction.
-    const path=a<b?pair.forward:pair.backward
-    const start=ids.indexOf(path[0].id)
-    if (start<0 || !path.every((s,i)=>ids[start+i]===s.id) ||
-        ids.some((id,i)=>names.has(id) && (i<start || i>=start+path.length))) return false
+    const paths=a<b?pair.forward:pair.backward
+    if (!paths.some(({calls,initial,final})=>{
+      const start=ids.indexOf(calls[0].id)
+      const end=start+calls.length
+      return start>=0 && (!initial || start===0) && (!final || end===ids.length) &&
+        calls.every((s,i)=>ids[start+i]===s.id) &&
+        !ids.some((id,i)=>names.has(id) && (i<start || i>=end))
+    })) return false
     const origin=trip.calls[a], destination=trip.calls[b]
     if (a<b && origin[3] && origin[5] && destination[4] && destination[5]) eligible=true
   }

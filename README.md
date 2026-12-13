@@ -51,6 +51,14 @@ The test covers eight corridors and 205 dated timetable columns. Several questio
 
 Try **H266** for a City Gross departure, **H001** for an unresolved stop name and **H306** for a journey that spans two records. [Why 89 stayed open](validation/holdout26/OPEN.md) · [English desktop](examples/New-stop-pairs-en.png) · [Swedish phone](examples/New-stop-pairs-sv.png)
 
+### How much did the stop and timetable checks improve?
+
+Choose **Stop pair retest**. The [retest](validation/holdout26/RETEST.md) answered **353 of 388** questions (90.98%) with **zero observed false warnings** and no incorrect quiet decisions. All 299 previous decisions stayed the same. The revised checker found 242 of 274 changes and confirmed 111 of 114 retained minutes. It still needs 16 decisions to meet the 95% target. This round reuses the first test's questions.
+
+Try **H001** for a verified harbour name, **H091** for the Christmas Eve timetable and **H226** for two buses at 07:35 going in different directions. **H306** shows why meeting at the same platform and time cannot establish permission to stay aboard. The [32 possible through journeys](validation/holdout26/THROUGH.md) and [three Monday gaps](validation/holdout26/GAPS.md) remain open.
+
+[English desktop](examples/Stop-pair-retest-en.png) · [Swedish phone](examples/Stop-pair-retest-sv.png) · [Stop evidence on additional dates](validation/holdout26/STOPS.md)
+
 ### How did the earlier seven-line test perform?
 
 Open **Historical accuracy → Seven lines**. The first run answered **167 of 274** new questions. All 167 decisions agreed with the printed schedules, including 60 warnings. The checker left **30 of 90 changes** and **77 of 184 unchanged times** unanswered. Coverage was **60.95%**, short of the 95% pilot target. A correct answer rate among decisions alone would conceal that gap.
@@ -259,7 +267,7 @@ $env:BROWSER_CHANNEL = 'webkit'
 npm run check
 ```
 
-- `npm run holdout26` checks the two timetable readings and all 388 first-run predictions. `npm run conflicts` reproduces the [eight source reviews](validation/conflicts/README.md) for the seven-line retest. Both run during development startup and production builds.
+- `npm run holdout26` checks the two timetable readings, all 388 frozen first-run predictions and the separate stop pair retest. `npm run conflicts` reproduces the [eight source reviews](validation/conflicts/README.md) for the seven-line retest. Both run during development startup and production builds.
 - `npm run independent` reproduces all 274 predictions and scores in both the first test and the retest. `npm run discrepancies` checks the eight unresolved boarding minutes against seven archive files. Both run before development startup and production builds. After building, `npm run boarding:audit` checks the frozen source digests, repeats both sets of predictions in both archive row orders and rejects regressions in previous studies.
 - `npm run north` and `npm run fresh` reproduce the [northern](validation/north/README.md) and [line 173](validation/fresh/README.md) first tests and separate stop ID retests during startup and builds. `npm run readiness` checks the existing production output against an independent build and the approved file inventory. [What the audit checks](validation/readiness/README.md). The full check includes all three.
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).

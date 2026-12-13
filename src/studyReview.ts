@@ -1,14 +1,13 @@
 import type { Language } from './schedule.ts'
 import { accuracyText } from './accuracyText.ts'
 import { boardingExplanation } from './boardingText.ts'
-import type { WeekdayConflict } from './weekdayEvidence.ts'
+import type { BoardingProof } from './BoardingEvidence.tsx'
 import { clock, reportDigest, status, type Journal } from './reviews.ts'
 
-export type ReviewEntry = {
+export type ReviewEntry = BoardingProof & {
   id:string, route:string, from:string, to:string, before:string, threshold:string, firstAfter:string|null,
   first:(string|null)[], outcome:string, reason:string, pages:number[],
   originId?:string|null, destinationId?:string|null, oldId?:string|null, newId?:string|null,
-  publication?:WeekdayConflict
   review?:{printed?:string,station?:string,code?:string,nearby?:{trip:string,at:string}[]}
 }
 type Source = {url:string,sha256?:string}
@@ -91,6 +90,18 @@ export function reviewBrief(issues:Issue[],journal:Journal,study:string,retest:b
       t.labels[cause(c)]+' · '+t.prompts[cause(c)])
     if(c.publication)lines.push(a.printed+' · '+c.publication.minutes.map(clock).join(' / '),
       (lang==='en'?'Missing from archive':'Saknas i arkivet')+' · '+c.publication.missingOn.join(', '),c.publication.grid)
+    if(c.throughReview) {
+      const t=c.throughReview
+      lines.push(lang==='en'?'Stay aboard unconfirmed':'Det är oklart om du kan sitta kvar',
+        t.incoming+' / '+t.outgoing+' · '+t.stop+' ('+t.stopId+') · '+clock(t.at),
+        [c.to,clock(t.arrival),t.stop,clock(t.revisitedAt),c.from,clock(t.returnsAt)].join(' · '))
+    }
+    if(c.monday) {
+      lines.push(c.monday.grid,lang==='en'?'Other archived trips within two hours':'Andra arkiverade turer inom två timmar')
+      for(const [i,entries] of [c.monday.before,c.monday.after].entries()){
+        for(const trip of entries) lines.push(g.dates[i]+' · '+clock(trip.at)+' → '+clock(trip.arrival)+' · '+trip.id)
+      }
+    }
     if(evidence?.station)lines.push([evidence.printed,evidence.station,evidence.code].join(' · '))
     for(const n of evidence?.nearby??[])lines.push('GTFS · '+n.at+' · '+n.trip)
     for(const i of [0,1]){

@@ -1,5 +1,7 @@
 import { normalize, resolveStops, sole, type IdentityPolicy } from './stopIdentity.ts'
 import { distantBoarding, type DistantEvidence } from './distantBoarding.ts'
+import { throughReview, competingDirection, type ThroughReview, type CompetingDirection } from './throughReview.ts'
+import { mondayEvidence, type MondayEvidence } from './mondayEvidence.ts'
 import { pairedLoop, type LoopEvidence } from './pairedLoop.ts'
 import { weekdayConflict, type WeekdayConflict } from './weekdayEvidence.ts'
 import { schoolConflict } from './serviceCalendar.ts'
@@ -23,6 +25,9 @@ export type BoardingResult = {
   through?:Continuation[]
   loop?:LoopEvidence
   distant?:DistantEvidence
+  monday?:MondayEvidence
+  throughReview?:ThroughReview
+  competingDirection?:CompetingDirection
   publication?:WeekdayConflict
   opposite?:{towards:string, alreadyPassed:string, reachesAt:number, passedAt:number}
 }
@@ -48,9 +53,9 @@ function handoff(incoming:Side, trips:RecordSide[], side:File, from:string, to:s
   return {side,stop:end[0],at,incoming:incoming.id,outgoing:next.id}
 }
 
-function touches(t:Side,i:number,at:number) {
+function touches(t:Side,i:number,at:number,until=at) {
   const c=t.calls[i]
-  if (c[2]===at) return true
+  if (c[2]!==null && c[2]>=at && c[2]<=until) return true
   if (c[5] && c[2]!==null) return false
   // Use surrounding exact calls to bound an unknown boarding time.
   let min=t.calls[0][5]?t.time:0, max=t.calls.at(-1)![5]?t.arrival:360000
@@ -62,7 +67,7 @@ function touches(t:Side,i:number,at:number) {
     const [ ,arr,dep,,,exact]=t.calls[k]
     if (exact && (arr??dep)!==null) { max=(arr??dep)!; break }
   }
-  return at>=min && at<=max
+  return until>=min && at<=max
 }
 
 // Scan the entire line rather than the chosen counterpart. An unresolved
@@ -121,7 +126,18 @@ function scan(trips:RecordSide[], from:string, to:string, at:number, blocked:Set
       const next=onward.get(leg.id)
       if (!next) break
       const boundary=leg.stopIds!.at(-1)!
-      if (boundaries.has(boundary) || sole(next,from)!==-1 ||
+      // In an explicitly linked circuit the requested destination must be
+      // on the first pass. Do not follow a second edge or reuse an origin.
+      const back=next.stopIds!.indexOf(boundary,1)
+      if (back!==-1) {
+        const target=sole(next,to)
+        if (leg!==t || target<=0 || target>=back ||
+            next.stopIds!.slice(0,back).includes(from) || onward.has(next.id)) {
+          dest=-2
+          break
+        }
+      }
+      if (boundaries.has(boundary) || (back===-1 && sole(next,from)!==-1) ||
           next.stopIds!.some(id=>boundaries.has(id))) {
         dest=-2
         break
@@ -247,7 +263,16 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
     const opposite=oppositeDeparture(old.exact[0],old.partial,before,report,q,a,b)
     if (opposite) result.opposite=opposite
   }
-  if (old.partial && !retained && !result.opposite) {
+  if (policy==='current' && old.partial && !result.opposite) {
+    if (!old.exact.length) {
+      const evidence=throughReview(report,q,a,b,old.partial,before)
+      if (evidence) result.throughReview=evidence
+    } else if (old.exact.length===1 && !current.reason && !current.partial && !current.exact.length) {
+      const evidence=competingDirection(report,q,a,b,old.exact[0],old.partial,before,after)
+      if (evidence) result.competingDirection=evidence
+    }
+  }
+  if (old.partial && !retained && !result.opposite && !result.competingDirection) {
     result.split=handoff(old.partial,before,'before',a,b)
     return finish('held',result.split?'split':'partial')
   }
@@ -258,8 +283,22 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
       return finish('held','publication')
     }
   }
-  if (!old.exact.length) return finish('missing','unavailable')
+  if (!old.exact.length) {
+    if (policy==='current' && !current.reason && !current.partial && !current.exact.length) {
+      const evidence=mondayEvidence(report,q,a,b)
+      if (evidence) result.monday=evidence
+    }
+    return finish('missing','unavailable')
+  }
   if (current.reason) return finish('held',current.reason)
+  // A passenger checking a printed HH:MM cannot distinguish a different
+  // second in that minute. It cannot prove exact retention or absence.
+  const minute=at-at%60
+  if (policy==='current' && !current.exact.length && after.some(({trip})=>
+    trip.calls.some((c,i)=>trip.stopIds![i]===a && i<trip.calls.length-1 &&
+      c[2]!==at && touches(trip,i,minute,minute+59)))) {
+    return finish('held','uncertain')
+  }
   if (current.partial && !retained) {
     result.split=handoff(current.partial,after,'after',a,b)
     return finish('held',result.split?'split':'partial')

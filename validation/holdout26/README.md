@@ -35,7 +35,7 @@ Can a passenger still board at the original minute for a journey to the same des
 
 All eight corridors use line and stop pairs absent from earlier boarding scores, even ignoring dates, direction and boarding times. The 388 questions span 205 old timetable columns. Several questions can refer to one bus. Karlshamn line 2 alone accounts for 235 questions. The two automated readings used the same operator material. The published grids and GTFS data may share inputs. Some printed pages were issued after both archives. Comparisons before 9 December use retrospective service records. No result here demonstrates what a rider knew on the day, whether a vehicle ran or how often future warnings will be correct.
 
-A change to the checker based on these cases would need a separate retest. The [earlier seven-line retest](../independent/RETEST.md) concerns previously examined questions and must stay separate from these results.
+The [stop pair retest](RETEST.md) covers the same questions after improvements to stop identification, direction checks and holiday service. It answered 353 of 388 questions. Its 54 additional decisions do not change this first score. The [earlier seven-line retest](../independent/RETEST.md) concerns previously examined questions and must stay separate from these results.
 
 ## Reproduce locally
 

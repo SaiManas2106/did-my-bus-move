@@ -31,6 +31,10 @@ Choose **Historical accuracy → New stop pairs**. The [first run](validation/ho
 
 Use a reason link to open the corresponding queue. **Review discrepancies** covers all 89 cases. The review brief lists both travel dates and printed pages, including the comparison that crosses into 2027. Check the [archive evidence and limits](validation/holdout26/OPEN.md) before recording a finding. Review notes live in this browser. Download a backup to preserve them. Notes have no effect on the original predictions.
 
+Choose **Stop pair retest** to see [the second round](validation/holdout26/RETEST.md) on the same questions. Check that the summary stays at 353 of 388 decisions when filtering. Open **H091** and inspect the full Christmas Eve service. Open **H226** to compare direction evidence. In **H306**, check the order of the two calls at Mörrums kyrka. It should stay on hold even when both records meet at the same minute. For **H031**, the other scheduled trips are for inspection only.
+
+The retest review and its downloadable brief cover 35 cases. The original review still lists 89. Notes and exports stay separate. Recheck a departure to see the current logic with the selected comparison. For the three missing original trips, open the schedules instead. When a saved departure moves to a different second of the same displayed minute, expect a hold.
+
 ## Review a new line
 
 Open **Historical accuracy → Seven lines**. The top section always describes the entire selected round. Start with the [first test](validation/independent/README.md). Choosing a line or travel period filters the lower scores and evidence. Each reason link opens an example in the 107-case review. The case picker groups entries by reason. The exported review brief includes all unresolved cases in this study. Each remains bound to the first prediction, even when a reviewer supplies a later explanation.

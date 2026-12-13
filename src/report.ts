@@ -378,6 +378,24 @@ function validQuality(data: unknown, report: ScheduleReport): data is ReportQual
 
 // An explicit type 4 link is useful only inside its dated, unfiltered line.
 // Check the projected records again on import, including competing edges.
+// The engine can retain a type 4 link into the start of one timed circuit.
+// Keep these checks in sync with engine.through._outgoing_platform.
+function validOnwardPlatform(t:Side,stop:string) {
+  const ids=t.stopIds!
+  if(ids[0]!==stop) return false
+  const visit=ids.indexOf(stop,1)
+  if(visit<0) return true
+  const start=t.calls[0], back=t.calls[visit]
+  if(visit<2 || visit===ids.length-1 || new Set(ids).size!==ids.length-1 ||
+      !start[3] || start[4] || start[0]!==back[0]) return false
+  let previous=-1
+  for(const [,arrival,departure,,,exact] of t.calls.slice(0,visit+1)) {
+    if(!exact || arrival===null || departure===null || arrival<previous || departure<arrival) return false
+    previous=departure
+  }
+  return back[1]!==null && back[1]>t.time
+}
+
 function validThrough(report:ScheduleReport) {
   const links=report.through
   if (!report.quality || report.board!==null || !Array.isArray(links) || links.length>report.rows.length*2) return false
@@ -413,7 +431,7 @@ function validThrough(report:ScheduleReport) {
         left.trip.agency!==link.agency || right.trip.agency!==link.agency) return false
     const t=left.trip, u=right.trip, stop=link.stopId
     const arrival=t.calls.at(-1)!, departure=u.calls[0]
-    if (t.stopIds!.indexOf(stop)!==t.calls.length-1 || u.stopIds!.lastIndexOf(stop)!==0 ||
+    if (t.stopIds!.indexOf(stop)!==t.calls.length-1 || !validOnwardPlatform(u,stop) ||
         label(arrival[0])!==label(departure[0]) || !arrival[5] || !departure[5] ||
         (arrival[2]??t.arrival)>(departure[1]??u.time) || u.time-t.arrival>1800) return false
     edges.set(a,b)

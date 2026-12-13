@@ -157,6 +157,27 @@ class ThroughTests(unittest.TestCase):
         self.files["stop_times"] = self.files["stop_times"].replace("07:42:00", "07:42:01")
         self.assertNotIn("through", self.compare())
 
+    def test_explicit_circuit_names_the_initial_platform_and_only_once_returns(self):
+        outbound = ("b,07:14:00,07:14:00,x,1,0,1,1\n"
+                    "b,07:18:00,07:18:00,t,2,0,0,1\n"
+                    "b,07:20:00,07:20:00,x,3,0,0,1\n"
+                    "b,07:32:00,07:32:00,s,4,0,0,1\n"
+                    "b,07:40:00,07:40:00,z,5,1,0,1\n")
+        original = self.files["stop_times"].replace(OUT, outbound)
+        self.files["stop_times"] = original
+        self.assertEqual(self.compare()["through"], [evidence("before"), evidence("after")])
+        for rule in (None, LINK.replace(",4,", ",5,"), LINK + LINK, LINK + "a,b,3,x,x,,,\n"):
+            with self.subTest(rule=rule):
+                self.assertNotIn("through", self.compare(rule))
+        for old, new in ((",x,1,0,1,1", ",x,1,0,0,1"), (",t,2,0,0,1", ",t,2,0,0,0"),
+                         (",x,3,0,0,1", ",x,3,0,0,0"), (",s,4,", ",x,4,"), (",s,4,", ",t,4,"),
+                         (",x,1,0,1,1", ",x,1,1,1,1")):
+            with self.subTest(change=new):
+                self.files["stop_times"] = original.replace(old, new)
+                self.assertNotIn("through", self.compare())
+        self.files["stop_times"] = original.split("b,07:32:00")[0]
+        self.assertNotIn("through", self.compare())
+
     def test_terminal_dwell_must_not_overlap_even_with_a_positive_gap(self):
         self.files["stop_times"] = self.files["stop_times"].replace(
             "07:12:00,07:12:00", "07:12:00,07:13:30").replace(
