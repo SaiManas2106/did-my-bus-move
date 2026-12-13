@@ -25,6 +25,12 @@ Choose **120 & 172 → Stop ID retest**. In the review, open **Z18** and expand 
 
 Use the case links below the source list to switch between all eight findings. **All eight cases · JSON** saves public trip evidence and one counterexample. It excludes local reviewer notes. **N16**, the counterexample, has a 16:27 city arrival and a confirmed 16:28 regional departure in both the printed and archived records. Adding one minute indiscriminately would break that match.
 
+## Review new stop pairs
+
+Choose **Historical accuracy → New stop pairs**. The [first run](validation/holdout26/README.md) covers 388 questions in four comparisons. Only 299 received a decision. The 89 open questions count towards coverage. The 114 retained minutes include 39 unanswered questions. Inspect **H001** for a name mismatch, **H031** for a printed Monday trip absent from both archives, **H066** for a distant holiday departure and **H306** for a possible through journey.
+
+Use a reason link to open the corresponding queue. **Review discrepancies** covers all 89 cases. The review brief lists both travel dates and printed pages, including the comparison that crosses into 2027. Check the [archive evidence and limits](validation/holdout26/OPEN.md) before recording a finding. Review notes live in this browser. Download a backup to preserve them. Notes have no effect on the original predictions.
+
 ## Review a new line
 
 Open **Historical accuracy → Seven lines**. The top section always describes the entire selected round. Start with the [first test](validation/independent/README.md). Choosing a line or travel period filters the lower scores and evidence. Each reason link opens an example in the 107-case review. The case picker groups entries by reason. The exported review brief includes all unresolved cases in this study. Each remains bound to the first prediction, even when a reviewer supplies a later explanation.
@@ -35,6 +41,8 @@ Open **Historical accuracy → Seven lines**. The top section always describes t
 - **Boarding minute** points to L045. Check the 07:32 printed minute and the separate school-day condition on the nearby journey.
 
 Choose **Seven-line retest** for the [revised rules](validation/independent/RETEST.md). The summary counts all 274 questions. The two reason links open the seven timetable conflicts on 630 or the single unavailable departure on 682. Open **L020** to see how an archive omits one of two printed weekday minutes. **L201** has no confirmed original 06:22, so the link opens the schedules without selecting a different journey.
+
+On the eight unresolved retest cases, open **Service dates and sources** to inspect the two active date lists, including the change between 11 and 14 December on 630 and the school break on 682. Download the [eight case records](validation/conflicts/result.json) for the archive versions, dated trips and source links. These timetables share a publisher. Agreement does not establish a missing printed date restriction.
 
 **See the first test** and **See the retest** switch rounds for the same case. Each round keeps its own evidence, review history, backup and brief. The retest brief includes the conflicting printed times, source page and dates lacking archive confirmation. A review decision cannot change a score or trigger a notification.
 
@@ -72,7 +80,7 @@ Every row classified as `review` belongs to one case. A separate notice case can
 
 Run `npm run check` after [setup](README.md#try-it-locally). The suite runs the engine, imports actual CLI output into the browser parser, replays archived schedules, checks the passenger examples and exercises the production build. [Browser tests](tests/quality.spec.mjs) cover exports, restore, data changes, damaged storage, conflicting edits, keyboard access and small screens. CI repeats the browser tests in WebKit.
 
-The development and production builds check all seven distributed archive ZIPs against [recorded SHA-256 values](validation/integrity.py) before generating examples. Run `python -m validation.integrity` for this check alone. Keep rebuilt ZIPs in a separate folder because compression differences can change the digest even for identical tables.
+The development and production builds check all distributed archive ZIPs against [recorded SHA-256 values](validation/integrity.py) before generating examples. Run `python -m validation.integrity` for this check alone. Keep rebuilt ZIPs in a separate folder because compression differences can change the digest even for identical tables.
 
 | Evidence | Outcome | Interpretation |
 | --- | --- | --- |

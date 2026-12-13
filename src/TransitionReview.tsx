@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CalendarCheck, ChevronDown, Download } from 'lucide-react'
 import { type MonitorData } from './monitor.ts'
 import { dateLabel, type Language } from './schedule.ts'
 import { checkedPilotWeek } from './Transition.ts'
-import { checkedAssessment, type AssessmentRow } from './TransitionAssessment.ts'
+import { checkedAssessment, type Assessment, type AssessmentRow } from './TransitionAssessment.ts'
+import { clockReview } from './TransitionClock.ts'
 
 const copy={
   en:{
@@ -11,6 +12,15 @@ const copy={
     edition:'Stored timetable',file:'Time pairs in file',day:'Matched before departure',none:'No accepted timetable',
     scope:'The stored file can match even when a newer edition is pending. A timely match requires current evidence on the travel date before departure. Checks cannot establish that a bus ran or that a rider received a warning.',
     pending:'No check on this date yet',gap:'No retained check on this day',outsideWindow:'Different service window',
+    waiting:'Window open · awaiting a check',provisional:'Match so far · window open',
+    missed:'No check before departure',partialHistory:'Earlier checks may have expired',
+    skew:'The latest check is ahead of this device’s clock. Check the clock before reviewing deadlines.',
+    window:'Next window in Stockholm',open:'Open now in Stockholm',closed:'All nine departure windows have closed.',
+    deadline:'A check must finish before departure.',schedule:'Next scheduled check',
+    noSchedule:'No next check reported.',overdue:'The scheduled time has passed. Check the monitor status.',
+    tooLate:'The next scheduled check is at or after departure.',
+    risk:'The interval between checks can skip this window.',attempts:'Attempts on this date',
+    history:'The downloads describe retained observations. The live view also uses this device’s clock.',
     behind:'Archive behind the advertised edition',noCapture:'No journey evidence retained',noSignal:'No publication date',
     skipped:'No service records on this date',stale:'Edition too old',held:'File withheld',failed:'Check failed',
     aligned:'Editions agree',newer:'Accepted file newer than listed',
@@ -34,6 +44,15 @@ const copy={
     edition:'Sparad tidtabell',file:'Tidspar i filen',day:'Träff före avgång',none:'Ingen godkänd tidtabell',
     scope:'Tiderna kan stämma i den sparade filen även om en nyare version saknas. För en träff i tid krävs aktuella uppgifter på resdagen före avgång. Kontrollerna visar varken om bussen gick eller om någon fick en varning.',
     pending:'Ingen kontroll på resdagen än',gap:'Ingen sparad kontroll denna dag',outsideWindow:'Annan rapportperiod',
+    waiting:'Perioden pågår · inväntar kontroll',provisional:'Träff hittills · perioden pågår',
+    missed:'Ingen kontroll före avgång',partialHistory:'Tidigare kontroller kan ha tagits bort',
+    skew:'Den senaste kontrollen ligger efter enhetens klockslag. Kontrollera klockan innan du granskar tiderna.',
+    window:'Nästa kontrollperiod i svensk tid',open:'Pågår nu i svensk tid',closed:'Alla nio kontrollperioder har avslutats.',
+    deadline:'Kontrollen måste vara klar före avgång.',schedule:'Nästa planerade kontroll',
+    noSchedule:'Ingen nästa kontroll angiven.',overdue:'Den planerade tiden har passerat. Kontrollera bevakningens status.',
+    tooLate:'Nästa planerade kontroll sker vid eller efter avgång.',
+    risk:'Intervallet mellan kontrollerna kan göra att perioden missas.',attempts:'Kontrollförsök denna dag',
+    history:'Nedladdningarna visar sparade kontroller. Den här vyn använder även enhetens klocka.',
     behind:'Arkivet ligger efter den aviserade versionen',noCapture:'Inga turuppgifter sparade',noSignal:'Publiceringsdatum saknas',
     skipped:'Inga trafikuppgifter för datumet',stale:'För gammal version',held:'Filen har hållits inne',failed:'Kontrollen misslyckades',
     aligned:'Versionerna stämmer överens',newer:'Godkänd fil nyare än aviserad',
@@ -74,11 +93,37 @@ function describe(row:AssessmentRow,lang:Language,stamp:(at:string|null)=>string
   return {facts,readings}
 }
 
+function useReviewTime(assessment:Assessment|null, next:string|null){
+  const [now,setNow]=useState(Date.now)
+  useEffect(()=>{
+    // The local service can go quiet overnight. Roll the displayed status
+    // forward at midnight and at each cutoff even without a fresh response.
+    const boundaries=assessment?.rows.flatMap(r=>['00:00',r.departure].map(t=>Date.parse(r.date+'T'+t+':00+01:00')))??[]
+    if(next) boundaries.push(Date.parse(next)+1000)
+    let timer:number
+    function update(){
+      window.clearTimeout(timer)
+      const current=Date.now()
+      setNow(current)
+      const delay=Math.min(60000,...boundaries.filter(b=>b>current).map(b=>b-current))
+      timer=window.setTimeout(update,delay)
+    }
+    update()
+    document.addEventListener('visibilitychange',update)
+    return ()=>{
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange',update)
+    }
+  },[assessment,next])
+  return now
+}
+
 export default function TransitionReview({data,lang}:{data:MonitorData,lang:Language}){
   const t=copy[lang]
   const panel=useRef<HTMLDetailsElement>(null)
   const report=useMemo(()=>checkedPilotWeek(data),[data])
   const assessment=useMemo(()=>report&&checkedAssessment(report,data.pilotAssessment),[report,data])
+  const now=useReviewTime(assessment,data.nextCheck)
   const valid=report!==null
   useEffect(()=>{
     function show(){
@@ -102,6 +147,14 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
   const numberOf=(verdict:AssessmentRow['verdict'])=>assessment?.rows.filter(r=>r.verdict===verdict).length??0
   const timely=numberOf('timely'),late=numberOf('late'),waiting=numberOf('pending')
   const tally=[t.day+' '+timely,t.late+' '+late,t.review+' '+(rows.length-timely-late-waiting),t.pendingCount+' '+waiting]
+  const live=assessment&&clockReview(assessment,data.events.at(-1)?.checked??null,now,data.intervalMinutes,data.nextCheck)
+  const next=live?.filter(r=>r.window!=='closed').sort((a,b)=>
+    (a.date+a.departure).localeCompare(b.date+b.departure))[0]
+  const onTime=live?.filter(r=>r.state==='timely').length??0
+  const awaiting=live?.filter(r=>r.state==='pending'||r.state==='waiting').length??0
+  const provisional=live?.filter(r=>r.state==='provisional').length??0
+  const lateCount=live?.filter(r=>r.state==='late').length??0
+  const reviewCount=rows.length-onTime-lateCount-awaiting-provisional
   const summaries=assessment?.rows.map(r=>describe(r,lang,stamp))
   const source=assessment?.latestSource
   const latest=source?[t.checkTime,stamp(assessment?.lastCheck??null),t[source.state],t.accepted+' '+(source.version??'—'),
@@ -133,14 +186,26 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
       <div className="week-head">
         <div><h2>{t.edition}</h2><b>{baseline?dateLabel(baseline.version,lang,true):t.none}</b>
           {baseline&&<time dateTime={baseline.checked}>{formatter.format(new Date(baseline.checked))}</time>}</div>
-        <div><h2>{t.day}</h2><b>{assessment?timely+' / '+rows.length:'—'}</b>
-          {assessment&&<div className="day-counts">{tally.slice(1).map(text=><span key={text}>{text}</span>)}</div>}</div>
+        <div><h2>{t.day}</h2><b>{live?onTime+' / '+rows.length:'—'}</b>
+          {live&&<div className="day-counts">
+            <span>{t.late} {lateCount}</span><span>{t.review} {reviewCount}</span>
+            <span>{t.pendingCount} {awaiting}</span>{provisional>0&&<span>{t.provisional} {provisional}</span>}
+          </div>}</div>
       </div>
       {assessment?<p>{latest}</p>:<p role="status" className="lag-invalid">{t.error}</p>}
+      {assessment&&!live&&<p role="status" className="lag-invalid">{t.skew}</p>}
+      {live&&<div className="week-clock">
+        {next?<><b>{next.window==='open'?t.open:t.window} · {dateLabel(next.date,lang)} · {next.route} · 00:00–{next.departure}</b>
+          <span>{t.deadline} {data.nextCheck?t.schedule+' · '+stamp(data.nextCheck):t.noSchedule}</span>
+          {next.nextSlot==='overdue'?<strong>{t.overdue}</strong>:next.nextSlot==='tooLate'?<strong>{t.tooLate}</strong>:
+            next.intervalRisk&&next.nextSlot==='beforeWindow'&&<span>{t.risk}</span>}</>:<b>{t.closed}</b>}
+        <span>{t.history}</span>
+      </div>}
       <p>{t.scope}</p>
       {rows.map(({route,date,from,to,fromId,toId,departure,arrival,before,onOrAfter:after},i)=>{
         const result=baseline?.evidence.results[i]
-        const timing=assessment?t[assessment.rows[i].verdict]:t.unseen
+        const status=live?.[i]
+        const timing=status?t[status.state]:t.unseen
         const summary=summaries?.[i]
         return <details key={route+date} className="week-row">
           <summary>
@@ -151,6 +216,7 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
           <div className="week-more">
             <b>{from} ({fromId}) → {to} ({toId})</b>
             {summary&&<div className="day-evidence">
+              {status&&<div>{t.attempts} · {t.early} {status.beforeAttempts} · {t.cutoff} {status.laterAttempts}</div>}
               {summary.facts.map(line=><div key={line}>{line}</div>)}
               {summary.readings.map((parts,k)=><div className="day-reading" key={k}>
                 <b>{parts[0]} · {parts[1]}</b><span>{parts[2]}</span><span>{parts[3]}</span>

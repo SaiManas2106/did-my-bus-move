@@ -6,6 +6,17 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 # See each suite's source guide for the original national archives.
 SNAPSHOTS = {
+    "holdout26": {
+        "20261125": "d57709d186645186a13c56ab7b9790bb77b640562bfbf2f81edfacae678d4e54",
+        "20261209": "c0fcfc42aa3e9bdf83ad45d76a57f7f406da744521b28fc994a4344291c24a8c",
+    },
+    "conflicts": {
+        "20261111": "b6e3c623934df87c3d30e74f2ba89cecfd824481a6ad39878f3e13cadbadd200",
+        "20261125": "66c9d48b941be93239bba5512d7e187a807d719e29cd73096509dc6672f4e22b",
+        "20261204": "aa1e0017f7c165f5a0771680f5d37b987d0c6bbb39dc1eb3432b098362a88c57",
+        "20261206": "886538530973a45b3e37816e1593a721706777c471001aede054b54088c32277",
+        "20261209": "213b82f45df2bbae7500b7e6565bb1a8732b352bcda47d8f944963ce2680c32a",
+    },
     "independent": {
         "20261119": "a610d61a9ad5865f6bf01ec7f3c967fa8303682bf1624ad28d49c2a5b5ed8cda",
         "20261203": "dd05362cdccdca12aac281ba9dd4fa26b68a194114e916f5e985df64e4abfadf",

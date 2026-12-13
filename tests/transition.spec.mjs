@@ -6,6 +6,7 @@ import {weekFixture} from './transitionFixture.mjs'
 test('pilot week shows dated checks in both languages and keeps them separate from the archive replay',async({page})=>{
   test.setTimeout(90000)
   const data=weekFixture()
+  await page.clock.setFixedTime(new Date('2026-12-14T04:28:01Z'))
   await page.route('**/?view=monitor*',async route=>{
     const response=await route.fetch()
     const html=(await response.text()).replace('</head>','<meta name="local-monitor" content="enabled"/></head>')
@@ -22,6 +23,8 @@ test('pilot week shows dated checks in both languages and keeps them separate fr
     await expect(panel.locator(':scope > summary')).toBeInViewport()
     await expect(panel.locator(':scope > summary')).toContainText('9 / 9')
     await expect(panel.locator('.week-head b').last()).toHaveText('1 / 9')
+    await expect(panel.locator('.week-clock')).toContainText(en?'Next window in Stockholm':'Nästa kontrollperiod i svensk tid')
+    await expect(panel.locator('.week-clock')).toContainText(en?'No next check reported':'Ingen nästa kontroll angiven')
     await expect(rows).toHaveCount(9)
     await expect(rows.first()).toContainText(en?'Before departure':'Före avgång')
     await expect(rows.last()).toContainText(en?'No check on this date yet':'Ingen kontroll på resdagen än')
@@ -65,6 +68,16 @@ test('pilot week shows dated checks in both languages and keeps them separate fr
     expect(text).toContain(en?'Editions agree':'Versionerna stämmer överens')
     expect(text).toContain(en?'Advertised 2026-12-10':'Aviserad 2026-12-10')
     expect(text).not.toContain('undefined')
+    // Advance the clock without a new observation, as after a sleeping laptop.
+    for (const [at,description] of [
+      ['2026-12-14T23:00:00Z',en?'Window open':'Perioden pågår'],
+      ['2026-12-15T04:28:00Z',en?'No check before departure':'Ingen kontroll före avgång'],
+    ]){
+      await page.clock.setFixedTime(new Date(at))
+      await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))
+      await expect(rows.nth(1).locator('summary')).toContainText(description)
+    }
+    await page.clock.setFixedTime(new Date('2026-12-14T04:28:01Z'))
   }
   data.pilotAssessment.rows[0].verdict='late'
   await page.goto(local)

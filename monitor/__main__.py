@@ -12,8 +12,9 @@ from .lag import read_lag, TRANSITION
 from .run import ClockRollback, check, iso, next_due, utcnow
 from .server import server, ROOT
 from .store import IntegrityError, Store
-from .transition import read_transition
+from .transition import PILOT, read_transition
 from .assessment import assess
+from .review import readable, review
 
 DEFAULT_INTERVAL = 360
 
@@ -65,14 +66,21 @@ class Poller:
 def main(args=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("command", choices=["once", "status", "watch", "serve", "rebaseline", "lag", "transition"])
-    cli.add_argument("--service-date", help="Stockholm service date for the lag report, YYYY-MM-DD")
-    cli.add_argument("--assessment", action="store_true", help="Show transition evidence by service date and departure")
+    cli.add_argument("--service-date", help="Stockholm date for lag or transition --review, YYYY-MM-DD")
+    views = cli.add_mutually_exclusive_group()
+    views.add_argument("--assessment", action="store_true", help="Show transition evidence by service date and departure")
+    views.add_argument("--review", action="store_true", help="Compare retained checks with current Stockholm cutoffs")
+    cli.add_argument("--text", action="store_true", help="Print transition --review in plain text")
     cli.add_argument("--directory", type=Path, default=ROOT / "reports" / "monitor")
     cli.add_argument("--port", type=int, default=5187)
     cli.add_argument("--interval-minutes", type=int, default=DEFAULT_INTERVAL)
     opts = cli.parse_args(args)
     if opts.assessment and opts.command != "transition":
         cli.error("--assessment applies only to the transition report.")
+    if opts.review and opts.command != "transition":
+        cli.error("--review applies only to the transition report.")
+    if opts.text and not opts.review:
+        cli.error("--text requires transition --review.")
     if not 60 <= opts.interval_minutes <= 1440:
         cli.error("Use a check interval of 60 to 1440 minutes.")
     if not 1 <= opts.port <= 65535:
@@ -84,8 +92,14 @@ def main(args=None):
         target = opts.service_date if opts.service_date is not None else TRANSITION
         print(json.dumps(read_lag(folder, target), ensure_ascii=False, indent=2))
         return 0
+    if opts.review:
+        if opts.service_date is not None and not any(p["date"] == opts.service_date for p in PILOT):
+            cli.error("Use a pilot service date from 2026-12-14 to 2026-12-20.")
+        report = review(read_transition(folder), utcnow(), opts.interval_minutes, opts.service_date)
+        print(readable(report) if opts.text else json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
     if opts.service_date is not None:
-        cli.error("--service-date applies only to the lag report.")
+        cli.error("--service-date applies only to lag or transition --review.")
     if opts.command == "transition":
         report = read_transition(folder)
         print(json.dumps(assess(report) if opts.assessment else report, ensure_ascii=False, indent=2))

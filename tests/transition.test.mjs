@@ -1,11 +1,52 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
 import {parseMonitor,checkedPublicationLag} from '../src/monitor.ts'
 import {checkedPilotWeek} from '../src/Transition.ts'
 import {checkedAssessment} from '../src/TransitionAssessment.ts'
+import {clockReview} from '../src/TransitionClock.ts'
 import {weekFixture} from './transitionFixture.mjs'
 
 const example=weekFixture()
+
+test('calendar review matches the CLI for every pilot window using a fixed synthetic clock',()=>{
+  const week=checkedPilotWeek(parseMonitor(example,'local'))
+  const assessment=checkedAssessment(week,example.pilotAssessment)
+  const times=['2026-12-14T04:28:00Z','2026-12-14T23:00:00Z','2026-12-15T04:28:00Z',
+    '2026-12-19T04:16:00Z','2026-12-20T05:00:00Z']
+  const compare=`
+import json,sys
+from datetime import datetime
+from monitor.review import review
+week,times=json.load(sys.stdin)
+print(json.dumps([review(week,datetime.fromisoformat(t),360) for t in times]))
+`
+  const expected=JSON.parse(execFileSync('python',['-X','utf8','-c',compare],{encoding:'utf8',
+    input:JSON.stringify([week,times])}))
+  const first=week.observations[0].checked
+  for(const [i,t] of times.entries()){
+    const actual=clockReview(assessment,first,Date.parse(t),360,expected[i].estimatedNext)
+    assert.deepEqual(actual.toSorted((a,b)=>(a.date+a.departure).localeCompare(b.date+b.departure)),expected[i].rows)
+  }
+  assert.equal(clockReview(assessment,first,Date.parse(times[0])-1,360,null),null)
+  assert.equal(clockReview(assessment,first,Date.parse(times[1]),null,null)[1].nextSlot,'unknown')
+  assert.equal(clockReview(assessment,first,Date.parse(times[1]),360,times[2])[1].nextSlot,'tooLate')
+  assert.equal(clockReview({...assessment,historyPruned:true},times[0],Date.parse(times[1]),360,null)[0].state,'partialHistory')
+  assert.equal(assessment.rows[1].verdict,'pending')
+})
+
+test('open matches are provisional and later conflicting evidence cannot certify a departure',()=>{
+  const week=checkedPilotWeek(parseMonitor(example,'local'))
+  const first=week.observations[0].checked
+  const partial={...week,observations:week.observations.slice(0,2)}
+  const before=checkedAssessment(partial,undefined)
+  assert.equal(clockReview(before,first,Date.parse('2026-12-14T04:27:59Z'),360,null)[0].state,'provisional')
+  const conflict=structuredClone(week)
+  conflict.observations.at(-1).evidence.results[0]={outcome:'missing',records:[]}
+  const latest=checkedAssessment(conflict,undefined)
+  const row=clockReview(latest,first,Date.parse('2026-12-14T04:28:00Z'),360,null)[0]
+  assert.deepEqual([row.state,row.lastBefore.result,row.lastLater.result],['mixed','match','missing'])
+})
 
 test('service-day assessment reproduces the backend including Stockholm midnight, gaps and strict cutoffs',()=>{
   const week=checkedPilotWeek(parseMonitor(example,'local'))

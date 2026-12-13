@@ -43,6 +43,9 @@
 .week-head div { border-radius:11px; background:#edf4f5; padding:12px 15px }
 .week-head b { font-size:19px; margin-right:12px }
 .week-head time { display:inline-block; color:#415769 }
+.week-clock { display:grid; gap:4px; background:#f3f8f8; border-left:3px solid var(--deep);
+  border-radius:4px 10px 10px 4px; padding:11px 14px; color:#304c59; overflow-wrap:anywhere }
+.week-clock strong { color:#833c00 }
 .mon .week-content p { margin:12px 0 16px }
 .week-row { border-top:1px solid var(--line) }
 .week-row>summary {

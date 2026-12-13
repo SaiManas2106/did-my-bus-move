@@ -16,6 +16,8 @@ import './accuracy.css'
 const MinuteEvidence=lazy(()=>import('./MinuteEvidence.tsx')
   .then(m=>({default:m.MinuteEvidence}))
   .catch(()=>({default:({lang}:{lang:Language})=><p role="alert">{accuracyText(lang).problem}</p>})))
+const ConflictEvidence=lazy(()=>import('./ConflictEvidence.tsx')
+  .catch(()=>({default:({lang}:{lang:Language})=><p role="alert">{accuracyText(lang).problem}</p>})))
 
 // Load only the requested, prebuild-verified study. No data chunk on the rider page.
 const search = new URLSearchParams(location.search)
@@ -28,10 +30,13 @@ const west = study==='west'
 const north = study==='north'
 const fresh = study==='fresh'
 const independent=study==='independent'
-const hasControlLink = sunday || west || north || fresh || independent
+const holdout26=study==='holdout26'
+const pooled=independent || holdout26
+const hasControlLink = sunday || west || north || fresh || pooled
 const hasRounds = north || west || fresh || independent
+const hasReview = hasRounds || holdout26
 const retest = hasRounds && search.get('run')==='retest'
-const reviewing = hasRounds && search.get('review')==='1'
+const reviewing = hasReview && search.get('review')==='1'
 type Original = typeof import('../validation/accuracy/observed.json')
 type Score = Original['transition']['scores']['all']
 const groups = {
@@ -44,6 +49,7 @@ const groups = {
   north:['northChange','northControl'],
   fresh:['freshChange','freshControl'],
   independent:['independentChange','independentWeekend','independentHoliday','independentControl'],
+  holdout26:['holdoutWeekday','holdoutEve','holdoutJanuary','holdoutControl'],
 } as const
 type Phase = typeof groups[Study][number]
 const comparisons:Partial<Record<Phase,{study:Study,prefix:string,retest:boolean}>> = {
@@ -75,6 +81,7 @@ type Report = Partial<Record<Phase,Group>> & {sources?:Sources,format?:string, r
   summary?:{replayed:number,journeys:number,firstDecided?:number},notices?:Record<string,{url:string}>,
   conflict?:Conflict, connections?:{cases:NonNullable<SplitReview['connections']>}}
 async function loadReport():Promise<Report> {
+  if (holdout26) return (await import('../validation/holdout26/result.json')).default
   if (independent) return retest ? (await import('../validation/independent/retest.json')).default
     : (await import('../validation/independent/result.json')).default
   if (fresh) return retest ? (await import('../validation/fresh/retest.json')).default
@@ -108,8 +115,8 @@ const address = (lang:Language,method:Study)=>'/?view=accuracy&lang='+lang+
 const roundUrl = (lang:Language,run:boolean,phase:Phase,caseId?:string)=>address(lang,study)+
   (run?'&run=retest':'')+(caseId?'&case='+caseId:phaseParam(phase)?'&phase='+phaseParam(phase):'')
 const reviewUrl = (lang:Language,id?:string)=>address(lang,study)+(retest?'&run=retest':'')+'&review=1'+(id?'&case='+id:'')
-const shortDate = (d:string,lang:Language) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'sv-SE',
-  {day:'numeric', month:'short', timeZone:'UTC'}).format(new Date(d))
+const shortDate = (d:string,lang:Language,withYear=false) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'sv-SE',
+  {day:'numeric', month:'short', year:withYear?'numeric':undefined, timeZone:'UTC'}).format(new Date(d))
 
 function save(report: object, filename?:string) {
   const blob = new Blob([JSON.stringify(report, null, 2) + '\n'], {type:'application/json'})
@@ -202,7 +209,11 @@ function Evidence({report, phase, entry:c, lang, t}: {
     </div>
     {!splitReview && <p>{legacy ? t.reasons[c.reason] : boardingExplanation(c.reason,lang)} {extra}</p>}
     <BoardingEvidence data={c} lang={lang}/>
-    {independent && !retest && ride && needsReview(c) && <p className="acc-note">{lang==='en'
+    {independent && retest && (c.outcome==='held' || c.outcome==='missing') &&
+      <Suspense fallback={<p role="status">{t.loading}</p>}>
+        <ConflictEvidence key={c.id} entry={c} dates={data.dates} lang={lang} save={save}/>
+      </Suspense>}
+    {pooled && !retest && ride && needsReview(c) && <p className="acc-note">{lang==='en'
       ?'Rechecking uses the latest rules. The result above stays as it was in the first test.'
       :'En ny kontroll använder de senaste reglerna. Resultatet ovan är detsamma som i första testet.'}</p>}
     {sunday && c.originalOutcome && <p className="acc-note acc-previous">{t.priorDirection} · <b>{t.outcomes[c.originalOutcome]}</b>
@@ -260,11 +271,12 @@ function Evidence({report, phase, entry:c, lang, t}: {
           ? `The archived bus leaves Pukavik at ${report.conflict.records[0].times[1]}, before the ${c.threshold} cutoff. The first qualifying departure is ${c.first[0]}.`
           : `Enligt arkivet går bussen från Pukavik kl. ${report.conflict.records[0].times[1]}, före söktiden ${c.threshold}. Den första avgången efter söktiden går kl. ${c.first[0]}.`}</small>}
       </caption>
-      <thead><tr><th scope="col">{independent ? (lang==='en'?'Date':'Datum') : sunday ? t.sunday : phase==='saturday' || phase==='saturdayRetest' ? t.saturdayDay : lang === 'en' ? 'Friday' : 'Fredag'}</th><th scope="col">{t.printed}</th><th scope="col">{t.archive}</th></tr></thead>
+      <thead><tr><th scope="col">{pooled ? (lang==='en'?'Date':'Datum') : sunday ? t.sunday : phase==='saturday' || phase==='saturdayRetest' ? t.saturdayDay : lang === 'en' ? 'Friday' : 'Fredag'}</th><th scope="col">{t.printed}</th><th scope="col">{t.archive}</th></tr></thead>
       <tbody>{data.dates.map((day,i) => {
         const printed = i ? c.firstAfter : c.before
-        const date = independent ? new Intl.DateTimeFormat(lang==='en'?'en-GB':'sv-SE',
-          {weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(day)) : shortDate(day,lang)
+        const date = pooled ? new Intl.DateTimeFormat(lang==='en'?'en-GB':'sv-SE',
+          {weekday:'short',day:'numeric',month:'short',year:phase==='holdoutJanuary'?'numeric':undefined,
+            timeZone:'UTC'}).format(new Date(day)) : shortDate(day,lang)
         const url = source[phase === 'control' ? 1 : i].url + '#page=' + c.pages[i]
         return <tr key={day}>
           <th scope="row"><time dateTime={day}>{date}</time></th>
@@ -288,7 +300,7 @@ function Evidence({report, phase, entry:c, lang, t}: {
         (ride?'&ride='+encodeURIComponent(ride):'')}>{manual?t.manual:ride?t.recheck:t.sourceReport}<ArrowRight size={15}/></a>}
       {otherTest && <a className="acc-source" href={address(lang,otherTest.study)+'&case='+otherTest.prefix+c.id.slice(1)}>
         {otherTest.retest?t.compareLater:t.compareFirst}<ArrowRight size={15}/></a>}
-      {hasRounds && !reviewing && needsReview(c) && <a className="acc-source" href={reviewUrl(lang,c.id)}>
+      {hasReview && !reviewing && needsReview(c) && <a className="acc-source" href={reviewUrl(lang,c.id)}>
         {lang==='en'?'Review this case':'Granska detta fall'}<ArrowRight size={15} aria-hidden/></a>}
       {hasRounds && <a className="acc-source" href={roundUrl(lang,!retest,phase,c.id)}>
         {retest?t.compareFirst:t.compareLater}<ArrowRight size={15} aria-hidden/></a>}
@@ -317,6 +329,9 @@ function CalendarNote({check,t,lang}:{check:CalendarCheck,t:Words,lang:Language}
 
 function phaseParam(phase:Phase) {
   if(phase.endsWith('Control')) return 'control'
+  if(phase==='holdoutWeekday') return 'weekday'
+  if(phase==='holdoutEve') return 'eve'
+  if(phase==='holdoutJanuary') return 'january'
   if(phase==='independentWeekend') return 'weekend'
   if(phase==='independentHoliday') return 'holiday'
   return ''
@@ -348,10 +363,12 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     freshChange:retest?t.tvingHint:t.freshChangeHint, freshControl:t.freshControlHint,
     independentChange:t.independentChangeHint, independentWeekend:t.independentWeekendHint,
     independentHoliday:t.independentHolidayHint, independentControl:t.independentControlHint,
+    holdoutWeekday:t.holdoutWeekdayHint, holdoutEve:t.holdoutEveHint,
+    holdoutJanuary:t.holdoutJanuaryHint, holdoutControl:t.holdoutControlHint,
     westChange:t.westChangeHint, westControl:t.westControlHint,
   }
   function period(id:Phase) {
-    if (independent) return report[id]!.dates.map(d=>shortDate(d,lang)).join(' – ')
+    if (pooled) return report[id]!.dates.map(d=>shortDate(d,lang,id==='holdoutJanuary')).join(' – ')
     if (id==='northChange'||id==='northControl'||id==='freshChange'||id==='freshControl') return t.northDates[id.endsWith('Change')?0:1]
     if (id==='westChange'||id==='westControl') return t.westDates[id==='westChange'?0:1]
     if (id==='sundayChange'||id==='sundayControl') return t.sundayDates[id==='sundayChange'?0:1]
@@ -361,7 +378,8 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     if (id==='firstTown'||id==='stations') return t.winter
     return t.dates[id==='control'?1:0]
   }
-  const notice=report.notices?.[phase==='independentChange'?'weekday':phase==='independentHoliday'?'holiday':phase==='independentWeekend'?'weekend':'']
+  const notice=report.notices?.[holdout26?phaseParam(phase):phase==='independentChange'?'weekday':
+    phase==='independentHoliday'?'holiday':phase==='independentWeekend'?'weekend':'']
   const prior = data.originalScores?.[line]
   const scoped = data.cases.filter(c => line === 'all' || c.route === line)
   const directionExample = sunday && scoped.find(c=>c.opposite)
@@ -420,7 +438,7 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     </div>
   return <div className="wrap acc-main">
     {independent && rounds}
-    {independent && report.summary && <StudyTargets {...report.summary} retest={retest} groups={phases.map(p=>report[p]!)} lang={lang}/>}
+    {pooled && report.summary && <StudyTargets {...report.summary} study={study} retest={retest} groups={phases.map(p=>report[p]!)} lang={lang}/>}
     <div className="acc-picker">
       <div className={'acc-switch'+(phases.length===2?'':latest?' acc-three':ronneby?' acc-six':' acc-four')} role="group" aria-label={t.sample}>
         {phases.map(id=>
@@ -472,7 +490,7 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
     </section>
     <div className="acc-explain">
       <details><summary>{t.method}</summary>
-        <p>{independent?(retest?t.methodRevised:t.methodIndependent):fresh?t.methodFresh:north?t.methodNorth:west?t.methodWest:sunday?t.methodSunday:weekend?t.methodSaturday:ronneby?t.methodRonneby:t.methodDetails}</p>
+        <p>{holdout26?t.methodHoldout:independent?(retest?t.methodRevised:t.methodIndependent):fresh?t.methodFresh:north?t.methodNorth:west?t.methodWest:sunday?t.methodSunday:weekend?t.methodSaturday:ronneby?t.methodRonneby:t.methodDetails}</p>
         {sunday && <p>{t.sundaySelection}</p>}
         {latest && <p>{t.methodNew}</p>}
         {!legacy && !(independent && retest) && <p>{t.approach}</p>}
@@ -480,8 +498,8 @@ function Board({report,lang,t}: {report:Report, lang:Language, t:Words}) {
         <p>{t.caveat}</p>
         <a href={legacy?plan:independent && retest?guide.replace('/tree/','/blob/')+'/RETEST.md':guide} target="_blank" rel="noopener noreferrer">{legacy?t.plan:t.methodGuide}<ArrowUpRight size={15}/></a>
       </details>
-      {hasRounds && <a className="acc-source study-work" href={reviewUrl(lang)}>{lang==='en'?'Review discrepancies':'Granska avvikelser'}<ArrowRight size={16} aria-hidden/></a>}
-      {hasControlLink ? <button onClick={()=>save(report,study+(!west && retest?'-retest':'')+'.json')}><ArrowDownToLine size={16}/>{independent?(retest?t.saveRevised:t.saveIndependent):fresh||north?t.saveNorth:west?t.saveWest:t.saveSunday} · JSON</button>
+      {hasReview && <a className="acc-source study-work" href={reviewUrl(lang)}>{lang==='en'?'Review discrepancies':'Granska avvikelser'}<ArrowRight size={16} aria-hidden/></a>}
+      {hasControlLink ? <button onClick={()=>save(report,study+(!west && retest?'-retest':'')+'.json')}><ArrowDownToLine size={16}/>{pooled?(retest?t.saveRevised:t.saveIndependent):fresh||north?t.saveNorth:west?t.saveWest:t.saveSunday} · JSON</button>
         : phase==='saturdayRetest' && saturdayRetest
         ? <button onClick={()=>save(saturdayRetest,'ronneby-direction.json')}><ArrowDownToLine size={16}/>{t.saveRetest} · JSON</button>
         : <button onClick={()=>save(studies)}><ArrowDownToLine size={16}/>{ronneby?t.saveRonneby:latest?t.saveNew:legacy?t.save:t.saveAll} · JSON</button>}
@@ -543,10 +561,11 @@ export function Accuracy({lang}:{lang:Language}) {
   },[])
   return <main className="accuracy" id="departures" tabIndex={-1}>
     <div className="review-head"><div className="wrap">
-      <div className="region"><ChartColumn size={17} aria-hidden/> {ronneby || sunday?'Ronneby':latest || west || north || fresh || independent?'Blekinge':'Karlskrona'} · 2026</div>
-      <h1>{independent?t.independentTitle:t.title}</h1><p>{independent?(retest?t.independentRetestIntro:t.independentIntro):t.intro}</p>
+      <div className="region"><ChartColumn size={17} aria-hidden/> {ronneby || sunday?'Ronneby':latest || west || north || fresh || pooled?'Blekinge':'Karlskrona'} · {holdout26?'2026–2027':'2026'}</div>
+      <h1>{pooled?t.independentTitle:t.title}</h1><p>{holdout26?t.holdoutIntro:independent?(retest?t.independentRetestIntro:t.independentIntro):t.intro}</p>
       <nav className="acc-method" aria-label={t.methods}>
         <a aria-current={study==='boarding'?'page':undefined} href={address(lang,'boarding')}>{t.boarding}</a>
+        <a aria-current={holdout26?'page':undefined} href={address(lang,'holdout26')}>{t.holdout26}</a>
         <a aria-current={independent?'page':undefined} href={address(lang,'independent')}>{t.independent}</a>
         <a aria-current={latest?'page':undefined} href={address(lang,'latest')}>{t.latest}</a>
         <a aria-current={ronneby?'page':undefined} href={address(lang,'ronneby')}>Ronneby</a>

@@ -135,7 +135,7 @@ function Desk({source,queue,study,retest,url,requested,lang,render,groups}:Props
       <label>{groups.length===2 ? line('Cases across both comparisons','Fall från båda jämförelserna') : line('Cases across all comparisons','Fall från alla jämförelser')}
         <select value={active?selected:''} disabled={busy} onChange={e=>choose(e.target.value)}>
           {!active && <option value="" disabled>{line('Select a case','Välj ett fall')}</option>}
-          {study==='independent' ? [...new Set(queue.map(i=>cause(i.entry)))].map(reason=>{
+          {study==='independent'||study==='holdout26' ? [...new Set(queue.map(i=>cause(i.entry)))].map(reason=>{
             const rows=queue.filter(i=>cause(i.entry)===reason)
             return <optgroup key={reason} label={t.labels[reason]+' · '+rows.length}>{rows.map(option)}</optgroup>
           }) : queue.map(option)}

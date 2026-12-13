@@ -18,6 +18,23 @@ export function accuracyText(lang: Language) {
     saveRetest: en ? 'Download Saturday retest' : 'Hämta lördagens omtest',
     saturdayDay: en ? 'Saturday' : 'Lördag',
     sunday: en ? 'Sunday' : 'Söndag',
+    holdout26: en ? 'New stop pairs' : 'Nya hållplatspar',
+    holdoutIntro: en ? 'Could you still board at the same minute? We checked 388 questions against published timetables, including future dates. Each stop pair was new to our tests on that line.'
+      : 'Går det fortfarande att stiga på samma minut? Vi kontrollerade 388 frågor mot publicerade tidtabeller, även för kommande datum. Varje hållplatspar var nytt i våra tester på den linjen.',
+    holdoutWeekday: en ? 'Monday change' : 'Måndagsskifte',
+    holdoutEve: en ? 'Christmas Eve' : 'Julafton',
+    holdoutJanuary: en ? 'Epiphany' : 'Trettondagen',
+    holdoutControl: en ? 'Two Wednesdays' : 'Två onsdagar',
+    holdoutWeekdayHint: en ? 'Line 2 in Sölvesborg. The Monday timetable changes on 14 December. The 05:23 from Nogersunds hamn becomes 05:15 in the printed grid.'
+      : 'Linje 2 i Sölvesborg. Måndagstidtabellen ändras den 14 december. Avgången från Nogersunds hamn flyttas från 05.23 till 05.15 i tidtabellen.',
+    holdoutEveHint: en ? 'Lines 1 and 3 in Sölvesborg follow Saturday service on Christmas Eve, with no night buses. A timetable dated 10 December is newer than both archives. That could explain some differences.'
+      : 'Linje 1 och 3 i Sölvesborg kör lördagstrafik på julafton utan nattbussar. En tidtabell daterad den 10 december är nyare än båda arkivfilerna. Det kan förklara vissa skillnader.',
+    holdoutJanuaryHint: en ? 'Line 2 in Karlshamn. Both dates are Wednesdays. On 6 January 2027 the operator runs Sunday service. The cutoff applies to boarding, so a trip from 22:50 to 23:04 qualifies.'
+      : 'Linje 2 i Karlshamn. Båda dagarna är onsdagar. Den 6 januari 2027 gäller söndagstrafik. Tidsgränsen gäller påstigning, så turen från 22.50 till 23.04 ingår.',
+    holdoutControlHint: en ? 'Two ordinary Wednesdays on Ronneby line 2 and regional lines 433, 434 and 681. The printed times are unchanged. Any warning here is a false alarm.'
+      : 'Två vanliga onsdagar på linje 2 i Ronneby och regionlinjerna 433, 434 och 681. De tryckta tiderna är oförändrade. Varje varning här är ett falsklarm.',
+    methodHoldout: en ? 'Two automated readings of the same operator timetables were reconciled before the test. The published checker received the archives, operator, line, printed stops, old departure minute and travel dates. We saved its answers before scoring. A time counts as retained only if an eligible direct trip still leaves at that minute. Unanswered questions reduce coverage. Accuracy counts decisions only.'
+      : 'Två automatiska avläsningar av samma tidtabeller jämfördes och stämdes av före testet. Den publicerade kontrollen fick arkivfilerna, trafikföretaget, linjen, tryckta hållplatsnamn, tidigare avgångstid och resdatum. Vi sparade svaren före poängsättning. Tiden räknas som kvar bara om en tillåten direktresa fortfarande går den minuten. Obesvarade frågor minskar täckningen. Träffsäkerheten gäller bara lämnade besked.',
     independent: en ? 'Seven lines' : 'Sju linjer',
     independentTitle: en ? 'Boarding time accuracy' : 'Träffsäkerhet för avgångstider',
     independentIntro: en ? 'We tested the published checker on new stop pairs. These are scheduled journeys, including future dates. A correct answer means agreement with the printed timetable.'

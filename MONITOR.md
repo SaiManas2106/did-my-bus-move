@@ -99,13 +99,31 @@ python -X utf8 -m monitor transition
 Two different questions matter.
 
 1. **Does the stored file match the pilot?** The [reader](monitor/transition.py) uses the service calendar and exceptions, Blekingetrafiken bus line, exact stop IDs and names, stop order, regular pickup and drop-off, exact times and a direct trip. It checks all nine date and route combinations independently of the polling window. A loop with repeated endpoints, a restricted call, an approximate time or conflicting records needs review. Several records with the same exact endpoint times count once per row. The file may be behind the advertised edition. An absent line, a calendar outside the file or a missing pair cannot establish a cancelled bus.
-2. **Did the monitor find a current match on the service date before departure?** The headline counts one timely result per departure and date. A check at exactly 06:00 is already too late for the 06:00 bus. Expand the row for each attempt, why it counted or was excluded, the first and last matches and the observations around departure. The original window counts and trip records are still available below this assessment.
+2. **Did the monitor find a current match on the service date before departure?** The headline counts one timely result per departure and date once the window closes. A check at exactly 06:00 is already too late for the 06:00 bus. Expand the row for each attempt, why it counted or was excluded, the first and last matches and the observations around departure. The original window counts and trip records are still available below this assessment.
 
 The local `watch`, `once` and `rebaseline` commands keep compact evidence with each accepted check while the rolling window overlaps the pilot week. The report retains the national archive digest and a separate digest of the filtered file. Arrival values in JSON are seconds from the service day's midnight. The latest stored file can be audited after upgrading, but earlier events without recorded trip checks stay unmeasured. Old checks expire under the same 60-check retention policy. Export the report before history expires if a longer study is needed.
 
 The [browser](src/Transition.ts) independently verifies the dates, times, identities, retained event links and counts. A damaged or inconsistent report disables its download. The audit never enables rider advice. Simulated archive checks have no pilot week panel. These observations describe published schedules only. They cannot establish actual vehicle movements, whether a rider was warned or the exact time an edition became available.
 
-### Review the result on each service day
+### Check the window against today's clock
+
+The local dashboard uses the device clock in Stockholm time. It shows the next departure window and the next check reported by the running monitor. The display advances even if no new observations arrive. Only a completed check counts. The history downloads preserve the original observation-based results.
+
+The read-only command below checks all nine windows. The second example selects the two departures on Saturday 19 December and prints a shorter report. Use the same `--directory` as the watcher if it has a custom location.
+
+```sh
+python -X utf8 -m monitor transition --review
+python -X utf8 -m monitor transition --review --service-date 2026-12-19 --text
+```
+
+1. **Before the travel date**, check the estimated next time. The CLI uses the last recorded check plus the interval, normally 360 minutes or 30 minutes after a failed check. Supply `--interval-minutes` to match a custom watcher interval. This command cannot tell if the watcher is running and never changes its schedule. A six-hour interval can skip an entire early departure window.
+2. **From Stockholm midnight to departure**, a matching observation is provisional. For example, on 19 December a check completed at 05:16 is too late for line 1 but can still count for line 150 at 06:00. A gap in checks can reflect sleep, a stopped process or a storage issue. The records alone cannot identify the cause.
+3. **At or after departure**, an empty window is marked missed even if the last check was yesterday. A later match is marked late. A later eligible disagreement on the same day changes the result to mixed. The report keeps the last attempt on either side of the cutoff, including failed attempts. It never treats a missed check as a missing bus.
+4. **Before older checks expire**, keep a copy of the pilot week JSON if you need the underlying evidence. Once retained history starts on or after the service day's midnight and earlier checks have expired, the review reports partial history instead of certifying a match or a gap. A clock behind the latest check blocks the live review.
+
+The [clock review](monitor/review.py) returns `pilot-review/1`. Its `state` uses the clock, while `verdict` preserves the history-only finding. `lastBefore` and `lastLater` here refer only to attempts on the travel date. The wider cross-date interval is available in the assessment below. `estimatedNext`, `nextSlot` and `intervalRisk` describe scheduling only. Nothing here issues rider warnings, changes the accepted file, schedules checks or reconstructs missed observations.
+
+### Review the recorded evidence on each service day
 
 Choose **Download summary** or **Hämta sammanfattning** for a plain-text copy in the current language. It includes the latest accepted and advertised editions observed in the last check, its Stockholm timestamp, and the nine scheduled departures. A later held file can leave an older accepted timetable on screen. Check the latest observation before drawing conclusions. A gap between edition dates does not measure a publication delay.
 
@@ -128,7 +146,7 @@ The [local dashboard](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#tra
 
 Each check must have accepted a file, read a publication signal and found the advertised edition or a newer one. Files over seven Stockholm calendar days old, skipped dates, missing evidence and observations outside the relevant window cannot count. `secondsToDeparture` is positive only before boarding. The event IDs connect each reading to the original check. `lastBefore` and `firstLater` are the closest attempts on either side of departure, including failed attempts or adjacent days. Their interval in seconds stays unknown if either is missing. A gap is unobserved time. It cannot confirm continuous availability.
 
-[Python tests](engine/tests/test_monitor_transition_assessment.py) cover midnight, exact departures, different weekend times, missing checks, stale files, discrepancies, read-only operation and the Windows time zone fallback. [Browser tests](tests/transition.spec.mjs) cover keyboard access, small screens and both downloads in English and Swedish.
+[Assessment tests](engine/tests/test_monitor_transition_assessment.py) and [clock tests](engine/tests/test_monitor_transition_review.py) cover midnight, exact departures, different weekend times, missing checks, stale files, discrepancies, expiry, read-only operation and the Windows time zone fallback. [Parity checks](tests/transition.test.mjs) compare browser and Python calculations. [Browser tests](tests/transition.spec.mjs) cover time advances without a new reading, keyboard access, small screens and both downloads in English and Swedish. The tests use isolated clocks and simulated check histories.
 
 ### Measure the 14 December transition
 

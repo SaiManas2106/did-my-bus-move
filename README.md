@@ -43,7 +43,15 @@ The Friday tests show what improved. After verifying station names, IDs and stop
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
 
-### Can the checker answer a new question?
+### How often did the released checker answer on new stop pairs?
+
+Open **Historical accuracy → New stop pairs**. In the [latest first test](validation/holdout26/README.md), the checker answered **299 of 388** questions (77.06%). All 299 agreed with the printed schedules. The checker found 224 of 274 changes and confirmed 75 of 114 retained minutes. **Zero false warnings** were observed. It left 50 changes and 39 retained minutes open, missing the 95% coverage target.
+
+The test covers eight corridors and 205 dated timetable columns. Several questions concern the same bus. The two holiday comparisons include only changed minutes. Dates beyond the observation period are scheduled service. No result confirms that a bus ran.
+
+Try **H266** for a City Gross departure, **H001** for an unresolved stop name and **H306** for a journey that spans two records. [Why 89 stayed open](validation/holdout26/OPEN.md) · [English desktop](examples/New-stop-pairs-en.png) · [Swedish phone](examples/New-stop-pairs-sv.png)
+
+### How did the earlier seven-line test perform?
 
 Open **Historical accuracy → Seven lines**. The first run answered **167 of 274** new questions. All 167 decisions agreed with the printed schedules, including 60 warnings. The checker left **30 of 90 changes** and **77 of 184 unchanged times** unanswered. Coverage was **60.95%**, short of the 95% pilot target. A correct answer rate among decisions alone would conceal that gap.
 
@@ -69,6 +77,8 @@ Select **Seven-line retest**. The revised rules gave **266 decisions out of 274 
 - **L154** shows the Christmas gap after a 06:37 boarding. The first daytime bus is at 14:47. The checker verifies the holiday schedule without suggesting a replacement. This resolves all 14 original gaps, plus four already counted under stop matching.
 
 The separate [longer-journey test](validation/independent/test_pairs.py) checks 123 further questions on the same grids. It returned 119 correct decisions, four holds and zero false warnings. The [earlier studies](validation/independent/regression.mjs) keep all prior answers across 503 distinct labelled questions and two disputes.
+
+The [eight remaining cases](validation/conflicts/README.md) now include dated evidence from seven national releases and one regional timetable. The archives place a two-minute change on 630 between 11 and 14 December and the 07:32 on 682 during the school break. The operator grids leave the relevant restrictions unclear. The scores are unchanged.
 
 [Full retest and limits](validation/independent/RETEST.md) · [English desktop](examples/Seven-retest-en.png) · [Swedish phone](examples/Seven-retest-sv.png)
 
@@ -149,6 +159,8 @@ Open [local checks](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en) whil
 Expand [Publication timing](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#publication) for the actual check history and a downloadable record. `npm run monitor:lag` reads the existing checkpoint without contacting the source. It separates checks before and after the timetable transition in Stockholm. A gap between observations cannot establish an exact upload time.
 
 Open the [pilot week](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#transition) to see all nine date and route combinations from 14 to 20 December. A file can match the entire schedule in advance without providing any evidence on the day of travel. Each row distinguishes same-day checks before departure, later checks and gaps. Download the English or Swedish summary, or run `npm run monitor:assessment` to read the same assessment locally. These checks cannot confirm that a vehicle ran.
+
+For a read-only review against the Stockholm clock, run `python -X utf8 -m monitor transition --review --text`. It distinguishes an upcoming journey from a missed check and shows whether the next expected check could arrive too late. An estimate is no evidence that the monitor was running.
 
 ### Follow a departure on this computer
 
@@ -247,6 +259,7 @@ $env:BROWSER_CHANNEL = 'webkit'
 npm run check
 ```
 
+- `npm run holdout26` checks the two timetable readings and all 388 first-run predictions. `npm run conflicts` reproduces the [eight source reviews](validation/conflicts/README.md) for the seven-line retest. Both run during development startup and production builds.
 - `npm run independent` reproduces all 274 predictions and scores in both the first test and the retest. `npm run discrepancies` checks the eight unresolved boarding minutes against seven archive files. Both run before development startup and production builds. After building, `npm run boarding:audit` checks the frozen source digests, repeats both sets of predictions in both archive row orders and rejects regressions in previous studies.
 - `npm run north` and `npm run fresh` reproduce the [northern](validation/north/README.md) and [line 173](validation/fresh/README.md) first tests and separate stop ID retests during startup and builds. `npm run readiness` checks the existing production output against an independent build and the approved file inventory. [What the audit checks](validation/readiness/README.md). The full check includes all three.
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
