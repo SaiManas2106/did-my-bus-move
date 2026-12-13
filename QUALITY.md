@@ -27,12 +27,16 @@ Use the case links below the source list to switch between all eight findings. *
 
 ## Review a new line
 
-Open **Historical accuracy → Seven lines**. The top section always describes the entire [first test](validation/independent/README.md). Choosing a line or travel period filters the lower scores and evidence. Each reason link opens an example in the 107-case review. The case picker groups entries by reason. The exported review brief includes all unresolved cases in this study. Each remains bound to the first prediction, even when a reviewer supplies a later explanation.
+Open **Historical accuracy → Seven lines**. The top section always describes the entire selected round. Start with the [first test](validation/independent/README.md). Choosing a line or travel period filters the lower scores and evidence. Each reason link opens an example in the 107-case review. The case picker groups entries by reason. The exported review brief includes all unresolved cases in this study. Each remains bound to the first prediction, even when a reviewer supplies a later explanation.
 
 - **Stop identity** includes Jämshög, Kylinge and Åryds kyrka. Verify names and stop order in both editions. Two archive stops contain the name Kylinge.
 - **Repeated stop** covers the line 9 hospital loop. Identify which visit allows pickup and which allows drop-off.
 - **No nearby option** covers departures on line 500. Check the holiday rules and the two-hour search window.
 - **Boarding minute** points to L045. Check the 07:32 printed minute and the separate school-day condition on the nearby journey.
+
+Choose **Seven-line retest** for the [revised rules](validation/independent/RETEST.md). The summary counts all 274 questions. The two reason links open the seven timetable conflicts on 630 or the single unavailable departure on 682. Open **L020** to see how an archive omits one of two printed weekday minutes. **L201** has no confirmed original 06:22, so the link opens the schedules without selecting a different journey.
+
+**See the first test** and **See the retest** switch rounds for the same case. Each round keeps its own evidence, review history, backup and brief. The retest brief includes the conflicting printed times, source page and dates lacking archive confirmation. A review decision cannot change a score or trigger a notification.
 
 ## A one-minute review
 

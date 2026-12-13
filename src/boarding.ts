@@ -1,4 +1,7 @@
 import { normalize, resolveStops, sole, type IdentityPolicy } from './stopIdentity.ts'
+import { distantBoarding, type DistantEvidence } from './distantBoarding.ts'
+import { pairedLoop, type LoopEvidence } from './pairedLoop.ts'
+import { weekdayConflict, type WeekdayConflict } from './weekdayEvidence.ts'
 import { schoolConflict } from './serviceCalendar.ts'
 export { normalize } from './stopIdentity.ts'
 import type { ReportRow, ScheduleReport, Side } from './report.ts'
@@ -12,12 +15,15 @@ type Split = { side:File, stop:string, at:number, incoming:string, outgoing:stri
 type Continuation = Split & {boarding:number, onward:number}
 export type BoardingDecision = 'warn'|'quiet'|'held'|'missing'
 export type BoardingReason = 'scope'|'incomplete'|'coverage'|'identity'|'unknown_stop'|'unavailable'|'school'|
-  'multiple'|'repeated'|'access'|'uncertain'|'partial'|'split'|'no_nearby'|'retained'|'absent'
+  'multiple'|'repeated'|'access'|'uncertain'|'partial'|'split'|'no_nearby'|'retained'|'absent'|'publication'|'distant'
 export type BoardingResult = {
   decision:BoardingDecision, reason:BoardingReason, earlier:number|null, later:number|null,
   mapping:string|null, split:Split|null, originId:string|null, destinationId:string|null,
   oldId:string|null, newId:string|null, anchors:number, sameMinute:number
   through?:Continuation[]
+  loop?:LoopEvidence
+  distant?:DistantEvidence
+  publication?:WeekdayConflict
   opposite?:{towards:string, alreadyPassed:string, reachesAt:number, passedAt:number}
 }
 
@@ -225,6 +231,14 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   result.sameMinute=current.exact.length
   if (old.exact.length===1) result.oldId=old.exact[0].id
   if (current.exact.length===1) result.newId=current.exact[0].id
+  if (policy==='current' && old.reason==='repeated' && current.reason==='repeated' &&
+      !old.partial && !current.partial && !result.anchors && !result.sameMinute) {
+    const proof=pairedLoop(report,q,a,b,before,after)
+    if(proof) {
+      Object.assign(result,proof,{anchors:1,sameMinute:1})
+      return finish('quiet','retained')
+    }
+  }
   if (old.reason) return finish('held',old.reason)
   // A separate short turn cannot remove a direct departure proven on both
   // dates. Never infer absence from a record ending short of the destination.
@@ -236,6 +250,13 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   if (old.partial && !retained && !result.opposite) {
     result.split=handoff(old.partial,before,'before',a,b)
     return finish('held',result.split?'split':'partial')
+  }
+  if (policy==='current' && !current.reason && !current.partial) {
+    const conflict=weekdayConflict(q,a,b,old.exact,current.exact)
+    if(conflict) {
+      result.publication=conflict
+      return finish('held','publication')
+    }
   }
   if (!old.exact.length) return finish('missing','unavailable')
   if (current.reason) return finish('held',current.reason)
@@ -252,6 +273,11 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
     .flatMap(path=>path??[])
   if (links.length) result.through=links
   if (current.exact.length) return finish('quiet','retained')
-  if (result.earlier===null && result.later===null) return finish('held','no_nearby')
+  if (result.earlier===null && result.later===null) {
+    const evidence=policy==='current' && !old.partial && !links.length && distantBoarding(report,q,a,b)
+    if(!evidence) return finish('held','no_nearby')
+    result.distant=evidence
+    return finish('warn','distant')
+  }
   return finish('warn','absent')
 }

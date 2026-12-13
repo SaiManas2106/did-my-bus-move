@@ -411,6 +411,9 @@ export function Comparison({lang,today,quality,setQuality}:{
         {independent ? (lang==='en'?'Review all four comparisons':'Granska alla fyra jämförelser') :
           lang==='en'?'Review boarding discrepancies in both comparisons':'Granska avvikelser vid påstigning i båda jämförelserna'}<ArrowRight size={15} aria-hidden/>
       </a>}
+      {quality && independent && <a className="qa-operator" href={'/?view=accuracy&lang='+lang+'&study=independent&run=retest&review=1'}>
+        {lang==='en'?'Review unresolved retest cases':'Granska återstående fall efter omtestet'}<ArrowRight size={15} aria-hidden/>
+      </a>}
     </div></section>
     <div className="wrap review-main">
       {failed ? <p role="alert">{t.error}</p> : !report ? <p role="status">{t.loading}</p> : quality ?

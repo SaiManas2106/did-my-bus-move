@@ -1,5 +1,6 @@
 """Reproduce the four locked boarding comparisons without network access."""
 import argparse
+import subprocess
 from datetime import date
 import json
 from pathlib import Path
@@ -12,7 +13,6 @@ from validation.boarding.__main__ import batch_scores
 from validation.extension.__main__ import query, score
 from validation.integrity import SNAPSHOTS, verify
 from validation.north.__main__ import locked
-from validation.ronneby.replay import run
 
 HERE = Path(__file__).parent
 FILES = SNAPSHOTS["independent"]
@@ -76,7 +76,14 @@ def questions(key, group):
                     yield question, direction, i, page, column
 
 
-def predict(key, directory):
+def frozen_checker(batches):
+    runner = HERE / "frozen/validation/boarding/run.mjs"
+    return json.loads(subprocess.check_output(
+        ["node", "--experimental-strip-types", str(runner)],
+        input=json.dumps(batches).encode(), timeout=100))
+
+
+def predict(key, directory, checker=frozen_checker):
     verify(HERE / "fixtures", FILES)
     batches, reports = [], {}
     for group, (stamps, days, sample, _, _, selection) in GROUPS.items():
@@ -94,7 +101,7 @@ def predict(key, directory):
         write_report(report, target)
         batches.append({"file": str(target), "policy": "current", "queries": queries})
         reports[group] = report
-    return dict(zip(GROUPS, run(batches), strict=True)), reports
+    return dict(zip(GROUPS, checker(batches), strict=True)), reports
 
 
 FIRST = "d8e14d7d29dd26deefa0e2329275d1f0a7a83b6897b608944f3fff28d1f40d99"
@@ -134,13 +141,17 @@ def evaluate(directory):
     frozen = locked(HERE / "first.json", FIRST)
     answers, reports = predict(key, directory)
     require_identical(answers, frozen, "First-run prediction drift. Keep changes separate from this study.")
+    return summarize(key, answers, reports)
+
+
+def summarize(key, answers, reports):
     notices = {**key["notices"], "weekend": {**key["notices"]["holiday"], "date": "2026-12-26",
                                             "nightBuses": None}}
     study = {"format": "independent/1", "baseline": BASELINE, "fixtures": FILES, "notices": notices,
              "printedSha256": KEY, "firstSha256": FIRST}
     all_cases, dated, unrestricted = [], set(), set()
     for group, (stamps, days, sample, _, _, selection) in GROUPS.items():
-        pairs = zip(labels(key, group), frozen[group], strict=True)
+        pairs = zip(labels(key, group), answers[group], strict=True)
         cases = [score(c, response, reports[group], sample, f"L{i:03}")
                  for i, (c, response) in enumerate(pairs, len(all_cases) + 1)]
         for c in cases:

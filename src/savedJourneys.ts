@@ -35,7 +35,7 @@ function valid(value:unknown):value is SavedJourney {
 
 export function journeyFrom(query:BoardingQuery, result:BoardingResult):SavedJourney|null {
   if (!['warn','quiet'].includes(result.decision) || result.anchors!==1 || !result.oldId ||
-      !result.originId || !result.destinationId || result.split || calendarIssue(query,result)) return null
+      !result.originId || !result.destinationId || result.split || result.distant || calendarIssue(query,result)) return null
   const {agency,route,from,to,oldDate,newDate,at}=query
   // Keep the weekday of the GTFS service date even for a 25:00 departure.
   const weekday=new Date(oldDate+'T00:00:00Z').getUTCDay()

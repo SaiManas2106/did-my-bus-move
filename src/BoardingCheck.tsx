@@ -7,6 +7,7 @@ import { printedPair } from './stopIdentity.ts'
 import { SaveJourney } from './SavedJourneys.tsx'
 import { CalendarExamples, CalendarNote, CalendarRecords, calendarExplanation } from './CalendarNote.tsx'
 import { calendarIssue, calendarOptions } from './serviceCalendar.ts'
+import { BoardingEvidence } from './BoardingEvidence.tsx'
 import { boardingExplanation } from './boardingText.ts'
 import { clock } from './reviews.ts'
 import { dateLabel, type Language } from './schedule.ts'
@@ -169,6 +170,7 @@ function Result({data,lang,stopTime,at}:{data:ReturnType<typeof checkBoarding>, 
   return <div className="boarding-result" data-decision={decision} data-reason={reason} aria-live="polite" aria-atomic="true">
     <div><Icon size={20} aria-hidden/><strong>{t[decision]}</strong></div>
     <p>{boardingExplanation(reason,lang)}</p>
+    <BoardingEvidence data={data} lang={lang}/>
     {data.opposite && <div className="boarding-split boarding-direction">
       <strong>{lang==='en'?'Two directions at ':'Två riktningar kl. '}{clock(at)} · {t.before}</strong>
       <span>{lang==='en'?'One trip reaches the destination at ':'En tur når målet kl. '}{clock(data.opposite.reachesAt)}.

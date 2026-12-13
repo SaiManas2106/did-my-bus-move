@@ -60,6 +60,18 @@ Try **L043** to check the shift from 17:00 to 17:05 on line 682. Open **L045** t
 
 The [selection and thresholds](validation/independent/PLAN.md), [printed times](validation/independent/READINGS.md), [weekend date amendment](validation/independent/AMENDMENT.md) and [raw predictions](validation/independent/first.json) were recorded before scoring. The checker compares matching weekdays, so the Saturday test uses the operator’s [Sunday timetable on 26 December](https://www.blekingetrafiken.se/reseinformation/trafikinformation/var-trafik-under-jul-och-nyar2/). These are schedule comparisons, including future dates. The questions refer to 141 dated timetable columns. Several questions can concern the same bus. The two holiday comparisons cannot establish performance on an ordinary weekend.
 
+### What changed on those same seven lines?
+
+Select **Seven-line retest**. The revised rules gave **266 decisions out of 274 (97.08%)**. They detected 89 of 90 changes, confirmed 177 of 184 retained minutes and gave **zero false warnings**. No earlier decision changed. All five pilot targets pass on these familiar questions. A fresh test is still needed to measure performance beyond them.
+
+- **L009** distinguishes Kylinge väg 121 from S Kylinge. Matching the stops in all 70 previously unidentified cases led to 63 decisions. Seven line 630 questions still conflict with the weekday timetable. **L020** shows both early times and why the checker holds the result.
+- **L207 and L218** show when to board and get off on the line 9 loop. All 22 repeated-stop questions now have verified answers.
+- **L154** shows the Christmas gap after a 06:37 boarding. The first daytime bus is at 14:47. The checker verifies the holiday schedule without suggesting a replacement. This resolves all 14 original gaps, plus four already counted under stop matching.
+
+The separate [longer-journey test](validation/independent/test_pairs.py) checks 123 further questions on the same grids. It returned 119 correct decisions, four holds and zero false warnings. The [earlier studies](validation/independent/regression.mjs) keep all prior answers across 503 distinct labelled questions and two disputes.
+
+[Full retest and limits](validation/independent/RETEST.md) · [English desktop](examples/Seven-retest-en.png) · [Swedish phone](examples/Seven-retest-sv.png)
+
 ### Where the published rules stopped working
 
 Open **Historical accuracy → 120 & 172** or **173, 255 & 256**. Each first test keeps the original printed names and the predictions recorded before scoring. Select **Stop ID retest** to repeat the same questions after checking the stop sequences. The retests measure improvements on familiar cases. They cannot establish accuracy on another line.
@@ -235,7 +247,7 @@ $env:BROWSER_CHANNEL = 'webkit'
 npm run check
 ```
 
-- `npm run independent` reproduces all 274 predictions and the recorded scores. `npm run discrepancies` checks the eight unresolved boarding minutes against seven archive files. Both run before development startup and production builds. After building, `npm run boarding:audit` checks the published source digests and repeats the new predictions in both archive row orders.
+- `npm run independent` reproduces all 274 predictions and scores in both the first test and the retest. `npm run discrepancies` checks the eight unresolved boarding minutes against seven archive files. Both run before development startup and production builds. After building, `npm run boarding:audit` checks the frozen source digests, repeats both sets of predictions in both archive row orders and rejects regressions in previous studies.
 - `npm run north` and `npm run fresh` reproduce the [northern](validation/north/README.md) and [line 173](validation/fresh/README.md) first tests and separate stop ID retests during startup and builds. `npm run readiness` checks the existing production output against an independent build and the approved file inventory. [What the audit checks](validation/readiness/README.md). The full check includes all three.
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.

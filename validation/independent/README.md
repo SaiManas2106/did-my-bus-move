@@ -2,7 +2,9 @@
 
 **The checker answered 167 of 274 printed questions. It fell short of the 95% coverage target by 94 decisions.** All 167 decisions agreed with the operator grids. Of 90 changed departures, the checker warned about 60 and left 30 unresolved. Of 184 retained departures, it stayed quiet on 107 and left 77 unresolved. There were zero false warnings and zero incorrect quiet decisions.
 
-The main coverage gap is stop identification. Seventy unanswered questions involve three printed names. Even resolving all 70 correctly would bring coverage only to 237 of 274. The remaining gaps involve repeated stops, gaps in nearby service and one disagreement about the original minute.
+**Follow-up.** The [separate retest](RETEST.md) answers 266 of the same 274 questions, with zero observed false warnings and eight unresolved. We developed its rules after seeing the results below. The first test remains unchanged.
+
+The main coverage gap in the first test was stop identification. Seventy unanswered questions involve three printed names. Even resolving all 70 correctly would bring coverage only to 237 of 274. The remaining gaps involve repeated stops, gaps in nearby service and one disagreement about the original minute.
 
 ## First run
 
@@ -25,7 +27,7 @@ The [full results](result.json) preserve every question and decision. The sample
 
 ## Inspect the evidence
 
-- **L001 and L194.** The [630 grid](https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_630_260810_270613.pdf) prints Jämshög and Kylinge. Both archive editions have Jämshög Bygatan (`740000488`), Kylinge väg 121 (`740010864`) and S Kylinge (`740032687`). A partial name could point to a different stop. All 52 cases on this line remain unresolved.
+- **L001 and L194.** The [630 grid](https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_630_260810_270613.pdf) prints Jämshög and Kylinge. Both archive editions have Jämshög Bygatan (`740000488`), Kylinge väg 121 (`740010864`) and S Kylinge (`740032687`). A partial name could point to a different stop. All 52 cases on this line were unresolved in the first run.
 - **L238.** The [320 grid](https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_320_260810_270613.pdf) gives Åryds kyrka. Both control archives contain Åryd kyrka (`740011894`). Eighteen questions use the printed name. These candidates were examined after scoring. No names have been substituted.
 - **L043 and L045.** The [682 grid, page 1](https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_682_260810_270613.pdf#page=1) changes the 17:00 Ryd departure to 17:05, which triggers a warning. A separate regular 07:32 Kyrkhult departure is printed but absent in both files. The nearby 07:28 belongs to the separate 07:10 trip from Ryd with school-day conditions. The checker leaves 07:32 unanswered.
 - **L060, L061 and L107.** Saturday's 06:51 boarding at Kallinge torg disappears on Boxing Day, and 07:51 remains. The line 1 archive includes other towns with the same public line number. Only the Ronneby grid supplied questions. At Almvägen the later archive offers 23:26 after the old 22:54, outside the printed study window.
@@ -43,7 +45,7 @@ python -X utf8 -m unittest validation.independent.test_study
 node --experimental-strip-types validation/independent/audit.mjs
 ```
 
-The [Node audit](audit.mjs) needs the generated app reports. It verifies source file hashes against the published checker and repeats each prediction with both the original and reversed report order.
+The [Node audit](audit.mjs) needs the generated app reports. It verifies the [frozen source copies](frozen/src) and [runner](frozen/validation/boarding/run.mjs) against the published checker and repeats each prediction with both the original and reversed report order.
 
 For an optional rebuild from the [CC0 national archive](https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/), save the original ZIPs under `local-notes/history` and run `python -X utf8 -m validation.independent.rebuild local-notes/history`. The [builder](rebuild.py) checks national file hashes, reconstructs the samples in a temporary directory and compares them with the [recorded digests](../integrity.py).
 

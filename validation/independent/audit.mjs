@@ -3,8 +3,8 @@
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-import { parseReport } from '../../src/report.ts'
-import { checkBoarding } from '../../src/boarding.ts'
+import { parseReport } from './frozen/src/report.ts'
+import { checkBoarding } from './frozen/src/boarding.ts'
 
 const published={
   "src/report.ts": "2d3155ed5089da97c0136ed8db4d7d9d3e8abf9c022bad287ca0afd7d0085286",
@@ -14,7 +14,7 @@ const published={
   "validation/boarding/run.mjs": "ba84dd9b65d85e5fbd52e016afcc2c0f04e985ae77c36637a349d5753abdf0a9"
 }
 for(const [file,pin] of Object.entries(published)){
-  const content=readFileSync(new URL('../../'+file,import.meta.url),'utf8').replaceAll('\r\n','\n')
+  const content=readFileSync(new URL('./frozen/'+file,import.meta.url),'utf8').replaceAll('\r\n','\n')
   assert.equal(createHash('sha256').update(content).digest('hex'),pin,
     file+' differs from 4e1fb8f. Preserve the frozen implementation for this study before revising it.')
 }

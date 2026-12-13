@@ -110,6 +110,8 @@ function pairs(agency:string,route:string,policy:IdentityPolicy) {
 }
 
 export function printedPair(agency:string, route:string, a:string|null, b:string|null) {
+  const reviewed=reviewedPairs(agency,route).find(p=>p.from.id===a && p.to.id===b)
+  if (reviewed) return {from:reviewed.from.printed,to:reviewed.to.printed}
   const match=[...pairs(agency,route,'current'),...stationPairs(agency,route)].find(p=>p.from.id===a && p.to.id===b)
   return match && {from:match.from.printed,to:match.to.printed}
 }
@@ -259,10 +261,113 @@ function stationName(trips:RecordSide[],s:Station) {
   if (literal===null || literal===s.id) return names[0]
 }
 
+// Only these ordered pairs from the seven-line test use the new readings.
+// The reverse school service on 320 is asymmetric. On 630 the two consecutive
+// Kylinge calls have separate IDs, even when their clocks agree. Evidence and
+// operator references are in validation/independent/STOPS.md.
+const stop=(id:string,name:string,printed=name):Endpoint=>({id,name,printed})
+const vilboken=stop('740032879','Norra Vilboken')
+const jamshog=stop('740000488','Jämshög Bygatan','Jämshög')
+const kylinge=stop('740010864','Kylinge väg 121','Kylinge')
+const roundabout=stop(pukavik.id,pukavik.printed)
+const olofstromToPukavik=[
+  stop('740011176','Olofström Resecentrum'),stop('740032789','Läkarstationen Olofström'),
+  stop('740032788','Ekhagsvägen'),stop('740032787','Hantverkshuset'),stop('740032786','Oredslund östra'),
+  stop('740032785','Agrasjö'),stop('740032880','Traktorvägen'),stop('740032882','Kyrkovägen'),
+  jamshog,stop('740032779','Höjdaliden'),stop('740032780','Skrivarehagen'),stop('740011290','Röan'),
+  stop('740032781','S Röan'),stop('740010468','Gränum Stationsvägen'),stop('740010130','Boa'),
+  stop('740032688','Värhult'),kylinge,stop('740032687','S Kylinge'),stop('740032686','Målen'),
+  stop('740032685','V Sandbäck'),stop('740032684','Ö Sandbäck'),roundabout,
+]
+const vilbokenToPukavik=[
+  vilboken,stop('740032874','IUC'),stop('740032790','V Storgatan'),stop('740032875','Volvo huvudkontoret'),
+  stop('740032772','Gamla torg'),stop('740032771','Aniara'),...olofstromToPukavik,
+]
+const skogsborg=stop('740032561','Skogsborg')
+const skogsborgToKopprarp=[
+  skogsborg,stop('740032562','Kolleviksvägen'),stop('740032563','Stockholmsledet'),
+  stop('740032564','Västra Dala'),stop('740032565','Östra Dala'),stop('740032566','Tokaryd'),
+  stop('740032567','Aplakärr'),stop('740032568','Kopprarp'),
+]
+const school=stop('740010648','Hällaryd skola')
+const junction=stop('740010649','Hällaryd vägskäl','Hällaryd vsk')
+const careHome=stop('740032569','Åldersdomshemmet')
+const church=stop('740011894','Åryd kyrka','Åryds kyrka')
+const trensumToSportsGround=[
+  stop('740011658','Trensum'),stop('740032570','Galgabacken'),stop('740032571','Korsliden'),
+  stop('740032572','Genvägen'),church,stop('740032573','Idrottsplatsen'),
+]
+const towardsChurch=[junction,school,careHome,junction,...trensumToSportsGround]
+const towardsSchool=[...trensumToSportsGround].reverse().concat(school,careHome,junction)
+
+function directions(route:string,from:Endpoint,to:Endpoint,forward:Endpoint[],backward=[...forward].reverse()) {
+  return [{route,from,to,forward,backward},{route,from:to,to:from,forward:backward,backward:forward}]
+}
+const reviewed=[
+  ...directions('630',vilboken,jamshog,vilbokenToPukavik),
+  ...directions('630',vilboken,kylinge,vilbokenToPukavik),
+  ...directions('630',jamshog,kylinge,olofstromToPukavik),
+  ...directions('630',kylinge,roundabout,olofstromToPukavik),
+  ...directions('630',jamshog,roundabout,olofstromToPukavik),
+  ...directions('320',school,church,towardsChurch,towardsSchool),
+  ...directions('320',skogsborg,church,[...skogsborgToKopprarp,...towardsChurch],
+    [...towardsSchool,...[...skogsborgToKopprarp].reverse()]),
+]
+function reviewedPairs(agency:string,route:string) {
+  return agency==='Blekingetrafiken'?reviewed.filter(p=>p.route===route):[]
+}
+
+function reviewedWitness(trips:RecordSide[],pair:typeof reviewed[number]) {
+  const labels=new Map<string,string>()
+  const names=new Map<string,string>()
+  for (const s of pair.forward) {
+    labels.set(normalize(s.printed),s.id)
+    labels.set(normalize(s.name),s.id)
+    names.set(s.id,s.name)
+  }
+  const seen=new Set<string>()
+  let eligible=false
+  for (const {trip} of trips) {
+    const ids=trip.stopIds
+    if (!ids || ids.length!==trip.calls.length || trip.agency!=='Blekingetrafiken' ||
+        !trip.id || seen.has(trip.id)) return false
+    seen.add(trip.id)
+    // A competing printed or canonical name on any trip invalidates this
+    // reading, including calls on short turns and in the opposite direction.
+    for (const [i,[name]] of trip.calls.entries()) {
+      const expected=labels.get(normalize(name))
+      if (expected && expected!==ids[i]) return false
+      if (names.has(ids[i]) && names.get(ids[i])!==name) return false
+    }
+    const a=sole(trip,pair.from.id), b=sole(trip,pair.to.id)
+    if (a===-2 || b===-2) return false
+    if (a<0 || b<0) continue
+    // No joining partial trips. Require every trip carrying both endpoints
+    // to show the full segment, including the exact visit count at the junction.
+    const path=a<b?pair.forward:pair.backward
+    const start=ids.indexOf(path[0].id)
+    if (start<0 || !path.every((s,i)=>ids[start+i]===s.id) ||
+        ids.some((id,i)=>names.has(id) && (i<start || i>=start+path.length))) return false
+    const origin=trip.calls[a], destination=trip.calls[b]
+    if (a<b && origin[3] && origin[5] && destination[4] && destination[5]) eligible=true
+  }
+  return eligible
+}
+
 export function resolveStops(before:RecordSide[],after:RecordSide[],agency:string,route:string,
   from:string,to:string,policy:IdentityPolicy) {
   const ids:{originId:string|null,destinationId:string|null,mapping:string|null} =
     {originId:null,destinationId:null,mapping:null}
+  if (policy==='current') {
+    const pair=reviewedPairs(agency,route).find(p=>accepts(p.from,from) && accepts(p.to,to))
+    if (pair) {
+      if (!reviewedWitness(before,pair) || !reviewedWitness(after,pair))
+        return {ids,issue:'identity' as const}
+      const literal=from===normalize(pair.from.name) && to===normalize(pair.to.name)
+      return {ids:{originId:pair.from.id,destinationId:pair.to.id,
+        mapping:literal?null:pair.from.name+' → '+pair.to.name},issue:null}
+    }
+  }
   const northern=Object.hasOwn(northernCalls,route)
   const newRoutes=northern || route==='350' || route==='370'
   if (policy==='current' || (!northern && policy==='pre-north') ||

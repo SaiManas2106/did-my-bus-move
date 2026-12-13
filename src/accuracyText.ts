@@ -22,6 +22,16 @@ export function accuracyText(lang: Language) {
     independentTitle: en ? 'Boarding time accuracy' : 'Träffsäkerhet för avgångstider',
     independentIntro: en ? 'We tested the published checker on new stop pairs. These are scheduled journeys, including future dates. A correct answer means agreement with the printed timetable.'
       : 'Vi testade den publicerade kontrollen på nya hållplatspar. Testet gäller planerade resor, även på framtida datum. Ett rätt svar innebär att beskedet stämmer med den tryckta tidtabellen.',
+    independentRetestIntro: en ? 'We tested the revised rules on the same questions. A correct answer means agreement with the printed timetable. The study does not measure what actually ran.'
+      : 'Vi testade de ändrade reglerna på samma frågor. Rätt svar innebär att beskedet stämmer med den tryckta tidtabellen. Testet mäter inte vilka turer som faktiskt kördes.',
+    independentRetest: en ? 'Seven-line retest' : 'Omtest av sju linjer',
+    independentLocked: en ? 'We saved these answers before scoring. The retest shows what changed after we reviewed the gaps.'
+      : 'Vi sparade svaren före poängsättningen. Omtestet visar vad som ändrades efter granskningen.',
+    independentRevised: en ? 'We used the first results to improve stop matching, loop journeys and holiday checks. Only the first test used unseen questions.'
+      : 'Vi använde de första resultaten för att förbättra kontrollen av hållplatser, slingor och helgtrafik. Bara första testet använde nya frågor.',
+    methodRevised: en ? 'The questions, travel dates and printed times are unchanged. Stop names need matching IDs and stop order in both files. A loop can only confirm a departure when both schedules agree on the visits and boarding rules. Outside the two-hour window, only the checked Christmas Day timetables on lines 500 and 630 can establish a change. We suggest no replacement in these cases. Unresolved questions reduce coverage. Accuracy counts decisions only.'
+      : 'Frågor, resdatum och tryckta tider är oförändrade. Namn kräver samma hållplats-id och ordning i båda filerna. En slinga kan bara bekräfta en avgång när båda filerna styrker besöken och villkoren för påstigning. Utanför tvåtimmarsgränsen kan bara de kontrollerade tidtabellerna på juldagen för linjerna 500 och 630 visa en ändring. Då föreslår vi ingen ersättningsavgång. Obesvarade frågor minskar täckningen. Träffsäkerheten gäller bara lämnade besked.',
+    saveRevised: en ? 'Download seven-line retest' : 'Hämta omtestet av sju linjer',
     saveIndependent: en ? 'Download four comparisons' : 'Hämta fyra jämförelser',
     independentChange: en ? 'Weekday change' : 'Vardagsskifte',
     independentWeekend: en ? 'Boxing Day' : 'Annandagen',

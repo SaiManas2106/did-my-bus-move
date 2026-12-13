@@ -80,7 +80,7 @@ test('seven-line targets stay in scope through filtering, phase URLs, language s
   await expect(stats).toContainText('167 / 167')
   await expect(stats).toContainText('274 / 274')
   await expect(stats.locator('.study-plan a').last()).toHaveAttribute('href',/AMENDMENT.md$/)
-  await expect(page.locator('.west-rounds')).toHaveCount(0)
+  await expect(page.locator('.west-rounds a[aria-current]')).toHaveText('First test')
   await expect(page.locator('.acc-total strong')).toHaveText('19 / 59')
   await page.getByRole('button',{name:'Line 630',exact:true}).click()
   await expect(page.locator('.acc-total strong')).toHaveText('0 / 39')
@@ -127,9 +127,9 @@ test('reason shortcuts reach a named unresolved case and its private review grou
   await expect(select).toHaveValue('L001')
 })
 
-test('new boarding questions open the correct archived comparison and reproduce the decision',async({page})=>{
+test('original questions open the correct archived comparison and use the latest rules',async({page})=>{
   for(const [id,sample,expected] of [['L043','independent','warn'],['L060','independentweekend','warn'],
-    ['L154','independentholiday','held'],['L264','independentcontrol','quiet']]){
+    ['L154','independentholiday','warn'],['L264','independentcontrol','quiet']]){
     await page.goto('/?view=accuracy&lang=en&case='+id)
     await exact(page,'Recheck this departure').click()
     await expect(page.getByLabel('Choose a comparison')).toHaveValue(sample)

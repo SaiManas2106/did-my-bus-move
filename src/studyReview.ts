@@ -1,12 +1,14 @@
 import type { Language } from './schedule.ts'
 import { accuracyText } from './accuracyText.ts'
 import { boardingExplanation } from './boardingText.ts'
-import { reportDigest, status, type Journal } from './reviews.ts'
+import type { WeekdayConflict } from './weekdayEvidence.ts'
+import { clock, reportDigest, status, type Journal } from './reviews.ts'
 
 export type ReviewEntry = {
   id:string, route:string, from:string, to:string, before:string, threshold:string, firstAfter:string|null,
   first:(string|null)[], outcome:string, reason:string, pages:number[],
   originId?:string|null, destinationId?:string|null, oldId?:string|null, newId?:string|null,
+  publication?:WeekdayConflict
   review?:{printed?:string,station?:string,code?:string,nearby?:{trip:string,at:string}[]}
 }
 type Source = {url:string,sha256?:string}
@@ -23,6 +25,7 @@ export function cause(c:ReviewEntry) {
   if(c.reason==='unknown_stop'||c.reason==='identity')return 'stop'
   if(c.reason==='repeated')return 'loop'
   if(c.reason==='no_nearby')return 'distant'
+  if(c.reason==='publication')return 'publication'
   if(c.reason==='unavailable')return 'minute'
   if(c.review?.nearby?.length || (c.first[0] && c.first[0]!==c.before))return 'minute'
   return 'trip'
@@ -32,9 +35,10 @@ export function issueText(lang:Language) {
   const en=lang==='en'
   return {
     title: en?'Review discrepancies':'Granska avvikelser',
-    labels: en?{loop:'Repeated stop',distant:'No nearby option',error:'Incorrect decision',stop:'Stop identity',minute:'Boarding minute',trip:'Trip evidence'}
-      :{loop:'Upprepad hållplats',distant:'Ingen närliggande avgång',error:'Felaktigt besked',stop:'Hållplatsens identitet',minute:'Avgångstid',trip:'Turunderlag'},
+    labels: en?{publication:'Timetable conflict',loop:'Repeated stop',distant:'No nearby option',error:'Incorrect decision',stop:'Stop identity',minute:'Boarding minute',trip:'Trip evidence'}
+      :{publication:'Motstridiga tider',loop:'Upprepad hållplats',distant:'Ingen närliggande avgång',error:'Felaktigt besked',stop:'Hållplatsens identitet',minute:'Avgångstid',trip:'Turunderlag'},
     prompts: en?{
+      publication:'Which weekday column applies on this date? Both times appear without separate dates. Check the operator’s dated service rules.',
       loop:'Which visit to the stop permits boarding? Check stop order, pickup and drop-off on both dates.',
       distant:'Does the later schedule offer an eligible direct trip within two hours? Check the holiday rules before comparing.',
       error:'Which source supports the correct decision? Check the day, direction and boarding rule before recording the error.',
@@ -42,6 +46,7 @@ export function issueText(lang:Language) {
       minute:'Which minute can a passenger board? Compare departures with arrivals, pickup rules and any change of line number.',
       trip:'Does one eligible journey serve both stops in order? Check the service day, direction and any required transfer.'
     }:{
+      publication:'Vilken vardagskolumn gäller detta datum? Båda tiderna anges utan separata datum. Kontrollera trafikföretagets regler för dagen.',
       loop:'Vid vilket besök går det att stiga på? Kontrollera ordning, påstigning och avstigning båda dagarna.',
       distant:'Finns det en direktresa inom två timmar i den senare tidtabellen? Kontrollera helgreglerna först.',
       error:'Vilken källa stöder rätt besked? Kontrollera dag, riktning och påstigningsregel innan du registrerar felet.',
@@ -84,6 +89,8 @@ export function reviewBrief(issues:Issue[],journal:Journal,study:string,retest:b
       a.record+' · '+[c.oldId,c.newId].map(v=>v??'—').join(' / '),
       a.outcomes[c.outcome]+' · '+boardingExplanation(c.reason,lang),
       t.labels[cause(c)]+' · '+t.prompts[cause(c)])
+    if(c.publication)lines.push(a.printed+' · '+c.publication.minutes.map(clock).join(' / '),
+      (lang==='en'?'Missing from archive':'Saknas i arkivet')+' · '+c.publication.missingOn.join(', '),c.publication.grid)
     if(evidence?.station)lines.push([evidence.printed,evidence.station,evidence.code].join(' · '))
     for(const n of evidence?.nearby??[])lines.push('GTFS · '+n.at+' · '+n.trip)
     for(const i of [0,1]){
