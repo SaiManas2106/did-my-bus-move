@@ -216,7 +216,7 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   const stops=resolveStops(before,after,agency,route,from,to,policy)
   Object.assign(result,stops.ids)
   if (stops.issue) return finish(stops.issue==='identity'?'held':'missing',stops.issue)
-  const directionCheck=policy==='current' || policy==='pre-west'
+  const directionCheck=policy==='current' || policy==='pre-north' || policy==='pre-west'
   if (directionCheck && schoolConflict(q,stops.ids)) return finish('held','school')
   const a=result.originId!, b=result.destinationId!
   const old=scan(before,a,b,at,blocked,report,'before',q)

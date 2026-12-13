@@ -6,6 +6,8 @@ Open **Historical accuracy → 120 & 172**. Try **N13** for the difference betwe
 
 [English example](../../examples/North-en.png) · [Swedish phone](../../examples/North-sv.png) · [Full result](result.json)
 
+**Separate [stop identification retest](STOPS.md).** Checking the ordered stop IDs in both editions raised coverage from 6 to 18 of 23 and from 11 to 23 of 24. The six remaining gaps involve printed and archived minutes. The original figures below stay frozen. The [retest](retest.json) uses the same questions after seeing the gaps.
+
 | Friday comparison | Line | Changes found | Correctly quiet | No answer | False warning | Wrongly quiet |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 31 July → 20 November | 120 | — | 0 / 2 | 2 | 0 | 0 |

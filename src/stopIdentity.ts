@@ -6,7 +6,7 @@ type Evidence = {
   route:string, reverse:boolean, from:Endpoint, to:Endpoint,
   confirm:(trips:RecordSide[],reverse:boolean)=>boolean
 }
-export type IdentityPolicy = 'original-boarding' | 'regional-test' | 'pre-ronneby' | 'pre-direction' | 'pre-west' | 'current'
+export type IdentityPolicy = 'original-boarding' | 'regional-test' | 'pre-ronneby' | 'pre-direction' | 'pre-west' | 'pre-north' | 'current'
 
 export const normalize = (s:string) => s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()
 
@@ -126,7 +126,12 @@ const ronneby:Station={id:'740000069',printed:'Ronneby resecentrum',names:['Ronn
 const solvesborg:Station={id:'740000079',printed:'Sölvesborgs resecentrum',names:['Sölvesborg station','Sölvesborg Resecentrum']}
 const tingsryd:Station={id:'740000385',printed:'Tingsryd terminal',names:['Tingsryd busstation']}
 const pukavik:Station={id:'740032600',printed:'Pukaviks rondell',names:['Pukaviks rondell']}
+const bromsebro:Station={id:'740000597',printed:'Brömsebro',names:['Brömsebro E22']}
+const holmsjo:Station={id:'740000771',printed:'Holmsjö',names:['Holmsjö station']}
 const stations:{route:string,from:Station,to:Station,reverse:boolean}[]=[
+  {route:'120',reverse:false,from:{id:'740000932',printed:'Torsås torg',names:['Torsås torg']},to:bromsebro},
+  {route:'120',reverse:false,from:bromsebro,to:{id:'740010723',printed:'Jämjö Parkvägen',names:['Jämjö Parkvägen']}},
+  {route:'172',reverse:true,from:holmsjo,to:{id:'740011462',printed:'Spjutsbygd',names:['Spjutsbygd']}},
   {route:'350',reverse:true,from:pukavik,to:solvesborg},
   {route:'350',reverse:true,from:karlshamn,to:solvesborg},
   {route:'370',reverse:true,from:tingsryd,to:karlshamn},
@@ -172,7 +177,44 @@ const landmarks:Record<string,Station[]> = {
   ]
 }
 
+// The line 120 shorthand needs the entire southbound through segment, including
+// both neighbours of Brömsebro. On 172 the junction is not Spjutsbygd. Its ID
+// stayed fixed when its name changed. See validation/north/STOPS.md.
+const northernCalls:Record<string,[string,string,...string[]][]> = {
+  '120':[
+    ['740000932','Torsås torg'], ['740051719','Allfargatan'], ['740051720','Österbrogatan'],
+    ['740051769','Lilla Målen'], ['740000572','Bergkvara busstation'], ['740051725','Kärrabo'],
+    ['740051726','Skeppevik'], ['740051727','Järnsida'], ['740051728','Södra Kärr'],
+    ['740051729','Bröms'], ['740031545','Björkelycke'], [bromsebro.id,bromsebro.names[0]],
+    ['740031907','Björkedal'], ['740031906','Milastensvägen'], ['740001062','Fågelmara'],
+    ['740031901','Enkullen'], ['740031900','Törnåkra'], ['740031899','Käxelåkra'],
+    ['740031898','N Binga'], ['740031897','Ekerydsvägen'], ['740010723','Jämjö Parkvägen'],
+  ],
+  '172':[
+    [holmsjo.id,holmsjo.names[0]], ['740032048','Brödlösevägen'], ['740032047','Sillhövda kyrka'],
+    ['740032045','Sillhövda'], ['740032044','Nävrasjö'], ['740032043','Staffansbygd'],
+    ['740011168','Nävragöl'], ['740032039','Strandvägen'], ['740032038','Kvarnagårdsvägen'],
+    ['740032037','Strandhem'], ['740032036','Kuleryd'], ['740032035','Tvingelshed'],
+    ['740032034','Rydsvägen'], ['740023361','Spjutsbygd väg 28','Spjutsbygds vsk'],
+    ['740032033','Skogsvägen'], ['740011462','Spjutsbygd'],
+  ],
+}
+
+function northernWitness(trips:RecordSide[],route:string,from:string) {
+  const calls=northernCalls[route]
+  if (!calls.every(([id,...names])=>stationName(trips,{id,printed:names[0],names}))) return false
+  const step=route==='172' && from!==holmsjo.id ? -1 : 1
+  return trips.some(({trip})=>{
+    const start=sole(trip,calls[0][0])
+    return start>=0 && calls.every(([id],i)=>{
+      const position=start+i*step
+      return position>=0 && sole(trip,id)===position
+    })
+  })
+}
+
 function stationWitness(trips:RecordSide[],route:string,from:string,to:string) {
+  if (Object.hasOwn(northernCalls,route)) return northernWitness(trips,route,from)
   const via=route==='350' && (from===karlshamn.id || to===karlshamn.id)
     ? [pukavik,...landmarks[route]] : landmarks[route]
   if (via && !via.every(s=>stationName(trips,s))) return false
@@ -212,8 +254,10 @@ export function resolveStops(before:RecordSide[],after:RecordSide[],agency:strin
   from:string,to:string,policy:IdentityPolicy) {
   const ids:{originId:string|null,destinationId:string|null,mapping:string|null} =
     {originId:null,destinationId:null,mapping:null}
-  const newRoutes=route==='350' || route==='370'
-  if (policy==='current' || (!newRoutes && (policy==='pre-direction' || policy==='pre-west' ||
+  const northern=Object.hasOwn(northernCalls,route)
+  const newRoutes=northern || route==='350' || route==='370'
+  if (policy==='current' || (!northern && policy==='pre-north') ||
+      (!newRoutes && (policy==='pre-direction' || policy==='pre-west' ||
       (policy==='pre-ronneby' && !landmarks[route])))) {
     const acceptsStation=(s:Station,n:string)=>[s.printed,...s.names].some(label=>normalize(label)===n)
     const pair=stationPairs(agency,route).find(p=>acceptsStation(p.from,from) && acceptsStation(p.to,to))

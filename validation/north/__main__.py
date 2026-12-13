@@ -63,7 +63,7 @@ def labels(key, edition):
     return rows
 
 
-def predict(key, directory):
+def predict(key, directory, policy="pre-north"):
     verify(HERE / "fixtures", FILES)
     batches, reports = [], {}
     for group, (stamps, days, edition, sample, _) in GROUPS.items():
@@ -77,7 +77,7 @@ def predict(key, directory):
         report["source"] = "archive"
         target = directory / (sample + ".json")
         write_report(report, target)
-        batches.append({"file": str(target), "policy": "current",
+        batches.append({"file": str(target), "policy": policy,
                         "queries": [query(c, days) for c in labels(key, edition)]})
         reports[group] = report
     return dict(zip(GROUPS, run(batches), strict=True)), reports
@@ -121,16 +121,11 @@ def investigate(case, report):
     return {"nearby": times}
 
 
-def evaluate(directory):
-    key, frozen = locked(HERE / "printed.json", KEY), locked(HERE / "first.json", FIRST)
-    answers, reports = predict(key, directory)
-    if answers != frozen:
-        raise ValueError("Current predictions differ from the published baseline. Keep changes separate.")
-    study = {"format": "north/1", "baseline": BASELINE, "fixtures": FILES,
-             "printedSha256": KEY, "firstSha256": FIRST}
+def scored_groups(key, answers, reports):
+    study = {}
     for group, (stamps, days, edition, sample, prefix) in GROUPS.items():
         cases = [score(c, response, reports[group], sample, f"{prefix}{i:02}")
-                 for i, (c, response) in enumerate(zip(labels(key, edition), frozen[group], strict=True), 1)]
+                 for i, (c, response) in enumerate(zip(labels(key, edition), answers[group], strict=True), 1)]
         for case in cases:
             if detail := investigate(case, reports[group]):
                 case["review"] = detail
@@ -140,6 +135,15 @@ def evaluate(directory):
             "cases": cases, "scores": batch_scores(cases),
         }
     return study
+
+
+def evaluate(directory):
+    key, frozen = locked(HERE / "printed.json", KEY), locked(HERE / "first.json", FIRST)
+    answers, reports = predict(key, directory)
+    if answers != frozen:
+        raise ValueError("Pre-north predictions differ from the published baseline. Keep changes separate.")
+    return {"format": "north/1", "baseline": BASELINE, "fixtures": FILES,
+            "printedSha256": KEY, "firstSha256": FIRST, **scored_groups(key, frozen, reports)}
 
 
 def main():
