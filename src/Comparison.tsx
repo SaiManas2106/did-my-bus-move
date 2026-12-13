@@ -10,7 +10,8 @@ import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
 const studies = ['summer','city','extra','stable','regional','karlshamn','ronneby','november','saturday',
-  'sunday','sundays','school','holiday','west','westcontrol','north','northcontrol','fresh','freshcontrol'] as const
+  'sunday','sundays','school','holiday','west','westcontrol','north','northcontrol','fresh','freshcontrol',
+  'independent','independentweekend','independentholiday','independentcontrol'] as const
 const archives = ['revision', 'december', 'october', 'launch', ...studies] as const
 const isStudy = (source:Source) => studies.some(id=>id===source)
 type Archive = typeof archives[number]
@@ -34,6 +35,10 @@ const labels = {
       saturday:'11 July to 14 November 2026 · Saturday · 150',
       sunday:'12 July to 15 November 2026 · Sunday · 150',
       sundays:'15 to 22 November 2026 · Sunday control · 150',
+      independent:'11 to 18 December 2026 · Weekday change · 630, 682',
+      independentweekend:'12 to 26 December 2026 · Boxing Day · 1',
+      independentholiday:'18 to 25 December 2026 · Christmas Day · 500, 630',
+      independentcontrol:'20 November to 4 December 2026 · Control · 9, 320, 635',
       fresh:'31 July to 20 November 2026 · Line 173',
       freshcontrol:'20 November to 4 December 2026 · Control · 173, 255, 256',
       north:'31 July to 20 November 2026 · Lines 120, 172',
@@ -54,6 +59,10 @@ const labels = {
       saturday:'Two Saturday schedules for line 150. Buses in opposite directions can leave at the same minute.',
       sunday:'Two Sunday schedules on line 150. At Listerby, use the order of the stops to check the direction.',
       sundays:'Two November Sundays in the same timetable. This comparison checks for false warnings.',
+      independent:'Published schedules across the December change. Check the dated weekday footnotes.',
+      independentweekend:'Saturday and Boxing Day. The printed test uses line 1 in Ronneby. Other towns may share the number.',
+      independentholiday:'Ordinary Friday and Christmas Day. The test uses daytime Sunday service on the holiday.',
+      independentcontrol:'Two Fridays on the same printed schedule, including the hospital loop on line 9.',
       fresh:'Two Fridays on line 173. Inspect the printed stops and the trips through Rödeby.',
       freshcontrol:'Two Fridays in the same timetable on lines 173, 255 and 256.',
       north:'A festival Friday and a regular Friday. Check line changes at Rödeby and the printed regional stop names.',
@@ -107,6 +116,10 @@ const labels = {
       saturday:'11 juli till 14 november 2026 · Lördag · 150',
       sunday:'12 juli till 15 november 2026 · Söndag · 150',
       sundays:'15 till 22 november 2026 · Söndagskontroll · 150',
+      independent:'11 till 18 december 2026 · Vardagsskifte · 630, 682',
+      independentweekend:'12 till 26 december 2026 · Annandagen · 1',
+      independentholiday:'18 till 25 december 2026 · Juldagen · 500, 630',
+      independentcontrol:'20 november till 4 december 2026 · Kontroll · 9, 320, 635',
       fresh:'31 juli till 20 november 2026 · Linje 173',
       freshcontrol:'20 november till 4 december 2026 · Kontroll · 173, 255, 256',
       north:'31 juli till 20 november 2026 · Linjerna 120, 172',
@@ -127,6 +140,10 @@ const labels = {
       saturday:'Två lördagstidtabeller för linje 150. Bussar i olika riktningar kan avgå samma minut.',
       sunday:'Två söndagstidtabeller för linje 150. Kontrollera hållplatsernas ordning för att se riktningen i Listerby.',
       sundays:'Två söndagar i november med samma tidtabell. Jämförelsen söker efter falska varningar.',
+      independent:'Publicerade tider kring tidtabellsskiftet i december. Kontrollera de daterade fotnoterna för vardagar.',
+      independentweekend:'Lördag och annandagen. Testet gäller linje 1 i Ronneby. Andra orter kan ha samma linjenummer.',
+      independentholiday:'Vanlig fredag och juldagen. Testet gäller söndagstrafik på dagtid under helgdagen.',
+      independentcontrol:'Två fredagar med samma tryckta tider, inklusive linje 9 vid sjukhuset.',
       fresh:'Två fredagar på linje 173. Granska hållplatserna i tidtabellen och turerna via Rödeby.',
       freshcontrol:'Två fredagar i samma tidtabell på linjerna 173, 255 och 256.',
       north:'En festivalfredag och en vanlig fredag. Kontrollera linjebyten i Rödeby och de tryckta hållplatsnamnen.',
@@ -358,7 +375,8 @@ export function Comparison({lang,today,quality,setQuality}:{
   // Reserve the first request before the picker becomes interactive. A file
   // chosen immediately must win even if the initial archive loads later.
   useLayoutEffect(()=>{void load(initialSource(quality)); return ()=>{serial.current++}},[])
-  const reviewStudy=source==='fresh'||source==='freshcontrol'?'fresh':source==='north'||source==='northcontrol'?'north':
+  const independent=source.startsWith('independent')
+  const reviewStudy=independent?'independent':source==='fresh'||source==='freshcontrol'?'fresh':source==='north'||source==='northcontrol'?'north':
     source==='west'||source==='westcontrol'?'west':null
   return <main className={'comparison'+(quality?' quality':'')} id="departures" tabIndex={-1}>
     <section className="review-head"><div className="wrap">
@@ -389,8 +407,9 @@ export function Comparison({lang,today,quality,setQuality}:{
         <button aria-describedby="file-help" onClick={()=>picker.current?.click()}><FileUp size={17}/>{t.file}</button>
         <small id="file-help">{t.help}</small>
       </div>
-      {quality && reviewStudy && <a className="qa-operator" href={'/?view=accuracy&lang='+lang+'&study='+reviewStudy+'&run=retest&review=1'}>
-        {lang==='en'?'Review boarding discrepancies in both comparisons':'Granska avvikelser vid påstigning i båda jämförelserna'}<ArrowRight size={15} aria-hidden/>
+      {quality && reviewStudy && <a className="qa-operator" href={'/?view=accuracy&lang='+lang+'&study='+reviewStudy+(independent?'':'&run=retest')+'&review=1'}>
+        {independent ? (lang==='en'?'Review all four comparisons':'Granska alla fyra jämförelser') :
+          lang==='en'?'Review boarding discrepancies in both comparisons':'Granska avvikelser vid påstigning i båda jämförelserna'}<ArrowRight size={15} aria-hidden/>
       </a>}
     </div></section>
     <div className="wrap review-main">

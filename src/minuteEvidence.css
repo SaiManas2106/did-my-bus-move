@@ -1,0 +1,20 @@
+.minute-study { margin-block:14px; padding:14px; background:#eef6f5; border-radius:12px; font-size:13px }
+.minute-study h4 { display:flex; gap:7px; align-items:center; margin:0; font-size:15px }
+.minute-study h4 svg { color:var(--sea); flex:none }
+.minute-study p { margin:7px 0 }
+.minute-study dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:10px 0 }
+.minute-study dl div { background:white; border-radius:8px; padding:7px 10px }
+.minute-study dt { color:#405968; font-size:12px }
+.minute-study dd { font-size:17px; font-weight:750 }
+.minute-study details a,.minute-study button { display:flex; gap:4px; align-items:center; min-height:34px; font-weight:700; color:var(--sea) }
+.minute-study button:hover,.minute-study a:hover { text-decoration:underline }
+.minute-study ol { list-style:none; margin:4px 0; padding:0 }
+.minute-study li { padding:8px 0; border-top:1px solid #c9dedf }
+.minute-study li span { display:block }
+.minute-study nav,.minute-links { display:flex; gap:5px; flex-wrap:wrap }
+.minute-study nav a { padding:5px 8px; border-radius:7px; font-weight:700; background:white }
+.minute-study nav a[aria-current] { color:white; background:#143849 }
+@media (max-width:430px) {
+  .minute-study { padding:10px }
+  .minute-study dl div { padding:7px }
+}

@@ -25,6 +25,13 @@ test('pilot week shows dated checks in both languages and keeps them separate fr
     await expect(rows).toHaveCount(9)
     await expect(rows.first()).toContainText(en?'Before departure':'Före avgång')
     await expect(rows.last()).toContainText(en?'No check on this date yet':'Ingen kontroll på resdagen än')
+    await rows.first().locator('summary').click()
+    const readings=rows.first().locator('.day-reading')
+    await expect(readings).toHaveCount(2)
+    await expect(readings.first()).toContainText('00:00:00')
+    await expect(readings.last()).toContainText('05:28:00')
+    await expect(readings.last()).toContainText(en?'At or after departure':'Vid eller efter avgång')
+    await expect(rows.first().locator('.day-evidence')).toContainText(en?'Checks around departure':'Kontroller kring avgång')
     const summary=rows.nth(6).locator('summary')
     await summary.focus()
     await page.keyboard.press('Enter')
@@ -45,9 +52,27 @@ test('pilot week shows dated checks in both languages and keeps them separate fr
     const file=await pending
     expect(file.suggestedFilename()).toBe('pilot-week.json')
     expect(JSON.parse(await readFile(await file.path(),'utf8'))).toEqual(data.pilotWeek)
+    const summaryDownload=page.waitForEvent('download')
+    await panel.getByRole('link',{name:/Download summary|Hämta sammanfattning/}).click()
+    const notes=await summaryDownload
+    expect(notes.suggestedFilename()).toBe('pilot-assessment-'+lang+'.txt')
+    const text=await readFile(await notes.path(),'utf8')
+    expect(text).toContain(en?'Matched before departure 1':'Träff före avgång 1')
+    expect(text).toContain('Kallinge torg 06:00 → Bergåsa station 06:43')
+    expect(text).toContain(en?'First match':'Första träff')
+    expect(text).toContain('05:28:00')
+    expect(text).toContain(en?'Awaiting checks 8':'Inväntar kontroll 8')
+    expect(text).toContain(en?'Editions agree':'Versionerna stämmer överens')
+    expect(text).toContain(en?'Advertised 2026-12-10':'Aviserad 2026-12-10')
+    expect(text).not.toContain('undefined')
   }
-  data.pilotWeek.rows[0].onOrAfter.current++
+  data.pilotAssessment.rows[0].verdict='late'
   await page.goto(local)
+  await expect(panel.getByRole('status')).toContainText('does not match')
+  await expect(panel.getByRole('link')).toHaveCount(0)
+  await expect(panel.getByRole('button')).toBeVisible()
+  data.pilotWeek.rows[0].onOrAfter.current++
+  await page.reload()
   await expect(panel).toContainText('could not be verified')
   await expect(panel.getByRole('button')).toHaveCount(0)
   await expect(page.locator('#publication > summary')).toBeVisible()

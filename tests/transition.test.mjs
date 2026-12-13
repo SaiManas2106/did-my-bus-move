@@ -2,9 +2,58 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {parseMonitor,checkedPublicationLag} from '../src/monitor.ts'
 import {checkedPilotWeek} from '../src/Transition.ts'
+import {checkedAssessment} from '../src/TransitionAssessment.ts'
 import {weekFixture} from './transitionFixture.mjs'
 
 const example=weekFixture()
+
+test('service-day assessment reproduces the backend including Stockholm midnight, gaps and strict cutoffs',()=>{
+  const week=checkedPilotWeek(parseMonitor(example,'local'))
+  const result=checkedAssessment(week,example.pilotAssessment)
+  assert.deepEqual(result,example.pilotAssessment)
+  assert.deepEqual(checkedAssessment(week,undefined),result)
+  const first=result.rows[0]
+  assert.equal(first.verdict,'timely')
+  assert.equal(first.beforeMatches,1)
+  assert.equal(first.laterMatches,1)
+  assert.equal(first.firstMatch,'2026-12-14T00:00:00+01:00')
+  assert.equal(first.lastMatch,'2026-12-14T05:28:00+01:00')
+  assert.equal(first.gapSeconds,19680)
+  assert.equal(result.rows[8].verdict,'pending')
+  assert.deepEqual(result.latestSource,{version:'2026-12-10',published:'2026-12-10',ageDays:4,state:'aligned'})
+  assert.equal(checkedAssessment(week,{...result,latestSource:null}),null)
+  assert.equal(checkedAssessment(week,{...result,lastCheck:null}),null)
+  const pending=checkedAssessment({...week,observations:[{...week.observations[0],published:'2026-12-11'}]},undefined)
+  assert.equal(pending.latestSource.state,'behind')
+  assert.equal(pending.rows[0].verdict,'pending')
+  for(const mutate of [
+    r=>{r.verdict='late'},r=>{r.firstMatch=null},r=>{r.beforeMatches=2},
+    r=>{r.gapSeconds=0},r=>{r.checks[0].eligible=false},r=>{r.checks[1].secondsToDeparture=1},
+    r=>{r.checks.pop()},r=>{r.checks.reverse()},r=>{r.firstLater=r.lastBefore},
+  ]){
+    const stale=structuredClone(result)
+    mutate(stale.rows[0])
+    assert.equal(checkedAssessment(week,stale),null)
+  }
+})
+
+test('a later unconfirmed check cannot preserve an earlier match as the verdict',()=>{
+  const week=checkedPilotWeek(parseMonitor(example,'local'))
+  const prior=week.observations[1]
+  const atCutoff=week.observations[2]
+  const inspect=observations=>checkedAssessment({...week,observations},undefined).rows[0]
+  assert.equal(inspect([atCutoff]).verdict,'late')
+  assert.equal(inspect([prior,{...prior,published:'2026-12-11'},atCutoff]).verdict,'interrupted')
+  assert.equal(inspect([{...prior,version:'2026-12-01',published:'2026-12-01'}]).verdict,'stale')
+  assert.equal(inspect([{...prior,start:'2026-12-13'}]).verdict,'outsideWindow')
+  assert.equal(inspect([{...prior,published:null}]).verdict,'noSignal')
+  assert.equal(inspect([{...prior,evidence:null}]).verdict,'noCapture')
+  const absent=structuredClone(atCutoff)
+  absent.evidence.results[0]={outcome:'noService',records:[]}
+  assert.equal(inspect([absent]).verdict,'noService')
+  assert.equal(inspect([prior,absent]).verdict,'mixed')
+  assert.equal(inspect([{...prior,checked:'2026-12-15T00:00:00Z',localDate:'2026-12-15'}]).verdict,'gap')
+})
 
 test('local pilot audit concurs with the calendar, exact departure cutoff and all scheduled stops',()=>{
   const data=parseMonitor(example,'local')

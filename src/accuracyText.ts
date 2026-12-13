@@ -18,6 +18,25 @@ export function accuracyText(lang: Language) {
     saveRetest: en ? 'Download Saturday retest' : 'Hämta lördagens omtest',
     saturdayDay: en ? 'Saturday' : 'Lördag',
     sunday: en ? 'Sunday' : 'Söndag',
+    independent: en ? 'Seven lines' : 'Sju linjer',
+    independentTitle: en ? 'Boarding time accuracy' : 'Träffsäkerhet för avgångstider',
+    independentIntro: en ? 'We tested the published checker on new stop pairs. These are scheduled journeys, including future dates. A correct answer means agreement with the printed timetable.'
+      : 'Vi testade den publicerade kontrollen på nya hållplatspar. Testet gäller planerade resor, även på framtida datum. Ett rätt svar innebär att beskedet stämmer med den tryckta tidtabellen.',
+    saveIndependent: en ? 'Download four comparisons' : 'Hämta fyra jämförelser',
+    independentChange: en ? 'Weekday change' : 'Vardagsskifte',
+    independentWeekend: en ? 'Boxing Day' : 'Annandagen',
+    independentHoliday: en ? 'Christmas Day' : 'Juldagen',
+    independentControl: en ? 'Two Fridays' : 'Två fredagar',
+    independentChangeHint: en ? 'The two Fridays span the 14 December change. Check the dated footnotes on lines 630 and 682.'
+      : 'Tidtabellen ändras den 14 december mellan de två fredagarna. Kontrollera de daterade fotnoterna för linjerna 630 och 682.',
+    independentWeekendHint: en ? 'Two Saturdays on Ronneby line 1. On 26 December the operator specifies Sunday service. Before scoring, we moved the second date from 20 to 26 December because the checker compares matching weekdays.'
+      : 'Två lördagar på linje 1 i Ronneby. Den 26 december gäller söndagstrafik. Före utvärderingen flyttade vi det andra datumet från 20 till 26 december eftersom kontrollen jämför samma veckodag.',
+    independentHolidayHint: en ? 'Both dates are Fridays. Christmas Day follows Sunday service with night buses. This test covers daytime only.'
+      : 'Båda dagarna är fredagar. På juldagen gäller söndagstrafik med nattbussar. Testet gäller endast dagtrafik.',
+    independentControlHint: en ? 'Two ordinary Fridays with the same printed timetable. Each warning here is a false alarm.'
+      : 'Två vanliga fredagar med samma tryckta tidtabell. Varje varning här är ett falsklarm.',
+    methodIndependent: en ? 'We fixed the selection rules, then recorded the printed times, then saved predictions before scoring. The checker received only the operator, line, stops, old minute and travel dates. Several lines appeared in earlier work. The questions are new. A missing or held answer reduces coverage. Accuracy counts only decisions.'
+      : 'Vi bestämde urvalet, noterade de tryckta tiderna och sparade svaren före poängsättning. Kontrollen fick bara operatör, linje, hållplatser, tidigare avgångstid och resdatum. Flera linjer ingick i tidigare arbete. Frågorna är nya. Obesvarade frågor minskar täckningen. Träffsäkerheten beräknas bara för lämnade besked.',
     freshChange: en ? 'New comparison' : 'Ny jämförelse',
     freshControl: en ? 'Same timetable' : 'Samma tidtabell',
     freshChangeHint: en ? 'We set the selection rules and recorded the printed times before scoring the archive predictions. Unanswered questions count in the total.'

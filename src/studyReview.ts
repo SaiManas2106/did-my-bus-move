@@ -21,6 +21,9 @@ export function reviewQueue(groups:ReviewGroup[], retest:boolean) {
 export function cause(c:ReviewEntry) {
   if(c.outcome==='miss'||c.outcome==='falseWarning')return 'error'
   if(c.reason==='unknown_stop'||c.reason==='identity')return 'stop'
+  if(c.reason==='repeated')return 'loop'
+  if(c.reason==='no_nearby')return 'distant'
+  if(c.reason==='unavailable')return 'minute'
   if(c.review?.nearby?.length || (c.first[0] && c.first[0]!==c.before))return 'minute'
   return 'trip'
 }
@@ -29,14 +32,18 @@ export function issueText(lang:Language) {
   const en=lang==='en'
   return {
     title: en?'Review discrepancies':'Granska avvikelser',
-    labels: en?{error:'Incorrect decision',stop:'Stop identity',minute:'Boarding minute',trip:'Trip evidence'}
-      :{error:'Felaktigt besked',stop:'Hållplatsens identitet',minute:'Avgångstid',trip:'Turunderlag'},
+    labels: en?{loop:'Repeated stop',distant:'No nearby option',error:'Incorrect decision',stop:'Stop identity',minute:'Boarding minute',trip:'Trip evidence'}
+      :{loop:'Upprepad hållplats',distant:'Ingen närliggande avgång',error:'Felaktigt besked',stop:'Hållplatsens identitet',minute:'Avgångstid',trip:'Turunderlag'},
     prompts: en?{
+      loop:'Which visit to the stop permits boarding? Check stop order, pickup and drop-off on both dates.',
+      distant:'Does the later schedule offer an eligible direct trip within two hours? Check the holiday rules before comparing.',
       error:'Which source supports the correct decision? Check the day, direction and boarding rule before recording the error.',
       stop:'Do both names identify the same stop on this line? Check the stop ID and the order of neighbouring stops in both editions.',
       minute:'Which minute can a passenger board? Compare departures with arrivals, pickup rules and any change of line number.',
       trip:'Does one eligible journey serve both stops in order? Check the service day, direction and any required transfer.'
     }:{
+      loop:'Vid vilket besök går det att stiga på? Kontrollera ordning, påstigning och avstigning båda dagarna.',
+      distant:'Finns det en direktresa inom två timmar i den senare tidtabellen? Kontrollera helgreglerna först.',
       error:'Vilken källa stöder rätt besked? Kontrollera dag, riktning och påstigningsregel innan du registrerar felet.',
       stop:'Avser namnen samma hållplats på linjen? Kontrollera hållplats-id och ordningen på intilliggande hållplatser i båda versionerna.',
       minute:'Vilken tid kan resenären stiga på? Jämför avgång och ankomst, villkor för påstigning och eventuellt byte av linjenummer.',

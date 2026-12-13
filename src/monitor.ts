@@ -25,6 +25,7 @@ export interface MonitorData {
   latestPublication?:string
   publicationLag?:unknown
   pilotWeek?:unknown
+  pilotAssessment?:unknown
   historyPruned?:unknown
   events:Check[]
 }

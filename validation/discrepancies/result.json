@@ -1,0 +1,2870 @@
+{
+  "format": "discrepancies/1",
+  "fixtures": {
+    "20260716": "009dbbea803ea83f8f62935f0999255ebfe8061cf990a828458520375341ad93",
+    "20260724": "d175cd5821f749d908aaf015285515977c0aacd20ff76529ddabca98bbcc40d7",
+    "20260730": "cb7bf60c513baef2f773caebba0ffeccc351c34118cf822e14291799c4294f04",
+    "20261112": "65f6546c2759277678e47191316fbd9f26b74c9bb5f75b1d49dfa12e0e90bdfd",
+    "20261119": "10ca716b522a9103dde50abc32d6544dfaec580355c1b3c7ecd5c3462d20c77f",
+    "20261125": "9d65d7b7b2424ccf768b01e78d68fbb408a266d41bbb659d77124c216c81b93a",
+    "20261203": "cd1a686c1f1aeedbebe89f9c7d377a1013317a31a74b46d5dda921601e59a885"
+  },
+  "cases": [
+    {
+      "id": "N13",
+      "route": "172",
+      "from": "Rödeby centrum",
+      "to": "Spjutsbygd",
+      "originId": "740000521",
+      "destinationId": "740011462",
+      "kind": "boundary",
+      "printed": "08:25",
+      "deltaMinutes": 1,
+      "pairedCase": null,
+      "printedBoundary": "08:25",
+      "printedDestination": "08:37",
+      "gridUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801.pdf#page=4",
+      "accessibleUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801_tillganglig.pdf#page=14",
+      "cityUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_4_260729_260801_tillganglig.pdf#page=18",
+      "cityMinute": "08:25",
+      "cityRole": "departure",
+      "decision": "missing",
+      "edition": "2026-07-30",
+      "date": "2026-07-31",
+      "trip": "22587172000004",
+      "incomingTrip": "22587004000012",
+      "incomingArrival": "08:25",
+      "regionalDeparture": "08:26",
+      "regionalTerminus": "Fur sjukhus",
+      "archived": "08:26",
+      "archivedDestination": "08:37",
+      "cityCalls": [
+        {
+          "id": "740023372",
+          "stop": "Karlskrona centrum",
+          "arrival": "08:00",
+          "departure": "08:00",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740031859",
+          "stop": "Uranvägen Torskors",
+          "arrival": "08:16",
+          "departure": "08:16",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "08:25",
+          "departure": "08:25",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "regionalCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "08:26",
+          "departure": "08:26",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740010773",
+          "stop": "Kestorp",
+          "arrival": "08:30",
+          "departure": "08:30",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011485",
+          "stop": "Stengöl",
+          "arrival": "08:34",
+          "departure": "08:34",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011462",
+          "stop": "Spjutsbygd",
+          "arrival": "08:37",
+          "departure": "08:37",
+          "pickup": true,
+          "dropoff": true
+        }
+      ],
+      "otherTrip": null,
+      "otherTerminus": null,
+      "editions": [
+        {
+          "edition": "2026-07-16",
+          "date": "2026-07-31",
+          "trip": "22587172000004",
+          "incomingTrip": "22587004000012",
+          "incomingArrival": "08:25",
+          "regionalDeparture": "08:26",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "08:26",
+          "archivedDestination": "08:37",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "08:00",
+              "departure": "08:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "08:16",
+              "departure": "08:16",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "08:25",
+              "departure": "08:25",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "08:26",
+              "departure": "08:26",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "08:30",
+              "departure": "08:30",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "08:34",
+              "departure": "08:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "08:37",
+              "departure": "08:37",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-24",
+          "date": "2026-07-31",
+          "trip": "22587172000004",
+          "incomingTrip": "22587004000012",
+          "incomingArrival": "08:25",
+          "regionalDeparture": "08:26",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "08:26",
+          "archivedDestination": "08:37",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "08:00",
+              "departure": "08:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "08:16",
+              "departure": "08:16",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "08:25",
+              "departure": "08:25",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "08:26",
+              "departure": "08:26",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "08:30",
+              "departure": "08:30",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "08:34",
+              "departure": "08:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "08:37",
+              "departure": "08:37",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-30",
+          "date": "2026-07-31",
+          "trip": "22587172000004",
+          "incomingTrip": "22587004000012",
+          "incomingArrival": "08:25",
+          "regionalDeparture": "08:26",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "08:26",
+          "archivedDestination": "08:37",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "08:00",
+              "departure": "08:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "08:16",
+              "departure": "08:16",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "08:25",
+              "departure": "08:25",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "08:26",
+              "departure": "08:26",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "08:30",
+              "departure": "08:30",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "08:34",
+              "departure": "08:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "08:37",
+              "departure": "08:37",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "route": "172",
+      "from": "Rödeby centrum",
+      "to": "Spjutsbygd",
+      "originId": "740000521",
+      "destinationId": "740011462",
+      "kind": "boundary",
+      "printed": "12:27",
+      "deltaMinutes": 1,
+      "pairedCase": null,
+      "printedBoundary": "12:27",
+      "printedDestination": "12:39",
+      "gridUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801.pdf#page=4",
+      "accessibleUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801_tillganglig.pdf#page=15",
+      "cityUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_4_260729_260801_tillganglig.pdf#page=22",
+      "cityMinute": "12:27",
+      "cityRole": "departure",
+      "decision": "missing",
+      "edition": "2026-07-30",
+      "date": "2026-07-31",
+      "trip": "22587172000006",
+      "incomingTrip": "22587004000028",
+      "incomingArrival": "12:27",
+      "regionalDeparture": "12:28",
+      "regionalTerminus": "Fur sjukhus",
+      "archived": "12:28",
+      "archivedDestination": "12:39",
+      "cityCalls": [
+        {
+          "id": "740023372",
+          "stop": "Karlskrona centrum",
+          "arrival": "12:00",
+          "departure": "12:00",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740031859",
+          "stop": "Uranvägen Torskors",
+          "arrival": "12:17",
+          "departure": "12:17",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "12:27",
+          "departure": "12:27",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "regionalCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "12:28",
+          "departure": "12:28",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740010773",
+          "stop": "Kestorp",
+          "arrival": "12:32",
+          "departure": "12:32",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011485",
+          "stop": "Stengöl",
+          "arrival": "12:36",
+          "departure": "12:36",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011462",
+          "stop": "Spjutsbygd",
+          "arrival": "12:39",
+          "departure": "12:39",
+          "pickup": true,
+          "dropoff": true
+        }
+      ],
+      "otherTrip": null,
+      "otherTerminus": null,
+      "editions": [
+        {
+          "edition": "2026-07-16",
+          "date": "2026-07-31",
+          "trip": "22587172000006",
+          "incomingTrip": "22587004000028",
+          "incomingArrival": "12:27",
+          "regionalDeparture": "12:28",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "12:28",
+          "archivedDestination": "12:39",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "12:00",
+              "departure": "12:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "12:17",
+              "departure": "12:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "12:27",
+              "departure": "12:27",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "12:28",
+              "departure": "12:28",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "12:32",
+              "departure": "12:32",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "12:36",
+              "departure": "12:36",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "12:39",
+              "departure": "12:39",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-24",
+          "date": "2026-07-31",
+          "trip": "22587172000006",
+          "incomingTrip": "22587004000028",
+          "incomingArrival": "12:27",
+          "regionalDeparture": "12:28",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "12:28",
+          "archivedDestination": "12:39",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "12:00",
+              "departure": "12:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "12:17",
+              "departure": "12:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "12:27",
+              "departure": "12:27",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "12:28",
+              "departure": "12:28",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "12:32",
+              "departure": "12:32",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "12:36",
+              "departure": "12:36",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "12:39",
+              "departure": "12:39",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-30",
+          "date": "2026-07-31",
+          "trip": "22587172000006",
+          "incomingTrip": "22587004000028",
+          "incomingArrival": "12:27",
+          "regionalDeparture": "12:28",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "12:28",
+          "archivedDestination": "12:39",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "12:00",
+              "departure": "12:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "12:17",
+              "departure": "12:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "12:27",
+              "departure": "12:27",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "12:28",
+              "departure": "12:28",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "12:32",
+              "departure": "12:32",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "12:36",
+              "departure": "12:36",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "12:39",
+              "departure": "12:39",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        }
+      ]
+    },
+    {
+      "id": "N15",
+      "route": "172",
+      "from": "Rödeby centrum",
+      "to": "Spjutsbygd",
+      "originId": "740000521",
+      "destinationId": "740011462",
+      "kind": "boundary",
+      "printed": "15:27",
+      "deltaMinutes": 1,
+      "pairedCase": null,
+      "printedBoundary": "15:27",
+      "printedDestination": "15:39",
+      "gridUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801.pdf#page=4",
+      "accessibleUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801_tillganglig.pdf#page=15",
+      "cityUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_4_260729_260801_tillganglig.pdf#page=25",
+      "cityMinute": "15:27",
+      "cityRole": "departure",
+      "decision": "missing",
+      "edition": "2026-07-30",
+      "date": "2026-07-31",
+      "trip": "22587172000008",
+      "incomingTrip": "22587004000040",
+      "incomingArrival": "15:27",
+      "regionalDeparture": "15:28",
+      "regionalTerminus": "Fur sjukhus",
+      "archived": "15:28",
+      "archivedDestination": "15:39",
+      "cityCalls": [
+        {
+          "id": "740023372",
+          "stop": "Karlskrona centrum",
+          "arrival": "15:00",
+          "departure": "15:00",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740031859",
+          "stop": "Uranvägen Torskors",
+          "arrival": "15:17",
+          "departure": "15:17",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "15:27",
+          "departure": "15:27",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "regionalCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "15:28",
+          "departure": "15:28",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740010773",
+          "stop": "Kestorp",
+          "arrival": "15:32",
+          "departure": "15:32",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011485",
+          "stop": "Stengöl",
+          "arrival": "15:36",
+          "departure": "15:36",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011462",
+          "stop": "Spjutsbygd",
+          "arrival": "15:39",
+          "departure": "15:39",
+          "pickup": true,
+          "dropoff": true
+        }
+      ],
+      "otherTrip": null,
+      "otherTerminus": null,
+      "editions": [
+        {
+          "edition": "2026-07-16",
+          "date": "2026-07-31",
+          "trip": "22587172000008",
+          "incomingTrip": "22587004000040",
+          "incomingArrival": "15:27",
+          "regionalDeparture": "15:28",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "15:28",
+          "archivedDestination": "15:39",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "15:00",
+              "departure": "15:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "15:17",
+              "departure": "15:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "15:27",
+              "departure": "15:27",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "15:28",
+              "departure": "15:28",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "15:32",
+              "departure": "15:32",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "15:36",
+              "departure": "15:36",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "15:39",
+              "departure": "15:39",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-24",
+          "date": "2026-07-31",
+          "trip": "22587172000008",
+          "incomingTrip": "22587004000040",
+          "incomingArrival": "15:27",
+          "regionalDeparture": "15:28",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "15:28",
+          "archivedDestination": "15:39",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "15:00",
+              "departure": "15:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "15:17",
+              "departure": "15:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "15:27",
+              "departure": "15:27",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "15:28",
+              "departure": "15:28",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "15:32",
+              "departure": "15:32",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "15:36",
+              "departure": "15:36",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "15:39",
+              "departure": "15:39",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-30",
+          "date": "2026-07-31",
+          "trip": "22587172000008",
+          "incomingTrip": "22587004000040",
+          "incomingArrival": "15:27",
+          "regionalDeparture": "15:28",
+          "regionalTerminus": "Fur sjukhus",
+          "archived": "15:28",
+          "archivedDestination": "15:39",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "15:00",
+              "departure": "15:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "15:17",
+              "departure": "15:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "15:27",
+              "departure": "15:27",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "15:28",
+              "departure": "15:28",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "15:32",
+              "departure": "15:32",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "15:36",
+              "departure": "15:36",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "15:39",
+              "departure": "15:39",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        }
+      ]
+    },
+    {
+      "id": "N17",
+      "route": "172",
+      "from": "Rödeby centrum",
+      "to": "Spjutsbygd",
+      "originId": "740000521",
+      "destinationId": "740011462",
+      "kind": "boundary",
+      "printed": "18:25",
+      "deltaMinutes": 1,
+      "pairedCase": null,
+      "printedBoundary": "18:25",
+      "printedDestination": "18:37",
+      "gridUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801.pdf#page=4",
+      "accessibleUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801_tillganglig.pdf#page=16",
+      "cityUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_4_260729_260801_tillganglig.pdf#page=31",
+      "cityMinute": "18:25",
+      "cityRole": "departure",
+      "decision": "missing",
+      "edition": "2026-07-30",
+      "date": "2026-07-31",
+      "trip": "22587172000012",
+      "incomingTrip": "22587004000062",
+      "incomingArrival": "18:25",
+      "regionalDeparture": "18:26",
+      "regionalTerminus": "Holmsjö station",
+      "archived": "18:26",
+      "archivedDestination": "18:37",
+      "cityCalls": [
+        {
+          "id": "740023372",
+          "stop": "Karlskrona centrum",
+          "arrival": "18:00",
+          "departure": "18:00",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740031859",
+          "stop": "Uranvägen Torskors",
+          "arrival": "18:16",
+          "departure": "18:16",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "18:25",
+          "departure": "18:25",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "regionalCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "18:26",
+          "departure": "18:26",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740010773",
+          "stop": "Kestorp",
+          "arrival": "18:30",
+          "departure": "18:30",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011485",
+          "stop": "Stengöl",
+          "arrival": "18:34",
+          "departure": "18:34",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011462",
+          "stop": "Spjutsbygd",
+          "arrival": "18:37",
+          "departure": "18:37",
+          "pickup": true,
+          "dropoff": true
+        }
+      ],
+      "otherTrip": null,
+      "otherTerminus": null,
+      "editions": [
+        {
+          "edition": "2026-07-16",
+          "date": "2026-07-31",
+          "trip": "22587172000012",
+          "incomingTrip": "22587004000062",
+          "incomingArrival": "18:25",
+          "regionalDeparture": "18:26",
+          "regionalTerminus": "Holmsjö station",
+          "archived": "18:26",
+          "archivedDestination": "18:37",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "18:00",
+              "departure": "18:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "18:16",
+              "departure": "18:16",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "18:25",
+              "departure": "18:25",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "18:26",
+              "departure": "18:26",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "18:30",
+              "departure": "18:30",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "18:34",
+              "departure": "18:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "18:37",
+              "departure": "18:37",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-24",
+          "date": "2026-07-31",
+          "trip": "22587172000012",
+          "incomingTrip": "22587004000062",
+          "incomingArrival": "18:25",
+          "regionalDeparture": "18:26",
+          "regionalTerminus": "Holmsjö station",
+          "archived": "18:26",
+          "archivedDestination": "18:37",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "18:00",
+              "departure": "18:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "18:16",
+              "departure": "18:16",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "18:25",
+              "departure": "18:25",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "18:26",
+              "departure": "18:26",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "18:30",
+              "departure": "18:30",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "18:34",
+              "departure": "18:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "18:37",
+              "departure": "18:37",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-30",
+          "date": "2026-07-31",
+          "trip": "22587172000012",
+          "incomingTrip": "22587004000062",
+          "incomingArrival": "18:25",
+          "regionalDeparture": "18:26",
+          "regionalTerminus": "Holmsjö station",
+          "archived": "18:26",
+          "archivedDestination": "18:37",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "18:00",
+              "departure": "18:00",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "18:16",
+              "departure": "18:16",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "18:25",
+              "departure": "18:25",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "18:26",
+              "departure": "18:26",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "18:30",
+              "departure": "18:30",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "18:34",
+              "departure": "18:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "18:37",
+              "departure": "18:37",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        }
+      ]
+    },
+    {
+      "id": "N18",
+      "route": "172",
+      "from": "Rödeby centrum",
+      "to": "Spjutsbygd",
+      "originId": "740000521",
+      "destinationId": "740011462",
+      "kind": "boundary",
+      "printed": "22:50",
+      "deltaMinutes": 1,
+      "pairedCase": null,
+      "printedBoundary": "22:50",
+      "printedDestination": "23:02",
+      "gridUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801.pdf#page=4",
+      "accessibleUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_172_260729_260801_tillganglig.pdf#page=16",
+      "cityUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_4_260729_260801_tillganglig.pdf#page=35",
+      "cityMinute": "22:50",
+      "cityRole": "departure",
+      "decision": "missing",
+      "edition": "2026-07-30",
+      "date": "2026-07-31",
+      "trip": "22587172000814",
+      "incomingTrip": "22587004000880",
+      "incomingArrival": "22:50",
+      "regionalDeparture": "22:51",
+      "regionalTerminus": "Holmsjö station",
+      "archived": "22:51",
+      "archivedDestination": "23:02",
+      "cityCalls": [
+        {
+          "id": "740023372",
+          "stop": "Karlskrona centrum",
+          "arrival": "22:25",
+          "departure": "22:25",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740031859",
+          "stop": "Uranvägen Torskors",
+          "arrival": "22:41",
+          "departure": "22:41",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "22:50",
+          "departure": "22:50",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "regionalCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "22:51",
+          "departure": "22:51",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740010773",
+          "stop": "Kestorp",
+          "arrival": "22:55",
+          "departure": "22:55",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011485",
+          "stop": "Stengöl",
+          "arrival": "22:59",
+          "departure": "22:59",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011462",
+          "stop": "Spjutsbygd",
+          "arrival": "23:02",
+          "departure": "23:02",
+          "pickup": true,
+          "dropoff": true
+        }
+      ],
+      "otherTrip": null,
+      "otherTerminus": null,
+      "editions": [
+        {
+          "edition": "2026-07-16",
+          "date": "2026-07-31",
+          "trip": "22587172000814",
+          "incomingTrip": "22587004000880",
+          "incomingArrival": "22:50",
+          "regionalDeparture": "22:51",
+          "regionalTerminus": "Holmsjö station",
+          "archived": "22:51",
+          "archivedDestination": "23:02",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "22:25",
+              "departure": "22:25",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "22:41",
+              "departure": "22:41",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "22:50",
+              "departure": "22:50",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "22:51",
+              "departure": "22:51",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "22:55",
+              "departure": "22:55",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "22:59",
+              "departure": "22:59",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "23:02",
+              "departure": "23:02",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-24",
+          "date": "2026-07-31",
+          "trip": "22587172000814",
+          "incomingTrip": "22587004000880",
+          "incomingArrival": "22:50",
+          "regionalDeparture": "22:51",
+          "regionalTerminus": "Holmsjö station",
+          "archived": "22:51",
+          "archivedDestination": "23:02",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "22:25",
+              "departure": "22:25",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "22:41",
+              "departure": "22:41",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "22:50",
+              "departure": "22:50",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "22:51",
+              "departure": "22:51",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "22:55",
+              "departure": "22:55",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "22:59",
+              "departure": "22:59",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "23:02",
+              "departure": "23:02",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-30",
+          "date": "2026-07-31",
+          "trip": "22587172000814",
+          "incomingTrip": "22587004000880",
+          "incomingArrival": "22:50",
+          "regionalDeparture": "22:51",
+          "regionalTerminus": "Holmsjö station",
+          "archived": "22:51",
+          "archivedDestination": "23:02",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "22:25",
+              "departure": "22:25",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "22:41",
+              "departure": "22:41",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "22:50",
+              "departure": "22:50",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "22:51",
+              "departure": "22:51",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "22:55",
+              "departure": "22:55",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "22:59",
+              "departure": "22:59",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "23:02",
+              "departure": "23:02",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        }
+      ]
+    },
+    {
+      "id": "Z18",
+      "route": "172",
+      "from": "Rödeby centrum",
+      "to": "Spjutsbygd",
+      "originId": "740000521",
+      "destinationId": "740011462",
+      "kind": "branch",
+      "printed": "17:03",
+      "deltaMinutes": 7,
+      "pairedCase": null,
+      "printedBoundary": "17:03",
+      "printedDestination": "17:21",
+      "gridUrl": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613.pdf#page=3",
+      "accessibleUrl": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_172_260810_270613_Tillganglig.pdf#page=9",
+      "cityUrl": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_01Karlskrona_4_260810_270613_Tillganglig.pdf#page=25",
+      "cityMinute": "17:03",
+      "cityRole": "departure",
+      "decision": "missing",
+      "edition": "2026-11-19",
+      "date": "2026-11-20",
+      "trip": "100172000014000001",
+      "incomingTrip": "102004000080000001",
+      "incomingArrival": "17:03",
+      "regionalDeparture": "17:10",
+      "regionalTerminus": "Skogsvägen",
+      "archived": "17:10",
+      "archivedDestination": "17:21",
+      "cityCalls": [
+        {
+          "id": "740023372",
+          "stop": "Karlskrona centrum",
+          "arrival": "16:37",
+          "departure": "16:37",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740031859",
+          "stop": "Uranvägen Torskors",
+          "arrival": "16:53",
+          "departure": "16:53",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "17:03",
+          "departure": "17:03",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "regionalCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "17:10",
+          "departure": "17:10",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740010773",
+          "stop": "Kestorp",
+          "arrival": "17:14",
+          "departure": "17:14",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011485",
+          "stop": "Stengöl",
+          "arrival": "17:18",
+          "departure": "17:18",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011462",
+          "stop": "Spjutsbygd",
+          "arrival": "17:21",
+          "departure": "17:21",
+          "pickup": true,
+          "dropoff": true
+        }
+      ],
+      "otherTrip": "100172000012000002",
+      "otherTerminus": "Fur sjukhus",
+      "otherCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "17:10",
+          "departure": "17:10",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740023361",
+          "stop": "Spjutsbygds vsk",
+          "arrival": "17:17",
+          "departure": "17:17",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740011168",
+          "stop": "Nävragöl",
+          "arrival": "17:26",
+          "departure": "17:26",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000771",
+          "stop": "Holmsjö station",
+          "arrival": "17:34",
+          "departure": "17:34",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740024854",
+          "stop": "Fur sjukhus",
+          "arrival": "17:44",
+          "departure": "17:44",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "otherIncomingTrip": "100040000082000003",
+      "editions": [
+        {
+          "edition": "2026-11-12",
+          "date": "2026-11-20",
+          "trip": "100172000014000001",
+          "incomingTrip": "102004000080000001",
+          "incomingArrival": "17:03",
+          "regionalDeparture": "17:10",
+          "regionalTerminus": "Skogsvägen",
+          "archived": "17:10",
+          "archivedDestination": "17:21",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "16:37",
+              "departure": "16:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "16:53",
+              "departure": "16:53",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:03",
+              "departure": "17:03",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:10",
+              "departure": "17:10",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "17:14",
+              "departure": "17:14",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "17:18",
+              "departure": "17:18",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "17:21",
+              "departure": "17:21",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": "100172000012000002",
+          "otherTerminus": "Fur sjukhus",
+          "otherCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:10",
+              "departure": "17:10",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740023361",
+              "stop": "Spjutsbygds vsk",
+              "arrival": "17:17",
+              "departure": "17:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011168",
+              "stop": "Nävragöl",
+              "arrival": "17:26",
+              "departure": "17:26",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000771",
+              "stop": "Holmsjö station",
+              "arrival": "17:34",
+              "departure": "17:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024854",
+              "stop": "Fur sjukhus",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherIncomingTrip": "100040000082000002"
+        },
+        {
+          "edition": "2026-11-19",
+          "date": "2026-11-20",
+          "trip": "100172000014000001",
+          "incomingTrip": "102004000080000001",
+          "incomingArrival": "17:03",
+          "regionalDeparture": "17:10",
+          "regionalTerminus": "Skogsvägen",
+          "archived": "17:10",
+          "archivedDestination": "17:21",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "16:37",
+              "departure": "16:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "16:53",
+              "departure": "16:53",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:03",
+              "departure": "17:03",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:10",
+              "departure": "17:10",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "17:14",
+              "departure": "17:14",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "17:18",
+              "departure": "17:18",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "17:21",
+              "departure": "17:21",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": "100172000012000002",
+          "otherTerminus": "Fur sjukhus",
+          "otherCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:10",
+              "departure": "17:10",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740023361",
+              "stop": "Spjutsbygds vsk",
+              "arrival": "17:17",
+              "departure": "17:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011168",
+              "stop": "Nävragöl",
+              "arrival": "17:26",
+              "departure": "17:26",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000771",
+              "stop": "Holmsjö station",
+              "arrival": "17:34",
+              "departure": "17:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024854",
+              "stop": "Fur sjukhus",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherIncomingTrip": "100040000082000003"
+        },
+        {
+          "edition": "2026-11-25",
+          "date": "2026-12-04",
+          "trip": "100172000014000003",
+          "incomingTrip": "100004000080000001",
+          "incomingArrival": "17:03",
+          "regionalDeparture": "17:10",
+          "regionalTerminus": "Skogsvägen",
+          "archived": "17:10",
+          "archivedDestination": "17:21",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "16:37",
+              "departure": "16:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "16:53",
+              "departure": "16:53",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:03",
+              "departure": "17:03",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:10",
+              "departure": "17:10",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "17:14",
+              "departure": "17:14",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "17:18",
+              "departure": "17:18",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "17:21",
+              "departure": "17:21",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": "100172000012000001",
+          "otherTerminus": "Fur sjukhus",
+          "otherCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:10",
+              "departure": "17:10",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740023361",
+              "stop": "Spjutsbygds vsk",
+              "arrival": "17:17",
+              "departure": "17:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011168",
+              "stop": "Nävragöl",
+              "arrival": "17:26",
+              "departure": "17:26",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000771",
+              "stop": "Holmsjö station",
+              "arrival": "17:34",
+              "departure": "17:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024854",
+              "stop": "Fur sjukhus",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherIncomingTrip": "100040000082000002"
+        },
+        {
+          "edition": "2026-12-03",
+          "date": "2026-12-04",
+          "trip": "100172000014000001",
+          "incomingTrip": "102004000080000001",
+          "incomingArrival": "17:03",
+          "regionalDeparture": "17:10",
+          "regionalTerminus": "Skogsvägen",
+          "archived": "17:10",
+          "archivedDestination": "17:21",
+          "cityCalls": [
+            {
+              "id": "740023372",
+              "stop": "Karlskrona centrum",
+              "arrival": "16:37",
+              "departure": "16:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031859",
+              "stop": "Uranvägen Torskors",
+              "arrival": "16:53",
+              "departure": "16:53",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:03",
+              "departure": "17:03",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:10",
+              "departure": "17:10",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740010773",
+              "stop": "Kestorp",
+              "arrival": "17:14",
+              "departure": "17:14",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011485",
+              "stop": "Stengöl",
+              "arrival": "17:18",
+              "departure": "17:18",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011462",
+              "stop": "Spjutsbygd",
+              "arrival": "17:21",
+              "departure": "17:21",
+              "pickup": true,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": "100172000012000002",
+          "otherTerminus": "Fur sjukhus",
+          "otherCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:10",
+              "departure": "17:10",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740023361",
+              "stop": "Spjutsbygds vsk",
+              "arrival": "17:17",
+              "departure": "17:17",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740011168",
+              "stop": "Nävragöl",
+              "arrival": "17:26",
+              "departure": "17:26",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000771",
+              "stop": "Holmsjö station",
+              "arrival": "17:34",
+              "departure": "17:34",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024854",
+              "stop": "Fur sjukhus",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherIncomingTrip": "100040000082000003"
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "route": "173",
+      "from": "Rödeby centrum",
+      "to": "Fridlevstad",
+      "originId": "740000521",
+      "destinationId": "740010377",
+      "kind": "column",
+      "printed": "17:38",
+      "deltaMinutes": -1,
+      "pairedCase": "P25",
+      "printedBoundary": "17:38",
+      "printedDestination": "17:45",
+      "gridUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_173_260729_260801.pdf#page=4",
+      "accessibleUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_173_260729_260801_tillganglig.pdf#page=12",
+      "cityUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_4_260729_260801_tillganglig.pdf#page=30",
+      "cityMinute": "17:37",
+      "cityRole": "arrival",
+      "decision": "missing",
+      "edition": "2026-07-30",
+      "date": "2026-07-31",
+      "trip": "22587173010013",
+      "incomingTrip": "22587040010007",
+      "incomingArrival": "17:37",
+      "regionalDeparture": "17:37",
+      "regionalTerminus": "Alnaryd",
+      "archived": "17:37",
+      "archivedDestination": "17:44",
+      "cityCalls": [
+        {
+          "id": "740031821",
+          "stop": "Varvet",
+          "arrival": "17:07",
+          "departure": "17:07",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740031800",
+          "stop": "Karlskrona Amiralen",
+          "arrival": "17:23",
+          "departure": "17:23",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "17:37",
+          "departure": "17:37",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "regionalCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "17:37",
+          "departure": "17:37",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740032059",
+          "stop": "Kemivägen",
+          "arrival": "17:38",
+          "departure": "17:38",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740010377",
+          "stop": "Fridlevstad",
+          "arrival": "17:44",
+          "departure": "17:44",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740024914",
+          "stop": "Tving Bygatan",
+          "arrival": "17:52",
+          "departure": "17:52",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740010013",
+          "stop": "Alnaryd",
+          "arrival": "17:57",
+          "departure": "17:57",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "otherTrip": null,
+      "otherTerminus": null,
+      "editions": [
+        {
+          "edition": "2026-07-16",
+          "date": "2026-07-31",
+          "trip": "22587173010013",
+          "incomingTrip": "22587040010007",
+          "incomingArrival": "17:37",
+          "regionalDeparture": "17:37",
+          "regionalTerminus": "Alnaryd",
+          "archived": "17:37",
+          "archivedDestination": "17:44",
+          "cityCalls": [
+            {
+              "id": "740031821",
+              "stop": "Varvet",
+              "arrival": "17:07",
+              "departure": "17:07",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031800",
+              "stop": "Karlskrona Amiralen",
+              "arrival": "17:23",
+              "departure": "17:23",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740032059",
+              "stop": "Kemivägen",
+              "arrival": "17:38",
+              "departure": "17:38",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010377",
+              "stop": "Fridlevstad",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024914",
+              "stop": "Tving Bygatan",
+              "arrival": "17:52",
+              "departure": "17:52",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010013",
+              "stop": "Alnaryd",
+              "arrival": "17:57",
+              "departure": "17:57",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-24",
+          "date": "2026-07-31",
+          "trip": "22587173010013",
+          "incomingTrip": "22587040010007",
+          "incomingArrival": "17:37",
+          "regionalDeparture": "17:37",
+          "regionalTerminus": "Alnaryd",
+          "archived": "17:37",
+          "archivedDestination": "17:44",
+          "cityCalls": [
+            {
+              "id": "740031821",
+              "stop": "Varvet",
+              "arrival": "17:07",
+              "departure": "17:07",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031800",
+              "stop": "Karlskrona Amiralen",
+              "arrival": "17:23",
+              "departure": "17:23",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740032059",
+              "stop": "Kemivägen",
+              "arrival": "17:38",
+              "departure": "17:38",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010377",
+              "stop": "Fridlevstad",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024914",
+              "stop": "Tving Bygatan",
+              "arrival": "17:52",
+              "departure": "17:52",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010013",
+              "stop": "Alnaryd",
+              "arrival": "17:57",
+              "departure": "17:57",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-30",
+          "date": "2026-07-31",
+          "trip": "22587173010013",
+          "incomingTrip": "22587040010007",
+          "incomingArrival": "17:37",
+          "regionalDeparture": "17:37",
+          "regionalTerminus": "Alnaryd",
+          "archived": "17:37",
+          "archivedDestination": "17:44",
+          "cityCalls": [
+            {
+              "id": "740031821",
+              "stop": "Varvet",
+              "arrival": "17:07",
+              "departure": "17:07",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031800",
+              "stop": "Karlskrona Amiralen",
+              "arrival": "17:23",
+              "departure": "17:23",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740032059",
+              "stop": "Kemivägen",
+              "arrival": "17:38",
+              "departure": "17:38",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010377",
+              "stop": "Fridlevstad",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024914",
+              "stop": "Tving Bygatan",
+              "arrival": "17:52",
+              "departure": "17:52",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010013",
+              "stop": "Alnaryd",
+              "arrival": "17:57",
+              "departure": "17:57",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        }
+      ]
+    },
+    {
+      "id": "P25",
+      "route": "173",
+      "from": "Fridlevstad",
+      "to": "Bygatan Tving",
+      "originId": "740010377",
+      "destinationId": "740024914",
+      "kind": "column",
+      "printed": "17:45",
+      "deltaMinutes": -1,
+      "pairedCase": "P19",
+      "printedBoundary": "17:38",
+      "printedDestination": "17:53",
+      "gridUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_173_260729_260801.pdf#page=4",
+      "accessibleUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_173_260729_260801_tillganglig.pdf#page=12",
+      "cityUrl": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/stadsbuss_01karlskrona_4_260729_260801_tillganglig.pdf#page=30",
+      "cityMinute": "17:37",
+      "cityRole": "arrival",
+      "decision": "missing",
+      "edition": "2026-07-30",
+      "date": "2026-07-31",
+      "trip": "22587173010013",
+      "incomingTrip": "22587040010007",
+      "incomingArrival": "17:37",
+      "regionalDeparture": "17:37",
+      "regionalTerminus": "Alnaryd",
+      "archived": "17:44",
+      "archivedDestination": "17:52",
+      "cityCalls": [
+        {
+          "id": "740031821",
+          "stop": "Varvet",
+          "arrival": "17:07",
+          "departure": "17:07",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740031800",
+          "stop": "Karlskrona Amiralen",
+          "arrival": "17:23",
+          "departure": "17:23",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "17:37",
+          "departure": "17:37",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "regionalCalls": [
+        {
+          "id": "740000521",
+          "stop": "Rödeby centrum",
+          "arrival": "17:37",
+          "departure": "17:37",
+          "pickup": true,
+          "dropoff": false
+        },
+        {
+          "id": "740032059",
+          "stop": "Kemivägen",
+          "arrival": "17:38",
+          "departure": "17:38",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740010377",
+          "stop": "Fridlevstad",
+          "arrival": "17:44",
+          "departure": "17:44",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740024914",
+          "stop": "Tving Bygatan",
+          "arrival": "17:52",
+          "departure": "17:52",
+          "pickup": true,
+          "dropoff": true
+        },
+        {
+          "id": "740010013",
+          "stop": "Alnaryd",
+          "arrival": "17:57",
+          "departure": "17:57",
+          "pickup": false,
+          "dropoff": true
+        }
+      ],
+      "otherTrip": null,
+      "otherTerminus": null,
+      "editions": [
+        {
+          "edition": "2026-07-16",
+          "date": "2026-07-31",
+          "trip": "22587173010013",
+          "incomingTrip": "22587040010007",
+          "incomingArrival": "17:37",
+          "regionalDeparture": "17:37",
+          "regionalTerminus": "Alnaryd",
+          "archived": "17:44",
+          "archivedDestination": "17:52",
+          "cityCalls": [
+            {
+              "id": "740031821",
+              "stop": "Varvet",
+              "arrival": "17:07",
+              "departure": "17:07",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031800",
+              "stop": "Karlskrona Amiralen",
+              "arrival": "17:23",
+              "departure": "17:23",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740032059",
+              "stop": "Kemivägen",
+              "arrival": "17:38",
+              "departure": "17:38",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010377",
+              "stop": "Fridlevstad",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024914",
+              "stop": "Tving Bygatan",
+              "arrival": "17:52",
+              "departure": "17:52",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010013",
+              "stop": "Alnaryd",
+              "arrival": "17:57",
+              "departure": "17:57",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-24",
+          "date": "2026-07-31",
+          "trip": "22587173010013",
+          "incomingTrip": "22587040010007",
+          "incomingArrival": "17:37",
+          "regionalDeparture": "17:37",
+          "regionalTerminus": "Alnaryd",
+          "archived": "17:44",
+          "archivedDestination": "17:52",
+          "cityCalls": [
+            {
+              "id": "740031821",
+              "stop": "Varvet",
+              "arrival": "17:07",
+              "departure": "17:07",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031800",
+              "stop": "Karlskrona Amiralen",
+              "arrival": "17:23",
+              "departure": "17:23",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740032059",
+              "stop": "Kemivägen",
+              "arrival": "17:38",
+              "departure": "17:38",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010377",
+              "stop": "Fridlevstad",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024914",
+              "stop": "Tving Bygatan",
+              "arrival": "17:52",
+              "departure": "17:52",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010013",
+              "stop": "Alnaryd",
+              "arrival": "17:57",
+              "departure": "17:57",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        },
+        {
+          "edition": "2026-07-30",
+          "date": "2026-07-31",
+          "trip": "22587173010013",
+          "incomingTrip": "22587040010007",
+          "incomingArrival": "17:37",
+          "regionalDeparture": "17:37",
+          "regionalTerminus": "Alnaryd",
+          "archived": "17:44",
+          "archivedDestination": "17:52",
+          "cityCalls": [
+            {
+              "id": "740031821",
+              "stop": "Varvet",
+              "arrival": "17:07",
+              "departure": "17:07",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740031800",
+              "stop": "Karlskrona Amiralen",
+              "arrival": "17:23",
+              "departure": "17:23",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "regionalCalls": [
+            {
+              "id": "740000521",
+              "stop": "Rödeby centrum",
+              "arrival": "17:37",
+              "departure": "17:37",
+              "pickup": true,
+              "dropoff": false
+            },
+            {
+              "id": "740032059",
+              "stop": "Kemivägen",
+              "arrival": "17:38",
+              "departure": "17:38",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010377",
+              "stop": "Fridlevstad",
+              "arrival": "17:44",
+              "departure": "17:44",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740024914",
+              "stop": "Tving Bygatan",
+              "arrival": "17:52",
+              "departure": "17:52",
+              "pickup": true,
+              "dropoff": true
+            },
+            {
+              "id": "740010013",
+              "stop": "Alnaryd",
+              "arrival": "17:57",
+              "departure": "17:57",
+              "pickup": false,
+              "dropoff": true
+            }
+          ],
+          "otherTrip": null,
+          "otherTerminus": null
+        }
+      ]
+    }
+  ],
+  "control": {
+    "id": "N16",
+    "printed": "16:28",
+    "incomingTrip": "22587004010090",
+    "incomingArrival": "16:27",
+    "trip": "22587172010005",
+    "regionalDeparture": "16:28"
+  }
+}

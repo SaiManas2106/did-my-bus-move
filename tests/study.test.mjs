@@ -11,6 +11,7 @@ const results = {
   west:['west/result'],
   north:['north/result'],
   fresh:['fresh/result'],
+  independent:['independent/result'],
   original:['accuracy/observed'],
 }
 

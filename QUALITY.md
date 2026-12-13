@@ -19,6 +19,21 @@ The [English review](examples/Review-en.png) and [Swedish review](examples/Revie
 
 Each backup is bound to the entire study and the ordered cases by SHA-256. A changed input, a different round or an unrelated history cannot silently overwrite a decision. A matching backup can extend the existing history with confirmation. A changed tab blocks further edits until reload. If storage is unavailable, download before leaving. If the saved file cannot be read, download the damaged copy before clearing the history. Clearing requires confirmation and only affects that round in this browser.
 
+## Trace a boarding minute
+
+Choose **120 & 172 → Stop ID retest**. In the review, open **Z18** and expand **Check the sources**. The line 4 record ends at Rödeby at 17:03 with boarding closed. Both regional records start at 17:10. The trip towards Skogsvägen calls at Spjutsbygd. The one towards Fur sjukhus skips it. Check the [four dated records](validation/discrepancies/README.md) before treating a same-minute pair as a duplicate.
+
+Use the case links below the source list to switch between all eight findings. **All eight cases · JSON** saves public trip evidence and one counterexample. It excludes local reviewer notes. **N16**, the counterexample, has a 16:27 city arrival and a confirmed 16:28 regional departure in both the printed and archived records. Adding one minute indiscriminately would break that match.
+
+## Review a new line
+
+Open **Historical accuracy → Seven lines**. The top section always describes the entire [first test](validation/independent/README.md). Choosing a line or travel period filters the lower scores and evidence. Each reason link opens an example in the 107-case review. The case picker groups entries by reason. The exported review brief includes all unresolved cases in this study. Each remains bound to the first prediction, even when a reviewer supplies a later explanation.
+
+- **Stop identity** includes Jämshög, Kylinge and Åryds kyrka. Verify names and stop order in both editions. Two archive stops contain the name Kylinge.
+- **Repeated stop** covers the line 9 hospital loop. Identify which visit allows pickup and which allows drop-off.
+- **No nearby option** covers departures on line 500. Check the holiday rules and the two-hour search window.
+- **Boarding minute** points to L045. Check the 07:32 printed minute and the separate school-day condition on the nearby journey.
+
 ## A one-minute review
 
 1. Open **Quality review** in the local pilot. The December 3 and 10 comparison opens with four cases. Select **150**. For Saturday 19 December, two 06:00 departures from Kallinge torg list **Silleboda** at 06:37. The third lists **Rosenholm**. Stop 29 is the first difference. The files alone cannot tell a rider which of those stops to use.

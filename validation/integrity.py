@@ -6,6 +6,20 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 # See each suite's source guide for the original national archives.
 SNAPSHOTS = {
+    "independent": {
+        "20261119": "a610d61a9ad5865f6bf01ec7f3c967fa8303682bf1624ad28d49c2a5b5ed8cda",
+        "20261203": "dd05362cdccdca12aac281ba9dd4fa26b68a194114e916f5e985df64e4abfadf",
+        "20261210": "e4e7e2e36b14d30040808ef6113786d0c064335c1e478922b3eaa695cb8dc9f3",
+    },
+    "discrepancies": {
+        "20260716": "009dbbea803ea83f8f62935f0999255ebfe8061cf990a828458520375341ad93",
+        "20260724": "d175cd5821f749d908aaf015285515977c0aacd20ff76529ddabca98bbcc40d7",
+        "20260730": "cb7bf60c513baef2f773caebba0ffeccc351c34118cf822e14291799c4294f04",
+        "20261112": "65f6546c2759277678e47191316fbd9f26b74c9bb5f75b1d49dfa12e0e90bdfd",
+        "20261119": "10ca716b522a9103dde50abc32d6544dfaec580355c1b3c7ecd5c3462d20c77f",
+        "20261125": "9d65d7b7b2424ccf768b01e78d68fbb408a266d41bbb659d77124c216c81b93a",
+        "20261203": "cd1a686c1f1aeedbebe89f9c7d377a1013317a31a74b46d5dda921601e59a885",
+    },
     "fresh": {
         "20260730": "eaf5e4f801009b8323a0a493e6c721d59f858c6880f673b0dc3a56bb044808c1",
         "20261119": "ed8c5aaa95fb728780a974b994e7e8229f49bfb8462200f5e3de8029e82b84f2",

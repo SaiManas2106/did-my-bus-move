@@ -45,7 +45,7 @@ export function StudyReview(props:Props){
   </section>
 }
 
-function Desk({source,queue,study,retest,url,requested,lang,render}:Props&{source:Source,queue:ReturnType<typeof reviewQueue>}){
+function Desk({source,queue,study,retest,url,requested,lang,render,groups}:Props&{source:Source,queue:ReturnType<typeof reviewQueue>}){
   const t=issueText(lang)
   const line=(en:string,sv:string)=>lang==='en'?en:sv
   const words={
@@ -77,6 +77,7 @@ function Desk({source,queue,study,retest,url,requested,lang,render}:Props&{sourc
   const isOpen=itemState(selected)==='open'
   const position=active ? queue.indexOf(active) : -1
   const next=unreviewed.find(r=>queue.indexOf(r)>position)??unreviewed[0]
+  const option=({entry:c}:typeof queue[number])=><option key={c.id} value={c.id}>{c.id} · {c.route} · {c.from} {c.before} · {t.states[itemState(c.id)]}</option>
   const filename=study+(retest?'-retest':'-first')+'-review'
   useEffect(()=>{
     function block(e:BeforeUnloadEvent){
@@ -131,10 +132,13 @@ function Desk({source,queue,study,retest,url,requested,lang,render}:Props&{sourc
   }
   return <>
     <div className="desk-tools">
-      <label>{line('Cases across both comparisons','Fall från båda jämförelserna')}
+      <label>{groups.length===2 ? line('Cases across both comparisons','Fall från båda jämförelserna') : line('Cases across all comparisons','Fall från alla jämförelser')}
         <select value={active?selected:''} disabled={busy} onChange={e=>choose(e.target.value)}>
           {!active && <option value="" disabled>{line('Select a case','Välj ett fall')}</option>}
-          {queue.map(({entry:c})=><option key={c.id} value={c.id}>{c.id} · {c.route} · {c.from} {c.before} · {t.states[itemState(c.id)]}</option>)}
+          {study==='independent' ? [...new Set(queue.map(i=>cause(i.entry)))].map(reason=>{
+            const rows=queue.filter(i=>cause(i.entry)===reason)
+            return <optgroup key={reason} label={t.labels[reason]+' · '+rows.length}>{rows.map(option)}</optgroup>
+          }) : queue.map(option)}
         </select>
       </label>
       <span role="status">{corrupt?'—':unreviewed.length+' / '+queue.length} {line('open','öppna')}</span>

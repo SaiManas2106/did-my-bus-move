@@ -1,6 +1,6 @@
 """One check, with an atomic transition from the old reference to the next."""
 from calendar import monthrange
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -27,11 +27,11 @@ def next_due(event, interval):
     return datetime.fromisoformat(event["checked"]) + timedelta(minutes=delay)
 
 
-def stockholm_day(moment):
+def stockholm_time(moment):
     if moment.tzinfo is None:
         raise ValueError("Check timestamps must include an offset")
     try:
-        return moment.astimezone(ZoneInfo("Europe/Stockholm")).date()
+        return moment.astimezone(ZoneInfo("Europe/Stockholm"))
     except ZoneInfoNotFoundError:
         # Windows Python often has no IANA database. Use the modern EU rule
         # only for this project's dates. Transitions are at 01:00 UTC.
@@ -42,7 +42,11 @@ def stockholm_day(moment):
             return last - timedelta(days=(last.weekday() + 1) % 7)
 
         hours = 2 if transition(3) <= current < transition(10) else 1
-        return (current + timedelta(hours=hours)).date()
+        return current.astimezone(timezone(timedelta(hours=hours)))
+
+
+def stockholm_day(moment):
+    return stockholm_time(moment).date()
 
 
 class Hold(Exception):

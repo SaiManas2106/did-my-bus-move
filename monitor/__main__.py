@@ -13,6 +13,7 @@ from .run import ClockRollback, check, iso, next_due, utcnow
 from .server import server, ROOT
 from .store import IntegrityError, Store
 from .transition import read_transition
+from .assessment import assess
 
 DEFAULT_INTERVAL = 360
 
@@ -65,10 +66,13 @@ def main(args=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("command", choices=["once", "status", "watch", "serve", "rebaseline", "lag", "transition"])
     cli.add_argument("--service-date", help="Stockholm service date for the lag report, YYYY-MM-DD")
+    cli.add_argument("--assessment", action="store_true", help="Show transition evidence by service date and departure")
     cli.add_argument("--directory", type=Path, default=ROOT / "reports" / "monitor")
     cli.add_argument("--port", type=int, default=5187)
     cli.add_argument("--interval-minutes", type=int, default=DEFAULT_INTERVAL)
     opts = cli.parse_args(args)
+    if opts.assessment and opts.command != "transition":
+        cli.error("--assessment applies only to the transition report.")
     if not 60 <= opts.interval_minutes <= 1440:
         cli.error("Use a check interval of 60 to 1440 minutes.")
     if not 1 <= opts.port <= 65535:
@@ -83,7 +87,8 @@ def main(args=None):
     if opts.service_date is not None:
         cli.error("--service-date applies only to the lag report.")
     if opts.command == "transition":
-        print(json.dumps(read_transition(folder), ensure_ascii=False, indent=2))
+        report = read_transition(folder)
+        print(json.dumps(assess(report) if opts.assessment else report, ensure_ascii=False, indent=2))
         return 0
     store = Store(folder)
     if opts.command in {"once", "rebaseline"}:

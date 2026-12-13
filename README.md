@@ -43,6 +43,23 @@ The Friday tests show what improved. After verifying station names, IDs and stop
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
 
+### Can the checker answer a new question?
+
+Open **Historical accuracy → Seven lines**. The first run answered **167 of 274** new questions. All 167 decisions agreed with the printed schedules, including 60 warnings. The checker left **30 of 90 changes** and **77 of 184 unchanged times** unanswered. Coverage was **60.95%**, short of the 95% pilot target. A correct answer rate among decisions alone would conceal that gap.
+
+[English results](examples/Seven-lines-en.png) · [Swedish phone](examples/Seven-lines-sv.png) · [Seven-line study and limitations](validation/independent/README.md)
+
+| Comparison | Decisions | Changes detected |
+| --- | ---: | ---: |
+| Weekday timetable change, 11 → 18 December | 19 / 59 | 2 / 5 |
+| Saturday → Boxing Day, 12 → 26 December | 94 / 94 | 36 / 36 |
+| Regular Friday → Christmas Day, 18 → 25 December | 26 / 53 | 22 / 49 |
+| Regular Fridays, 20 November → 4 December | 28 / 68 | No printed changes |
+
+Try **L043** to check the shift from 17:00 to 17:05 on line 682. Open **L045** to see why a school trip cannot validate a different departure. The four reason links above the comparisons take you to the unanswered cases. Seventy involve stop identification, 22 involve repeat visits on a loop, 14 lack a direct alternative within two hours and one lacks an exact departure in the original file.
+
+The [selection and thresholds](validation/independent/PLAN.md), [printed times](validation/independent/READINGS.md), [weekend date amendment](validation/independent/AMENDMENT.md) and [raw predictions](validation/independent/first.json) were recorded before scoring. The checker compares matching weekdays, so the Saturday test uses the operator’s [Sunday timetable on 26 December](https://www.blekingetrafiken.se/reseinformation/trafikinformation/var-trafik-under-jul-och-nyar2/). These are schedule comparisons, including future dates. The questions refer to 141 dated timetable columns. Several questions can concern the same bus. The two holiday comparisons cannot establish performance on an ordinary weekend.
+
 ### Where the published rules stopped working
 
 Open **Historical accuracy → 120 & 172** or **173, 255 & 256**. Each first test keeps the original printed names and the predictions recorded before scoring. Select **Stop ID retest** to repeat the same questions after checking the stop sequences. The retests measure improvements on familiar cases. They cannot establish accuracy on another line.
@@ -55,6 +72,8 @@ Open **Historical accuracy → 120 & 172** or **173, 255 & 256**. Each first tes
 Try **N01** for Brömsebro, **N04** for Holmsjö and **P01** for Bygatan Tving. The match needs a specific operator, line, ordered stop pair and a complete sequence of independently identified stops in both editions. Tving and Tving Bygatan are distinct stops even if a trip serves them at the same minute. No general spelling substitution or minute tolerance applies. [P01 in English](examples/Tving-en.png) · [P01 på svenska](examples/Tving-sv.png)
 
 Choose **N13**. The July timetable gives 08:25 at Rödeby centrum while the archive gives 08:26. The checker still withholds a decision. The retests leave six questions open in the first study and two in the second. Several questions can refer to one bus. [English example](examples/North-en.png) · [Swedish phone](examples/North-sv.png)
+
+The [eight-case investigation](validation/discrepancies/README.md) follows the archived calls across seven editions. In five cases the printed minute coincides with a line 4 arrival that prohibits boarding. The regional departure comes one minute later. **Z18** has two simultaneous departures on line 172, only one of which serves Spjutsbygd. **P19** and **P25** share one line 173 trip. All eight remain unanswered. Open **Check the sources** on a retest case to compare the city and regional PDFs with each dated trip. [Branch evidence](examples/Branches-en.png) · [Swedish phone](examples/Branches-sv.png)
 
 ### Two new lines and a ten-minute discrepancy
 
@@ -116,6 +135,8 @@ npm run monitor
 Open [local checks](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en) while the process runs. Stop it with Ctrl+C. The default interval is six hours. The first file establishes a baseline. No alerts are sent. [Monitoring guide and limits](MONITOR.md) · [Swedish phone example](examples/Monitor-sv.png)
 
 Expand [Publication timing](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#publication) for the actual check history and a downloadable record. `npm run monitor:lag` reads the existing checkpoint without contacting the source. It separates checks before and after the timetable transition in Stockholm. A gap between observations cannot establish an exact upload time.
+
+Open the [pilot week](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#transition) to see all nine date and route combinations from 14 to 20 December. A file can match the entire schedule in advance without providing any evidence on the day of travel. Each row distinguishes same-day checks before departure, later checks and gaps. Download the English or Swedish summary, or run `npm run monitor:assessment` to read the same assessment locally. These checks cannot confirm that a vehicle ran.
 
 ### Follow a departure on this computer
 
@@ -214,6 +235,7 @@ $env:BROWSER_CHANNEL = 'webkit'
 npm run check
 ```
 
+- `npm run independent` reproduces all 274 predictions and the recorded scores. `npm run discrepancies` checks the eight unresolved boarding minutes against seven archive files. Both run before development startup and production builds. After building, `npm run boarding:audit` checks the published source digests and repeats the new predictions in both archive row orders.
 - `npm run north` and `npm run fresh` reproduce the [northern](validation/north/README.md) and [line 173](validation/fresh/README.md) first tests and separate stop ID retests during startup and builds. `npm run readiness` checks the existing production output against an independent build and the approved file inventory. [What the audit checks](validation/readiness/README.md). The full check includes all three.
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.

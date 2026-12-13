@@ -24,10 +24,36 @@ class DashboardServer(ThreadingHTTPServer):
     request_queue_size = max(64, ThreadingHTTPServer.request_queue_size)
 
 
+def _static_files(dist):
+    """Keep the running dashboard on one build, even during a later Vite rebuild."""
+    inventory = json.loads((ROOT / "validation/readiness/public.sha256.json").read_bytes())
+    # Only the public inventory and compiled resources belong in the static view.
+    # Current observations and local reports are looked up separately on every request.
+    names = ["index.html", *inventory]
+    assets = dist / "assets"
+    if assets.is_dir() and assets.resolve() == assets:
+        names.extend("assets/" + p.name for p in assets.iterdir()
+                     if re.fullmatch(r"[a-zA-Z0-9_-]+\.(?:js|css|woff2)", p.name))
+    files = {}
+    for name in names:
+        target = dist / name
+        if (target.resolve() != target or not target.is_relative_to(dist)
+                or target.suffix not in TYPES or not target.is_file()):
+            continue
+        data = target.read_bytes()
+        files["/" + name] = (data, target.suffix)
+    if "/index.html" not in files or "/monitor/demo.json" not in files:
+        raise ValueError("Build the app with npm run build before starting the monitor.")
+    html = files["/index.html"][0]
+    if (dist / "index.html").read_bytes() != html:
+        raise ValueError("Build changed while starting the monitor. Restart after the build completes.")
+    files["/index.html"] = (html.replace(b"</head>", b'<meta name="local-monitor" content="enabled"/></head>'), ".html")
+    return files
+
+
 def server(port, store, status, *, dist=ROOT / "dist"):
     dist = dist.resolve()
-    if not (dist / "index.html").is_file() or not (dist / "monitor/demo.json").is_file():
-        raise ValueError("Build the app with npm run build before starting the monitor.")
+    files = _static_files(dist)
     headers = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["headers"][0]["headers"]
 
     class Dashboard(BaseHTTPRequestHandler):
@@ -74,14 +100,6 @@ def server(port, store, status, *, dist=ROOT / "dist"):
                     return report, ".json"
             if path == "/":
                 path = "/index.html"
-            if not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+", path):
-                return None
-            target = (dist / path[1:]).resolve()
-            if not target.is_relative_to(dist) or target.suffix not in TYPES or not target.is_file():
-                return None
-            data = target.read_bytes()
-            if path == "/index.html":
-                data = data.replace(b"</head>", b'<meta name="local-monitor" content="enabled"/></head>')
-            return data, target.suffix
+            return files.get(path)
 
     return DashboardServer(("127.0.0.1", port), Dashboard)

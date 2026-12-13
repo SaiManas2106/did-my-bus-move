@@ -135,11 +135,14 @@ class Store:
             data = self.snapshot(db, mode=mode, interval=interval, due=due)
             if include_week and mode == "local":
                 from .transition import snapshot
+                from .assessment import assess
                 try:
                     data["pilotWeek"] = snapshot(data, db)
+                    data["pilotAssessment"] = assess(data["pilotWeek"])
                 except (KeyError, TypeError, ValueError):
                     # Preserve diagnostics and publication history on optional audit failure.
-                    data["pilotWeek"] = None
+                    data.setdefault("pilotWeek", None)
+                    data["pilotAssessment"] = None
             return data
 
     @staticmethod

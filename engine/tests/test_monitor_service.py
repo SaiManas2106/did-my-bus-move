@@ -163,6 +163,41 @@ class Service(unittest.TestCase):
             db.execute("UPDATE checks SET event=replace(event, '2026-12-10', '2026-12-11')")
         self.assertEqual(get("/monitor/current.json")[0], 503)
 
+    def test_dashboard_keeps_one_static_build_while_observations_stay_live(self):
+        assets = self.dist / "assets"
+        assets.mkdir()
+        (assets / "app-old.js").write_bytes(b"old")
+        (self.dist / "private.json").write_bytes(b"unlisted")
+        http = server(0, self.store, self.store.status, dist=self.dist)
+        self.addCleanup(http.server_close)
+        worker = Thread(target=http.serve_forever, daemon=True)
+        worker.start()
+        self.addCleanup(worker.join)
+        self.addCleanup(http.shutdown)
+
+        def get(target):
+            client = HTTPConnection("127.0.0.1", http.server_port, timeout=5)
+            try:
+                client.request("GET", target)
+                response = client.getresponse()
+                return response.status, response.read()
+            finally:
+                client.close()
+
+        original = get("/")
+        self.assertEqual(json.loads(get("/monitor/current.json")[1])["events"], [])
+        (assets / "app-old.js").rename(assets / "app-new.js")
+        (self.dist / "index.html").write_bytes(b"changed")
+        (self.dist / "monitor/demo.json").write_bytes(b"changed")
+        event = self.record(payload=encode({"note": "new"}))
+        self.assertEqual(get("/"), original)
+        self.assertEqual(get("/assets/app-old.js"), (200, b"old"))
+        self.assertEqual(get("/monitor/demo.json"), (200, b"{}"))
+        self.assertEqual(get("/assets/app-new.js")[0], 404)
+        self.assertEqual(get("/private.json")[0], 404)
+        self.assertEqual(json.loads(get("/monitor/current.json")[1])["events"], [event])
+        self.assertEqual(json.loads(get("/monitor/reports/" + event["id"] + ".json")[1]), {"note": "new"})
+
     def test_simultaneous_dashboard_loads_can_queue_before_the_next_accept(self):
         # Two tabs can each request six resources before the server thread
         # next runs. Fill that queue deterministically, without sleep timing.

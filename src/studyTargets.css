@@ -1,0 +1,31 @@
+.study-targets { background:white; border:1px solid var(--line); border-radius:17px; padding:16px 21px; margin-bottom:18px }
+.study-targets > div { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px }
+.study-targets h2 { font-size:18px; letter-spacing:-.3px }
+.study-targets a { display:inline-flex; gap:4px; color:var(--sea); align-items:center; min-height:32px; font-size:13px; font-weight:700 }
+.study-targets a:hover { text-decoration:underline }
+.study-targets dl { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:10px 0; gap:8px }
+.study-targets dl div { background:#f2f6f7; border-radius:12px; padding:12px }
+.study-targets dt { font-weight:680; font-size:13px }
+.study-targets dd { font-weight:750; font-size:24px; letter-spacing:-.5px }
+.study-targets dd small { font-size:13px; font-weight:560; display:inline-block; letter-spacing:0; color:#405968 }
+.study-targets dd:last-child { display:flex; align-items:center; gap:5px; font-size:12px; letter-spacing:0 }
+.study-targets dd:last-child svg { flex:none }
+.study-targets .met { color:#096058 }
+.study-targets .below { color:#913920 }
+.study-targets p { margin:0; font-size:13px; color:#405968 }
+.study-targets nav,.study-plan { display:flex; flex-wrap:wrap; gap:0 15px }
+.study-targets nav a { text-decoration:underline; text-underline-offset:3px }
+@media(max-width:980px) {
+  .study-targets dl { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .study-targets dl div:last-child { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:0 9px }
+}
+@media(max-width:560px) {
+  .study-targets { padding:12px }
+  .study-targets dl div { padding:9px }
+  .study-targets dd { font-size:20px }
+  .study-targets dd small { display:block }
+}
+@media(max-width:375px) {
+  .study-targets dt,.study-targets dd:last-child { font-size:12px }
+  .study-targets dl div { padding:7px }
+}
