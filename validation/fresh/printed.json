@@ -1,0 +1,134 @@
+{
+  "sources": {
+    "173": {
+      "festival": {
+        "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_173_260729_260801.pdf",
+        "sha256": "05eb71afc27cfc158451d3d8bc890f8ec9bc9f0b6c4bcb37b353ccd6b383be0f",
+        "accessible": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_173_260729_260801_tillganglig.pdf",
+        "accessibleSha256": "2dbc31fa7f57b6404afe87ffe5ea9394b7cd2e03de1d216349a287480937b689"
+      },
+      "regular": {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_173_260810_270613.pdf",
+        "sha256": "c295845f651b11fd396dc63e915c3456925c0e9cef7e26a350fbadd0a9a82206",
+        "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_173_260810_270613_Tillganglig.pdf",
+        "accessibleSha256": "e2266ad751a353129512220f263063d8b44416ee9f82b56a699d8aa1b78216d3"
+      }
+    },
+    "255": {
+      "regular": {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_255_260810_270613.pdf",
+        "sha256": "60d006946b3d813dd06453386b9015c2ce5bf23b3b8313fda0ca3227237163b5",
+        "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_255_260810_270613_Tillganglig.pdf",
+        "accessibleSha256": "1e5a586102d5da95c38e2a9a6771638c9d3e48b1a724cbd9a1540326fc10e923"
+      }
+    },
+    "256": {
+      "regular": {
+        "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_256_260810_270613.pdf",
+        "sha256": "f7660b8fbed8cf67af23a5449270dc3cd6c225ed735054d4bcd14eedae530c8b",
+        "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_256_260810_270613_Tillganglig.pdf",
+        "accessibleSha256": "36a659dfd2ac6aab5428d681db7287eb1da67c9c17b2b5ed2094d0829652856d"
+      }
+    }
+  },
+  "grids": {
+    "173": {
+      "stops": [
+        "Bygatan Tving",
+        "Fridlevstad",
+        "Rödeby centrum"
+      ],
+      "festival": {
+        "inbound": {
+          "page": 1,
+          "trips": [
+            "05:55 06:02 06:15",
+            "06:42 06:49 07:02",
+            "07:56 08:03 08:15",
+            "12:10 12:17 12:29",
+            "15:10 15:17 15:29",
+            "17:10 17:17 17:29",
+            "18:10 18:17 18:29"
+          ]
+        },
+        "outbound": {
+          "page": 4,
+          "trips": [
+            "06:56 07:03 07:13",
+            "11:26 11:33 11:43",
+            "14:28 14:35 14:43",
+            "16:39 16:46 16:54",
+            "17:38 17:45 17:53",
+            "18:55 19:02 19:12"
+          ]
+        }
+      },
+      "regular": {
+        "inbound": {
+          "page": 1,
+          "trips": [
+            "05:49 05:56 06:09",
+            "06:48 06:58 07:07",
+            "09:21 09:28 09:40",
+            "13:21 13:28 13:40",
+            "16:21 16:28 16:40"
+          ]
+        },
+        "outbound": {
+          "page": 3,
+          "trips": [
+            "06:45 06:52 07:00",
+            "08:45 08:52 09:02",
+            "12:45 12:52 13:00",
+            "14:50 14:57 15:07",
+            "15:50 15:57 16:05",
+            "16:50 16:57 17:05",
+            "19:14 19:21 19:31"
+          ]
+        }
+      }
+    },
+    "255": {
+      "stops": [
+        "Gärestad",
+        "Edestad",
+        "Johannishus station"
+      ],
+      "regular": {
+        "inbound": {
+          "page": 1,
+          "trips": [
+            "06:42 06:47 06:55",
+            "16:03 16:07 16:15"
+          ]
+        },
+        "outbound": {
+          "page": 1,
+          "trips": []
+        }
+      }
+    },
+    "256": {
+      "stops": [
+        "Gö vändplats",
+        "Kuggeboda",
+        "Listerby E22"
+      ],
+      "regular": {
+        "inbound": {
+          "page": 1,
+          "trips": [
+            "07:07 07:16 07:28"
+          ]
+        },
+        "outbound": {
+          "page": 2,
+          "trips": [
+            "16:38 16:50 16:58",
+            "17:39 17:50 -"
+          ]
+        }
+      }
+    }
+  }
+}
