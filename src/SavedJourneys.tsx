@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Bookmark, BookmarkCheck, ArrowRight } from 'lucide-react'
 import type { BoardingQuery, BoardingResult } from './boarding.ts'
 import { boardingExplanation } from './boardingText.ts'
@@ -183,18 +183,28 @@ function Card({journey:j,context,lang,remove,busy}:{
     // long enough to recognise the same advice in a new accepted report.
     if (!context.loading) prior.current=draft
   },[draft,context.loading])
-  // Expire the copy even between polls, and refresh a sleeping tab on return.
+  // The trip and midnight expire at the boundary. The last millisecond
+  // of each source freshness window is still valid (see recheck).
   const status=context.data
-  const deadline=context.mode==='local' && draft && status ? Math.min(
-    draft.deadline.instant,
+  const deadline=context.mode==='local' && decision!=='held' && status ? Math.min(
+    draft?.deadline.instant ?? Infinity,
     nextStockholmMidnight(now),
-    Date.parse(status.events[0].checked)+86400000,
-    status.nextCheck ? Date.parse(status.nextCheck)+60000 : Infinity,
+    Date.parse(status.events[0].checked)+86400001,
+    status.nextCheck ? Date.parse(status.nextCheck)+60001 : Infinity,
   ) : undefined
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     if (deadline===undefined) return
-    const update=()=>refresh(n=>n+1)
-    const timer=window.setTimeout(update,Math.max(1,deadline-Date.now()+1))
+    // Arm before paint. The cutoff may pass between render and commit.
+    // Recheck the wall clock on wake, including an early timer callback.
+    let timer:number|undefined
+    const arm=(resume=false)=>{
+      window.clearTimeout(timer)
+      const remaining=deadline-Date.now()
+      if (remaining>0) timer=window.setTimeout(arm,remaining)
+      if (remaining<=0 || resume) refresh(n=>n+1)
+    }
+    const update=()=>arm(true)
+    arm()
     window.addEventListener('pageshow',update)
     document.addEventListener('visibilitychange',update)
     return ()=>{

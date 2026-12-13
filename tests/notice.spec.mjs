@@ -131,6 +131,47 @@ test('a late poll cannot extend the preview even when its expiry is later',async
   await expect(page.locator('.saved-journey')).toContainText('out of date')
 })
 
+test('a late poll during the first render withdraws the preview without another clock tick',async({page})=>{
+  await page.clock.install({time:new Date('2026-12-14T05:33:40Z')})
+  await page.clock.pauseAt(new Date('2026-12-14T05:33:55Z'))
+  const data=await localMonitor(page)
+  data.nextCheck='2026-12-14T05:33:00Z'
+  // Make the first clock read after DOM insertion cross the cutoff.
+  // Leave the browser timers frozen so a delayed callback cannot mask it.
+  await page.addInitScript(()=>{
+    const read=Date.now.bind(Date)
+    let crossed=false
+    Date.now=()=>{
+      if (!crossed && document.querySelector('.notice-preview')) crossed=true
+      return read()+(crossed?5100:0)
+    }
+  })
+  await page.goto(local)
+  const card=page.locator('.saved-journey')
+  await expect(card).toContainText('out of date')
+  await expect(card).toHaveAttribute('data-decision','held')
+  await expect(panel(page)).toHaveCount(0)
+  await expect(card).not.toContainText('06:41')
+})
+
+test('an early timer still closes a late poll at the first invalid millisecond',async({page})=>{
+  await page.clock.install({time:new Date('2026-12-14T05:33:40Z')})
+  await page.clock.pauseAt(new Date('2026-12-14T05:33:55Z'))
+  const data=await localMonitor(page)
+  data.nextCheck='2026-12-14T05:33:00Z'
+  await page.addInitScript(()=>{
+    const schedule=window.setTimeout.bind(window)
+    window.setTimeout=(fn,ms,...args)=>schedule(fn,ms===5001?5000:ms,...args)
+  })
+  await page.goto(local)
+  await expect(panel(page)).toHaveCount(1,{timeout:20000})
+  await page.clock.runFor(5000)
+  await expect(panel(page)).toHaveCount(1)
+  await page.clock.runFor(1)
+  await expect(panel(page)).toHaveCount(0)
+  await expect(page.locator('.saved-journey')).toContainText('out of date')
+})
+
 test('repeated local checks preserve one preview while a hold withdraws it without reloading',async({page})=>{
   await page.clock.install({time:new Date('2026-12-14T05:33:40Z')})
   await page.clock.pauseAt(new Date('2026-12-14T05:33:55Z'))
