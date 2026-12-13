@@ -1,0 +1,52 @@
+.desk { padding:24px 0 42px }
+.desk-heading,.desk-heading h2,.desk-tools,.desk-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.desk-heading,.desk-tools { justify-content:space-between }
+.desk-heading h2 { font-size:22px; line-height:1.25; letter-spacing:-.4px; margin-bottom:5px }
+.desk-heading a,.study-work { color:#076158 }
+.desk-heading a:hover,.study-work:hover { text-decoration:underline }
+.desk-tools { margin:20px 0 16px; background:#e2f1ef; border-radius:14px; padding:15px 20px; gap:12px 22px }
+.desk-tools label,.desk-form label,.desk-data label { display:grid; min-width:0; gap:6px; font-weight:700 }
+.desk-tools label { flex:1 1 395px }
+.desk-tools span { font-weight:750; color:#114e4d }
+.desk-tools select,.desk-form textarea { width:100%; min-width:0; font:inherit; font-weight:525; background:white;
+  color:var(--ink); border:1px solid #94b5bb; min-height:44px; padding:9px 10px; border-radius:9px }
+.desk-form textarea { resize:vertical; display:block; font-size:16px }
+.desk-form label,.desk-data label { margin:14px 0 5px }
+.desk-form p { margin:6px 0 10px; line-height:1.55 }
+.desk-form h3 { font-size:19px; line-height:1.2; margin-bottom:9px }
+.desk-form small,.desk-data small { display:block; font-size:13px; color:#435d69 }
+.desk-state { background:#e3f2f0; border-radius:7px; color:#095450; display:inline-block; padding:5px 10px }
+.desk-body { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; gap:18px }
+.desk-form,.desk-data { min-width:0; border-radius:16px; padding:21px 23px; border:1px solid #d6e2e4; background:white }
+.desk button { min-height:43px; border:1px solid #aac3c7; background:white; padding:9px 13px; border-radius:10px; color:#134e55 }
+.desk button.desk-primary { background:#09645d; color:white; border-color:#09645d }
+.desk button:disabled { opacity:.63; cursor:default }
+.desk button:hover:enabled { box-shadow:inset 0 0 0 2px #689c99 }
+.desk-form .desk-actions { margin-top:17px }
+.desk-history { margin-top:12px; border-top:1px solid #e3eaec }
+.desk-history div { padding:9px 11px; background:#f2f7f8; margin-bottom:8px; border-radius:8px }
+.desk-history time { display:block; color:#475e6a; font-size:13px }
+.desk-history p { color:var(--ink); margin-bottom:0; white-space:pre-wrap }
+.desk-data { margin-top:15px; padding-block:15px }
+.desk-data label { display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+.desk-data input { max-width:100%; font:inherit }
+.desk-data details { margin-top:4px }
+.desk-data details button { margin:10px 0; color:#7f2b1f }
+.desk-related { display:grid; gap:4px; background:#f0f6f7; border-radius:11px; padding:9px 12px; margin:4px 0 12px }
+.desk .desk-related button { background:transparent; min-height:36px; border:none; justify-content:flex-start; text-align:left; padding:3px 0 }
+.desk .desk-related button:hover:enabled { text-decoration:underline; box-shadow:none }
+.desk .desk-warning,.desk .desk-feedback { color:#5f3d09; background:#fff1cf; border-radius:12px; margin:12px 0; padding:12px 16px }
+.desk .desk-feedback[role=status] { color:#095450; background:#e3f2f0 }
+.acc-explain:has(.study-work) { flex-wrap:wrap }
+@media(max-width:900px){
+  .desk-body { grid-template-columns:minmax(0,1fr) }
+  .desk { max-width:680px }
+}
+@media(max-width:550px){
+  .desk-tools,.desk-form,.desk-data { padding:14px }
+  .desk-heading h2 { font-size:19px }
+  .desk-tools { gap:10px }
+  .desk-tools button { font-size:13px }
+  .desk-actions button,.desk-data input { width:100% }
+  .desk-tools label { flex-basis:100% }
+}

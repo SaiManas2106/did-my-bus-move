@@ -12,6 +12,7 @@ from .lag import read_lag, TRANSITION
 from .run import ClockRollback, check, iso, next_due, utcnow
 from .server import server, ROOT
 from .store import IntegrityError, Store
+from .transition import read_transition
 
 DEFAULT_INTERVAL = 360
 
@@ -28,10 +29,10 @@ class Poller:
         self.due = next_due(history[0], interval) if history else now()
         self.retrying = False
 
-    def status(self):
+    def status(self, *, include_week=False):
         retrying = self.retrying
         due = self.due
-        data = self.store.status(interval=self.interval, due=iso(due))
+        data = self.store.status(interval=self.interval, due=iso(due), include_week=include_week)
         if retrying or self.retrying:
             data["retrying"] = True
         return data
@@ -40,7 +41,7 @@ class Poller:
         """One due check at most, including after sleep or restart."""
         if self.now() >= self.due:
             try:
-                event = check(self.store, scheduled_interval=self.interval)
+                event = check(self.store, scheduled_interval=self.interval, capture_week=True)
                 if event is None:
                     event = self.store.status()["events"][0]
                 else:
@@ -62,7 +63,7 @@ class Poller:
 
 def main(args=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command", choices=["once", "status", "watch", "serve", "rebaseline", "lag"])
+    cli.add_argument("command", choices=["once", "status", "watch", "serve", "rebaseline", "lag", "transition"])
     cli.add_argument("--service-date", help="Stockholm service date for the lag report, YYYY-MM-DD")
     cli.add_argument("--directory", type=Path, default=ROOT / "reports" / "monitor")
     cli.add_argument("--port", type=int, default=5187)
@@ -81,9 +82,12 @@ def main(args=None):
         return 0
     if opts.service_date is not None:
         cli.error("--service-date applies only to the lag report.")
+    if opts.command == "transition":
+        print(json.dumps(read_transition(folder), ensure_ascii=False, indent=2))
+        return 0
     store = Store(folder)
     if opts.command in {"once", "rebaseline"}:
-        event = check(store, rebaseline=opts.command == "rebaseline")
+        event = check(store, rebaseline=opts.command == "rebaseline", capture_week=True)
         log_event(event)
         return {"failed": 1, "held": 2}.get(event["status"], 0)
     if opts.command == "status":

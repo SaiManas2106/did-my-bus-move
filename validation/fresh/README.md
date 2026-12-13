@@ -4,6 +4,8 @@
 
 Open **Historical accuracy** and select the study for lines 173, 255 and 256. Try **P08** for a detected change from Fridlevstad, **P01** for an unresolved name, **P19** for a one-minute discrepancy and **Q25** for an unchanged minute. The [full results](result.json) preserve every question.
 
+**Separate [Tving retest](STOPS.md).** Checking the nine ordered calls on line 173 raised coverage from 12 to 24 of 26 changed departures and from 21 to 33 of 33 controls. P19 and P25 remain open. The table below preserves the first test. The [retest](retest.json) uses the same departures after the first results were known.
+
 | Travel dates in 2026 | Line | Changes found | Correctly quiet | No answer | False warning | Wrongly quiet |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 31 July → 20 November | 173 | 12 / 26 | — | 14 | — | 0 |

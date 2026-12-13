@@ -6,6 +6,8 @@
 .analysis-nav {
   border-radius:14px; background:#fff; border:1px solid #c9dedf; padding:4px; gap:3px
 }
+.qa-operator { color:#095450; font-size:14px; margin-top:5px }
+.qa-operator:hover { text-decoration:underline }
 .analysis-nav button { gap:7px; padding:7px 14px; font-size:14px; border-radius:10px; min-height:38px }
 .analysis-nav button[aria-pressed=true],.qa-action.dark,.qa-switch button[aria-pressed=true] {
   background:#143849; color:white

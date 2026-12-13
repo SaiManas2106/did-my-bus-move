@@ -18,6 +18,22 @@ export function accuracyText(lang: Language) {
     saveRetest: en ? 'Download Saturday retest' : 'Hämta lördagens omtest',
     saturdayDay: en ? 'Saturday' : 'Lördag',
     sunday: en ? 'Sunday' : 'Söndag',
+    freshChange: en ? 'New comparison' : 'Ny jämförelse',
+    freshControl: en ? 'Same timetable' : 'Samma tidtabell',
+    freshChangeHint: en ? 'We set the selection rules and recorded the printed times before scoring the archive predictions. Unanswered questions count in the total.'
+      : 'Vi bestämde urvalet och noterade tidtabellens tider före utvärderingen. Obesvarade frågor ingår i summan.',
+    freshControlHint: en ? 'The printed times stayed the same. A warning here would be a false alarm.'
+      : 'De tryckta tiderna var oförändrade. En varning här vore ett falsklarm.',
+    methodFresh: en ? 'These lines were outside the earlier boarding tests. The first test used the published stop rules. The retest added a check for Tving Bygatan. Each question concerns a boarding minute and the same bus can appear more than once. The November timetable appears in both comparisons.'
+      : 'De här linjerna ingick inte i de tidigare påstigningstesterna. Det första testet använde de publicerade reglerna för hållplatser. I omtestet lade vi till en kontroll av Tving Bygatan. Varje fråga gäller en avgångstid. Samma buss kan förekomma flera gånger. Båda jämförelserna använder novembertidtabellen.',
+    freshRevised: en ? 'Same questions after checking Tving Bygatan on line 173. The separate stop Tving has its own ID. Only the first test uses unseen questions.'
+      : 'Samma frågor efter kontroll av Tving Bygatan på linje 173. Hållplatsen Tving har ett eget id. Endast det första testet gäller nya frågor.',
+    tvingHint: en ? 'Two boarding times on one trip remain unresolved. The printed time is one minute later at both stops.'
+      : 'Två avgångstider på en och samma tur är fortfarande oklara. Den tryckta tiden är en minut senare vid båda hållplatserna.',
+    northRevised: en ? 'We rechecked the same questions after verifying Brömsebro and Holmsjö against the stop IDs and order on each route. This is a retest on known cases.'
+      : 'Vi prövade samma frågor igen efter kontroll av hållplats-id och ordningsföljd för Brömsebro och Holmsjö på varje linje. Det här är ett omtest av kända fall.',
+    northRetest: en ? 'Stop ID retest' : 'Omtest med hållplats-id',
+    northHint: en ? 'An exact boarding time is still required. A nearby departure does not confirm the printed time.' : 'En exakt avgångstid krävs fortfarande. En närliggande avgång bekräftar inte den tryckta tiden.',
     northChange: en ? 'New routes' : 'Nya linjer',
     northControl: en ? 'Same timetable' : 'Samma tidtabell',
     northDates: en ? ['31 Jul – 20 Nov 2026','20 Nov – 4 Dec 2026'] : ['31 juli – 20 nov 2026','20 nov – 4 dec 2026'],

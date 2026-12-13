@@ -208,7 +208,7 @@ def _evaluate(event, old, baseline, incoming, today, start, scratch, rebaseline,
 
 
 def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, rebaseline=False,
-          scheduled_interval=None):
+          scheduled_interval=None, capture_week=False):
     """Check all three lines for seven Stockholm service days. Never send alerts.
 
     The optional dependencies allow an isolated deterministic replay. Production
@@ -284,6 +284,13 @@ def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, re
         if event["status"] == "failed":
             raw = replacement = None
             event.update(report=False, inputs=None, skipped=[], diagnostics=[])
+        if capture_week and not event["issue"]:
+            from .transition import capture, DATES
+            if start <= max(DATES) and start + timedelta(days=DAYS-1) >= min(DATES):
+                payload = replacement[1] if replacement else baseline
+                evidence = capture(payload, event["version"], event["start"])
+                if evidence:
+                    event["pilotEvidence"] = evidence
         event["checked"] = iso(now or utcnow())
         if event["checked"] < iso(when):
             raise ClockRollback("Clock moved backwards during the check")

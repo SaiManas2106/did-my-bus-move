@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight, ArrowUpRight, Bell, BusFront, CalendarDays, CalendarCheck2, ChartColumn, Check,
@@ -15,9 +15,15 @@ import {
 import { words, dateText, travelDateText, summary, shareText } from './messages.ts'
 import { Comparison } from './Comparison.tsx'
 import { Monitor } from './Monitor.tsx'
-import { Accuracy } from './Accuracy.tsx'
 import './comparison.css'
 import './navigation.css'
+
+// The evidence panels and the operator journal are only needed on the study page.
+const Accuracy = lazy(()=>import('./Accuracy.tsx').then(module=>({default:module.Accuracy})).catch(()=>({
+  default:({lang}:{lang:Language})=><main className="wrap" role="alert">{lang==='en'
+    ?'The evaluation could not be loaded. Reload to try again.'
+    :'Utvärderingen kunde inte laddas. Ladda om sidan för att försöka igen.'}</main>
+})))
 
 const site = publicOrigin(import.meta.env.VITE_PUBLIC_ORIGIN)
 const startingView = new URLSearchParams(location.search).get('view')
@@ -224,7 +230,9 @@ function App() {
         </div>
       </div>
     </header>
-    {accuracy ? <Accuracy lang={lang}/> : monitoring ? <Monitor lang={lang} today={today}/> : toolView ? <Comparison lang={lang} today={today} quality={quality} setQuality={setQuality}/> : <main>
+    {accuracy ? <Suspense fallback={<p className="wrap" role="status">{lang==='en'?'Loading the evaluation…':'Laddar utvärderingen…'}</p>}>
+      <Accuracy lang={lang}/>
+    </Suspense> : monitoring ? <Monitor lang={lang} today={today}/> : toolView ? <Comparison lang={lang} today={today} quality={quality} setQuality={setQuality}/> : <main>
       <section className="hero">
         <div className="wrap">
           <div className="intro">

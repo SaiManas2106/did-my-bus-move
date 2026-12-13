@@ -9,6 +9,7 @@ export type Issue = typeof issues[number]
 export type Diagnostic = {kind:'missing'|'drop'|'surge', date:string, route:string, old:number, new:number}
 export type Check = {
   resetFrom?:string
+  pilotEvidence?:unknown
   id:string, checked:string, status:Status, version:string|null, previous:string|null, digest:string|null,
   published:string|null, start:string, end:string, issue:Issue|null, report:boolean, skipped:string[], diagnostics:Diagnostic[]
   inputs:[string,string]|null
@@ -23,11 +24,12 @@ export interface MonitorData {
   retrying?:boolean
   latestPublication?:string
   publicationLag?:unknown
+  pilotWeek?:unknown
   historyPruned?:unknown
   events:Check[]
 }
 
-function object(value:unknown): value is Record<string,unknown> {
+export function object(value:unknown): value is Record<string,unknown> {
   return value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype
 }
 
@@ -137,7 +139,7 @@ export function monitorReport(value:unknown, event:Check, routes:string[]):Sched
 
 // Independently reconstruct the downloadable evidence from validated events.
 // Reject even a plausible stale summary without disabling the rest of the monitor.
-function sameEvidence(expected:unknown, supplied:unknown):boolean {
+export function sameEvidence(expected:unknown, supplied:unknown):boolean {
   if (Array.isArray(expected)) return Array.isArray(supplied) && expected.length===supplied.length &&
     expected.every((value,i)=>sameEvidence(value,supplied[i]))
   if (!object(expected)) return expected===supplied

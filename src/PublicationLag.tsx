@@ -1,9 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, Download, History } from 'lucide-react'
 import { checkedPublicationLag, type MonitorData } from './monitor.ts'
 import { labels } from './monitorText.ts'
 import { dateLabel, type Language } from './schedule.ts'
 import './publicationLag.css'
+
+const TransitionReview=lazy(()=>import('./TransitionReview.tsx').catch(()=>({
+  default:({lang}:{lang:Language})=><p className="lag-invalid" role="status" id="transition">
+    {lang==='sv'?'Försöksveckan kunde inte laddas.':'The pilot week could not be loaded.'}
+  </p>,
+})))
 
 const copy={
   en:{
@@ -75,7 +81,7 @@ export function PublicationLag({data,lang}:{data:MonitorData, lang:Language}){
     const hours=Math.floor(seconds/3600), minutes=Math.floor(seconds%3600/60)
     return [hours?hours+' '+t.hour:'',minutes?minutes+' min':'',seconds%60 || !seconds?seconds%60+' s':''].filter(Boolean).join(' ')
   }
-  return <details id="publication" ref={panel} className="lag">
+  return <><details id="publication" ref={panel} className="lag">
     <summary><History aria-hidden size={20}/><strong>{t.title}</strong>
       <span>{editions.length?date(editions[0].published)+' · '+t[editions[0].outcome]:t.unknown}</span>
       <ChevronDown aria-hidden size={18}/></summary>
@@ -129,4 +135,6 @@ export function PublicationLag({data,lang}:{data:MonitorData, lang:Language}){
       </li>)}</ol>
     </details>}
   </details>
+    {data.pilotWeek!==undefined&&<Suspense fallback={null}><TransitionReview data={data} lang={lang}/></Suspense>}
+  </>
 }

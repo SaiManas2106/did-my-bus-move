@@ -64,7 +64,7 @@ def server(port, store, status, *, dist=ROOT / "dist"):
                 return None
             path = urlsplit(self.path).path
             if path == "/monitor/current.json":
-                data = status()
+                data = status(include_week=True)
                 if data["mode"] == "local":
                     data = {**data, "publicationLag": publication_lag(data)}
                 return encode(data), ".json"

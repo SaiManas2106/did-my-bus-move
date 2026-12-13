@@ -10,6 +10,7 @@ const results = {
   sunday:['sunday/result'],
   west:['west/result'],
   north:['north/result'],
+  fresh:['fresh/result'],
   original:['accuracy/observed'],
 }
 

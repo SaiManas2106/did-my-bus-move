@@ -1,0 +1,2124 @@
+{
+  "format": "fresh-retest/1",
+  "baseline": "3a10ba4a907300fda7f86225efa08ade07091041",
+  "fixtures": {
+    "20260730": "eaf5e4f801009b8323a0a493e6c721d59f858c6880f673b0dc3a56bb044808c1",
+    "20261119": "ed8c5aaa95fb728780a974b994e7e8229f49bfb8462200f5e3de8029e82b84f2",
+    "20261203": "f38bb5697f1ed9a53a3497209d8343d8d34f12ea4ca6956238ffe3b3ce89d6d2"
+  },
+  "printedSha256": "b2b95e7cd21b349beaa6c27e4ebd9f1fffcf120817e0f0629c2b83e15d05bae4",
+  "firstSha256": "9ada01f45f0a823eac221358d266620666b63e4a5d3ef6997b637a4177cb93f1",
+  "resultSha256": "1968f6acb17ea154b5b67885abbe5a56521aebff80ff831a0b1562b98feff826",
+  "freshChange": {
+    "dates": [
+      "2026-07-31",
+      "2026-11-20"
+    ],
+    "snapshots": [
+      "20260730",
+      "20261119"
+    ],
+    "sources": {
+      "173": [
+        {
+          "url": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_173_260729_260801.pdf",
+          "sha256": "05eb71afc27cfc158451d3d8bc890f8ec9bc9f0b6c4bcb37b353ccd6b383be0f",
+          "accessible": "https://www.blekingetrafiken.se/contentassets/6d6ced89643c4e1ebe231cd0810e7eb3/regionbuss_173_260729_260801_tillganglig.pdf",
+          "accessibleSha256": "2dbc31fa7f57b6404afe87ffe5ea9394b7cd2e03de1d216349a287480937b689"
+        },
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_173_260810_270613.pdf",
+          "sha256": "c295845f651b11fd396dc63e915c3456925c0e9cef7e26a350fbadd0a9a82206",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_173_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "e2266ad751a353129512220f263063d8b44416ee9f82b56a699d8aa1b78216d3"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "05:55",
+        "threshold": "05:55",
+        "retained": false,
+        "firstAfter": "06:48",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "05:49",
+        "later": "06:48",
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "22587173010002",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P01",
+        "first": [
+          "05:55",
+          "06:48"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "06:42",
+        "threshold": "06:42",
+        "retained": false,
+        "firstAfter": "06:48",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "05:49",
+        "later": "06:48",
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "22587173000003",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P02",
+        "first": [
+          "06:42",
+          "06:48"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "07:56",
+        "threshold": "07:56",
+        "retained": false,
+        "firstAfter": "09:21",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "07:46",
+        "later": "09:21",
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "22587173000005",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P03",
+        "first": [
+          "07:56",
+          "09:21"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "12:10",
+        "threshold": "12:10",
+        "retained": false,
+        "firstAfter": "13:21",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "13:21",
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "22587173010009",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P04",
+        "first": [
+          "12:10",
+          "13:21"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "15:10",
+        "threshold": "15:10",
+        "retained": false,
+        "firstAfter": "16:21",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "13:21",
+        "later": "16:21",
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "22587173000009",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P05",
+        "first": [
+          "15:10",
+          "16:21"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "17:10",
+        "threshold": "17:10",
+        "retained": false,
+        "firstAfter": null,
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "16:21",
+        "later": null,
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "22587173010007",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P06",
+        "first": [
+          "17:10",
+          null
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "18:10",
+        "threshold": "18:10",
+        "retained": false,
+        "firstAfter": null,
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "16:21",
+        "later": null,
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "22587173010008",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P07",
+        "first": [
+          "18:10",
+          null
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "06:02",
+        "threshold": "06:02",
+        "retained": false,
+        "firstAfter": "06:58",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "05:56",
+        "later": "06:58",
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "22587173010002",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P08",
+        "first": [
+          "06:02",
+          "06:58"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "06:49",
+        "threshold": "06:49",
+        "retained": false,
+        "firstAfter": "06:58",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "05:56",
+        "later": "06:58",
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "22587173000003",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P09",
+        "first": [
+          "06:49",
+          "06:58"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "08:03",
+        "threshold": "08:03",
+        "retained": false,
+        "firstAfter": "09:28",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "07:56",
+        "later": "09:28",
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "22587173000005",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P10",
+        "first": [
+          "08:03",
+          "09:28"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "12:17",
+        "threshold": "12:17",
+        "retained": false,
+        "firstAfter": "13:28",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "13:28",
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "22587173010009",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P11",
+        "first": [
+          "12:17",
+          "13:28"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "15:17",
+        "threshold": "15:17",
+        "retained": false,
+        "firstAfter": "16:28",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "13:28",
+        "later": "16:28",
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "22587173000009",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P12",
+        "first": [
+          "15:17",
+          "16:28"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "17:17",
+        "threshold": "17:17",
+        "retained": false,
+        "firstAfter": null,
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "16:28",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "22587173010007",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P13",
+        "first": [
+          "17:17",
+          null
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "18:17",
+        "threshold": "18:17",
+        "retained": false,
+        "firstAfter": null,
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "16:28",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "22587173010008",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P14",
+        "first": [
+          "18:17",
+          null
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "06:56",
+        "threshold": "06:56",
+        "retained": false,
+        "firstAfter": "08:45",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": "06:45",
+        "later": "08:45",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "22587173000002",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P15",
+        "first": [
+          "06:56",
+          "08:45"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "11:26",
+        "threshold": "11:26",
+        "retained": false,
+        "firstAfter": "12:45",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": "12:45",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "22587173010016",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P16",
+        "first": [
+          "11:26",
+          "12:45"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "14:28",
+        "threshold": "14:28",
+        "retained": false,
+        "firstAfter": "14:50",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": "12:45",
+        "later": "14:50",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "22587173000006",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P17",
+        "first": [
+          "14:28",
+          "14:50"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "16:39",
+        "threshold": "16:39",
+        "retained": false,
+        "firstAfter": "16:50",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": "15:50",
+        "later": "16:50",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "22587173010014",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P18",
+        "first": [
+          "16:39",
+          "16:50"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "17:38",
+        "threshold": "17:38",
+        "retained": false,
+        "firstAfter": "19:14",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unavailable",
+        "sample": "fresh",
+        "id": "P19",
+        "first": [
+          "18:55",
+          "19:14"
+        ],
+        "outcome": "missing",
+        "review": {
+          "nearby": [
+            {
+              "trip": "22587173010013",
+              "at": "17:37"
+            }
+          ]
+        }
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "18:55",
+        "threshold": "18:55",
+        "retained": false,
+        "firstAfter": "19:14",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": "19:14",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "22587173000012",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P20",
+        "first": [
+          "18:55",
+          "19:14"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "07:03",
+        "threshold": "07:03",
+        "retained": false,
+        "firstAfter": "08:52",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": "06:52",
+        "later": "08:52",
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "22587173000002",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P21",
+        "first": [
+          "07:03",
+          "08:52"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "11:33",
+        "threshold": "11:33",
+        "retained": false,
+        "firstAfter": "12:52",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": "12:52",
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "22587173010016",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P22",
+        "first": [
+          "11:33",
+          "12:52"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "14:35",
+        "threshold": "14:35",
+        "retained": false,
+        "firstAfter": "14:57",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": "12:52",
+        "later": "14:57",
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "22587173000006",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P23",
+        "first": [
+          "14:35",
+          "14:57"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "16:46",
+        "threshold": "16:46",
+        "retained": false,
+        "firstAfter": "16:57",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": "15:57",
+        "later": "16:57",
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "22587173010014",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P24",
+        "first": [
+          "16:46",
+          "16:57"
+        ],
+        "outcome": "hit"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "17:45",
+        "threshold": "17:45",
+        "retained": false,
+        "firstAfter": "19:21",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": null,
+        "newId": null,
+        "anchors": 0,
+        "sameMinute": 0,
+        "decision": "missing",
+        "reason": "unavailable",
+        "sample": "fresh",
+        "id": "P25",
+        "first": [
+          "19:02",
+          "19:21"
+        ],
+        "outcome": "missing",
+        "review": {
+          "nearby": [
+            {
+              "trip": "22587173010013",
+              "at": "17:44"
+            }
+          ]
+        }
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "19:02",
+        "threshold": "19:02",
+        "retained": false,
+        "firstAfter": "19:21",
+        "pages": [
+          4,
+          3
+        ],
+        "earlier": null,
+        "later": "19:21",
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "22587173000012",
+        "newId": null,
+        "anchors": 1,
+        "sameMinute": 0,
+        "decision": "warn",
+        "reason": "absent",
+        "sample": "fresh",
+        "id": "P26",
+        "first": [
+          "19:02",
+          "19:21"
+        ],
+        "outcome": "hit"
+      }
+    ],
+    "scores": {
+      "all": {
+        "hit": 24,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 0,
+        "held": 0,
+        "missing": 2,
+        "disputed": 0,
+        "changed": 26,
+        "heldChanged": 0,
+        "missingChanged": 2,
+        "retained": 0,
+        "heldRetained": 0,
+        "missingRetained": 0,
+        "decided": 24,
+        "labelled": 26,
+        "firstMatches": 46,
+        "firstTotal": 48,
+        "disputedWarnings": 0
+      },
+      "173": {
+        "hit": 24,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 0,
+        "held": 0,
+        "missing": 2,
+        "disputed": 0,
+        "changed": 26,
+        "heldChanged": 0,
+        "missingChanged": 2,
+        "retained": 0,
+        "heldRetained": 0,
+        "missingRetained": 0,
+        "decided": 24,
+        "labelled": 26,
+        "firstMatches": 46,
+        "firstTotal": 48,
+        "disputedWarnings": 0
+      }
+    }
+  },
+  "freshControl": {
+    "dates": [
+      "2026-11-20",
+      "2026-12-04"
+    ],
+    "snapshots": [
+      "20261119",
+      "20261203"
+    ],
+    "sources": {
+      "173": [
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_173_260810_270613.pdf",
+          "sha256": "c295845f651b11fd396dc63e915c3456925c0e9cef7e26a350fbadd0a9a82206",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_173_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "e2266ad751a353129512220f263063d8b44416ee9f82b56a699d8aa1b78216d3"
+        },
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_173_260810_270613.pdf",
+          "sha256": "c295845f651b11fd396dc63e915c3456925c0e9cef7e26a350fbadd0a9a82206",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_173_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "e2266ad751a353129512220f263063d8b44416ee9f82b56a699d8aa1b78216d3"
+        }
+      ],
+      "255": [
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_255_260810_270613.pdf",
+          "sha256": "60d006946b3d813dd06453386b9015c2ce5bf23b3b8313fda0ca3227237163b5",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_255_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "1e5a586102d5da95c38e2a9a6771638c9d3e48b1a724cbd9a1540326fc10e923"
+        },
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_255_260810_270613.pdf",
+          "sha256": "60d006946b3d813dd06453386b9015c2ce5bf23b3b8313fda0ca3227237163b5",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_255_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "1e5a586102d5da95c38e2a9a6771638c9d3e48b1a724cbd9a1540326fc10e923"
+        }
+      ],
+      "256": [
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_256_260810_270613.pdf",
+          "sha256": "f7660b8fbed8cf67af23a5449270dc3cd6c225ed735054d4bcd14eedae530c8b",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_256_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "36a659dfd2ac6aab5428d681db7287eb1da67c9c17b2b5ed2094d0829652856d"
+        },
+        {
+          "url": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_256_260810_270613.pdf",
+          "sha256": "f7660b8fbed8cf67af23a5449270dc3cd6c225ed735054d4bcd14eedae530c8b",
+          "accessible": "https://www.blekingetrafiken.se/Print4Web/Regionbuss/260810_270613/Regionbuss_256_260810_270613_Tillganglig.pdf",
+          "accessibleSha256": "36a659dfd2ac6aab5428d681db7287eb1da67c9c17b2b5ed2094d0829652856d"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "05:49",
+        "threshold": "05:49",
+        "retained": true,
+        "firstAfter": "05:49",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "06:48",
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "100173000001000002",
+        "newId": "100173000001000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q01",
+        "first": [
+          "05:49",
+          "05:49"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "06:48",
+        "threshold": "06:48",
+        "retained": true,
+        "firstAfter": "06:48",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "05:49",
+        "later": "07:46",
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "100173000003000003",
+        "newId": "100173000003000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q02",
+        "first": [
+          "06:48",
+          "06:48"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "09:21",
+        "threshold": "09:21",
+        "retained": true,
+        "firstAfter": "09:21",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "07:46",
+        "later": null,
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "100173000507000002",
+        "newId": "100173000507000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q03",
+        "first": [
+          "09:21",
+          "09:21"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "13:21",
+        "threshold": "13:21",
+        "retained": true,
+        "firstAfter": "13:21",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "100173000009000001",
+        "newId": "100173000009000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q04",
+        "first": [
+          "13:21",
+          "13:21"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Bygatan Tving",
+        "to": "Fridlevstad",
+        "before": "16:21",
+        "threshold": "16:21",
+        "retained": true,
+        "firstAfter": "16:21",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": "Tving Bygatan → Fridlevstad",
+        "split": null,
+        "originId": "740024914",
+        "destinationId": "740010377",
+        "oldId": "100173000011000004",
+        "newId": "100173000011000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q05",
+        "first": [
+          "16:21",
+          "16:21"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "05:56",
+        "threshold": "05:56",
+        "retained": true,
+        "firstAfter": "05:56",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "06:58",
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "100173000001000002",
+        "newId": "100173000001000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q06",
+        "first": [
+          "05:56",
+          "05:56"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "06:58",
+        "threshold": "06:58",
+        "retained": true,
+        "firstAfter": "06:58",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "05:56",
+        "later": "07:56",
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "100173000003000003",
+        "newId": "100173000003000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q07",
+        "first": [
+          "06:58",
+          "06:58"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "09:28",
+        "threshold": "09:28",
+        "retained": true,
+        "firstAfter": "09:28",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "07:56",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "100173000507000002",
+        "newId": "100173000507000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q08",
+        "first": [
+          "09:28",
+          "09:28"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "13:28",
+        "threshold": "13:28",
+        "retained": true,
+        "firstAfter": "13:28",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "100173000009000001",
+        "newId": "100173000009000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q09",
+        "first": [
+          "13:28",
+          "13:28"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Rödeby centrum",
+        "before": "16:28",
+        "threshold": "16:28",
+        "retained": true,
+        "firstAfter": "16:28",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740000521",
+        "oldId": "100173000011000004",
+        "newId": "100173000011000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q10",
+        "first": [
+          "16:28",
+          "16:28"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "06:45",
+        "threshold": "06:45",
+        "retained": true,
+        "firstAfter": "06:45",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": "08:45",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "100173000002000004",
+        "newId": "100173000002000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q11",
+        "first": [
+          "06:45",
+          "06:45"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "08:45",
+        "threshold": "08:45",
+        "retained": true,
+        "firstAfter": "08:45",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": "06:45",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "100173000504000002",
+        "newId": "100173000504000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q12",
+        "first": [
+          "08:45",
+          "08:45"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "12:45",
+        "threshold": "12:45",
+        "retained": true,
+        "firstAfter": "12:45",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "100173000006000001",
+        "newId": "100173000006000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q13",
+        "first": [
+          "12:45",
+          "12:45"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "14:50",
+        "threshold": "14:50",
+        "retained": true,
+        "firstAfter": "14:50",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": "15:50",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "100173000008000004",
+        "newId": "100173000008000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q14",
+        "first": [
+          "14:50",
+          "14:50"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "15:50",
+        "threshold": "15:50",
+        "retained": true,
+        "firstAfter": "15:50",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": "14:50",
+        "later": "16:50",
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "100173000010000004",
+        "newId": "100173000010000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q15",
+        "first": [
+          "15:50",
+          "15:50"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "16:50",
+        "threshold": "16:50",
+        "retained": true,
+        "firstAfter": "16:50",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": "15:50",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "100173000012000002",
+        "newId": "100173000012000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q16",
+        "first": [
+          "16:50",
+          "16:50"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Rödeby centrum",
+        "to": "Fridlevstad",
+        "before": "19:14",
+        "threshold": "19:14",
+        "retained": true,
+        "firstAfter": "19:14",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740000521",
+        "destinationId": "740010377",
+        "oldId": "100173000014000003",
+        "newId": "100173000014000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q17",
+        "first": [
+          "19:14",
+          "19:14"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "06:52",
+        "threshold": "06:52",
+        "retained": true,
+        "firstAfter": "06:52",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": "08:52",
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "100173000002000004",
+        "newId": "100173000002000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q18",
+        "first": [
+          "06:52",
+          "06:52"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "08:52",
+        "threshold": "08:52",
+        "retained": true,
+        "firstAfter": "08:52",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": "06:52",
+        "later": null,
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "100173000504000002",
+        "newId": "100173000504000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q19",
+        "first": [
+          "08:52",
+          "08:52"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "12:52",
+        "threshold": "12:52",
+        "retained": true,
+        "firstAfter": "12:52",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "100173000006000001",
+        "newId": "100173000006000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q20",
+        "first": [
+          "12:52",
+          "12:52"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "14:57",
+        "threshold": "14:57",
+        "retained": true,
+        "firstAfter": "14:57",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": "15:57",
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "100173000008000004",
+        "newId": "100173000008000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q21",
+        "first": [
+          "14:57",
+          "14:57"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "15:57",
+        "threshold": "15:57",
+        "retained": true,
+        "firstAfter": "15:57",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": "14:57",
+        "later": "16:57",
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "100173000010000004",
+        "newId": "100173000010000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q22",
+        "first": [
+          "15:57",
+          "15:57"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "16:57",
+        "threshold": "16:57",
+        "retained": true,
+        "firstAfter": "16:57",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": "15:57",
+        "later": null,
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "100173000012000002",
+        "newId": "100173000012000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q23",
+        "first": [
+          "16:57",
+          "16:57"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "173",
+        "from": "Fridlevstad",
+        "to": "Bygatan Tving",
+        "before": "19:21",
+        "threshold": "19:21",
+        "retained": true,
+        "firstAfter": "19:21",
+        "pages": [
+          3,
+          3
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": "Fridlevstad → Tving Bygatan",
+        "split": null,
+        "originId": "740010377",
+        "destinationId": "740024914",
+        "oldId": "100173000014000003",
+        "newId": "100173000014000004",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q24",
+        "first": [
+          "19:21",
+          "19:21"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "255",
+        "from": "Gärestad",
+        "to": "Edestad",
+        "before": "06:42",
+        "threshold": "06:42",
+        "retained": true,
+        "firstAfter": "06:42",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010501",
+        "destinationId": "740023343",
+        "oldId": "100255000001000001",
+        "newId": "100255000001000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q25",
+        "first": [
+          "06:42",
+          "06:42"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "255",
+        "from": "Gärestad",
+        "to": "Edestad",
+        "before": "16:03",
+        "threshold": "16:03",
+        "retained": true,
+        "firstAfter": "16:03",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "15:03",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010501",
+        "destinationId": "740023343",
+        "oldId": "100255000017000001",
+        "newId": "100255000017000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q26",
+        "first": [
+          "16:03",
+          "16:03"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "255",
+        "from": "Edestad",
+        "to": "Johannishus station",
+        "before": "06:47",
+        "threshold": "06:47",
+        "retained": true,
+        "firstAfter": "06:47",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": null,
+        "later": "07:18",
+        "mapping": null,
+        "split": null,
+        "originId": "740023343",
+        "destinationId": "740010712",
+        "oldId": "100255000001000001",
+        "newId": "100255000001000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q27",
+        "first": [
+          "06:47",
+          "06:47"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "255",
+        "from": "Edestad",
+        "to": "Johannishus station",
+        "before": "16:07",
+        "threshold": "16:07",
+        "retained": true,
+        "firstAfter": "16:07",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "15:09",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740023343",
+        "destinationId": "740010712",
+        "oldId": "100255000017000001",
+        "newId": "100255000017000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q28",
+        "first": [
+          "16:07",
+          "16:07"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "256",
+        "from": "Gö vändplats",
+        "to": "Kuggeboda",
+        "before": "07:07",
+        "threshold": "07:07",
+        "retained": true,
+        "firstAfter": "07:07",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "06:42",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010507",
+        "destinationId": "740010838",
+        "oldId": "100256000103000001",
+        "newId": "100256000103000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q29",
+        "first": [
+          "07:07",
+          "07:07"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "256",
+        "from": "Kuggeboda",
+        "to": "Listerby E22",
+        "before": "07:16",
+        "threshold": "07:16",
+        "retained": true,
+        "firstAfter": "07:16",
+        "pages": [
+          1,
+          1
+        ],
+        "earlier": "06:51",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010838",
+        "destinationId": "740024393",
+        "oldId": "100256000103000001",
+        "newId": "100256000103000001",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q30",
+        "first": [
+          "07:16",
+          "07:16"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "256",
+        "from": "Listerby E22",
+        "to": "Kuggeboda",
+        "before": "16:38",
+        "threshold": "16:38",
+        "retained": true,
+        "firstAfter": "16:38",
+        "pages": [
+          2,
+          2
+        ],
+        "earlier": "15:26",
+        "later": "17:39",
+        "mapping": null,
+        "split": null,
+        "originId": "740024393",
+        "destinationId": "740010838",
+        "oldId": "100256000014000002",
+        "newId": "100256000014000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q31",
+        "first": [
+          "16:38",
+          "16:38"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "256",
+        "from": "Listerby E22",
+        "to": "Kuggeboda",
+        "before": "17:39",
+        "threshold": "17:39",
+        "retained": true,
+        "firstAfter": "17:39",
+        "pages": [
+          2,
+          2
+        ],
+        "earlier": "16:38",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740024393",
+        "destinationId": "740010838",
+        "oldId": "100256000006000002",
+        "newId": "100256000006000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q32",
+        "first": [
+          "17:39",
+          "17:39"
+        ],
+        "outcome": "correctQuiet"
+      },
+      {
+        "route": "256",
+        "from": "Kuggeboda",
+        "to": "Gö vändplats",
+        "before": "16:50",
+        "threshold": "16:50",
+        "retained": true,
+        "firstAfter": "16:50",
+        "pages": [
+          2,
+          2
+        ],
+        "earlier": "15:38",
+        "later": null,
+        "mapping": null,
+        "split": null,
+        "originId": "740010838",
+        "destinationId": "740010507",
+        "oldId": "100256000014000002",
+        "newId": "100256000014000002",
+        "anchors": 1,
+        "sameMinute": 1,
+        "decision": "quiet",
+        "reason": "retained",
+        "sample": "freshcontrol",
+        "id": "Q33",
+        "first": [
+          "16:50",
+          "16:50"
+        ],
+        "outcome": "correctQuiet"
+      }
+    ],
+    "scores": {
+      "all": {
+        "hit": 0,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 33,
+        "held": 0,
+        "missing": 0,
+        "disputed": 0,
+        "changed": 0,
+        "heldChanged": 0,
+        "missingChanged": 0,
+        "retained": 33,
+        "heldRetained": 0,
+        "missingRetained": 0,
+        "decided": 33,
+        "labelled": 33,
+        "firstMatches": 66,
+        "firstTotal": 66,
+        "disputedWarnings": 0
+      },
+      "173": {
+        "hit": 0,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 24,
+        "held": 0,
+        "missing": 0,
+        "disputed": 0,
+        "changed": 0,
+        "heldChanged": 0,
+        "missingChanged": 0,
+        "retained": 24,
+        "heldRetained": 0,
+        "missingRetained": 0,
+        "decided": 24,
+        "labelled": 24,
+        "firstMatches": 48,
+        "firstTotal": 48,
+        "disputedWarnings": 0
+      },
+      "255": {
+        "hit": 0,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 4,
+        "held": 0,
+        "missing": 0,
+        "disputed": 0,
+        "changed": 0,
+        "heldChanged": 0,
+        "missingChanged": 0,
+        "retained": 4,
+        "heldRetained": 0,
+        "missingRetained": 0,
+        "decided": 4,
+        "labelled": 4,
+        "firstMatches": 8,
+        "firstTotal": 8,
+        "disputedWarnings": 0
+      },
+      "256": {
+        "hit": 0,
+        "miss": 0,
+        "falseWarning": 0,
+        "correctQuiet": 5,
+        "held": 0,
+        "missing": 0,
+        "disputed": 0,
+        "changed": 0,
+        "heldChanged": 0,
+        "missingChanged": 0,
+        "retained": 5,
+        "heldRetained": 0,
+        "missingRetained": 0,
+        "decided": 5,
+        "labelled": 5,
+        "firstMatches": 10,
+        "firstTotal": 10,
+        "disputedWarnings": 0
+      }
+    }
+  }
+}

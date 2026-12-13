@@ -6,6 +6,19 @@
 
 [Swedish mobile view](examples/Quality-sv.png) · [Run locally](README.md#try-it-locally) · [Engine reference](engine/README.md) · [Data provenance](validation/archive/SOURCES.md)
 
+## Review printed boarding times
+
+Open **Historical accuracy** and select **120 & 172**, **173, 255 & 256**, or **350 & 370**. The first test and retest have separate histories. Choose **Review discrepancies** to see all unanswered, held, disputed or incorrect decisions across both comparisons in that round. This queue covers all lines in the selected study, regardless of earlier filters. To start at one case, use **Review this case** in its evidence panel.
+
+1. Select the [line 173 retest](validation/fresh/STOPS.md) and open **P19**. Compare the operator's Friday grid with the July archive. The candidate left Rödeby centrum at a scheduled 17:37 in the file, one minute before the printed time. The table below starts its search at 17:38, so it displays a different departure.
+2. Follow **Same archive trip** to **P25**. The difference repeats at Fridlevstad. Check the boarding rule, line number and direction. The two questions refer to one archived trip. A later departure cannot establish which time passengers saw.
+3. If the evidence is insufficient, leave the case open. To **Confirm discrepancy** or **Mark as explained**, enter a source, page or trip identifier and a reason. The reviewer determines the quality of that explanation. The app checks only its length and permitted characters. Reopening requires a new reason and retains the earlier decision.
+4. Choose **Download review brief** for the listed cases, source pages, candidate records and saved notes. **Back up history** saves JSON for this exact study and round. The JSON file is for restoration. The brief is for reading. Neither is sent automatically.
+
+The [English review](examples/Review-en.png) and [Swedish review](examples/Review-sv.png) use local browser storage. Leave personal information out of notes and check the contents before sharing a file. Opening a linked PDF contacts the operator's site. Review decisions cannot modify the checker, alerts, scores or original evidence.
+
+Each backup is bound to the entire study and the ordered cases by SHA-256. A changed input, a different round or an unrelated history cannot silently overwrite a decision. A matching backup can extend the existing history with confirmation. A changed tab blocks further edits until reload. If storage is unavailable, download before leaving. If the saved file cannot be read, download the damaged copy before clearing the history. Clearing requires confirmation and only affects that round in this browser.
+
 ## A one-minute review
 
 1. Open **Quality review** in the local pilot. The December 3 and 10 comparison opens with four cases. Select **150**. For Saturday 19 December, two 06:00 departures from Kallinge torg list **Silleboda** at 06:37. The third lists **Rosenholm**. Stop 29 is the first difference. The files alone cannot tell a rider which of those stops to use.

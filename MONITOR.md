@@ -80,6 +80,29 @@ The [Trafiklab GTFS Sverige 2 documentation](https://www.trafiklab.se/api/gtfs-d
 
 On 12 December 2026, the public version file reported **11 December**, while the newest available archive was **10 December**. A repeat conditional request returned HTTP 304. The monitor recorded the gap and produced no invented comparison. The first observation shown on the dashboard is the earliest matching reading in retained history. A date printed on a release cannot establish the exact time it was published. The day count in the comparison is relative to the selected check and the first difference in that seven-day window.
 
+### Check the first week and weekend against actual releases
+
+Open [Pilot week](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#transition) or [Försöksvecka](http://127.0.0.1:5187/?view=monitor&mode=local&lang=sv#transition). Each row compares one [dated pilot card](src/schedule.ts) with the most recently accepted timetable in the local database. Expand a row to inspect the two stop IDs, candidate trips, arrival times and counts before and on or after that date. **Download pilot week** saves the full evidence as JSON. With an existing database, the same report is available offline.
+
+```sh
+python -X utf8 -m monitor transition
+```
+
+| Dates in December 2026 | Line | Boarding stop | Alighting stop |
+| --- | --- | --- | --- |
+| Mon 14 to Fri 18 | 600 | Ronneby Resecentrum · 740000069 · 05:28 | Karlskrona Kungsplan · 740020510 · 05:59 |
+| Sat 19 and Sun 20 | 150 | Kallinge torg · 740000104 · 06:00 | Bergåsa station · 740001537 · 06:43 |
+| Sat 19 and Sun 20 | 1 | Lyckeby Slottsbacken · 740032193 · 05:16 | Saltö · 740031870 · 05:48 |
+
+Two different questions matter.
+
+1. **Does the stored file match the pilot?** The [reader](monitor/transition.py) uses the service calendar and exceptions, Blekingetrafiken bus line, exact stop IDs and names, stop order, regular pickup and drop-off, exact times and a direct trip. It checks all nine date and route combinations independently of the polling window. A loop with repeated endpoints, a restricted call, an approximate time or conflicting records needs review. Several records with the same exact endpoint times count once per row. The file may be behind the advertised edition. An absent line, a calendar outside the file or a missing pair cannot establish a cancelled bus.
+2. **Did a current check confirm it on the service date?** The monitor splits checks at midnight in Stockholm separately for each date. It counts accepted windows covering that date, then those with a fresh publication reading and an edition at least that new, those with retained journey evidence, exact matches and finally matches strictly before departure. A check at 06:00 does not establish advance notice for the 06:00. The headline counts each row with a current match once. An earlier match does not erase a later discrepancy. Inspect the row and its observation history. A check outside the rolling window cannot confirm a past service date.
+
+The local `watch`, `once` and `rebaseline` commands keep compact evidence with each accepted check while the rolling window overlaps the pilot week. The report retains the national archive digest and a separate digest of the filtered file. Arrival values in JSON are seconds from the service day's midnight. The latest stored file can be audited after upgrading, but earlier events without recorded trip checks stay unmeasured. Old checks expire under the same 60-check retention policy. Export the report before history expires if a longer study is needed.
+
+The [browser](src/Transition.ts) independently verifies the dates, times, identities, retained event links and counts. A damaged or inconsistent report disables its download. The audit never enables rider advice. Simulated archive checks have no pilot week panel. These observations describe published schedules only. They cannot establish actual vehicle movements, whether a rider was warned or the exact time an edition became available.
+
 ### Measure the 14 December transition
 
 Open [Publication timing](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#publication) or [Publicering och arkiv](http://127.0.0.1:5187/?view=monitor&mode=local&lang=sv#publication) while the local monitor is running. The summary shows the newest advertised edition. If more than one has been recorded, choose an edition to inspect its observations. Expand **Retained checks** for a chronological record in Stockholm time. **Download timing report** saves the full report with UTC timestamps, without passenger data. The [browser checks](tests/lag.spec.mjs) cover keyboard navigation, both languages, mobile widths and the export.

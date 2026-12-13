@@ -15,13 +15,15 @@ export function clock(value: number | null | undefined) {
 
 // Include the evidence, inputs, dates, scope and case membership. Even a change
 // to one stop with unchanged file labels must start a separate local journal.
-export async function reportDigest(report: ReviewReport) {
+export async function reportDigest(report: object) {
   const bytes = new TextEncoder().encode(JSON.stringify(report))
   const hash = await crypto.subtle.digest('SHA-256', bytes)
   return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
-export function emptyJournal(report: ReviewReport, digest: string): Journal {
+type JournalSource = {hashes: Journal['hashes'], quality: {cases: {id:string}[]}}
+
+export function emptyJournal(report: Pick<JournalSource,'hashes'>, digest: string): Journal {
   return {format:'bus-review/1', digest, hashes:report.hashes, entries:[]}
 }
 
@@ -47,7 +49,7 @@ export function serialize(journal: Journal) {
   return raw
 }
 
-export function readJournal(raw: string, active: Journal, cases: QualityCase[]): Journal {
+export function readJournal(raw: string, active: Journal, cases: {id:string}[]): Journal {
   if (new TextEncoder().encode(raw).byteLength > maxJournalBytes) throw new JournalError('limit')
   let input
   try { input = JSON.parse(raw) } catch { throw new JournalError('invalid') }
@@ -84,7 +86,7 @@ export function journalKey(digest: string) {
 }
 
 export type StorageState = 'stored' | 'memory' | 'corrupt'
-export function restore(report: ReviewReport, digest: string) {
+export function restore(report: JournalSource, digest: string) {
   const journal = emptyJournal(report, digest)
   let raw: string | null
   try { raw = localStorage.getItem(journalKey(digest)) }

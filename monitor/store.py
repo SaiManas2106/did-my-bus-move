@@ -129,10 +129,18 @@ class Store:
             checksum))
         db.execute("DELETE FROM checks WHERE seq <= (SELECT MAX(seq) FROM checks)-?", (HISTORY,))
 
-    def status(self, *, mode="local", interval=None, due=None):
+    def status(self, *, mode="local", interval=None, due=None, include_week=False):
         with closing(self.connect()) as db:
             db.execute("BEGIN")
-            return self.snapshot(db, mode=mode, interval=interval, due=due)
+            data = self.snapshot(db, mode=mode, interval=interval, due=due)
+            if include_week and mode == "local":
+                from .transition import snapshot
+                try:
+                    data["pilotWeek"] = snapshot(data, db)
+                except (KeyError, TypeError, ValueError):
+                    # Preserve diagnostics and publication history on optional audit failure.
+                    data["pilotWeek"] = None
+            return data
 
     @staticmethod
     def snapshot(db, *, mode="local", interval=None, due=None):

@@ -128,10 +128,12 @@ const tingsryd:Station={id:'740000385',printed:'Tingsryd terminal',names:['Tings
 const pukavik:Station={id:'740032600',printed:'Pukaviks rondell',names:['Pukaviks rondell']}
 const bromsebro:Station={id:'740000597',printed:'Brömsebro',names:['Brömsebro E22']}
 const holmsjo:Station={id:'740000771',printed:'Holmsjö',names:['Holmsjö station']}
+const bygatan:Station={id:'740024914',printed:'Bygatan Tving',names:['Tving Bygatan']}
 const stations:{route:string,from:Station,to:Station,reverse:boolean}[]=[
   {route:'120',reverse:false,from:{id:'740000932',printed:'Torsås torg',names:['Torsås torg']},to:bromsebro},
   {route:'120',reverse:false,from:bromsebro,to:{id:'740010723',printed:'Jämjö Parkvägen',names:['Jämjö Parkvägen']}},
   {route:'172',reverse:true,from:holmsjo,to:{id:'740011462',printed:'Spjutsbygd',names:['Spjutsbygd']}},
+  {route:'173',reverse:true,from:bygatan,to:{id:'740010377',printed:'Fridlevstad',names:['Fridlevstad']}},
   {route:'350',reverse:true,from:pukavik,to:solvesborg},
   {route:'350',reverse:true,from:karlshamn,to:solvesborg},
   {route:'370',reverse:true,from:tingsryd,to:karlshamn},
@@ -198,12 +200,19 @@ const northernCalls:Record<string,[string,string,...string[]][]> = {
     ['740032034','Rydsvägen'], ['740023361','Spjutsbygd väg 28','Spjutsbygds vsk'],
     ['740032033','Skogsvägen'], ['740011462','Spjutsbygd'],
   ],
+  // Line 173 has a separate Tving stop next to Tving Bygatan. The variant
+  // via Tving skola cannot establish the pair. See validation/fresh/STOPS.md.
+  '173':[
+    [bygatan.id,bygatan.names[0]], ['740011676','Tving'], ['740032070','Byasjövägen'],
+    ['740032069','Berg'], ['740032068','Bråstorp'], ['740032067','Bröstorp'],
+    ['740032066','Höryda'], ['740032065','Smedjetorpsvägen'], ['740010377','Fridlevstad'],
+  ],
 }
 
 function northernWitness(trips:RecordSide[],route:string,from:string) {
   const calls=northernCalls[route]
   if (!calls.every(([id,...names])=>stationName(trips,{id,printed:names[0],names}))) return false
-  const step=route==='172' && from!==holmsjo.id ? -1 : 1
+  const step=route!=='120' && from!==calls[0][0] ? -1 : 1
   return trips.some(({trip})=>{
     const start=sole(trip,calls[0][0])
     return start>=0 && calls.every(([id],i)=>{

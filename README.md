@@ -45,9 +45,16 @@ The Friday tests show what improved. After verifying station names, IDs and stop
 
 ### Where the published rules stopped working
 
-Open **Historical accuracy → 120 & 172** for a [fresh test of the unchanged checker](validation/north/README.md). It found **3 of 15** changed departures, confirmed three of eight unchanged times and left 17 questions unanswered. In a separate same-timetable comparison, it correctly stayed quiet on 11 of 24 questions. Thirteen had no answer. Those gaps prevent a general reliability claim.
+Open **Historical accuracy → 120 & 172** or **173, 255 & 256**. Each first test keeps the original printed names and the predictions recorded before scoring. Select **Stop ID retest** to repeat the same questions after checking the stop sequences. The retests measure improvements on familiar cases. They cannot establish accuracy on another line.
 
-Choose **N13**. The July timetable gives 08:25 at Rödeby centrum while the archive gives 08:26. Five questions show that one-minute difference. Twelve more involve two printed stop names that the checker cannot verify. Each unresolved case shows what a reviewer can check next. [English example](examples/North-en.png) · [Swedish phone](examples/North-sv.png)
+| Boarding questions | First decisions | Retest decisions | Changed times detected on retest | Unchanged times confirmed on retest |
+| --- | ---: | ---: | ---: | ---: |
+| [120 and 172](validation/north/README.md) | 17 / 47 | [41 / 47](validation/north/STOPS.md) | 10 / 15 | 31 / 32 |
+| [173, 255 and 256](validation/fresh/README.md) | 33 / 59 | [57 / 59](validation/fresh/STOPS.md) | 24 / 26 | 33 / 33 |
+
+Try **N01** for Brömsebro, **N04** for Holmsjö and **P01** for Bygatan Tving. The match needs a specific operator, line, ordered stop pair and a complete sequence of independently identified stops in both editions. Tving and Tving Bygatan are distinct stops even if a trip serves them at the same minute. No general spelling substitution or minute tolerance applies. [P01 in English](examples/Tving-en.png) · [P01 på svenska](examples/Tving-sv.png)
+
+Choose **N13**. The July timetable gives 08:25 at Rödeby centrum while the archive gives 08:26. The checker still withholds a decision. The retests leave six questions open in the first study and two in the second. Several questions can refer to one bus. [English example](examples/North-en.png) · [Swedish phone](examples/North-sv.png)
 
 ### Two new lines and a ten-minute discrepancy
 
@@ -112,6 +119,8 @@ Expand [Publication timing](http://127.0.0.1:5187/?view=monitor&mode=local&lang=
 
 ### Follow a departure on this computer
 
+The [pilot week](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#transition) checks the nine dated departure and arrival pairs on lines 600, 150 and 1. It separates matches in the stored edition from current observations on the service date, including checks before departure. Use `npm run monitor:transition` to read the existing database offline. Earlier versions did not capture individual journeys. See [monitoring and limits](MONITOR.md) for missing evidence, gaps and first-weekend checks.
+
 In the monitor's **Archive replay**, open **Compare schedules → Check a departure**. Select line **150**, **14 December**, **Karlskrona Kungsplan → Karlskrona centrum** and **06:42**. Select **Save journey → View saved journeys**. The replay shows 06:41 and 07:42 as other departures. On the same trip, the 05:45 from Kallinge torg still appears. The stop where you board matters.
 
 ![Saved departures on line 150 with different results at two stops](examples/Saved-en.png)
@@ -127,6 +136,8 @@ In **Timetable monitor → Archive replay**, choose **Try an alert with line 150
 [How the preview works](MONITOR.md#alert-preview) · [Swedish phone](examples/Notice-sv.png)
 
 ### Investigate a timetable discrepancy
+
+For disagreements between published timetables and archive records, open [the line 173 review](http://127.0.0.1:5187/?view=accuracy&lang=en&study=fresh&run=retest&review=1&case=P19) with the local monitor running. In the static app, select **Historical accuracy → 173, 255 & 256 → Stop ID retest → Review discrepancies**. P19 and P25 show two stops on one trip. Each printed boarding minute is one minute later than the corresponding archive record. Inspect the pages, explain the difference or confirm the discrepancy, then download a brief or a local backup. [Review instructions](QUALITY.md#review-printed-boarding-times) · [English](examples/Review-en.png) · [Svenska](examples/Review-sv.png)
 
 Select **Quality review**. Three line 150 records agree on the departure and arrival, yet two call at Silleboda and the third calls at Rosenholm at 06:37. Select **600** to see how one missing day in a file can make 44 trips appear new. Check the original trip IDs, record a decision and export the evidence. Passenger cards stay separate from the review.
 
@@ -203,7 +214,7 @@ $env:BROWSER_CHANNEL = 'webkit'
 npm run check
 ```
 
-- `npm run north` reproduces the [independent boarding test](validation/north/README.md) during startup and builds. `npm run readiness` checks the existing production output against an independent build and the approved file inventory. [What the audit checks](validation/readiness/README.md). The full check includes both.
+- `npm run north` and `npm run fresh` reproduce the [northern](validation/north/README.md) and [line 173](validation/fresh/README.md) first tests and separate stop ID retests during startup and builds. `npm run readiness` checks the existing production output against an independent build and the approved file inventory. [What the audit checks](validation/readiness/README.md). The full check includes all three.
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.
 - `npm run continuity` compares the [11 split journeys](validation/continuity/README.md) on two pairs of editions and checks all 36 printed journeys against the frozen evidence. It also runs before development and production builds. Rechecking the original national and regional archive files is a separate, optional source audit.

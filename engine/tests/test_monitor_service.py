@@ -55,7 +55,7 @@ class Service(unittest.TestCase):
                                   "version": "2026-12-10", "published": "2026-12-11"}
             poller.step()
             poller.step()
-            check.assert_called_once_with(self.store, scheduled_interval=360)
+            check.assert_called_once_with(self.store, scheduled_interval=360, capture_week=True)
             self.assertEqual(poller.due, self.now + timedelta(hours=6))
 
     def test_first_run_and_failure_retry(self):
