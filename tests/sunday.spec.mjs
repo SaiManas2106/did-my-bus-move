@@ -106,7 +106,7 @@ test('Sunday comparison and all study links fit narrow screens in both languages
     if(process.env.PILOT_PREVIEWS) await page.screenshot({path:'examples/Sunday-'+lang+'.png',fullPage:true})
     const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
     expect(audit.violations.map(v=>[v.id,v.nodes.map(n=>n.target)])).toEqual([])
-    const studies=['','&study=holdout26','&study=independent','&study=latest','&study=ronneby','&study=sunday','&study=north','&study=fresh','&study=west','&method=original']
+    const studies=['','&study=holiday26','&study=holdout26','&study=independent','&study=latest','&study=ronneby','&study=sunday','&study=north','&study=fresh','&study=west','&method=original']
     expect(await page.locator('.acc-method a').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('href'))))
       .toEqual(studies.map(query=>'/?view=accuracy&lang='+lang+query))
     for (const w of [320,360,390,675,676,740,820,821,960,980,981,1280]) {

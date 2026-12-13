@@ -10,6 +10,7 @@ import { OtherEvidence, type OtherReview } from './OtherEvidence.tsx'
 import { StudyReview } from './StudyDesk.tsx'
 import { needsReview } from './studyReview.ts'
 import { BoardingEvidence, type BoardingProof } from './BoardingEvidence.tsx'
+import { OperatorReview, OperatorSummary } from './OperatorReview.tsx'
 import { StudyTargets } from './StudyTargets.tsx'
 import './accuracy.css'
 
@@ -21,6 +22,10 @@ const ConflictEvidence=lazy(()=>import('./ConflictEvidence.tsx')
 
 // Load only the requested, prebuild-verified study. No data chunk on the rider page.
 const search = new URLSearchParams(location.search)
+const holiday26=search.get('method')!=='original' && (search.get('study')==='holiday26' ||
+  (!search.has('study') && /^X\d{3}$/.test(search.get('case')??'')))
+const HolidayStudy=lazy(()=>import('./HolidayStudy.tsx').catch(()=>({default:({lang}:{lang:Language})=>
+  <p className="wrap acc-main" role="alert">{accuracyText(lang).problem}</p>})))
 const study = selectedStudy(search)
 const legacy = study==='original'
 const latest = study==='latest'
@@ -209,6 +214,7 @@ function Evidence({report, phase, entry:c, lang, t}: {
     </div>
     {!splitReview && <p>{legacy ? t.reasons[c.reason] : boardingExplanation(c.reason,lang)} {extra}</p>}
     <BoardingEvidence data={c} lang={lang}/>
+    {holdout26 && retest && <OperatorReview id={c.id} lang={lang}/>}
     {independent && retest && (c.outcome==='held' || c.outcome==='missing') &&
       <Suspense fallback={<p role="status">{t.loading}</p>}>
         <ConflictEvidence key={c.id} entry={c} dates={data.dates} lang={lang} save={save}/>
@@ -556,15 +562,19 @@ export function Accuracy({lang}:{lang:Language}) {
   const [failed,setFailed] = useState(false)
   useEffect(()=>{
     let active = true
+    if (holiday26) return
     loadReport().then(data=>{if(active)setReport(data)}).catch(()=>{if(active)setFailed(true)})
     return ()=>{active=false}
   },[])
   return <main className="accuracy" id="departures" tabIndex={-1}>
     <div className="review-head"><div className="wrap">
-      <div className="region"><ChartColumn size={17} aria-hidden/> {ronneby || sunday?'Ronneby':latest || west || north || fresh || pooled?'Blekinge':'Karlskrona'} · {holdout26?'2026–2027':'2026'}</div>
-      <h1>{pooled?t.independentTitle:t.title}</h1><p>{holdout26?(retest?t.independentRetestIntro:t.holdoutIntro):independent?(retest?t.independentRetestIntro:t.independentIntro):t.intro}</p>
+      <div className="region"><ChartColumn size={17} aria-hidden/> {ronneby || sunday?'Ronneby':latest || west || north || fresh || pooled || holiday26?'Blekinge':'Karlskrona'} · {holdout26?'2026–2027':'2026'}</div>
+      <h1>{pooled || holiday26?t.independentTitle:t.title}</h1><p>{holiday26?(lang==='en'
+        ?'Would you get a warning if your usual bus still leaves at the same time over Christmas? We checked the timetables for 25 and 26 December.'
+        :'Skulle du få en varning om din vanliga buss fortfarande går samma tid i jul? Vi jämförde tidtabellerna för den 25 och 26 december.'):holdout26?(retest?t.independentRetestIntro:t.holdoutIntro):independent?(retest?t.independentRetestIntro:t.independentIntro):t.intro}</p>
       <nav className="acc-method" aria-label={t.methods}>
-        <a aria-current={study==='boarding'?'page':undefined} href={address(lang,'boarding')}>{t.boarding}</a>
+        <a aria-current={!holiday26 && study==='boarding'?'page':undefined} href={address(lang,'boarding')}>{t.boarding}</a>
+        <a aria-current={holiday26?'page':undefined} href={'/?view=accuracy&lang='+lang+'&study=holiday26'}>{lang==='en'?'Christmas service':'Jultrafik'}</a>
         <a aria-current={holdout26?'page':undefined} href={address(lang,'holdout26')}>{t.holdout26}</a>
         <a aria-current={independent?'page':undefined} href={address(lang,'independent')}>{t.independent}</a>
         <a aria-current={latest?'page':undefined} href={address(lang,'latest')}>{t.latest}</a>
@@ -576,7 +586,10 @@ export function Accuracy({lang}:{lang:Language}) {
         <a aria-current={legacy?'page':undefined} href={address(lang,'original')}>{t.pairing}</a>
       </nav>
     </div></div>
-    {report ? reviewing ? <StudyReview lang={lang} study={study} retest={retest} report={report}
+    {holdout26 && retest && report && <OperatorSummary lang={lang}/>}
+    {holiday26 ? <Suspense fallback={<p className="wrap acc-main" role="status">{t.loading}</p>}>
+      <HolidayStudy lang={lang} save={save}/>
+    </Suspense> : report ? reviewing ? <StudyReview lang={lang} study={study} retest={retest} report={report}
         groups={groups[study].map(phase=>report[phase]!)} url={reviewUrl(lang)} requested={search.get('case')??''}
         back={address(lang,study)+(retest?'&run=retest':'')}
         render={(entry,i)=><Evidence key={entry.id} report={report} phase={groups[study][i]} entry={entry} lang={lang} t={t}/>}/>

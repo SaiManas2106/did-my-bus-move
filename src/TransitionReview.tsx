@@ -5,6 +5,7 @@ import { dateLabel, type Language } from './schedule.ts'
 import { checkedPilotWeek } from './Transition.ts'
 import { checkedAssessment, type Assessment, type AssessmentRow } from './TransitionAssessment.ts'
 import { clockReview } from './TransitionClock.ts'
+import { VerificationPanel, VerificationDetail, useVerification, verificationText } from './VerificationPanel.tsx'
 
 const copy={
   en:{
@@ -124,6 +125,8 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
   const report=useMemo(()=>checkedPilotWeek(data),[data])
   const assessment=useMemo(()=>report&&checkedAssessment(report,data.pilotAssessment),[report,data])
   const now=useReviewTime(assessment,data.nextCheck)
+  const crossCheck=useVerification(data,!!assessment)
+  const verification=crossCheck&&crossCheck!=='checking'?crossCheck:null
   const valid=report!==null
   useEffect(()=>{
     function show(){
@@ -169,6 +172,7 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
       t.asOf+' · '+t[assessment.rows[i].verdict],...summaries[i].facts,
       ...summaries[i].readings.map(parts=>parts.join(' · ')),
     ]),
+    ...(verification?verificationText(verification,lang):[]),
   ].join('\n')+'\n':null
   function download(){
     const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}))
@@ -202,6 +206,7 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
         <span>{t.history}</span>
       </div>}
       <p>{t.scope}</p>
+      {live&&<VerificationPanel reading={crossCheck} windows={live} lang={lang}/>}
       {rows.map(({route,date,from,to,fromId,toId,departure,arrival,before,onOrAfter:after},i)=>{
         const result=baseline?.evidence.results[i]
         const status=live?.[i]
@@ -222,6 +227,7 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
                 <b>{parts[0]} · {parts[1]}</b><span>{parts[2]}</span><span>{parts[3]}</span>
               </div>)}
             </div>}
+            {verification&&status&&<VerificationDetail reading={verification} index={i} window={status.window} lang={lang}/>}
             <b>{t.details}</b>
             <dl>{counts.map((key,j)=><div key={key}><dt>{t.labels[j]}</dt>
               <dd>{t.prior} · {before[key]}</dd><dd>{t.after} · {after[key]}</dd>

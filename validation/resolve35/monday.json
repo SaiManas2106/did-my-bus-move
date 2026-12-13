@@ -1,0 +1,46 @@
+{
+  "source": "https://data.samtrafiken.se/trafiklab/gtfs-sverige-2/2026/09/sweden-20260907.zip",
+  "sha256": "b34dfbeec27433cb46f96674a55c69e4d8a18f7aa4d9f4136b76ee9a0b27b3ab",
+  "edition": "2026-09-07",
+  "routeId": "1258043200001",
+  "serviceId": "000135",
+  "dates": [
+    "2026-09-03",
+    "2026-09-07"
+  ],
+  "cases": {
+    "H031": {
+      "tripId": "22580432000457",
+      "start": "Strandvallen",
+      "end": "Sölvesborg station",
+      "leaves": "21:05",
+      "boards": "21:07",
+      "arrives": "21:18",
+      "ends": "21:30",
+      "originId": "740032616",
+      "destinationId": "740000588"
+    },
+    "H032": {
+      "tripId": "22580432000459",
+      "start": "Strandvallen",
+      "end": "Sölvesborg station",
+      "leaves": "21:15",
+      "boards": "21:17",
+      "arrives": "21:28",
+      "ends": "21:40",
+      "originId": "740032616",
+      "destinationId": "740000588"
+    },
+    "H045": {
+      "tripId": "22580432000448",
+      "start": "Sölvesborg station",
+      "end": "Strandvallen",
+      "leaves": "17:30",
+      "boards": "17:43",
+      "arrives": "17:52",
+      "ends": "17:54",
+      "originId": "740000588",
+      "destinationId": "740032616"
+    }
+  }
+}

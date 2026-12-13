@@ -43,9 +43,17 @@ The Friday tests show what improved. After verifying station names, IDs and stop
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
 
+### How did the checker handle Christmas service?
+
+Open **Historical accuracy → Christmas service**. The [new test](validation/holiday26/README.md) includes nine new stop pairs and 430 questions. The checker answered **211 of 281** on the two Blekingetrafiken city routes. It detected 70 of 102 changes and confirmed 141 of 179 retained minutes, with zero observed false warnings or incorrect confirmations. All 149 regional questions stayed open under both operator names. Including them gives **211 of 430** answers. Both coverage figures fall below the 95% goal.
+
+Try **X025** for a warning, **X026** for a retained departure and **X126** for one of seven airport discrepancies found in a [separate stop review](validation/holiday26/ASSISTED.md). Replay checks the file and reruns the original question. No experimental answers appear in passenger advice.
+
+[English desktop](examples/Holiday-study-en.png) · [Swedish phone](examples/Holiday-study-sv.png) · [All holiday results](validation/holiday26/result.json)
+
 ### How often did the released checker answer on new stop pairs?
 
-Open **Historical accuracy → New stop pairs**. In the [latest first test](validation/holdout26/README.md), the checker answered **299 of 388** questions (77.06%). All 299 agreed with the printed schedules. The checker found 224 of 274 changes and confirmed 75 of 114 retained minutes. **Zero false warnings** were observed. It left 50 changes and 39 retained minutes open, missing the 95% coverage target.
+Open **Historical accuracy → New stop pairs**. In the [earlier first test](validation/holdout26/README.md), the checker answered **299 of 388** questions (77.06%). All 299 agreed with the printed schedules. The checker found 224 of 274 changes and confirmed 75 of 114 retained minutes. **Zero false warnings** were observed. It left 50 changes and 39 retained minutes open, missing the 95% coverage target.
 
 The test covers eight corridors and 205 dated timetable columns. Several questions concern the same bus. The two holiday comparisons include only changed minutes. Dates beyond the observation period are scheduled service. No result confirms that a bus ran.
 
@@ -55,7 +63,7 @@ Try **H266** for a City Gross departure, **H001** for an unresolved stop name an
 
 Choose **Stop pair retest**. The [retest](validation/holdout26/RETEST.md) answered **353 of 388** questions (90.98%) with **zero observed false warnings** and no incorrect quiet decisions. All 299 previous decisions stayed the same. The revised checker found 242 of 274 changes and confirmed 111 of 114 retained minutes. It still needs 16 decisions to meet the 95% target. This round reuses the first test's questions.
 
-Try **H001** for a verified harbour name, **H091** for the Christmas Eve timetable and **H226** for two buses at 07:35 going in different directions. **H306** shows why meeting at the same platform and time cannot establish permission to stay aboard. The [32 possible through journeys](validation/holdout26/THROUGH.md) and [three Monday gaps](validation/holdout26/GAPS.md) remain open.
+Try **H001** for a verified harbour name, **H091** for the Christmas Eve timetable and **H226** for two buses at 07:35 going in different directions. **H306** shows why meeting at the same platform and time cannot establish permission to stay aboard. The operator groups [32 journeys](validation/resolve35/church.md) under individual departures. The [three Monday trips](validation/resolve35/monday.md) match two September service dates in the earlier archives. All 35 remain open. Choose **Review discrepancies** to download the questions for the operator in English or Swedish.
 
 [English desktop](examples/Stop-pair-retest-en.png) · [Swedish phone](examples/Stop-pair-retest-sv.png) · [Stop evidence on additional dates](validation/holdout26/STOPS.md)
 

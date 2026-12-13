@@ -1,8 +1,14 @@
 # New stop pairs · Retest
 
-**The revised checker answered 353 of 388 questions (90.98%).** All 353 decisions agreed with the printed timetables. The [first test](README.md) answered 299. The improvements used cases from that first test, so this retest measures progress on the same questions. A fresh evaluation needs different journeys selected before scoring.
+**The revised checker answered 353 of 388 questions (90.98%).** All 353 decisions agreed with the printed timetables. The [first test](README.md) answered 299. The improvements used cases from that first test, so this retest measures progress on the same questions. The [Christmas evaluation](../holiday26/README.md) uses different journeys selected before scoring.
 
 [English desktop](../../examples/Stop-pair-retest-en.png) · [Swedish phone](../../examples/Stop-pair-retest-sv.png) · [Open the local retest](http://127.0.0.1:5187/?view=accuracy&lang=en&study=holdout26&run=retest) · [Review the 35 open cases](http://127.0.0.1:5187/?view=accuracy&lang=en&study=holdout26&run=retest&review=1) · [All results](retest.json)
+
+## Follow-up on all 35 cases
+
+The [published journeys](../resolve35/church.md) match six calls across two records in each archive, including the holiday service. This supports the printed journey but leaves permission to stay aboard unconfirmed. H331's printed arrival is 19:04. The review documents the one-minute transcription error in the original key without rewriting the predictions or scores.
+
+The [Monday investigation](../resolve35/monday.md) identified exact service additions on 3 and 7 September for the other three questions. No evidence established that they ran on the two December Mondays. All 35 remain unanswered. The local review offers a downloadable set of questions for the operator in either language.
 
 ## What changed
 

@@ -143,6 +143,12 @@ class Store:
                     # Preserve diagnostics and publication history on optional audit failure.
                     data.setdefault("pilotWeek", None)
                     data["pilotAssessment"] = None
+                from .verification import verify_snapshot
+                try:
+                    data["pilotVerification"] = verify_snapshot(data, data["pilotWeek"], db)
+                except (KeyError, TypeError, ValueError):
+                    # An optional independent check cannot replace the original observations.
+                    data["pilotVerification"] = None
             return data
 
     @staticmethod

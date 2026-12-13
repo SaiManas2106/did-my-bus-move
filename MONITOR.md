@@ -8,6 +8,10 @@
 
 The local server reads the static app and public examples into memory at startup. A rebuild leaves open pages on the same version. Stop and restart the monitor after the build finishes to switch versions, then refresh open tabs. Timetable checks and private comparisons continue to come from the local database on every request.
 
+## Check the nine December journeys
+
+The [local pilot week](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#transition) now includes a second reading of the retained timetable. The reader checks the ZIP directly. It counts agreement in the stored file separately from agreement on the travel date before boarding. Older checks without that second reading cannot be filled in after the fact. Run `npm run monitor:verify -- --text` for the [same evidence and the current time window](monitor/VERIFICATION.md). The check is read-only and sends no alerts.
+
 ## Two ways to use it
 
 **Archive replay** works offline after [setup](README.md#try-it-locally). Run `npm run dev` and select **Timetable monitor**. The app uses the actual 3 and 10 December 2026 files for the week of 14–20 December. Three simulated check times demonstrate the initial reference, a new release and an unchanged response. These times do not establish when the files first appeared online.

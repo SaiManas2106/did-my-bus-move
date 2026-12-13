@@ -1,0 +1,40 @@
+.operator-summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  margin-top:20px;
+  padding:15px 20px 11px;
+  background:#fff;
+  border:1px solid #c7deda;
+  border-radius:15px;
+}
+.operator-summary strong { display:flex; gap:8px; align-items:center; font-size:16px; line-height:1.28 }
+.operator-summary strong svg { color:var(--sea) }
+.operator-summary p { margin:5px 0 1px; font-size:14px; color:#385362 }
+.operator-jumps { display:flex; flex-wrap:wrap; gap:0 20px }
+.operator-jumps a { color:var(--sea); min-height:34px; text-decoration:underline; text-underline-offset:3px }
+.operator-file { display:grid; justify-items:start; gap:5px; max-width:295px }
+.operator-file small { color:#415b69; font-size:12px }
+.operator-download { min-height:42px; padding:8px 14px; border-radius:10px; background:#e2f2ef; color:#065c56 }
+.operator-download:hover { background:#c9e8e4 }
+.operator-review { margin-top:12px; border-radius:12px; padding:14px 14px 6px; background:#ecf5f4; font-size:14px; line-height:1.48 }
+.operator-review h4 { font-size:15px; margin:0 }
+.operator-review p { margin:6px 0 }
+.operator-review a { min-height:32px; font-size:13px; text-underline-offset:3px; text-decoration:underline }
+.operator-review details { font-size:13px; overflow-wrap:anywhere }
+.operator-review summary { min-height:40px }
+.operator-review details[open] { padding-bottom:6px }
+.operator-review details p { margin:0 0 9px }
+.operator-review .operator-correction { color:#654112; border-left:3px solid #bb8235; padding-left:9px; margin-top:12px }
+.operator-row { background:white; padding:9px 11px 3px; border-radius:8px; margin-top:7px; color:#184251 }
+.operator-row b,.operator-row span { font-size:13px }
+.operator-row span { color:#48606c; display:block }
+.operator-row strong { margin-top:4px; display:block; font-size:15px; color:var(--ink); font-variant-numeric:tabular-nums }
+@media(max-width:680px){
+  .operator-summary { margin-top:14px; padding:13px 12px }
+  .operator-jumps { gap:0 14px }
+  .operator-file { max-width:100% }
+  .operator-review { padding:12px 10px 4px }
+}

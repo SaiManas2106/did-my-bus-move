@@ -1,0 +1,61 @@
+import {test,expect} from '@playwright/test'
+import {readFile} from 'node:fs/promises'
+import {weekFixture} from './transitionFixture.mjs'
+
+test('stored-file agreement, timely evidence and a rejected cross-check stay distinct',async({page})=>{
+  test.setTimeout(80000)
+  const data=weekFixture()
+  await page.clock.setFixedTime(new Date('2026-12-14T04:28:01Z'))
+  await page.route('**/?view=monitor*',async route=>{
+    const response=await route.fetch()
+    const html=(await response.text()).replace('</head>','<meta name="local-monitor" content="enabled"/></head>')
+    await route.fulfill({response,body:html})
+  })
+  await page.route('**/monitor/current.json',route=>route.fulfill({json:data}))
+  const local='/?view=monitor&mode=local&lang=en#transition'
+  const panel=page.locator('#transition')
+  const rows=panel.locator('.week-row')
+  for(const lang of ['en','sv']){
+    const en=lang==='en'
+    await page.setViewportSize({width:en?1280:320,height:900})
+    await page.goto(local.replace('lang=en','lang='+lang))
+    await expect(panel.locator('.week-verify')).toContainText(en?'Second timetable check':'Andra kontrollen',{timeout:15000})
+    await expect(panel.locator('.verify-file')).toHaveText('9 / 9')
+    await expect(panel.locator('.verify-timely')).toHaveText('1 / 9')
+    await rows.first().locator('summary').focus()
+    await page.keyboard.press('Enter')
+    const proof=rows.first().locator('.verify-day')
+    await expect(proof).toBeVisible()
+    await expect(proof).toHaveAttribute('data-verification','verified')
+    await expect(proof).toContainText(en?'Before departure 1':'Före avgång 1')
+    await expect(proof).toContainText(en?'At or after departure 1':'Vid eller efter avgång 1')
+    await expect(rows.nth(1).locator('.verify-day')).toHaveAttribute('data-verification','pending')
+    await rows.nth(6).locator('summary').click()
+    await expect(rows.nth(6).locator('.verify-day')).toContainText(en?'Exact records 3':'Exakta poster 3')
+    await page.evaluate(()=>document.fonts.ready)
+    expect(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+    const file=page.waitForEvent('download')
+    await panel.locator('a[download]').click()
+    const summary=await readFile(await (await file).path(),'utf8')
+    expect(summary).toContain(en?'Cross-checks in retained history':'Dubbelkontroller i sparad historik')
+    expect(summary).toContain(data.pilotVerification.baseline.sha256)
+    expect(summary).not.toContain('undefined')
+    await page.clock.setFixedTime(new Date('2026-12-15T04:28:00Z'))
+    await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))
+    await expect(rows.nth(1).locator('.verify-day')).toHaveAttribute('data-verification','missed')
+    await page.clock.setFixedTime(new Date('2026-12-14T04:28:01Z'))
+  }
+  data.events[1].pilotVerification.captureSha256='f'.repeat(64)
+  await page.goto(local)
+  await expect(panel.locator('.verify-error')).toContainText('could not be verified')
+  await expect(panel.locator('.week-verify,.verify-day')).toHaveCount(0)
+  await expect(panel.locator('.week-head b').last()).toHaveText('1 / 9')
+  await expect(page.locator('#publication > summary')).toBeVisible()
+  const file=page.waitForEvent('download')
+  await panel.locator('a[download]').click()
+  expect(await readFile(await (await file).path(),'utf8')).not.toContain('Cross-checks in retained history')
+  delete data.pilotVerification
+  await page.reload()
+  await expect(rows).toHaveCount(9)
+  await expect(panel.locator('.week-verify,.verify-day,.verify-error')).toHaveCount(0)
+})

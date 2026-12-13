@@ -10,6 +10,7 @@ export type Diagnostic = {kind:'missing'|'drop'|'surge', date:string, route:stri
 export type Check = {
   resetFrom?:string
   pilotEvidence?:unknown
+  pilotVerification?:unknown
   id:string, checked:string, status:Status, version:string|null, previous:string|null, digest:string|null,
   published:string|null, start:string, end:string, issue:Issue|null, report:boolean, skipped:string[], diagnostics:Diagnostic[]
   inputs:[string,string]|null
@@ -26,6 +27,8 @@ export interface MonitorData {
   publicationLag?:unknown
   pilotWeek?:unknown
   pilotAssessment?:unknown
+  pilotVerification?:unknown
+  simulation?:unknown
   historyPruned?:unknown
   events:Check[]
 }

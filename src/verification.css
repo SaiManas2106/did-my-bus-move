@@ -1,0 +1,11 @@
+.week-verify,.verify-day {
+  padding:12px 14px; border-radius:10px; overflow-wrap:anywhere; color:#203e4c
+}
+.week-verify { margin:12px 0 16px; border:1px solid var(--line) }
+.week-verify>div { display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:7px }
+.week-verify b { color:var(--deep); margin-left:4px; white-space:nowrap }
+.mon .week-content .week-verify p { margin:6px 0 0 }
+.verify-day { margin:10px 0 16px; background:white }
+.verify-day b { display:block; margin-bottom:5px }
+.verify-day[data-verification=verified] b { color:var(--deep) }
+.verify-day:not([data-verification=verified],[data-verification=pending],[data-verification=provisional]) b { color:#833c00 }

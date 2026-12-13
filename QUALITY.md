@@ -25,6 +25,12 @@ Choose **120 & 172 → Stop ID retest**. In the review, open **Z18** and expand 
 
 Use the case links below the source list to switch between all eight findings. **All eight cases · JSON** saves public trip evidence and one counterexample. It excludes local reviewer notes. **N16**, the counterexample, has a 16:27 city arrival and a confirmed 16:28 regional departure in both the printed and archived records. Adding one minute indiscriminately would break that match.
 
+## Review Christmas service
+
+Open **Historical accuracy → Christmas service**. Check [the full selection and the city subset](validation/holiday26/README.md). Select 561 to see all 149 regional questions held or unavailable. Compare X025 and X026, then replay each question. X126 shows why the airport platform conflict must remain open. X259 has two trip records. X282 has an access restriction and no clear nearby trip in the [separate diagnostic](validation/holiday26/ASSISTED.md). Downloading with any filter active should still include all 430 results.
+
+Run `npm run holiday26` and `node --experimental-strip-types validation/holiday26/audit.mjs` to check the original readings, wrong-operator controls, reversed row order and warning restorations. These tests fail on an incorrect decision even when total coverage stays unchanged.
+
 ## Review new stop pairs
 
 Choose **Historical accuracy → New stop pairs**. The [first run](validation/holdout26/README.md) covers 388 questions in four comparisons. Only 299 received a decision. The 89 open questions count towards coverage. The 114 retained minutes include 39 unanswered questions. Inspect **H001** for a name mismatch, **H031** for a printed Monday trip absent from both archives, **H066** for a distant holiday departure and **H306** for a possible through journey.
@@ -32,6 +38,8 @@ Choose **Historical accuracy → New stop pairs**. The [first run](validation/ho
 Use a reason link to open the corresponding queue. **Review discrepancies** covers all 89 cases. The review brief lists both travel dates and printed pages, including the comparison that crosses into 2027. Check the [archive evidence and limits](validation/holdout26/OPEN.md) before recording a finding. Review notes live in this browser. Download a backup to preserve them. Notes have no effect on the original predictions.
 
 Choose **Stop pair retest** to see [the second round](validation/holdout26/RETEST.md) on the same questions. Check that the summary stays at 353 of 388 decisions when filtering. Open **H091** and inspect the full Christmas Eve service. Open **H226** to compare direction evidence. In **H306**, check the order of the two calls at Mörrums kyrka. It should stay on hold even when both records meet at the same minute. For **H031**, the other scheduled trips are for inspection only.
+
+Open the [35 open cases](http://127.0.0.1:5187/?view=accuracy&lang=en&study=holdout26&run=retest&review=1). Compare [the six published times](validation/resolve35/church.md) with the two records for H306 and check [the September exception dates](validation/resolve35/monday.md) for H031. Download the operator questions in each language. They should contain no personal notes. Neither the file nor the study sends anything.
 
 The retest review and its downloadable brief cover 35 cases. The original review still lists 89. Notes and exports stay separate. Recheck a departure to see the current logic with the selected comparison. For the three missing original trips, open the schedules instead. When a saved departure moves to a different second of the same displayed minute, expect a hold.
 

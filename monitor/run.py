@@ -295,6 +295,10 @@ def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, re
                 evidence = capture(payload, event["version"], event["start"])
                 if evidence:
                     event["pilotEvidence"] = evidence
+                    from .verification import cross_check
+                    proof = cross_check(payload, event["version"], evidence)
+                    if proof:
+                        event["pilotVerification"] = proof
         event["checked"] = iso(now or utcnow())
         if event["checked"] < iso(when):
             raise ClockRollback("Clock moved backwards during the check")

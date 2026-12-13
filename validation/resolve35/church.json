@@ -1,0 +1,765 @@
+{
+  "source": "https://www.blekingetrafiken.se/Print4Web/Stadsbuss/260810_270613/Stadsbuss_03Karlshamn_2_260810_270613_Tillganglig.pdf",
+  "sha256": "ba10acd1596b8a6d10bb7c160a4d419d2d04513760fe5ec20c891d26b0b6d22c",
+  "cases": {
+    "H306": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 25,
+        "start": "05:55",
+        "origin": "06:17",
+        "boundary": "06:28",
+        "destination": "06:33",
+        "incoming": "100032000002000002",
+        "outgoing": "100032000007000003",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "07:01",
+        "origin": "07:21",
+        "boundary": "07:30",
+        "destination": "07:35",
+        "incoming": "100032000172000002",
+        "outgoing": "100032000177000001",
+        "agreement": true
+      }
+    },
+    "H307": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 25,
+        "start": "06:26",
+        "origin": "06:48",
+        "boundary": "06:59",
+        "destination": "07:04",
+        "incoming": "100032000004000001",
+        "outgoing": "100032000013000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "07:01",
+        "origin": "07:21",
+        "boundary": "07:30",
+        "destination": "07:35",
+        "incoming": "100032000172000002",
+        "outgoing": "100032000177000001",
+        "agreement": true
+      }
+    },
+    "H308": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 26,
+        "start": "06:56",
+        "origin": "07:18",
+        "boundary": "07:29",
+        "destination": "07:34",
+        "incoming": "100032000006000001",
+        "outgoing": "100032000019000002",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "07:01",
+        "origin": "07:21",
+        "boundary": "07:30",
+        "destination": "07:35",
+        "incoming": "100032000172000002",
+        "outgoing": "100032000177000001",
+        "agreement": true
+      }
+    },
+    "H309": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 26,
+        "start": "07:26",
+        "origin": "07:48",
+        "boundary": "07:59",
+        "destination": "08:04",
+        "incoming": "100032000010000002",
+        "outgoing": "100032000023000002",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "08:01",
+        "origin": "08:21",
+        "boundary": "08:30",
+        "destination": "08:35",
+        "incoming": "100032000174000001",
+        "outgoing": "100032000179000001",
+        "agreement": true
+      }
+    },
+    "H310": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 26,
+        "start": "07:56",
+        "origin": "08:18",
+        "boundary": "08:29",
+        "destination": "08:34",
+        "incoming": "100032000014000001",
+        "outgoing": "100032000027000002",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "08:01",
+        "origin": "08:21",
+        "boundary": "08:30",
+        "destination": "08:35",
+        "incoming": "100032000174000001",
+        "outgoing": "100032000179000001",
+        "agreement": true
+      }
+    },
+    "H311": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 27,
+        "start": "08:26",
+        "origin": "08:48",
+        "boundary": "08:59",
+        "destination": "09:04",
+        "incoming": "100032000018000001",
+        "outgoing": "100032000031000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "09:01",
+        "origin": "09:21",
+        "boundary": "09:30",
+        "destination": "09:35",
+        "incoming": "100032000176000002",
+        "outgoing": "100032000181000002",
+        "agreement": true
+      }
+    },
+    "H312": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 27,
+        "start": "08:56",
+        "origin": "09:18",
+        "boundary": "09:29",
+        "destination": "09:34",
+        "incoming": "100032000022000001",
+        "outgoing": "100032000037000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "09:01",
+        "origin": "09:21",
+        "boundary": "09:30",
+        "destination": "09:35",
+        "incoming": "100032000176000002",
+        "outgoing": "100032000181000002",
+        "agreement": true
+      }
+    },
+    "H313": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 28,
+        "start": "09:26",
+        "origin": "09:48",
+        "boundary": "09:59",
+        "destination": "10:04",
+        "incoming": "100032000026000003",
+        "outgoing": "100032000041000003",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "10:01",
+        "origin": "10:21",
+        "boundary": "10:30",
+        "destination": "10:35",
+        "incoming": "100032000178000001",
+        "outgoing": "100032000183000001",
+        "agreement": true
+      }
+    },
+    "H314": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 28,
+        "start": "09:56",
+        "origin": "10:18",
+        "boundary": "10:29",
+        "destination": "10:34",
+        "incoming": "100032000030000001",
+        "outgoing": "100032000045000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "10:01",
+        "origin": "10:21",
+        "boundary": "10:30",
+        "destination": "10:35",
+        "incoming": "100032000178000001",
+        "outgoing": "100032000183000001",
+        "agreement": true
+      }
+    },
+    "H315": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 28,
+        "start": "10:26",
+        "origin": "10:48",
+        "boundary": "10:59",
+        "destination": "11:04",
+        "incoming": "100032000034000001",
+        "outgoing": "100032000049000002",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "11:01",
+        "origin": "11:21",
+        "boundary": "11:30",
+        "destination": "11:35",
+        "incoming": "100032000180000001",
+        "outgoing": "100032000185000002",
+        "agreement": true
+      }
+    },
+    "H316": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 29,
+        "start": "10:56",
+        "origin": "11:18",
+        "boundary": "11:29",
+        "destination": "11:34",
+        "incoming": "100032000038000002",
+        "outgoing": "100032000053000002",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 42,
+        "start": "11:01",
+        "origin": "11:21",
+        "boundary": "11:30",
+        "destination": "11:35",
+        "incoming": "100032000180000001",
+        "outgoing": "100032000185000002",
+        "agreement": true
+      }
+    },
+    "H317": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 29,
+        "start": "11:26",
+        "origin": "11:48",
+        "boundary": "11:59",
+        "destination": "12:04",
+        "incoming": "100032000042000001",
+        "outgoing": "100032000057000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "12:01",
+        "origin": "12:21",
+        "boundary": "12:30",
+        "destination": "12:35",
+        "incoming": "100032000182000001",
+        "outgoing": "100032000187000001",
+        "agreement": true
+      }
+    },
+    "H318": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 30,
+        "start": "11:56",
+        "origin": "12:18",
+        "boundary": "12:29",
+        "destination": "12:34",
+        "incoming": "100032000046000001",
+        "outgoing": "100032000061000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "12:01",
+        "origin": "12:21",
+        "boundary": "12:30",
+        "destination": "12:35",
+        "incoming": "100032000182000001",
+        "outgoing": "100032000187000001",
+        "agreement": true
+      }
+    },
+    "H319": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 30,
+        "start": "12:26",
+        "origin": "12:48",
+        "boundary": "12:59",
+        "destination": "13:04",
+        "incoming": "100032000050000003",
+        "outgoing": "100032000065000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "13:01",
+        "origin": "13:21",
+        "boundary": "13:30",
+        "destination": "13:35",
+        "incoming": "100032000184000001",
+        "outgoing": "100032000189000002",
+        "agreement": true
+      }
+    },
+    "H320": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 30,
+        "start": "12:56",
+        "origin": "13:18",
+        "boundary": "13:29",
+        "destination": "13:34",
+        "incoming": "100032000054000001",
+        "outgoing": "100032000069000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "13:01",
+        "origin": "13:21",
+        "boundary": "13:30",
+        "destination": "13:35",
+        "incoming": "100032000184000001",
+        "outgoing": "100032000189000002",
+        "agreement": true
+      }
+    },
+    "H321": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 31,
+        "start": "13:26",
+        "origin": "13:48",
+        "boundary": "13:59",
+        "destination": "14:04",
+        "incoming": "100032000058000001",
+        "outgoing": "100032000073000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "14:01",
+        "origin": "14:21",
+        "boundary": "14:30",
+        "destination": "14:35",
+        "incoming": "100032000186000001",
+        "outgoing": "100032000191000001",
+        "agreement": true
+      }
+    },
+    "H322": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 31,
+        "start": "13:56",
+        "origin": "14:18",
+        "boundary": "14:29",
+        "destination": "14:34",
+        "incoming": "100032000062000001",
+        "outgoing": "100032000077000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "14:01",
+        "origin": "14:21",
+        "boundary": "14:30",
+        "destination": "14:35",
+        "incoming": "100032000186000001",
+        "outgoing": "100032000191000001",
+        "agreement": true
+      }
+    },
+    "H323": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 32,
+        "start": "14:26",
+        "origin": "14:48",
+        "boundary": "14:59",
+        "destination": "15:04",
+        "incoming": "100032000066000001",
+        "outgoing": "100032000081000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "15:01",
+        "origin": "15:21",
+        "boundary": "15:30",
+        "destination": "15:35",
+        "incoming": "100032000188000002",
+        "outgoing": "100032000193000002",
+        "agreement": true
+      }
+    },
+    "H324": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 32,
+        "start": "14:56",
+        "origin": "15:18",
+        "boundary": "15:29",
+        "destination": "15:34",
+        "incoming": "100032000072000002",
+        "outgoing": "100032000085000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "15:01",
+        "origin": "15:21",
+        "boundary": "15:30",
+        "destination": "15:35",
+        "incoming": "100032000188000002",
+        "outgoing": "100032000193000002",
+        "agreement": true
+      }
+    },
+    "H325": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 33,
+        "start": "15:26",
+        "origin": "15:48",
+        "boundary": "15:59",
+        "destination": "16:04",
+        "incoming": "100032000078000001",
+        "outgoing": "100032000089000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "16:01",
+        "origin": "16:21",
+        "boundary": "16:30",
+        "destination": "16:35",
+        "incoming": "100032000190000002",
+        "outgoing": "100032000195000002",
+        "agreement": true
+      }
+    },
+    "H326": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 33,
+        "start": "15:56",
+        "origin": "16:18",
+        "boundary": "16:29",
+        "destination": "16:34",
+        "incoming": "100032000084000003",
+        "outgoing": "100032000093000002",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 43,
+        "start": "16:01",
+        "origin": "16:21",
+        "boundary": "16:30",
+        "destination": "16:35",
+        "incoming": "100032000190000002",
+        "outgoing": "100032000195000002",
+        "agreement": true
+      }
+    },
+    "H327": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 33,
+        "start": "16:26",
+        "origin": "16:48",
+        "boundary": "16:58",
+        "destination": "17:03",
+        "incoming": "100032000090000002",
+        "outgoing": "100032000095000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "17:01",
+        "origin": "17:21",
+        "boundary": "17:30",
+        "destination": "17:35",
+        "incoming": "100032000192000001",
+        "outgoing": "100032000197000002",
+        "agreement": true
+      }
+    },
+    "H328": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 34,
+        "start": "16:56",
+        "origin": "17:18",
+        "boundary": "17:28",
+        "destination": "17:33",
+        "incoming": "100032000094000001",
+        "outgoing": "100032000097000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "17:01",
+        "origin": "17:21",
+        "boundary": "17:30",
+        "destination": "17:35",
+        "incoming": "100032000192000001",
+        "outgoing": "100032000197000002",
+        "agreement": true
+      }
+    },
+    "H329": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 34,
+        "start": "17:26",
+        "origin": "17:48",
+        "boundary": "17:58",
+        "destination": "18:03",
+        "incoming": "100032000096000001",
+        "outgoing": "100032000099000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "18:01",
+        "origin": "18:21",
+        "boundary": "18:30",
+        "destination": "18:35",
+        "incoming": "100032000194000002",
+        "outgoing": "100032000199000002",
+        "agreement": true
+      }
+    },
+    "H330": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 34,
+        "start": "17:56",
+        "origin": "18:18",
+        "boundary": "18:28",
+        "destination": "18:33",
+        "incoming": "100032000098000001",
+        "outgoing": "100032000101000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "18:01",
+        "origin": "18:21",
+        "boundary": "18:30",
+        "destination": "18:35",
+        "incoming": "100032000194000002",
+        "outgoing": "100032000199000002",
+        "agreement": true
+      }
+    },
+    "H331": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 34,
+        "start": "18:30",
+        "origin": "18:50",
+        "boundary": "19:00",
+        "destination": "19:04",
+        "incoming": "100032000100000002",
+        "outgoing": "100032000103000002",
+        "agreement": true,
+        "transcribedDestination": "19:03"
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "19:01",
+        "origin": "19:21",
+        "boundary": "19:30",
+        "destination": "19:35",
+        "incoming": "100032000196000002",
+        "outgoing": "100032000201000002",
+        "agreement": true
+      }
+    },
+    "H332": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 35,
+        "start": "19:00",
+        "origin": "19:20",
+        "boundary": "19:30",
+        "destination": "19:34",
+        "incoming": "100032000102000001",
+        "outgoing": "100032000105000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "19:01",
+        "origin": "19:21",
+        "boundary": "19:30",
+        "destination": "19:35",
+        "incoming": "100032000196000002",
+        "outgoing": "100032000201000002",
+        "agreement": true
+      }
+    },
+    "H333": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 35,
+        "start": "19:30",
+        "origin": "19:50",
+        "boundary": "20:00",
+        "destination": "20:04",
+        "incoming": "100032000104000001",
+        "outgoing": "100032000107000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "20:01",
+        "origin": "20:21",
+        "boundary": "20:30",
+        "destination": "20:35",
+        "incoming": "100032000198000002",
+        "outgoing": "100032000203000002",
+        "agreement": true
+      }
+    },
+    "H334": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 35,
+        "start": "20:00",
+        "origin": "20:20",
+        "boundary": "20:30",
+        "destination": "20:34",
+        "incoming": "100032000106000001",
+        "outgoing": "100032000109000001",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "20:01",
+        "origin": "20:21",
+        "boundary": "20:30",
+        "destination": "20:35",
+        "incoming": "100032000198000002",
+        "outgoing": "100032000203000002",
+        "agreement": true
+      }
+    },
+    "H335": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 35,
+        "start": "20:30",
+        "origin": "20:50",
+        "boundary": "21:00",
+        "destination": "21:04",
+        "incoming": "100032000108000001",
+        "outgoing": "100032000111000002",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 44,
+        "start": "21:01",
+        "origin": "21:21",
+        "boundary": "21:30",
+        "destination": "21:35",
+        "incoming": "100032000200000002",
+        "outgoing": "100032000205000002",
+        "agreement": true
+      }
+    },
+    "H336": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 35,
+        "start": "21:30",
+        "origin": "21:50",
+        "boundary": "22:00",
+        "destination": "22:04",
+        "incoming": "100032000110000001",
+        "outgoing": "100032000113000002",
+        "agreement": true
+      },
+      "later": {
+        "date": "2027-01-06",
+        "page": 45,
+        "start": "22:01",
+        "origin": "22:21",
+        "boundary": "22:30",
+        "destination": "22:35",
+        "incoming": "100032000202000002",
+        "outgoing": "100032000207000001",
+        "agreement": true
+      }
+    },
+    "H337": {
+      "old": {
+        "date": "2026-12-16",
+        "page": 36,
+        "start": "22:30",
+        "origin": "22:50",
+        "boundary": "23:00",
+        "destination": "23:04",
+        "incoming": "100032000112000001",
+        "outgoing": "100032000115000001",
+        "agreement": true
+      },
+      "later": null
+    }
+  }
+}
