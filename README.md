@@ -45,9 +45,21 @@ The Friday tests show what improved. After verifying station names, IDs and stop
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
 
+### How did it perform on four other lines?
+
+Open **Historical accuracy → Four-line test**. [The study](validation/forward/README.md) contains 467 questions across 18 new line and stop pairs. The original date plan answered **19/467** because 444 comparisons fell on different weekdays. A [date amendment before prediction](validation/forward/AMENDMENT.md) used two Saturdays for lines 3 and 6. The first run on supported dates answered **285/467**. Verifying two stop names raised the [retest](validation/forward/retest.json) to **458/467**. Neither run showed false warnings or incorrect confirmations. The retest reused the sample.
+
+[See the four-line review](examples/Four-line-test-en.png) · [Swedish phone example](examples/Four-line-test-sv.png)
+
+Choose **Y061** for the Amiralen name check, **Y445** for Gillabro and **Y209** for [two buses at the same minute](validation/forward/SPANDEL.md). Select **Replay both tests** to verify the file and rerun both decisions. The original date selection also has a [separate archive audit](validation/forward/ORIGINAL_DATES.md).
+
 ### How did the checker handle Christmas service?
 
 Open **Historical accuracy → Christmas service**. The [new test](validation/holiday26/README.md) includes nine new stop pairs and 430 questions. The checker answered **211 of 281** on the two Blekingetrafiken city routes. It detected 70 of 102 changes and confirmed 141 of 179 retained minutes, with zero observed false warnings or incorrect confirmations. All 149 regional questions stayed open under both operator names. Including them gives **211 of 430** answers. Both coverage figures fall below the 95% goal.
+
+The [scheduled-minute retest](validation/holiday26/TIMETABLE.md) answered **421/430** using verified files. On [line 561](validation/holiday26/REGIONAL.md), 143 boarding minutes change, four remain and two require review. In the demo, select **Review the evidence → Line 561** and compare **X356** (same departure, later arrival) with **X372** (a short journey absent from the planner). The first score and saved-journey alerts are unchanged.
+
+[See the line 561 example](examples/Regional-561-en.png) · [Swedish short-turn example](examples/Regional-561-sv.png)
 
 Try **X025** for a warning, **X026** for a retained departure and **X126** for one of seven airport discrepancies found in a [separate stop review](validation/holiday26/ASSISTED.md). Replay checks the file and reruns the original question. No experimental answers appear in passenger advice.
 
@@ -281,6 +293,7 @@ npm run check
 
 - `npm run holdout26` checks the two timetable readings, all 388 frozen first-run predictions and the separate stop pair retest. `npm run conflicts` reproduces the [eight source reviews](validation/conflicts/README.md) for the seven-line retest. Both run during development startup and production builds.
 - `npm run independent` reproduces all 274 predictions and scores in both the first test and the retest. `npm run discrepancies` checks the eight unresolved boarding minutes against seven archive files. Both run before development startup and production builds. After building, `npm run boarding:audit` checks the frozen source digests, repeats both sets of predictions in both archive row orders and rejects regressions in previous studies.
+- `npm run forward` checks the four-line study and the stop retest. `npm run holiday26` checks the original Christmas study, line 561 and the separate timetable retest. `npm run monitor:opportunities` reads local observation windows without fetching data.
 - `npm run north` and `npm run fresh` reproduce the [northern](validation/north/README.md) and [line 173](validation/fresh/README.md) first tests and separate stop ID retests during startup and builds. `npm run readiness` checks the existing production output against an independent build and the approved file inventory. [What the audit checks](validation/readiness/README.md). The full check includes all three.
 - `npm run benchmark` runs the offline comparison without a browser. The [evidence fixtures](validation/evidence.mjs) are separate from the [typed timetable records](src/schedule.ts).
 - `npm run accuracy` reproduces the [original study](validation/accuracy/README.md). `npm run boarding` replays the [boarding check](validation/boarding/README.md) for all 159 labelled examples and two disputed records. `npm run extension` reproduces the [regional retest and 25 Karlshamn cases](validation/extension/README.md). All three run before development and production builds. They reject changes to the archived inputs, labels or recorded results.

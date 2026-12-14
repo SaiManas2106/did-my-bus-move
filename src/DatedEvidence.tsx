@@ -1,16 +1,11 @@
 import {ArrowUpRight, Check, ChevronLeft, ChevronRight, MapPin} from 'lucide-react'
 import type { Language } from './schedule.ts'
 import { planner } from './schedule.ts'
+import {RegionalJourney,regionalCases,regionalById,Replay} from './ReviewedJourney.tsx'
+import study from '../validation/holiday26/result.json'
 import review from '../validation/holiday26/decisions.json'
-import hashes from '../validation/readiness/public.sha256.json'
-import {readHolidayReport} from './holidayStudy.ts'
+export {readDatedReport} from './reviewedSchedule.ts'
 import './datedEvidence.css'
-
-// Use one owner for the pinned file list in both views. The local monitor
-// only serves build assets with a single extension.
-export function readDatedReport(response:Response,group:'ronneby'|'karlshamn'|'regional'){
-  return readHolidayReport(response,hashes[('comparisons/holiday'+group+'.json') as keyof typeof hashes])
-}
 
 export const decisions=review.cases
 export const decisionById=new Map(decisions.map(row=>[row.id,row]))
@@ -72,25 +67,28 @@ export function ReviewChooser({lang}:{lang:Language}){
   const tr=(en:string,sv:string)=>lang==='en'?en:sv
   const params=new URLSearchParams(location.search)
   const id=params.get('case')??'X126'
-  const r=decisionById.get(id)
+  const r=decisionById.get(id)??regionalById.get(id)
   if(!r||params.getAll('case').length>1)return <div role="alert">
     <p>{tr('No single journey matches this link.','Länken pekar inte på en enskild resa.')}</p>
     <a href={demoURL(lang,'review')}>{tr('Open the first example','Öppna första exemplet')}</a>
   </div>
-  const group=decisions.filter(c=>c.group===r.group)
+  const groups=[...decisions,...regionalCases]
+  const group=groups.filter(c=>c.group===r.group)
+  const period=r.group==='regional'?'regional':r.group==='karlshamn'?'karlshamn':'ronneby'
+  const original=study.groups[period].cases.find(c=>c.id===id)
   const index=group.indexOf(r)
   return <>
     <div className="show-filter">
-      {(['airport','karlshamn','ronneby'] as const).map(key=>{
-        const entries=decisions.filter(c=>c.group===key)
+      {(['airport','karlshamn','ronneby','regional'] as const).map(key=>{
+        const entries=groups.filter(c=>c.group===key)
         return <a key={key} href={demoURL(lang,'review',entries[0].id)}
           aria-current={key===r.group?'true':undefined}>
-          {key==='airport'?tr('Airport','Flygplats'):key==='karlshamn'?tr('Split trips','Delade turer'):tr('Other Ronneby','Övriga Ronneby')} · {entries.length}
+          {key==='airport'?tr('Airport','Flygplats'):key==='karlshamn'?tr('Split trips','Delade turer'):key==='regional'?tr('Line 561','Linje 561'):tr('Other Ronneby','Övriga Ronneby')} · {entries.length}
         </a>
       })}
     </div>
     <div className="show-chooser">
-      <label><MapPin size={16} aria-hidden/>{tr('Line 1','Linje 1')}
+      <label><MapPin size={16} aria-hidden/>{period==='regional'?tr('Line 561','Linje 561'):tr('Line 1','Linje 1')}
         <select aria-label={tr('Reviewed departure','Granskad avgång')} value={id}
           onChange={event=>location.assign(demoURL(lang,'review',event.target.value))}>
           {group.map(row=><option key={row.id} value={row.id}>{row.id} · {row.oldTime} · {row.from}</option>)}
@@ -102,6 +100,7 @@ export function ReviewChooser({lang}:{lang:Language}){
         {index<group.length-1&&<a href={demoURL(lang,'review',group[index+1].id)} aria-label={tr('Next case','Nästa fall')}><ChevronRight size={18}/></a>}
       </div>
     </div>
-    <DatedEvidence entry={r} lang={lang}/>
+    {'oldListed' in r?<RegionalJourney entry={r} lang={lang}/>:<DatedEvidence entry={r} lang={lang}/>}
+    {original&&<Replay key={id} period={period} group={study.groups[period]} c={original} lang={lang} demo/>}
   </>
 }

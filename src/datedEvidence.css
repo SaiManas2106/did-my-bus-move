@@ -5,6 +5,14 @@
 .dated-cap span{gap:4px}
 .dated-evidence>strong{display:block;color:#07695e;margin-top:8px}
 .dated-evidence[data-minute=changed]>strong{color:#88420c}
+.dated-evidence[data-minute=disputed]>strong,.dated-evidence[data-minute=disputed] .dated-cap{color:#834007}
+.dated-evidence[data-minute=disputed] .dated-list>div+div,.dated-issue{background:#fff3dc}
+.dated-issue{border-radius:11px;padding:12px}
+.holiday-replay strong{display:block;color:#13445b;line-height:1.55}
+.show-paper .holiday-replay{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.show-paper .holiday-replay [role=status]{font-size:14px;max-width:100%}
+.show-paper .holiday-replay [data-replay=failed]{color:#923e0b}
+.schedule-retest .holiday-links button{color:#075e58;font-weight:700;font-size:14px;border:1px solid #aacdc9;padding:9px 13px;border-radius:10px;background:white}
 .dated-evidence h2{font-size:clamp(18px,3vw,24px);letter-spacing:-.4px;margin:6px 0}
 .dated-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
 .dated-list>div{background:#f0f5f6;padding:14px;border-radius:12px;display:grid;align-content:start;gap:3px}

@@ -129,6 +129,25 @@ python -X utf8 -m monitor transition --review --service-date 2026-12-19 --text
 
 The [clock review](monitor/review.py) returns `pilot-review/1`. Its `state` uses the clock, while `verdict` preserves the history-only finding. `lastBefore` and `lastLater` here refer only to attempts on the travel date. The wider cross-date interval is available in the assessment below. `estimatedNext`, `nextSlot` and `intervalRisk` describe scheduling only. Nothing here issues rider warnings, changes the accepted file, schedules checks or reconstructs missed observations.
 
+### Find the next chance to check before boarding
+
+The next scheduled check alone can be misleading. For example, a check at 18:02 in Stockholm is too early to count for a trip tomorrow. At six-hour intervals, the next start could be 00:02. If the computer sleeps through this opportunity, 06:02 would already be too late for all three pilot boarding times.
+
+Run the [private report](monitor/opportunities.py) in the project containing the monitor database. Use the same `--directory` and `--interval-minutes` as the watcher if you changed them. The second command selects both Saturday departures and prints JSON.
+
+```sh
+python -X utf8 -m monitor transition --opportunities --text
+python -X utf8 -m monitor transition --opportunities --service-date 2026-12-19
+```
+
+- **Read the source first.** The report shows the most recent check and keeps the last accepted edition and the last advertisement visible across failures. An edition date gap counts calendar days. See [publication timing](#measure-the-14-december-transition) for actual observations. Even a perfectly timed poll can fail to establish current service.
+- **Look for a window with one possible start.** Keep the computer awake with the local watcher running. A check must start on the travel date and finish before departure. A start at 05:16 misses the 05:16 departure but could still cover 06:00. If no start falls inside the window, the report shows the first estimate at or after departure.
+- **Recheck after a new observation.** The first estimate uses the last recorded completion, including the 30-minute retry after failure. Projections then use the regular interval assuming no further failures, no sleep and zero processing time. Each actual completion can shift later checks. If an estimate has already passed, check the local dashboard. This offline reader cannot tell whether the process is running. It suppresses projections until there is a new starting point.
+
+The `pilot-opportunities/1` export keeps the [verified travel-day result](monitor/VERIFICATION.md) in `state` and estimates in `nominal`. All start and cutoff timestamps include Stockholm offsets. The nested `latestAdvertisement` uses the original UTC poll times. `firstMarginSeconds` is the time between the first estimated start and the exclusive departure cutoff. `distinctStartsInWindows` counts overlapping weekend checks once. A missing or overdue estimate gives an unknown count for remaining windows. The [tests](engine/tests/test_transition_opportunities.py) cover exact cutoffs, non-daily intervals, source failures, expired history and read-only operation.
+
+This command reads one local snapshot. It makes no requests, changes no schedules, creates no background tasks and issues no rider warnings. Estimates never count as observations. Keep the report private.
+
 ### Review the recorded evidence on each service day
 
 Choose **Download summary** or **Hämta sammanfattning** for a plain-text copy in the current language. It includes the latest accepted and advertised editions observed in the last check, its Stockholm timestamp, and the nine scheduled departures. A later held file can leave an older accepted timetable on screen. Check the latest observation before drawing conclusions. A gap between edition dates does not measure a publication delay.

@@ -1,11 +1,12 @@
-import {useEffect, useRef, useState} from 'react'
+import {useState} from 'react'
 import {ArrowDownToLine, ArrowUpRight, ChevronLeft, ChevronRight, Link2, Search} from 'lucide-react'
 import type {Language} from './schedule.ts'
 import {boardingExplanation} from './boardingText.ts'
-import {reproduce, type HolidayQuestion} from './holidayStudy.ts'
+import {Replay,RegionalJourney,regionalById} from './ReviewedJourney.tsx'
+import retest from '../validation/holiday26/timetable.json'
 import diagnostic from '../validation/holiday26/assisted.json'
 import results from '../validation/holiday26/result.json'
-import {readDatedReport,DatedEvidence,decisionById,demoURL} from './DatedEvidence.tsx'
+import {DatedEvidence,decisionById,demoURL} from './DatedEvidence.tsx'
 import './holidayStudy.css'
 
 const root='https://github.com/SaiManas2106/did-my-bus-move/blob/'
@@ -30,8 +31,8 @@ function NameReview({id,lang}:{id:string,lang:Language}){
     :example.issue==='estimate'
     ?tr('The regional file gives estimated times. The exact minute cannot be confirmed from that file.',
       'Regionfilen anger ungefärliga tider. Den exakta minuten kan inte bekräftas där.')
-    :tr('The national and regional files differ on access. The regional data require coordination with the driver for boarding and alighting. Do not rely on ordinary boarding here.',
-      'Riksfilen och regionfilen ger olika besked. Enligt regionfilen behöver på- och avstigning avtalas med föraren. Vanlig påstigning är inte bekräftad.')
+    :tr('The first test could not verify the printed name. The regional file records a request stop. Signal the driver or use the stop button.',
+      'Det första testet kunde inte bekräfta namnet. I regionfilen anges stopp på begäran. Visa föraren att du vill åka med eller tryck på stoppknappen.')
   return <aside className="holiday-scope" data-diagnostic={example.issue}>
     <b>{tr('Archive name check · no advice issued','Kontroll av arkivnamn · inget resebesked')}</b>
     <p>{example.from} ({example.originId}) → {example.to} ({example.destinationId})</p>
@@ -41,38 +42,6 @@ function NameReview({id,lang}:{id:string,lang:Language}){
     <div className="holiday-links"><a {...linkProps} href={root+'main/validation/holiday26/ASSISTED.md'}>
       {tr('Compare the sources','Jämför källorna')}<ArrowUpRight size={14} aria-hidden/></a></div>
   </aside>
-}
-
-function Replay({lang,period,c}:{lang:Language,period:Key,c:HolidayQuestion}){
-  const [state,setState]=useState<'ready'|'checking'|'verified'|'failed'>('ready')
-  const active=useRef<AbortController|null>(null)
-  useEffect(()=>()=>active.current?.abort(),[])
-  const en=lang==='en'
-  async function verify(){
-    const controller=new AbortController()
-    active.current?.abort()
-    active.current=controller
-    setState('checking')
-    const timer=setTimeout(()=>controller.abort(),15000)
-    try{
-      const path='comparisons/holiday'+period+'.json'
-      const response=await fetch('/'+path,{signal:controller.signal,mode:'same-origin',redirect:'error',cache:'no-store'})
-      const report=await readDatedReport(response,period)
-      reproduce(report,results.groups[period],c)
-      if(active.current===controller)setState(controller.signal.aborted?'failed':'verified')
-    }catch{
-      if(active.current===controller)setState('failed')
-    }finally{clearTimeout(timer)}
-  }
-  return <div className="holiday-replay">
-    <button type="button" onClick={()=>void verify()} disabled={state==='checking'}>
-      {state==='checking'?(en?'Checking…':'Kontrollerar…'):(en?'Replay this question':'Kör om frågan')}</button>
-    <span role="status" data-replay={state}>
-      {state==='verified'?(en?'Verified file. The checker reproduced this result.':'Filen är verifierad. Kontrollen gav samma resultat.'):
-       state==='failed'?(en?'Could not verify the file or reproduce the result. The original score is unchanged.':
-         'Kunde inte verifiera filen eller återskapa resultatet. Den ursprungliga poängen är oförändrad.') : ''}
-    </span>
-  </div>
 }
 
 export default function HolidayStudy({lang,save}:{lang:Language,save:(data:object,filename:string)=>void}){
@@ -99,6 +68,7 @@ export default function HolidayStudy({lang,save}:{lang:Language,save:(data:objec
   const group=entry?results.groups[entry.key]:null
   const c=entry?.c
   const followup=c?decisionById.get(c.id):undefined
+  const regional=c?regionalById.get(c.id):undefined
   const scoped=period==='all'?all:results.groups[period].scores
   function reset(){
     select('')
@@ -122,22 +92,27 @@ export default function HolidayStudy({lang,save}:{lang:Language,save:(data:objec
       </div><div><b>{fmt.format(totals.decided/totals.labelled)}</b>
         <span>{tr('Below 95% target','Under målet på 95 %')}</span></div></div>
       <dl>{meta.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-      <p>{tr('70 questions remain open. The checker could not identify a stop in 47 cases. Another 23 journeys span separate records.',
-        '70 frågor saknar svar. I 47 fall kunde kontrollen inte identifiera en hållplats. Ytterligare 23 resor är uppdelade på olika turer.')}</p>
+      <p>{tr('The first test left 70 city questions open. The checker could not identify a stop in 47 cases. Another 23 journeys span separate records.',
+        'I första testet saknade 70 stadsresor svar. I 47 fall kunde kontrollen inte identifiera en hållplats. Ytterligare 23 resor är uppdelade på olika turer.')}</p>
       <div className="holiday-scope">
         <b>{tr('Full selection · 211 of 430 answered','Hela urvalet · 211 av 430 besvarade')}</b>
         <p>{tr('The timetable catalogue also lists line 561. The archives assign it to Skånetrafiken. All 149 questions stayed open under both operator names. The original selection keeps them in the total.',
           'Tidtabellerna omfattar även linje 561. I arkiven tillhör den Skånetrafiken. Alla 149 frågor saknade svar med båda operatörsnamnen. De ingår i det ursprungliga urvalet.')}</p>
       </div>
-      <div className="holiday-scope">
-        <b>{tr('Follow-up · 70 city questions','Uppföljning · 70 stadsresor')}</b>
-        <p>{tr('The dated planner showed 45 retained minutes and 25 changes. Seven airport results differ from the printed reading. This review is separate from the first test.',
-          'Reseplaneraren visade 45 oförändrade tider och 25 ändringar. Sju flygplatsresor avviker från tidtabellsläsningen. Uppföljningen är separat från första testet.')}</p>
-        <div className="holiday-links"><a href={demoURL(lang,'review')}>{tr('Explore the 70 journeys','Granska de 70 resorna')}</a></div>
+      <div className="holiday-scope schedule-retest">
+        <b>{tr('Timetable retest · 421 of 430 answered','Omtest av tidtabellen · 421 av 430 besvarade')}</b>
+        <p>{tr('On the same questions, the archive check now identifies 238 changed and 183 unchanged boarding minutes. All agree with print. Seven airport cases and two questions on one short trip to Näsum are disputed. This retest does not measure passenger alerts.',
+          'I samma urval hittar arkivkontrollen nu 238 ändrade och 183 oförändrade avgångstider. Alla stämmer med tidtabellen. Sju flygplatsfall och två frågor om en korttur till Näsum är oklara. Omtestet mäter inte varningar till resenärer.')}</p>
+        <div className="holiday-links">
+          <a href={demoURL(lang,'review','X282')}>{tr('Line 561 · 149 journeys','Linje 561 · 149 resor')}</a>
+          <a href={demoURL(lang,'review')}>{tr('Explore the 70 journeys','Granska de 70 resorna')}</a>
+          <a href={root+'main/validation/holiday26/TIMETABLE.md'} {...linkProps}>{tr('Retest method','Omtestets metod')}</a>
+          <button type="button" onClick={()=>save(retest,'timetable-retest-2026.json')}>{tr('Download retest','Hämta omtest')}</button>
+        </div>
       </div>
       <details><summary>{tr('Why 196 stop lookups stayed open','Varför 196 hållplatsfrågor saknar svar')}</summary>
-        <p>{tr('Trying archive names separately exposed seven conflicts on airport trips. The other 40 Ronneby cases have estimated regional times. On line 561 the regional file requires contact with the driver. None of these checks changes the first score.',
-          'En separat kontroll med arkivnamn visade sju konflikter på flygplatsturer. För övriga 40 fall i Ronneby är tiderna i regionfilen ungefärliga. För linje 561 anger regionfilen att föraren ska kontaktas. Det första resultatet är oförändrat.')}</p>
+        <p>{tr('Trying archive names separately exposed seven conflicts on airport trips. The other 40 Ronneby cases have estimated regional times. On line 561 the regional code means signalling the driver. None of these checks changes the first score.',
+          'En separat kontroll med arkivnamn visade sju konflikter på flygplatsturer. För övriga 40 fall i Ronneby är tiderna i regionfilen ungefärliga. För linje 561 betyder koden att resenären ska ge föraren en signal. Det första resultatet är oförändrat.')}</p>
         <div className="holiday-links">
           {['X126','X001','X282'].map(id=><a key={id} href={resultsURL(lang)+'&case='+id}>{tr('Review','Granska')} {id}</a>)}
         </div>
@@ -203,8 +178,9 @@ export default function HolidayStudy({lang,save}:{lang:Language,save:(data:objec
           <a {...linkProps} href={results.notice}>{tr('Holiday service','Helgtrafik')}<ArrowUpRight size={14} aria-hidden/></a>
         </div>
         {followup&&<DatedEvidence entry={followup} lang={lang} compact/>}
+        {regional&&<RegionalJourney entry={regional} lang={lang} compact/>}
         <NameReview id={c.id} lang={lang}/>
-        <Replay key={c.id} lang={lang} period={entry.key} c={c}/>
+        <Replay key={c.id} lang={lang} period={entry.key} group={group} c={c}/>
       </article>
     </div>:<div className="holiday-empty"><p role="status">{tr('No departures match these filters.','Inga avgångar matchar filtren.')}</p>
       <button type="button" onClick={()=>choice('all')}>{tr('Show all departures','Visa alla avgångar')}</button></div>}

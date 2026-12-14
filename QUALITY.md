@@ -29,7 +29,7 @@ Use the case links below the source list to switch between all eight findings. *
 
 ## Review Christmas service
 
-Open **Historical accuracy → Christmas service**. Check [the full selection and the city subset](validation/holiday26/README.md). Select 561 to see all 149 regional questions held or unavailable. Compare X025 and X026, then replay each question. X126 shows why the airport platform conflict must remain open. X259 has two trip records. X282 has an access restriction and no clear nearby trip in the [separate diagnostic](validation/holiday26/ASSISTED.md). Downloading with any filter active should still include all 430 results.
+Open **Historical accuracy → Christmas service**. Check [the full selection and the city subset](validation/holiday26/README.md). Select 561 to see all 149 regional questions held or unavailable. Compare X025 and X026, then replay each question. X126 shows why the airport platform conflict must remain open. X259 has two trip records. X282 shows a long gap and the [driver signalling rule](validation/holiday26/REGIONAL.md). X372 and X397 stay disputed. Compare the [timetable retest](validation/holiday26/TIMETABLE.md) to the original score. Downloading with any filter active should still include all 430 results.
 
 Run `npm run holiday26` and `node --experimental-strip-types validation/holiday26/audit.mjs` to check the original readings, wrong-operator controls, reversed row order and warning restorations. These tests fail on an incorrect decision even when total coverage stays unchanged.
 

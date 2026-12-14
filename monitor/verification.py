@@ -205,8 +205,8 @@ def _references(data, rows):
     return refs
 
 
-def read_verification(folder, now=None, interval_minutes=360):
-    """Independent archive check, retained proof and actual Stockholm cutoff."""
+def verified_snapshot(folder, now=None, interval_minutes=360):
+    """Keep the original observations beside their review for private analysis."""
     if type(interval_minutes) is not int or not 60 <= interval_minutes <= 1440:
         raise ValueError("Use a check interval of 60 to 1440 minutes")
     path = (Path(folder) / "monitor.sqlite3").resolve()
@@ -230,11 +230,17 @@ def read_verification(folder, now=None, interval_minutes=360):
             state = "provisional"
         output.append({**row, "state": state, "window": current["window"], "nextSlot": current["nextSlot"],
                        "archive": baseline["rows"][i] if baseline else None})
-    return {"format": "pilot-verification-review/1", "asOf": clock["asOf"],
-            "lastCheck": clock["lastCheck"], "latestSource": clock["latestSource"],
-            "historyPruned": week["historyPruned"], "estimatedNext": clock["estimatedNext"],
-            "baseline": {k: v for k, v in baseline.items() if k != "rows"} if baseline else None,
-            "references": _references(data, output), "rows": output}
+    report = {"format": "pilot-verification-review/1", "asOf": clock["asOf"],
+              "lastCheck": clock["lastCheck"], "latestSource": clock["latestSource"],
+              "historyPruned": week["historyPruned"], "estimatedNext": clock["estimatedNext"],
+              "baseline": {k: v for k, v in baseline.items() if k != "rows"} if baseline else None,
+              "references": _references(data, output), "rows": output}
+    return data, report
+
+
+def read_verification(folder, now=None, interval_minutes=360):
+    """Independent archive check, retained proof and actual Stockholm cutoff."""
+    return verified_snapshot(folder, now, interval_minutes)[1]
 
 
 def readable(result):

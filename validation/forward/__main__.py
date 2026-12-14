@@ -1,7 +1,9 @@
 """Audit new dated boarding questions and preserve the original date refusals."""
 import argparse
 import json
+from pathlib import Path
 
+from engine.__main__ import write_report
 from validation.boarding.__main__ import batch_scores
 from validation.extension.__main__ import score
 from validation.holdout26.__main__ import HOLIDAY, labels
@@ -47,7 +49,7 @@ def summary(cases, replayed):
     return {"scores": counts, "targets": targets(counts, len(cases), replayed)}
 
 
-def evaluate():
+def evaluate(output=None):
     key = locked(HERE / "printed.json", KEY)
     frozen = locked(HERE / "first.json", FIRST)
     answers, reports = predict(key)
@@ -81,6 +83,12 @@ def evaluate():
     result["byLine"] = {r: s for r, s in batch_scores(combined).items() if r != "all"}
     result["columns"] = sum(g["columns"] for g in result["groups"].values())
     result["replayed"] = len(combined)
+    if output is not None:
+        require_identical(result, json.loads((HERE / "result.json").read_bytes()), "New year results changed")
+        require_safe(result)
+        output.mkdir(exist_ok=True, parents=True)
+        for group, report in reports.items():
+            write_report(report, output / ("forward" + group + ".json"))
     return result
 
 
@@ -96,8 +104,10 @@ def require_safe(result):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true")
-    result = evaluate()
-    if cli.parse_args().check:
+    cli.add_argument("--reports", type=Path)
+    args = cli.parse_args()
+    result = evaluate(args.reports)
+    if args.check:
         require_identical(result, json.loads((HERE / "result.json").read_bytes()), "New year results changed")
         require_safe(result)
         for name in ("originalScope", "summary"):

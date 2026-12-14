@@ -20,6 +20,8 @@ The first command prints a table. The second prints JSON with a Stockholm timest
 
 The ZIP column describes the last accepted archive. For example, a row can show **verified** in the ZIP and **pending** for the service day. An edition behind the published date can contain all nine trips and still fail the freshness requirement. No later read can create evidence for an earlier check.
 
+To see which departures could fit the regular polling interval, use the [local opportunities report](../MONITOR.md#find-the-next-chance-to-check-before-boarding). It keeps the same verified travel-day results separate from estimates and never changes the watcher.
+
 ## How to read the evidence
 
 [The second reader](verification_gtfs.py) inspects the route-filtered ZIP directly. It applies the weekly calendar, service additions and removals, coverage dates, operator, timezone and route number. It sorts calls by sequence, keeps child stop IDs distinct, checks exact boarding and arrival seconds and requires permitted pickup and drop-off. A second call within the displayed minute, uncertain timing, an unexpected platform with the same name or a conflicting arrival can withhold confirmation. Several trip IDs may support the same times. For line 150 the 10 December test fixture contains three agreeing records per weekend day. The check requires the full set of trip IDs and never selects a single replacement bus.

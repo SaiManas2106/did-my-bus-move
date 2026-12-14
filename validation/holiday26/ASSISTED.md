@@ -1,5 +1,7 @@
 # Selecting the archive stop names by hand
 
+**Subsequent line 561 check.** [Trafiklab’s FAQ](https://www.trafiklab.se/docs/using-trafiklab-data/frequently-asked-questions/) clarifies that code 3 can represent ordinary bus stop signalling. The [regional review](REGIONAL.md) verified 147 scheduled minutes and held two questions. The experiment below records its original interpretation and decisions.
+
 **14 December update.** In a [later check](REVIEW.md), all seven disputed airport departures appear in the dated planner. This diagnostic uses the frozen checker. The current checker blocks the unsafe archive-name shortcuts tested here.
 
 **The first score stays unchanged.** This follow-up covers the 196 questions that failed the name check. The same pair of stops appears at several boarding times. We supplied the archive spelling after checking the stop IDs, neighbourhood and direction on both dates in both national releases. The checker received the original dates, public number, agency and time. No production alias or exception was added.

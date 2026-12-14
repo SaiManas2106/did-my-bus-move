@@ -1,0 +1,8 @@
+.forward-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.forward-switch a{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid #accaca;padding:13px 15px;border-radius:13px;font-weight:650;color:#0c5d58;text-decoration:none}
+.forward-switch a[aria-current]{background:#143849;border-color:#143849;color:white}
+.forward-switch a:hover{text-decoration:underline}
+.forward-switch b{font-size:21px;letter-spacing:-.4px}
+.forward-study .holiday-stats{margin-top:15px}
+.forward-study .acc-evidence{overflow-wrap:anywhere}
+@media(max-width:520px){.forward-switch a{display:grid;align-content:space-between;font-size:14px;padding:12px}.forward-switch b{font-size:18px}}

@@ -20,7 +20,7 @@ On 14 December 2026 we checked all 70 unanswered Blekingetrafiken city questions
 ## How this affects the checker
 
 - The [first test](README.md) remains **211 answers out of 430**. The [archive-name experiment](ASSISTED.md) and this follow-up use questions already examined. Neither counts as a new independent test. The seven disagreements with print remain visible in the original files.
-- [Boarding restrictions](../../src/holidayConstraints.ts) apply even when a user supplies an archive name directly. The relevant dates, operator, line and stops restrict their scope. The 47 approximate-stop and 149 coordinated-service questions stay out of automatic advice.
+- [Boarding restrictions](../../src/holidayConstraints.ts) apply even when a user supplies an archive name directly. The relevant dates, operator, line and stops restrict their scope. The 47 approximate-stop and 149 regional questions stay out of automatic advice. See the [subsequent line 561 clarification](REGIONAL.md) and [scheduled-minute retest](TIMETABLE.md) for what can be checked separately.
 - [Dated planner evidence](../../src/plannerVeto.ts) can block a contradictory warning on the exact directed stop pair, date and minute. It cannot confirm a trip. This also covers the [earlier line 2 review](../resolve35/PLANNER.md), including the 21:07 Hanöhus discrepancy. The source checks distinguish 89 unique listings from repeated search results.
 - The 23 split questions remain held in automatic use. A reliable rule requires an explicit connection between the records and a separate test on unseen journeys. No additional rider alerts were enabled.
 

@@ -13,6 +13,8 @@ import {verificationState} from './TransitionVerification.ts'
 import {ReviewChooser,demoURL,readDatedReport} from './DatedEvidence.tsx'
 import {reproduce} from './holidayStudy.ts'
 import study from '../validation/holiday26/result.json'
+import regional from '../validation/holiday26/regional.json'
+import {regionalById} from './ReviewedJourney.tsx'
 import decisions from '../validation/holiday26/decisions.json'
 import './demonstration.css'
 
@@ -166,10 +168,10 @@ function TravelCounts({lang,data,windows}:{lang:Language,data:ReturnType<typeof 
   </div>
 }
 
-function downloadReview(){
+function downloadReview(isRegional:boolean){
   const link=document.createElement('a')
-  link.download='dated-journeys-2026-12-14.json'
-  link.href=URL.createObjectURL(new Blob([JSON.stringify(decisions,null,2)+'\n'],{type:'application/json'}))
+  link.download=isRegional?'line-561-2026-12-14.json':'dated-journeys-2026-12-14.json'
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(isRegional?regional:decisions,null,2)+'\n'],{type:'application/json'}))
   link.click()
   window.setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 }
@@ -201,6 +203,7 @@ function PilotRequest({lang,local}:Props){
 
 export default function Demonstration({lang,local,today}:Props&{today:string}){
   const tr=copy(lang)
+  const line561=initial.getAll('case').length===1&&regionalById.has(initial.get('case')??'')
   const stages=[tr('A usual bus','Vanlig resa'),tr('Try the check','Testa'),tr('Review the evidence','Granska underlag'),tr('Pilot proposal','Pilotförslag')]
   const titles=[tr('Would you miss your bus?','Skulle du missa bussen?'),
     tr('When should the checker stay quiet?','När ska en varning utebli?'),
@@ -220,13 +223,20 @@ export default function Demonstration({lang,local,today}:Props&{today:string}){
       {step===0?<Story lang={lang}/>:step===1?<TryChecker lang={lang}/>:step===2?
         <div className="show-stage"><article className="show-paper"><ReviewChooser lang={lang}/></article>
           <aside className="show-copy">
-            <FileSearch aria-hidden/><h2>{tr('What the dated planner added','Vad reseplaneraren tillförde')}</h2>
-            <p>{tr('We checked 70 previously unanswered city journeys. The planner shows 45 unchanged boarding minutes and 25 changes. Seven of the retained minutes conflict with our original reading of the printed grid.',
-              'Vi granskade 70 tidigare obesvarade stadsresor. Reseplaneraren visar 45 oförändrade avgångstider och 25 ändringar. Sju av de oförändrade tiderna avviker från vår första läsning av tidtabellen.')}</p>
+            <FileSearch aria-hidden/>
+            {line561?<><h2>{tr('Why two checks stay open','Varför två frågor är öppna')}</h2>
+              <p>{tr('The retest answered 147 of 149 questions. It found 143 changed boarding times and four unchanged ones. The planner did not show one short trip to Näsum listed in the archives.',
+                'Omtestet gav svar på 147 av 149 frågor. 143 avgångstider ändrades och fyra var oförändrade. Reseplaneraren visade inte en korttur till Näsum som finns i arkiven.')}</p>
+              <div className="show-samples">{['X372','X397','X356'].map(id=><a key={id} href={demoURL(lang,'review',id)}>{id} · {id==='X356'?tr('Arrival moves','Ny ankomsttid'):tr('Needs review','Behöver granskas')}</a>)}</div>
+            </>:<>
+              <h2>{tr('What the dated planner added','Vad reseplaneraren tillförde')}</h2>
+              <p>{tr('We checked 70 previously unanswered city journeys. The planner shows 45 unchanged boarding minutes and 25 changes. Seven of the retained minutes conflict with our original reading of the printed grid.',
+                'Vi granskade 70 tidigare obesvarade stadsresor. Reseplaneraren visar 45 oförändrade avgångstider och 25 ändringar. Sju av de oförändrade tiderna avviker från vår första läsning av tidtabellen.')}</p>
+            </>}
             <p>{tr('This follow-up was done after scoring. It adds no automatic warnings and leaves the original test intact.',
               'Uppföljningen gjordes efter testet. Den ger inga automatiska varningar och påverkar inte första resultatet.')}</p>
-            <a href={source+'validation/holiday26/REVIEW.md'} {...ext}>{tr('Methods and limits','Metod och begränsningar')}<ArrowUpRight size={15} aria-hidden/></a>
-            <button onClick={downloadReview}><Download size={15} aria-hidden/>{tr('Download all 70','Hämta alla 70')}</button>
+            <a href={source+'validation/holiday26/'+(line561?'REGIONAL.md':'REVIEW.md')} {...ext}>{tr('Methods and limits','Metod och begränsningar')}<ArrowUpRight size={15} aria-hidden/></a>
+            <button onClick={()=>downloadReview(line561)}><Download size={15} aria-hidden/>{line561?tr('Download all 149','Hämta alla 149'):tr('Download all 70','Hämta alla 70')}</button>
           </aside></div>:step===3?<PilotRequest {...{lang,local}}/>:
         <p role="alert">{tr('Select a step above.','Välj ett steg ovan.')}</p>}
       <section className="show-summary">

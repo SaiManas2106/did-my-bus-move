@@ -9,11 +9,13 @@ På lördag den 19 december går bussen på linje 150 från Kallinge torg kl. **
 1. **X126, Ronneby.** Avgången kl. 12:44 finns kvar den 26 december. Ankomstläget ändras från A till C. Hur bör en resenär få veta det?
 2. **X262, Karlshamn.** Reseplaneraren visar en direktresa trots att resan är uppdelad i två poster vid Stora vägen. Vilken uppgift i trafikdata visar att resenären kan sitta kvar?
 
-[Se demon på svenska](examples/Guided-demo-sv.png) · [Granska resorna](validation/holiday26/REVIEW.md) · [Reseplaneraren](https://www.blekingetrafiken.se/reseinformation/sok-resa/)
+[Linje 561](examples/Regional-561-sv.png) · [Fyra linjer](examples/Four-line-test-sv.png) · [Se demon på svenska](examples/Guided-demo-sv.png) · [Granska resorna](validation/holiday26/REVIEW.md) · [Reseplaneraren](https://www.blekingetrafiken.se/reseinformation/sok-resa/)
 
 I det första jultestet gav prototypen besked i **211 av 430 fall**. Alla 70 varningar och 141 besked om oförändrad avgångstid stämde med jämförelseunderlaget. 219 frågor blev obesvarade. Den senare granskningen av 70 stadsbussresor ingår inte i resultatet. Testet gäller planerad trafik.
 
 Jag föreslår ett internt försök på linje 1 och 150 vid ett kommande tidtabellsskifte. Vi bestämmer resorna i förväg och jämför med era svar. Inga resenärer får meddelanden. Jag behöver inga kunduppgifter eller inloggningar. Vid ett felaktigt besked pausar vi försöket och utreder orsaken.
+
+En separat [kontroll av jultidtabellen](validation/holiday26/TIMETABLE.md) gav 421 svar på samma 430 frågor. Nio fall är fortfarande oklara. På [fyra andra linjer](validation/forward/README.md) gav kontrollen först 285 svar av 467 på jämförbara datum. Efter kontroll av två hållplatsnamn gav omtestet 458 svar. En ny prövning med resor som valts i förväg behövs.
 
 ## Will I catch my usual bus?
 
@@ -36,8 +38,12 @@ A passenger reaching Kallinge torg for the usual Saturday 06:08 on line 150 coul
 
 The [first Christmas test](validation/holiday26/README.md) answered **211/430**. The 70 warnings and 141 unchanged boarding minutes agreed with the reference. The other 219 were unanswered. The [later review](validation/holiday26/REVIEW.md) accounts for 70 city questions separately. These comparisons concern published schedules. They cannot establish actual bus operation or future accuracy.
 
+### What the follow-up found
+
+The [Christmas timetable retest](validation/holiday26/TIMETABLE.md) answered 421/430 using the same sample. Seven airport cases and two questions on one short regional journey are still disputed. A [four-line evaluation](validation/forward/README.md) answered 19/467 on the original dates because the engine requires the same weekday. We documented an amendment before prediction. On comparable dates the first run answered 285/467 and the stop-name retest answered 458/467. We observed no false warnings against the printed reference. The proposed trial would measure performance on new journeys.
+
 ### Walk through the prototype
 
-[Preview in English](examples/Guided-demo-en.png) · [Swedish phone preview](examples/Guided-demo-sv.png) · [Run locally](README.md#try-it-locally)
+[Line 561](examples/Regional-561-en.png) · [Four-line review](examples/Four-line-test-en.png) · [Preview in English](examples/Guided-demo-en.png) · [Swedish phone preview](examples/Guided-demo-sv.png) · [Run locally](README.md#try-it-locally)
 
 After starting the local app, open **Guided demo** or add `?view=demo&lang=en&step=story` to the local address. Follow the Saturday departure, replay one decision, inspect the two journeys and check whether local observations were recorded before travel. Only the local monitor can show private observations. The source is public and the prototype is independent of Blekingetrafiken.

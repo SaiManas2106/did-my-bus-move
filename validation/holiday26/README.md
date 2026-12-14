@@ -1,6 +1,6 @@
 # Christmas service · new boarding questions
 
-**Follow-up on 14 December.** The [dated review](REVIEW.md) accounts for all 70 unanswered city journeys, including seven airport disagreements with print. The original test below retains its first reference and score.
+**Follow-up on 14 December.** The [dated review](REVIEW.md) accounts for all 70 unanswered city journeys, including seven airport disagreements with print. The [regional follow-up](REGIONAL.md) checks all 149 line 561 questions. The separate [scheduled-minute retest](TIMETABLE.md) answered 421/430. The original test below retains its first reference and score.
 
 **211 of 430 questions answered (49.07%).** All 70 warnings and 141 confirmations agreed with the printed reading. Coverage fell short of the 95% target. The two Blekingetrafiken city groups alone reached 211 of 281 (75.09%). The checker kept 219 questions open across all three corridors. An open question counts neither as a confirmation nor as a successful warning.
 
@@ -27,7 +27,7 @@ Open the [local review](http://127.0.0.1:5187/?view=accuracy&lang=en&study=holid
 - Compare X025 (a detected change) with X026 (the original minute still exists).
 - Review X259. In 23 Karlshamn cases, records meet at Stora vägen. Continuing on the same vehicle needs separate evidence.
 - Compare X001 and X126. Trying the archive names separately for the 47 Ronneby cases found seven airport discrepancies. The regional data mark times as approximate.
-- Compare X282, X344 and X430. Regional boarding and alighting require coordination with the driver. Some journeys also lack a nearby option or a complete trip.
+- Compare X282, X344 and X430. On this route the regional code means signalling the driver. In the original diagnostic some journeys also lacked a nearby option or a complete trip.
 
 The [separate name experiment](ASSISTED.md) yielded 139 raw warnings, 26 matching quiet answers, seven quiet disagreements and 24 holds. It adds zero passenger decisions. The [previous 35 cases](../holdout26/RETEST.md) belong to a separate study.
 
