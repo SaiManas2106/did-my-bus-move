@@ -1,0 +1,12 @@
+# Larger boarding evaluation
+
+Freeze both selection lists separately before each reader begins extracting departures. Readers work from Blekingetrafiken's public timetables without predictions or schedule feeds. Use their print and accessible formats as two representations of one source. These are machine-assisted readings, not passenger feedback or operator approval. See URBAN.md and REGIONAL.md for the selected pairs and service days.
+
+Freeze the checker at [617c53e](https://github.com/SaiManas2106/did-my-bus-move/commit/617c53ecbffb8a3b68e56f09c4bfc5c0819e0c84). Use the existing current boarding and calendar policy. No changes after seeing labels. Take all same-number Blekingetrafiken services from the national 6 and 9 December 2026 editions, respectively. If a number is absent, count the questions as unanswered. Freeze the readings before generating predictions. Commit those predictions before computing agreement. Report the first result permanently. Assess any subsequent rules separately.
+
+* 6 December SHA-256 `1eb22be876bab90fa00861b902b10610427ebc5305b81d60bbb6b8e4ce9e27d4`
+* 9 December SHA-256 `0cab5142567f86b00976c8fc9bcb3e0abba9e82a1a73447b1a093b71a26b8821`
+
+Each question asks if the same directed pair on the same line retains a regular direct boarding at that minute, independent of arrival time. Deduplicate original minutes per direction and pair. Exclude prior line and stop pairs in either direction and disclose them without replacement. Use 05:00–22:59 inclusive, local boarding time. Keep every eligible question, even when the feed cannot identify the original or the checker abstains. Apply the selection notes to exclusions. Disclose conflicts and ambiguous readings. Score coverage over all eligible questions and correctness over decisions. Count changed answers on retained minutes as false warnings, retained answers on missing minutes as incorrect confirmations. Report holds by reason, route, area and control vs holiday. Show both classes and their denominators.
+
+Targets are at least 1,000 questions, 95% coverage, 99% correctness among decisions, zero false warnings and zero incorrect confirmations. Multiple pairs can share a vehicle or stop. Results describe scheduled departures only. A missing minute cannot identify cancellation, rescheduling or diversion. Exercise these mechanisms separately in controlled tests with no contribution to the score. No release of alerts based on this study.
