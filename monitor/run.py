@@ -12,6 +12,11 @@ from .store import DAYS, ROUTES, MAX_REPORT, Store, IntegrityError, digest, enco
 
 MAX_AGE = 7
 REVALIDATE = timedelta(hours=24)
+# Stockholm is on CET for all nine December pilot journeys. The upper
+# boundary is exclusive because a check at departure is already too late.
+PILOT_START = datetime.fromisoformat("2026-12-14T00:00:00+01:00")
+PILOT_END = datetime.fromisoformat("2026-12-20T06:00:00+01:00")
+PILOT_INTERVAL = 180
 
 
 def utcnow():
@@ -22,9 +27,32 @@ def iso(moment):
     return moment.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def next_due(event, interval):
-    delay = min(interval, 30) if event["status"] == "failed" else interval
-    return datetime.fromisoformat(event["checked"]) + timedelta(minutes=delay)
+def poll_interval(interval, now, pilot_windows):
+    if pilot_windows and PILOT_START <= now < PILOT_END:
+        return min(interval, PILOT_INTERVAL)
+    return interval
+
+
+def after_check(checked, interval, pilot_windows):
+    """Next start after a completed, non-failed poll. Never accelerate outside the pilot."""
+    checked = checked.astimezone(UTC)
+    normal = checked + timedelta(minutes=interval)
+    if pilot_windows and interval > PILOT_INTERVAL and normal > PILOT_START:
+        capped = max(PILOT_START.astimezone(UTC), checked + timedelta(minutes=PILOT_INTERVAL))
+        if capped < PILOT_END:
+            return capped
+    return normal
+
+
+def next_due(event, interval, *, pilot_windows=False, now=None):
+    checked = datetime.fromisoformat(event["checked"])
+    if checked.tzinfo is None:
+        raise ValueError("Check timestamps must include an offset")
+    if event["status"] == "failed":
+        return checked + timedelta(minutes=min(interval, 30))
+    # A computer waking after the last cutoff must drop a missed three-hour
+    # slot. Resume the normal schedule from the last real completion.
+    return after_check(checked, interval, pilot_windows and (now is None or now < PILOT_END))
 
 
 def stockholm_time(moment):
@@ -212,7 +240,7 @@ def _evaluate(event, old, baseline, incoming, today, start, scratch, rebaseline,
 
 
 def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, rebaseline=False,
-          scheduled_interval=None, capture_week=False):
+          scheduled_interval=None, capture_week=False, pilot_windows=False):
     """Check all three lines for seven Stockholm service days. Never send alerts.
 
     The optional dependencies allow an isolated deterministic replay. Production
@@ -231,7 +259,8 @@ def check(store: Store, *, fetch=None, advertised=None, now=None, start=None, re
         history = store.history(db)
         # A second watcher can be waiting on the same writer lock. Recheck
         # the due time inside the transaction, before either network request.
-        if scheduled_interval is not None and history and when < next_due(history[0], scheduled_interval):
+        if scheduled_interval is not None and history and when < next_due(
+                history[0], scheduled_interval, pilot_windows=pilot_windows, now=when):
             return None
         if history and iso(when) < history[0].get("checked", ""):
             raise ClockRollback("Clock behind the last recorded check")

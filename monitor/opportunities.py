@@ -3,12 +3,12 @@
 from datetime import UTC, date, datetime, timedelta
 
 from .lag import publication_lag
-from .run import stockholm_time
+from .run import PILOT_START, after_check, poll_interval, stockholm_time
 from .transition import PILOT
 from .verification import verified_snapshot
 
 
-def _nominal(row, due, step):
+def _nominal(row, due, interval, pilot_windows):
     # The pilot has only December departures, all in CET. Step in UTC so a
     # check retained before Stockholm's clock change cannot shift this series.
     start = datetime.fromisoformat(row["date"] + "T00:00:00+01:00")
@@ -21,26 +21,32 @@ def _nominal(row, due, step):
         scenario = slot
     else:
         candidate = datetime.fromisoformat(due).astimezone(UTC)
-        if candidate < start:
-            whole, partial = divmod(start - candidate, step)
-            candidate += step * (whole + bool(partial))
+        # Skip only complete regular intervals before the temporary cap.
+        # From there use the watcher's exact rules, including the final
+        # return to the ordinary interval after the last pilot departure.
+        boundary = PILOT_START if pilot_windows else start
+        if candidate < boundary:
+            step = timedelta(minutes=interval)
+            candidate += step * ((boundary - candidate) // step)
+        while candidate < start:
+            candidate = after_check(candidate, interval, pilot_windows)
         starts = []
         while candidate < cutoff:
             if not starts:
                 margin = int((cutoff - candidate).total_seconds())
             starts.append(stockholm_time(candidate).isoformat())
-            candidate += step
+            candidate = after_check(candidate, interval, pilot_windows)
         following = stockholm_time(candidate).isoformat()
         scenario = "noSlot" if not starts else "oneSlot" if len(starts) == 1 else "multipleSlots"
     return {"from": start.isoformat(), "untilExclusive": cutoff.isoformat(), "scenario": scenario,
             "estimatedStarts": starts, "firstAtOrAfter": following, "firstMarginSeconds": margin}
 
 
-def read_opportunities(folder, now=None, interval_minutes=360, service_date=None):
+def read_opportunities(folder, now=None, interval_minutes=360, service_date=None, *, pilot_windows=False):
     """Project possible starts separately from audited checks in the same read transaction."""
     if service_date is not None and not any(p["date"] == service_date for p in PILOT):
         raise ValueError("The pilot covers 14 to 20 December 2026")
-    data, verified = verified_snapshot(folder, now, interval_minutes)
+    data, verified = verified_snapshot(folder, now, interval_minutes, pilot_windows=pilot_windows)
     lag = publication_lag(data)
     last = data["events"][0] if data["events"] else None
     # Acceptance and a fresh independent cross-check are distinct. A missing
@@ -53,7 +59,7 @@ def read_opportunities(folder, now=None, interval_minutes=360, service_date=None
     if edition and accepted:
         gap = date.fromisoformat(edition["published"]) - date.fromisoformat(accepted)
         behind = max(0, gap.days)
-    step = timedelta(minutes=interval_minutes)
+    current = poll_interval(interval_minutes, datetime.fromisoformat(verified["asOf"]), pilot_windows)
     rows = []
     for row in sorted(verified["rows"], key=lambda r: (r["date"], r["departure"])):
         if service_date is not None and row["date"] != service_date:
@@ -61,7 +67,7 @@ def read_opportunities(folder, now=None, interval_minutes=360, service_date=None
         rows.append({
             **{k: row[k] for k in ("date", "route", "departure", "window", "state")},
             "verifiedBefore": row["beforeCount"], "verifiedLater": row["laterCount"],
-            "nominal": _nominal(row, verified["estimatedNext"], step),
+            "nominal": _nominal(row, verified["estimatedNext"], interval_minutes, pilot_windows),
         })
     # One poll can check both weekend journeys. Count each instant once.
     possible = sorted({t for r in rows for t in r["nominal"]["estimatedStarts"] or []})
@@ -72,7 +78,7 @@ def read_opportunities(folder, now=None, interval_minutes=360, service_date=None
         "latestSource": verified["latestSource"],
         "acceptedEdition": accepted,
         "latestAdvertisement": edition, "editionDaysBehind": behind,
-        "schedule": {"intervalMinutes": interval_minutes, "estimatedNext": verified["estimatedNext"],
+        "schedule": {"intervalMinutes": current, "estimatedNext": verified["estimatedNext"],
                      "retry": bool(last and last["status"] == "failed"),
                      "watcherStatus": "unknown", "firstInWindow": possible[0] if possible else None,
                      "distinctStartsInWindows": None if unknown else len(possible),
@@ -103,7 +109,7 @@ def readable_opportunities(result):
     retry = "retry" if schedule["retry"] else "check"
     lines.extend([
         f"Estimated next {retry} · {schedule['estimatedNext'] or 'unknown'}"
-        f" · regular interval {schedule['intervalMinutes']} min · watcher status unknown",
+        f" · current interval {schedule['intervalMinutes']} min · watcher status unknown",
         f"First estimated start in the selected windows · {schedule['firstInWindow'] or 'none projected'}",
         "Keep the computer awake and the watcher running. Sleep, retries and processing time can shift all starts.",
         "A check must start on the travel date and finish strictly before departure. Estimates earn no credit.",

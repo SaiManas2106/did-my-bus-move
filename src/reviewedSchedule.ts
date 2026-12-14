@@ -10,6 +10,14 @@ import direct from '../validation/holiday26/directCalls.json' with {type:'json'}
 // report bytes can be used, never a caller's claim about a report's hashes.
 export type Corridor='regional'|'ronneby'|'karlshamn'
 export type ForwardGroup='weekend'|'holiday'|'control'
+export function comparison(route:string){
+  const files={'3':'forwardweekend','6':'forwardholiday','630':'unseen630'}
+  if(!Object.hasOwn(files,route))throw Error('Unknown route')
+  return 'comparisons/'+files[route as keyof typeof files]+'.json'
+}
+export async function readUnseen(response:Response,route:string){
+  return readHolidayReport(response,hashes[comparison(route) as keyof typeof hashes])
+}
 export async function readForwardReport(response:Response,group:ForwardGroup){
   if(!['weekend','holiday','control'].includes(group))throw Error('Unknown group')
   const name=('comparisons/forward'+group+'.json') as keyof typeof hashes

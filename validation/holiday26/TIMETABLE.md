@@ -11,6 +11,8 @@
 
 The retest answers one question. Does the archived timetable still list a journey between the two selected stops at the original boarding minute? It does not identify a replacement vehicle, confirm boarding at a particular platform or enable alerts for saved journeys.
 
+The [subsequent checks](../remaining/README.md) add planner evidence on seven arrival bays and explain a misleading line 561 departure in the opposite direction. All nine remain held.
+
 ## How to inspect it
 
 Open **Historical accuracy → Christmas service**. Search for a case and select **Replay this question**. The first result stays visible. The follow-up appears separately after the browser verifies the comparison file, reruns the original question and checks the new evidence. The two download buttons give the [first results](result.json) and the [timetable retest](timetable.json). In the [guided demo](../../PROPOSAL.md) select **Review the evidence → Line 561** to browse the regional observations.

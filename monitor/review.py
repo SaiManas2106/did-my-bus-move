@@ -2,7 +2,7 @@
 from datetime import datetime
 
 from .assessment import assess
-from .run import next_due, stockholm_time
+from .run import next_due, poll_interval, stockholm_time
 from .transition import PILOT, seconds
 
 
@@ -36,7 +36,7 @@ def _slot(window, now, start, cutoff, due):
     return "inWindow" if due < cutoff else "tooLate"
 
 
-def review(week, now, interval_minutes, service_date=None):
+def review(week, now, interval_minutes, service_date=None, *, pilot_windows=False):
     """Report cutoffs as of this read. No polling, simulated readings or saved state."""
     local = stockholm_time(now).replace(microsecond=0)
     events = week["observations"]
@@ -47,7 +47,8 @@ def review(week, now, interval_minutes, service_date=None):
     first = datetime.fromisoformat(events[0]["checked"]) if events else None
     # The database contains no watcher heartbeat. An estimate must stay
     # separate from both actual checks and the server's own nextCheck.
-    due = stockholm_time(next_due(events[-1], interval_minutes)) if events else None
+    due = stockholm_time(next_due(events[-1], interval_minutes, pilot_windows=pilot_windows,
+                                 now=local)) if events else None
     assessment = assess(week)
     rows = []
     for row in assessment["rows"]:
@@ -66,13 +67,14 @@ def review(week, now, interval_minutes, service_date=None):
             "window": window, "state": _state(window, row, incomplete),
             "partialHistory": incomplete, "beforeAttempts": len(before), "laterAttempts": len(later),
             "lastBefore": before[-1] if before else None, "lastLater": later[-1] if later else None,
-            "intervalRisk": interval_minutes * 60 >= seconds(departure),
+            "intervalRisk": poll_interval(interval_minutes, start, pilot_windows) * 60 >= seconds(departure),
             "nextSlot": _slot(window, local, start, cutoff, due),
         })
     rows.sort(key=lambda r: (r["date"], r["departure"]))
     return {"format": "pilot-review/1", "asOf": local.isoformat(), "lastCheck": assessment["lastCheck"],
             "latestSource": assessment["latestSource"], "historyPruned": week["historyPruned"],
-            "intervalMinutes": interval_minutes, "estimatedNext": due.isoformat() if due else None,
+            "intervalMinutes": poll_interval(interval_minutes, local, pilot_windows),
+            "estimatedNext": due.isoformat() if due else None,
             "rows": rows}
 
 

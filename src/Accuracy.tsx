@@ -22,6 +22,10 @@ const ConflictEvidence=lazy(()=>import('./ConflictEvidence.tsx')
 
 // Load only the requested, prebuild-verified study. No data chunk on the rider page.
 const search = new URLSearchParams(location.search)
+const unseen=search.get('method')!=='original' && (search.get('study')==='unseen' ||
+  (!search.has('study') && /^U\d{3}$/.test(search.get('case')??'')))
+const UnseenStudy=lazy(()=>import('./UnseenStudy.tsx').catch(()=>({default:({lang}:{lang:Language})=>
+  <p className="wrap acc-main" role="alert">{accuracyText(lang).problem}</p>})))
 const forward=search.get('method')!=='original' && (search.get('study')==='forward' ||
   (!search.has('study') && /^Y\d{3}$/.test(search.get('case')??'')))
 const ForwardStudy=lazy(()=>import('./ForwardStudy.tsx').catch(()=>({default:({lang}:{lang:Language})=>
@@ -566,19 +570,20 @@ export function Accuracy({lang}:{lang:Language}) {
   const [failed,setFailed] = useState(false)
   useEffect(()=>{
     let active = true
-    if (holiday26||forward) return
+    if (holiday26||forward||unseen) return
     loadReport().then(data=>{if(active)setReport(data)}).catch(()=>{if(active)setFailed(true)})
     return ()=>{active=false}
   },[])
   return <main className="accuracy" id="departures" tabIndex={-1}>
     <div className="review-head"><div className="wrap">
-      <div className="region"><ChartColumn size={17} aria-hidden/> {ronneby || sunday?'Ronneby':latest || west || north || fresh || pooled || forward || holiday26?'Blekinge':'Karlskrona'} · {holdout26||forward?'2026–2027':'2026'}</div>
-      <h1>{pooled || forward || holiday26?t.independentTitle:t.title}</h1><p>{forward?(lang==='en'?'Four lines, new stop pairs and a separate retest. Compare the same departure before and after the name check.':
+      <div className="region"><ChartColumn size={17} aria-hidden/> {ronneby || sunday?'Ronneby':latest || west || north || fresh || pooled || forward || unseen || holiday26?'Blekinge':'Karlskrona'} · {holdout26||forward||unseen?'2026–2027':'2026'}</div>
+      <h1>{pooled || forward || unseen || holiday26?t.independentTitle:t.title}</h1><p>{unseen?(lang==='en'?'Compare the first answers with the published timetables, then check the separate control journeys.':'Jämför de första svaren med tidtabellerna och granska sedan de separata kontrollresorna.'):forward?(lang==='en'?'Four lines, new stop pairs and a separate retest. Compare the same departure before and after the name check.':
         'Fyra linjer, nya hållplatspar och ett separat omtest. Jämför samma avgång före och efter namnkontrollen.'):holiday26?(lang==='en'
         ?'Would you get a warning if your usual bus still leaves at the same time over Christmas? We checked the timetables for 25 and 26 December.'
         :'Skulle du få en varning om din vanliga buss fortfarande går samma tid i jul? Vi jämförde tidtabellerna för den 25 och 26 december.'):holdout26?(retest?t.independentRetestIntro:t.holdoutIntro):independent?(retest?t.independentRetestIntro:t.independentIntro):t.intro}</p>
       <nav className="acc-method" aria-label={t.methods}>
-        <a aria-current={!holiday26 && !forward && study==='boarding'?'page':undefined} href={address(lang,'boarding')}>{t.boarding}</a>
+        <a aria-current={!holiday26 && !forward && !unseen && study==='boarding'?'page':undefined} href={address(lang,'boarding')}>{t.boarding}</a>
+        <a aria-current={unseen?'page':undefined} href={'/?view=accuracy&lang='+lang+'&study=unseen'}>{lang==='en'?'Lines 3 and 6':'Linje 3 och 6'}</a>
         <a aria-current={forward?'page':undefined} href={'/?view=accuracy&lang='+lang+'&study=forward'}>{lang==='en'?'Four-line test':'Test på fyra linjer'}</a>
         <a aria-current={holiday26?'page':undefined} href={'/?view=accuracy&lang='+lang+'&study=holiday26'}>{lang==='en'?'Christmas service':'Jultrafik'}</a>
         <a aria-current={holdout26?'page':undefined} href={address(lang,'holdout26')}>{t.holdout26}</a>
@@ -593,7 +598,9 @@ export function Accuracy({lang}:{lang:Language}) {
       </nav>
     </div></div>
     {holdout26 && retest && report && <OperatorSummary lang={lang}/>}
-    {forward ? <Suspense fallback={<p className="wrap acc-main" role="status">{t.loading}</p>}>
+    {unseen ? <Suspense fallback={<p className="wrap acc-main" role="status">{t.loading}</p>}>
+      <UnseenStudy lang={lang} save={save}/>
+    </Suspense> : forward ? <Suspense fallback={<p className="wrap acc-main" role="status">{t.loading}</p>}>
       <ForwardStudy lang={lang} save={save}/>
     </Suspense> : holiday26 ? <Suspense fallback={<p className="wrap acc-main" role="status">{t.loading}</p>}>
       <HolidayStudy lang={lang} save={save}/>

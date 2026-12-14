@@ -45,9 +45,17 @@ The Friday tests show what improved. After verifying station names, IDs and stop
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
 
+### How did it handle new journeys?
+
+Open **Historical accuracy → Lines 3 and 6**. The [first run](validation/unseen/README.md) correctly answered **280/280 questions on five new stop pairs**. It detected 214 changed minutes and confirmed 66 retained minutes. The 280 questions describe 111 published journeys. The sample uses known dates and routes. The separate line 630 controls had **0/14 first answers** and 14 correct confirmations after checking two stop names against the full route. No false warnings were observed. These results concern timetables.
+
+[See the first results](examples/New-pairs-en.png) · [Check Kylinge in Swedish](examples/New-pairs-sv.png) · [Compare the 18 outstanding cases](validation/remaining/README.md)
+
 ### How did it perform on four other lines?
 
 Open **Historical accuracy → Four-line test**. [The study](validation/forward/README.md) contains 467 questions across 18 new line and stop pairs. The original date plan answered **19/467** because 444 comparisons fell on different weekdays. A [date amendment before prediction](validation/forward/AMENDMENT.md) used two Saturdays for lines 3 and 6. The first run on supported dates answered **285/467**. Verifying two stop names raised the [retest](validation/forward/retest.json) to **458/467**. Neither run showed false warnings or incorrect confirmations. The retest reused the sample.
+
+A [separate direction check](validation/remaining/README.md) accounts for the remaining nine line 3 cases on the same questions. Replay **Y209** to see two buses at Spandelstorp at 10:51. The bus at B heads to Bastasjö. The bus at A left Bastasjö six minutes earlier. The complete retest accounts for 467 scheduled minutes. Both earlier scores stay visible.
 
 [See the four-line review](examples/Four-line-test-en.png) · [Swedish phone example](examples/Four-line-test-sv.png)
 

@@ -17,6 +17,10 @@ Jag föreslår ett internt försök på linje 1 och 150 vid ett kommande tidtabe
 
 En separat [kontroll av jultidtabellen](validation/holiday26/TIMETABLE.md) gav 421 svar på samma 430 frågor. Nio fall är fortfarande oklara. På [fyra andra linjer](validation/forward/README.md) gav kontrollen först 285 svar av 467 på jämförbara datum. Efter kontroll av två hållplatsnamn gav omtestet 458 svar. En ny prövning med resor som valts i förväg behövs.
 
+Jag granskade sedan de [18 återstående frågorna](validation/remaining/README.md). Nio gäller bussar som går åt olika håll samma minut. Kontrollen av färdriktningen gav svar på alla nio. Sju flygplatsturer och två frågor om en korttur kräver fortfarande besked från operatören.
+
+I ett [nytt test på linje 3 och 6](validation/unseen/README.md) stämde alla 280 svar med tidtabellen för 111 turer. I ett separat kontrollprov på linje 630 saknades först 14 svar. Efter kontroll av hållplatsnamnen kunde alla 14 tider bekräftas. [Se ett exempel](examples/New-pairs-sv.png).
+
 ## Will I catch my usual bus?
 
 **An independent proposal by [Sai Manas Masetty](https://github.com/SaiManas2106)** · 14 December 2026
@@ -41,6 +45,10 @@ The [first Christmas test](validation/holiday26/README.md) answered **211/430**.
 ### What the follow-up found
 
 The [Christmas timetable retest](validation/holiday26/TIMETABLE.md) answered 421/430 using the same sample. Seven airport cases and two questions on one short regional journey are still disputed. A [four-line evaluation](validation/forward/README.md) answered 19/467 on the original dates because the engine requires the same weekday. We documented an amendment before prediction. On comparable dates the first run answered 285/467 and the stop-name retest answered 458/467. We observed no false warnings against the printed reference. The proposed trial would measure performance on new journeys.
+
+I then reviewed [18 outstanding questions](validation/remaining/README.md). Checking the stop order of two buses at the same minute resolved [nine Spandelstorp cases](examples/Direction-sv.png). The remaining seven airport questions and two questions on one short regional service still need operator input. The [airport example](examples/Airport-en.png) shows what a passenger could miss when the boarding minute stays the same.
+
+In a [new test on lines 3 and 6](validation/unseen/README.md), all 280 answers matched the timetable across 111 trips. The [first run](examples/New-pairs-en.png) left all 14 supplementary controls on line 630 unanswered. Checking stop names separately confirmed those 14 retained minutes. I would like to repeat the test on routes and dates selected with your team.
 
 ### Walk through the prototype
 

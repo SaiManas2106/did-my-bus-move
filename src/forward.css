@@ -5,4 +5,5 @@
 .forward-switch b{font-size:21px;letter-spacing:-.4px}
 .forward-study .holiday-stats{margin-top:15px}
 .forward-study .acc-evidence{overflow-wrap:anywhere}
+.forward-study .holiday-replay span>strong{display:block;margin-top:4px}
 @media(max-width:520px){.forward-switch a{display:grid;align-content:space-between;font-size:14px;padding:12px}.forward-switch b{font-size:18px}}

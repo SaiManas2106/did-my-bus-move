@@ -205,7 +205,7 @@ def _references(data, rows):
     return refs
 
 
-def verified_snapshot(folder, now=None, interval_minutes=360):
+def verified_snapshot(folder, now=None, interval_minutes=360, *, pilot_windows=False):
     """Keep the original observations beside their review for private analysis."""
     if type(interval_minutes) is not int or not 60 <= interval_minutes <= 1440:
         raise ValueError("Use a check interval of 60 to 1440 minutes")
@@ -215,7 +215,7 @@ def verified_snapshot(folder, now=None, interval_minutes=360):
         data = Store.snapshot(db)
         week = snapshot(data, db)
         audited = verify_snapshot(data, week, db)
-    clock = review(week, now or utcnow(), interval_minutes)
+    clock = review(week, now or utcnow(), interval_minutes, pilot_windows=pilot_windows)
     indexed = {(r["date"], r["route"]): r for r in clock["rows"]}
     output = []
     baseline = audited["baseline"]
@@ -238,9 +238,9 @@ def verified_snapshot(folder, now=None, interval_minutes=360):
     return data, report
 
 
-def read_verification(folder, now=None, interval_minutes=360):
+def read_verification(folder, now=None, interval_minutes=360, *, pilot_windows=False):
     """Independent archive check, retained proof and actual Stockholm cutoff."""
-    return verified_snapshot(folder, now, interval_minutes)[1]
+    return verified_snapshot(folder, now, interval_minutes, pilot_windows=pilot_windows)[1]
 
 
 def readable(result):
@@ -267,12 +267,13 @@ def main(args=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--directory", type=Path, default=ROOT / "reports" / "monitor")
     cli.add_argument("--interval-minutes", type=int, default=360)
+    cli.add_argument("--pilot-windows", action="store_true", help="Match a watcher using the temporary pilot interval")
     cli.add_argument("--text", action="store_true")
     opts = cli.parse_args(args)
     folder = opts.directory.resolve()
     if any(folder.is_relative_to(ROOT / reserved) for reserved in ("dist", "public")):
         cli.error("Keep the monitor database outside public and dist.")
-    result = read_verification(folder, interval_minutes=opts.interval_minutes)
+    result = read_verification(folder, interval_minutes=opts.interval_minutes, pilot_windows=opts.pilot_windows)
     print(readable(result) if opts.text else json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

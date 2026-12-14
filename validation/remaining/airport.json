@@ -1,0 +1,188 @@
+{
+  "format": "airport-calls/1",
+  "checked": "2026-12-14",
+  "oldDate": "2026-12-12",
+  "newDate": "2026-12-26",
+  "passengerAlertsEnabled": false,
+  "scope": "dated planner evidence only",
+  "source": "https://www.etiscloud.net/blekingeRP/querypage_adv.aspx",
+  "directory": "https://www.blekingetrafiken.se/reseinformation/tillganglighet/",
+  "notice": "https://www.blekingetrafiken.se/reseinformation/trafikinformation/var-trafik-under-jul-och-nyar2/",
+  "searches": {
+    "740000104": {
+      "13:43": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "15:43": [
+        "14",
+        "15",
+        "17"
+      ],
+      "19:43": [
+        "19",
+        "21"
+      ]
+    },
+    "740032204": {
+      "13:43": [
+        "12",
+        "13",
+        "14"
+      ],
+      "15:43": [
+        "14",
+        "15",
+        "17"
+      ],
+      "19:43": [
+        "17",
+        "19",
+        "21"
+      ]
+    }
+  },
+  "regionalSha256": "a71844a7b12938740ad094c8cb1729c2b4d630f2b533280683b59f1d2955f341",
+  "stops": {
+    "9022010002007002": {
+      "platform": "B",
+      "parent": "9021010002007000",
+      "lat": "56.2461",
+      "lon": "15.28697"
+    },
+    "9022010002014001": {
+      "platform": "A",
+      "parent": "9021010002014000",
+      "lat": "56.25038",
+      "lon": "15.28251"
+    },
+    "9022010002014003": {
+      "platform": "C",
+      "parent": "9021010002014000",
+      "lat": "56.25037",
+      "lon": "15.28125"
+    },
+    "9022010002288001": {
+      "platform": "A",
+      "parent": "9021010002288000",
+      "lat": "56.25431",
+      "lon": "15.26792"
+    }
+  },
+  "destinationParent": "9021010002014000",
+  "baySeparationStraightMetres": 78,
+  "pickupAtKallinge": 0,
+  "dropOffAtBothBays": 0,
+  "pickupAtA": 1,
+  "pickupAtC": 0,
+  "timepoint": 0,
+  "cases": {
+    "X126": {
+      "boarding": "12:44",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldArrival": "12:46",
+      "arrival": "12:45",
+      "airportArrival": "12:47",
+      "regionalArrival": "12:45:11",
+      "regionalTrip": "100021000158000002",
+      "printedArrival": "-",
+      "arrivalMarkedApproximate": true,
+      "state": "held",
+      "passengerAlert": false
+    },
+    "X128": {
+      "boarding": "13:44",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldArrival": "13:46",
+      "arrival": "13:45",
+      "airportArrival": "13:47",
+      "regionalArrival": "13:45:11",
+      "regionalTrip": "100021000160000001",
+      "printedArrival": "-",
+      "arrivalMarkedApproximate": true,
+      "state": "held",
+      "passengerAlert": false
+    },
+    "X130": {
+      "boarding": "14:44",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldArrival": "14:46",
+      "arrival": "14:45",
+      "airportArrival": "14:47",
+      "regionalArrival": "14:45:11",
+      "regionalTrip": "100021000162000002",
+      "printedArrival": "-",
+      "arrivalMarkedApproximate": true,
+      "state": "held",
+      "passengerAlert": false
+    },
+    "X132": {
+      "boarding": "15:44",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldArrival": "15:46",
+      "arrival": "15:45",
+      "airportArrival": "15:47",
+      "regionalArrival": "15:45:11",
+      "regionalTrip": "100021000164000001",
+      "printedArrival": "-",
+      "arrivalMarkedApproximate": true,
+      "state": "held",
+      "passengerAlert": false
+    },
+    "X135": {
+      "boarding": "17:44",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldArrival": "17:46",
+      "arrival": "17:45",
+      "airportArrival": "17:47",
+      "regionalArrival": "17:45:11",
+      "regionalTrip": "100021000168000001",
+      "printedArrival": "-",
+      "arrivalMarkedApproximate": true,
+      "state": "held",
+      "passengerAlert": false
+    },
+    "X137": {
+      "boarding": "19:44",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldArrival": "19:46",
+      "arrival": "19:45",
+      "airportArrival": "19:47",
+      "regionalArrival": "19:45:11",
+      "regionalTrip": "100021000172000001",
+      "printedArrival": "-",
+      "arrivalMarkedApproximate": true,
+      "state": "held",
+      "passengerAlert": false
+    },
+    "X139": {
+      "boarding": "21:44",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldArrival": "21:46",
+      "arrival": "21:45",
+      "airportArrival": "21:47",
+      "regionalArrival": "21:45:11",
+      "regionalTrip": "100021000176000001",
+      "printedArrival": "-",
+      "arrivalMarkedApproximate": true,
+      "state": "held",
+      "passengerAlert": false
+    }
+  }
+}

@@ -3,6 +3,7 @@ import {ArrowDownToLine,ArrowUpRight,ChevronLeft,ChevronRight,Link2,Search} from
 import type {Language} from './schedule.ts'
 import {boardingExplanation} from './boardingText.ts'
 import {readForwardReport,type ForwardGroup} from './reviewedSchedule.ts'
+import {directionReplay} from './directionReplay.ts'
 import {verifyForward} from './forwardReplay.ts'
 import initial from '../validation/forward/result.json'
 import revised from '../validation/forward/retest.json'
@@ -24,6 +25,7 @@ const example=initial.groups.weekend.cases.find(c=>c.reason==='unknown_stop')!.i
 function ForwardReplay({id,group,lang}:{id:string,group:ForwardGroup,lang:Language}){
   const en=lang==='en'
   const [state,set]=useState<'ready'|'checking'|'verified'|'failed'>('ready')
+  const [detail,show]=useState<ReturnType<typeof directionReplay>>(null)
   const active=useRef<AbortController|null>(null)
   useEffect(()=>()=>{active.current?.abort();active.current=null},[])
   async function check(){
@@ -31,6 +33,7 @@ function ForwardReplay({id,group,lang}:{id:string,group:ForwardGroup,lang:Langua
     const controller=new AbortController()
     active.current=controller
     const timer=setTimeout(()=>controller.abort(),15000)
+    show(null)
     set('checking')
     try{
       const response=await fetch('/comparisons/forward'+group+'.json',{mode:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal})
@@ -39,7 +42,9 @@ function ForwardReplay({id,group,lang}:{id:string,group:ForwardGroup,lang:Langua
       const c=first.cases.find(item=>item.id===id),r=after.cases.find(item=>item.id===id)
       if(!c||!r)throw Error('Missing departure')
       verifyForward(file,first,c,r)
-      if(active.current===controller)set(controller.signal.aborted?'failed':'verified')
+      const proof=directionReplay(file,after,r)
+      if(active.current===controller&&!controller.signal.aborted){show(proof);set('verified')}
+      else if(active.current===controller)set('failed')
     }catch{if(active.current===controller)set('failed')}
     finally{clearTimeout(timer)}
   }
@@ -49,7 +54,19 @@ function ForwardReplay({id,group,lang}:{id:string,group:ForwardGroup,lang:Langua
     <span role="status" data-replay={state}>
       {state==='verified'?(en?'Verified archive. Both results reproduced.':'Arkivet är verifierat. Båda resultaten återskapades.'):
         state==='failed'?(en?'Could not reproduce both results.':'Det gick inte att återskapa båda resultaten.'):''}
+      {state==='verified'&&detail&&<strong data-direction={id}>
+        {en?'Direction verified · boarding minute changed':'Riktning verifierad · ändrad avgångstid'}
+      </strong>}
     </span>
+    {state==='verified'&&detail&&<div className="holiday-scope">
+      <b>{en?'19 Dec · Same minute, opposite directions':'19 dec · Samma minut, motsatta riktningar'}</b>
+      <p>B · Spandelstorp {detail.direct.board} → Bastasjö {detail.direct.finish}</p>
+      <p>A · Bastasjö {detail.opposite.from} → Spandelstorp {detail.opposite.board} → Karlskrona centrum</p>
+      <p>{en?'26 Dec · The later timetable has no departure at that minute. Surrounding times':
+        '26 dec · Ingen avgång vid den tiden i den senare tidtabellen. Tiderna närmast före och efter'} · {detail.preceding} / {detail.following}</p>
+      <p>{en?'This follow-up leaves both original scores unchanged. No passenger alert.':
+        'Uppföljningen ändrar inte de två tidigare resultaten. Ingen resenär får en varning.'}</p>
+    </div>}
   </div>
 }
 
@@ -149,9 +166,10 @@ export default function ForwardStudy({lang,save}:{lang:Language,save:(data:objec
         </div>
         <p>{boardingExplanation(c.reason,lang)}</p>
         {c.reason==='partial'&&<div className="holiday-scope">
-          <p>{tr('Two buses serve Spandelstorp at this minute. One heads to Bastasjö and the other has already left it. The automated test withheld a decision.',
-            'Två bussar stannar i Spandelstorp samma minut. Den ena går till Bastasjö och den andra har redan lämnat hållplatsen. Kontrollen gav inget besked.')}</p>
-          <div className="holiday-links"><a href={guide+'SPANDEL.md'} {...outbound}>{tr('Check both directions','Granska båda riktningarna')}</a></div>
+          <p>{tr('Two buses serve Spandelstorp at this minute. Replay both tests below to check their directions against the full timetable.',
+            'Två bussar stannar i Spandelstorp samma minut. Kör om båda testerna nedan för att kontrollera riktningarna mot hela tidtabellen.')}</p>
+          <div className="holiday-links"><a href={guide+'../remaining/README.md'} {...outbound}>{tr('Review the 18 cases','Granska de 18 fallen')}</a>
+            <a href={guide+'SPANDEL.md'} {...outbound}>{tr('Check both directions','Granska båda riktningarna')}</a></div>
         </div>}
         {'mappedFrom' in c&&'mappedTo' in c&&typeof c.mappedFrom==='string'&&typeof c.mappedTo==='string'&&
           <p className="holiday-scope"><b>{tr('Verified names','Kontrollerade namn')}</b><br/>{c.mappedFrom} → {c.mappedTo}<br/>{c.originId} → {c.destinationId}</p>}

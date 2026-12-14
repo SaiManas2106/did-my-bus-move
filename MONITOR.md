@@ -39,6 +39,30 @@ Open [the English dashboard](http://127.0.0.1:5187/?view=monitor&mode=local&lang
 - The server binds to loopback. The app exposes no endpoint for running a check, writing decisions or changing the baseline. The browser can read the dashboard, public examples and retained comparisons.
 - Check completion times come from the computer clock. The database uses UTC. The dashboard uses Stockholm time. The Windows fallback uses the current European daylight-saving rule when the Python time zone database is unavailable.
 
+### Temporarily increase coverage for the December pilot
+
+The optional `--pilot-windows` flag limits the normal check interval to **180 minutes from 00:00 on 14 December until 06:00 on 20 December 2026**, Stockholm time. It keeps an already shorter interval. Without this flag the standard six-hour schedule is unchanged.
+
+Use one watcher for the existing checkpoint. To switch modes, stop the previous process before starting the replacement in the same project and directory. This is a local process. It cannot wake a sleeping computer or start itself after a reboot.
+
+```sh
+python -X utf8 -m monitor watch --pilot-windows
+```
+
+The watcher calculates the next check from the last recorded completion. It can start at midnight when the last completion was at least three hours earlier. On 20 December, a temporary check due at or after 06:00 would miss the last departure and is skipped. The configured interval resumes automatically from the last real completion. For example, after a 03:15 completion on the final day, a 360-minute watcher is next due at 09:15. A failure still triggers a 30-minute retry, including across these boundaries.
+
+For the same estimates, use the same `--pilot-windows`, `--directory` and any custom `--interval-minutes` settings in a second terminal. These commands only read the checkpoint.
+
+```sh
+python -X utf8 -m monitor transition --opportunities --pilot-windows --text
+python -X utf8 -m monitor transition --review --pilot-windows --text
+python -X utf8 -m monitor.verification --pilot-windows --text
+```
+
+With the computer awake, starts at 00:30 and 03:30 could both complete before 05:16. A different alignment, such as 02:45 and 05:45, gives just one chance. Processing time, a late publication or a failed check can still leave a window unverified. The dashboard shows the interval in effect now and a separate next check time. The watcher attempts one overdue poll after sleep and never fabricates past observations.
+
+**Retention matters.** At three-hour spacing the full 150-hour pilot has at most 50 regular starts. The rolling limit stays at 60 checks. Retries, extra manual checks or a shorter custom interval can displace earlier records. Export the private pilot week evidence before older observations expire. See the [clock and storage tests](engine/tests/test_pilot_windows.py).
+
 ## Saved journeys
 
 Open **Compare schedules → Check a departure** from a comparison. Select the dates, line, stops and old time. Choose **Save journey** on a verified result with matching weekdays, then **View saved journeys**. A saved journey follows the original weekday and time. A later result never overwrites your choice with a suggested alternative.
@@ -133,7 +157,7 @@ The [clock review](monitor/review.py) returns `pilot-review/1`. Its `state` uses
 
 The next scheduled check alone can be misleading. For example, a check at 18:02 in Stockholm is too early to count for a trip tomorrow. At six-hour intervals, the next start could be 00:02. If the computer sleeps through this opportunity, 06:02 would already be too late for all three pilot boarding times.
 
-Run the [private report](monitor/opportunities.py) in the project containing the monitor database. Use the same `--directory` and `--interval-minutes` as the watcher if you changed them. The second command selects both Saturday departures and prints JSON.
+Run the [private report](monitor/opportunities.py) in the project containing the monitor database. Match the watcher's `--directory`, `--interval-minutes` and [temporary pilot setting](#temporarily-increase-coverage-for-the-december-pilot). The second command selects both Saturday departures and prints JSON.
 
 ```sh
 python -X utf8 -m monitor transition --opportunities --text
@@ -142,7 +166,7 @@ python -X utf8 -m monitor transition --opportunities --service-date 2026-12-19
 
 - **Read the source first.** The report shows the most recent check and keeps the last accepted edition and the last advertisement visible across failures. An edition date gap counts calendar days. See [publication timing](#measure-the-14-december-transition) for actual observations. Even a perfectly timed poll can fail to establish current service.
 - **Look for a window with one possible start.** Keep the computer awake with the local watcher running. A check must start on the travel date and finish before departure. A start at 05:16 misses the 05:16 departure but could still cover 06:00. If no start falls inside the window, the report shows the first estimate at or after departure.
-- **Recheck after a new observation.** The first estimate uses the last recorded completion, including the 30-minute retry after failure. Projections then use the regular interval assuming no further failures, no sleep and zero processing time. Each actual completion can shift later checks. If an estimate has already passed, check the local dashboard. This offline reader cannot tell whether the process is running. It suppresses projections until there is a new starting point.
+- **Recheck after a new observation.** The first estimate uses the last recorded completion, including the 30-minute retry after failure. Projections apply the configured interval and any temporary pilot cap assuming no further failures, no sleep and zero processing time. Each actual completion can shift later checks. If an estimate has already passed, check the local dashboard. This offline reader cannot tell whether the process is running. It suppresses projections until there is a new starting point.
 
 The `pilot-opportunities/1` export keeps the [verified travel-day result](monitor/VERIFICATION.md) in `state` and estimates in `nominal`. All start and cutoff timestamps include Stockholm offsets. The nested `latestAdvertisement` uses the original UTC poll times. `firstMarginSeconds` is the time between the first estimated start and the exclusive departure cutoff. `distinctStartsInWindows` counts overlapping weekend checks once. A missing or overdue estimate gives an unknown count for remaining windows. The [tests](engine/tests/test_transition_opportunities.py) cover exact cutoffs, non-daily intervals, source failures, expired history and read-only operation.
 

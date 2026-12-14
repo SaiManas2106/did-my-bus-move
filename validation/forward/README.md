@@ -35,6 +35,8 @@ The [raw archive checks](test_study.py) independently read the active calendars,
 
 The [original-date audit](ORIGINAL_DATES.md) examines the 444 unsupported questions directly in the two archives. The [Spandelstorp review](SPANDEL.md) investigates two buses at the same minute. Neither adds an automated boarding decision. Open **Historical accuracy → Four-line test** to replay both answers for each question. The browser checks the full comparison file against a reviewed digest before attempting a stop match.
 
+A [subsequent direction retest](../remaining/README.md) resolved the nine Spandelstorp timetable questions. The original two scores above remain unchanged.
+
 ## Reproduce the result
 
 The [plan](https://github.com/SaiManas2106/did-my-bus-move/commit/e4885a403dc84531de3485bef74fe77ab17f00b8), [reference](https://github.com/SaiManas2106/did-my-bus-move/commit/99cb1f4c5834ea87f1153b9541952dbefd93f5ee), [amendment](https://github.com/SaiManas2106/did-my-bus-move/commit/9af59136f1bdf099a1d7e37e16030e015f99824e), [raw predictions](https://github.com/SaiManas2106/did-my-bus-move/commit/5ee17b1c9fa319b518fd5db183fafd2661f08735) and [first score](https://github.com/SaiManas2106/did-my-bus-move/commit/ceee5eb8d6f1a04c91b13b6ba2b1929d68bfcb12) were recorded separately. The [readings](READINGS.md) include source checks, repeated minutes and exclusions. The [first result](result.json) keeps the original scope separate from the amended date comparison. The [retest](retest.json) adds only the verified names and updated outcomes.

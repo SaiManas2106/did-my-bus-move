@@ -1,0 +1,165 @@
+{
+  "format": "short-working/1",
+  "checked": "2026-12-14",
+  "date": "2026-12-18",
+  "route": "561",
+  "agency": "Skånetrafiken",
+  "planner": "https://www.etiscloud.net/blekingeRP/querypage_adv.aspx",
+  "passengerAlertsEnabled": false,
+  "holds": [
+    "X372",
+    "X397"
+  ],
+  "stations": {
+    "740000141": "Bromölla station|12072002",
+    "740014612": "Bromölla Axeltorp|12072025",
+    "740023393": "Näsum Genvägen|12072009",
+    "740011176": "Olofströms resecentrum|10006001",
+    "740000079": "Sölvesborgs Resecentrum|10004053"
+  },
+  "boards": [
+    {
+      "stop": "740000141",
+      "fromTime": "14:55",
+      "mode": "departure",
+      "options": [
+        [
+          "14:58",
+          "A",
+          "Sölvesborg"
+        ],
+        [
+          "15:00",
+          "A",
+          "Olofström"
+        ],
+        [
+          "15:33",
+          "A",
+          "Olofström"
+        ]
+      ]
+    },
+    {
+      "stop": "740014612",
+      "fromTime": "15:10",
+      "mode": "departure",
+      "options": [
+        [
+          "15:13",
+          "A",
+          "Olofström"
+        ],
+        [
+          "15:15",
+          "B",
+          "Bromölla Station"
+        ],
+        [
+          "15:42",
+          "B",
+          "Sölvesborg via Bromölla"
+        ],
+        [
+          "15:47",
+          "A",
+          "Olofström"
+        ]
+      ]
+    },
+    {
+      "stop": "740023393",
+      "fromTime": "15:16",
+      "mode": "arrival",
+      "options": [
+        [
+          "15:19",
+          "A",
+          "Olofström"
+        ],
+        [
+          "15:37",
+          "B",
+          "Sölvesborg via Bromölla"
+        ],
+        [
+          "15:53",
+          "A",
+          "Olofström"
+        ],
+        [
+          "16:11",
+          "B",
+          "Bromölla Station"
+        ]
+      ]
+    }
+  ],
+  "archiveOnly": {
+    "trip": "121120000391025375",
+    "calls": [
+      [
+        "740000141",
+        "14:58"
+      ],
+      [
+        "740014612",
+        "15:11"
+      ],
+      [
+        "740023393",
+        "15:17"
+      ]
+    ]
+  },
+  "boardLinks": [
+    {
+      "trip": "121120000391023324",
+      "count": 33,
+      "calls": [
+        [
+          "740011176",
+          "14:15"
+        ],
+        [
+          "740023393",
+          "14:39"
+        ],
+        [
+          "740014612",
+          "14:45"
+        ],
+        [
+          "740000141",
+          "14:58"
+        ],
+        [
+          "740000079",
+          "15:14"
+        ]
+      ]
+    },
+    {
+      "trip": "121120000391026074",
+      "count": 24,
+      "calls": [
+        [
+          "740000141",
+          "15:00"
+        ],
+        [
+          "740014612",
+          "15:13"
+        ],
+        [
+          "740023393",
+          "15:19"
+        ],
+        [
+          "740011176",
+          "15:39"
+        ]
+      ]
+    }
+  ]
+}

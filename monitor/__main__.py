@@ -9,7 +9,7 @@ import threading
 import time
 
 from .lag import read_lag, TRANSITION
-from .run import ClockRollback, check, iso, next_due, utcnow
+from .run import ClockRollback, check, iso, next_due, poll_interval, utcnow
 from .server import server, ROOT
 from .store import IntegrityError, Store
 from .transition import PILOT, read_transition
@@ -25,42 +25,63 @@ def log_event(event):
 
 
 class Poller:
-    def __init__(self, store, interval, *, now=utcnow):
-        self.store, self.interval, self.now = store, interval, now
+    def __init__(self, store, interval, *, now=utcnow, pilot_windows=False):
+        self.store, self.normal, self.now = store, interval, now
+        self.pilot_windows = pilot_windows
         history = store.status()["events"]
-        self.due = next_due(history[0], interval) if history else now()
         self.retrying = False
+        # Publish one immutable scheduling choice to the dashboard thread.
+        # A first poll or an uncommitted retry has a fixed due time.
+        self._schedule = (history[0], None) if history else (None, now())
+
+    def _due(self, now):
+        event, fixed = self._schedule
+        if fixed is not None:
+            return fixed
+        return next_due(event, self.normal, pilot_windows=self.pilot_windows, now=now)
+
+    @property
+    def due(self):
+        return self._due(self.now())
+
+    @property
+    def interval(self):
+        return poll_interval(self.normal, self.now(), self.pilot_windows)
 
     def status(self, *, include_week=False):
         retrying = self.retrying
-        due = self.due
-        data = self.store.status(interval=self.interval, due=iso(due), include_week=include_week)
+        now = self.now()
+        interval = poll_interval(self.normal, now, self.pilot_windows)
+        data = self.store.status(interval=interval, due=iso(self._due(now)), include_week=include_week)
         if retrying or self.retrying:
             data["retrying"] = True
         return data
 
     def step(self):
         """One due check at most, including after sleep or restart."""
-        if self.now() >= self.due:
+        now = self.now()
+        if now >= self._due(now):
             try:
-                event = check(self.store, scheduled_interval=self.interval, capture_week=True)
+                options = {"pilot_windows": True} if self.pilot_windows else {}
+                event = check(self.store, scheduled_interval=self.normal, capture_week=True, **options)
                 if event is None:
                     event = self.store.status()["events"][0]
                 else:
                     log_event(event)
-                self.due = next_due(event, self.interval)
+                self._schedule = (event, None)
                 self.retrying = False
             except ClockRollback:
                 print("Clock moved backwards. Retrying in 30 minutes.", file=sys.stderr, flush=True)
                 self.retrying = True
-                self.due = self.now() + timedelta(minutes=30)
+                self._schedule = (None, self.now() + timedelta(minutes=30))
             except (OSError, sqlite3.Error, IntegrityError):
                 # If the checkpoint itself is unavailable there is nowhere
                 # safe to commit an event. Keep the old checkpoint intact.
                 print("Checkpoint unavailable or busy. Retrying in 30 minutes.", file=sys.stderr, flush=True)
                 self.retrying = True
-                self.due = self.now() + timedelta(minutes=30)
-        return min(30, max(1, (self.due - self.now()).total_seconds()))
+                self._schedule = (None, self.now() + timedelta(minutes=30))
+        now = self.now()
+        return min(30, max(1, (self._due(now) - now).total_seconds()))
 
 
 def main(args=None):
@@ -76,7 +97,11 @@ def main(args=None):
     cli.add_argument("--directory", type=Path, default=ROOT / "reports" / "monitor")
     cli.add_argument("--port", type=int, default=5187)
     cli.add_argument("--interval-minutes", type=int, default=DEFAULT_INTERVAL)
+    cli.add_argument("--pilot-windows", action="store_true",
+                     help="Cap polling at 180 minutes from 14 Dec 00:00 to 20 Dec 06:00 Stockholm, 2026")
     opts = cli.parse_args(args)
+    if opts.pilot_windows and opts.command != "watch" and not (opts.review or opts.opportunities):
+        cli.error("--pilot-windows requires watch, transition --review or transition --opportunities.")
     if opts.assessment and opts.command != "transition":
         cli.error("--assessment applies only to the transition report.")
     if opts.review and opts.command != "transition":
@@ -101,11 +126,13 @@ def main(args=None):
             cli.error("Use a pilot service date from 2026-12-14 to 2026-12-20.")
     if opts.opportunities:
         from .opportunities import read_opportunities, readable_opportunities
-        report = read_opportunities(folder, interval_minutes=opts.interval_minutes, service_date=opts.service_date)
+        report = read_opportunities(folder, interval_minutes=opts.interval_minutes, service_date=opts.service_date,
+                                    pilot_windows=opts.pilot_windows)
         print(readable_opportunities(report) if opts.text else json.dumps(report, ensure_ascii=False, indent=2))
         return 0
     if opts.review:
-        report = review(read_transition(folder), utcnow(), opts.interval_minutes, opts.service_date)
+        report = review(read_transition(folder), utcnow(), opts.interval_minutes, opts.service_date,
+                        pilot_windows=opts.pilot_windows)
         print(readable(report) if opts.text else json.dumps(report, ensure_ascii=False, indent=2))
         return 0
     if opts.service_date is not None:
@@ -122,7 +149,8 @@ def main(args=None):
     if opts.command == "status":
         print(json.dumps(store.status(), ensure_ascii=False, indent=2))
         return 0
-    poller = Poller(store, opts.interval_minutes) if opts.command == "watch" else None
+    poller = (Poller(store, opts.interval_minutes, pilot_windows=opts.pilot_windows)
+              if opts.command == "watch" else None)
     with server(opts.port, store, poller.status if poller else store.status) as httpd:
         print(f"http://127.0.0.1:{opts.port}/?view=monitor&mode=local&lang=en", flush=True)
         if not poller:

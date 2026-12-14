@@ -4,6 +4,8 @@ import type {Language} from './schedule.ts'
 import {openSchedule,type Corridor,type ScheduleFinding} from './reviewedSchedule.ts'
 import {question,reproduce,type HolidayQuestion,type HolidayGroup} from './holidayStudy.ts'
 import retest from '../validation/holiday26/timetable.json'
+import airport from '../validation/remaining/airport.json'
+import short from '../validation/remaining/short.json'
 import regional from '../validation/holiday26/regional.json'
 
 const guide='https://github.com/SaiManas2106/did-my-bus-move/blob/main/validation/holiday26/'
@@ -61,6 +63,8 @@ type ReplayProps={period:Corridor,group:HolidayGroup,c:HolidayQuestion,lang:Lang
 export function Replay({period,group,c,lang,demo=false}:ReplayProps){
   const tr=labels(lang)
   const [state,setState]=useState<'ready'|'checking'|'verified'|'failed'>('ready')
+  const bay=Object.hasOwn(airport.cases,c.id)?airport.cases[c.id as keyof typeof airport.cases]:null
+  const working=short.holds.includes(c.id)
   const [finding,show]=useState<ScheduleFinding|null>(null)
   const active=useRef<AbortController|null>(null)
   useEffect(()=>()=>active.current?.abort(),[])
@@ -99,5 +103,17 @@ export function Replay({period,group,c,lang,demo=false}:ReplayProps){
           finding.status==='same'?tr('Timetable retest · same minute','Omtest av tidtabellen · samma minut'):
           tr('Timetable retest · changed minute','Omtest av tidtabellen · ändrad minut')}</strong>}
     </span>
+    {state==='verified'&&finding?.status==='disputed'&&(bay||working)&&<div className="holiday-scope" data-source-review={c.id}>
+      <b>{bay?tr('Same departure, different arrival bay','Samma avgång, annat ankomstläge'):
+        tr('Same line and bay, opposite direction','Samma linje och läge, motsatt riktning')}</b>
+      {bay?<><p>{tr('12 Dec','12 dec')} · Kallinge torg B {bay.boarding} → Fanjunkarevägen A {bay.oldArrival}</p>
+        <p>{tr('26 Dec','26 dec')} · Kallinge torg B {bay.boarding} → Fanjunkarevägen C ≈ {bay.arrival}</p>
+        <p>{tr('The planner lists the stop on the airport trip. The printed grid omits it. The two bays are about 78 m apart in a straight line.',
+          'Reseplaneraren visar hållplatsen på flygplatsturen. Den saknas i den tryckta tabellen. Det är cirka 78 m fågelvägen mellan lägena.')}</p></>:
+        <p>{tr('The 14:58 shown at Bromölla station A has already passed Axeltorp and Näsum. The 15:00 bus is a different trip. Neither verifies the printed short trip.',
+          'Turen kl. 14:58 vid Bromölla station A har redan passerat Axeltorp och Näsum. Bussen kl. 15:00 är en annan tur. Ingen av dem bekräftar den tryckta kortturen.')}</p>}
+      <div className="holiday-links"><a href={guide+'../remaining/'+(bay?'airport':'short')+'.md'} {...outward}>
+        {tr('Compare the sources','Jämför källorna')}<ArrowUpRight size={14} aria-hidden/></a></div>
+    </div>}
   </div>
 }
