@@ -19,7 +19,9 @@
 .show-line{font-size:15px;font-weight:680;color:#214c59;margin-bottom:16px}
 .show-line b{background:#143c4b;padding:6px 12px;color:white;border-radius:9px;gap:6px}
 .show-options{margin:17px 0;gap:7px}
-.showcase button{cursor:pointer;border:1px solid #a8c9ca;min-height:43px;padding:8px 17px;border-radius:11px;background:white;color:#0d5058;font-size:15px}
+/* Swap text and background together. Fading through the intermediate colours
+   made the verification button unreadable while the pointer left it. */
+.showcase button{transition-property:border-color;cursor:pointer;border:1px solid #a8c9ca;min-height:43px;padding:8px 17px;border-radius:11px;background:white;color:#0d5058;font-size:15px}
 .showcase button[aria-pressed=true],.showcase button:hover{background:#0b625e;color:white;border-color:#0b625e}
 .show-clocks{display:grid;grid-template-columns:1fr auto 1fr;padding:16px 21px;background:#e8f4f0;border-radius:14px;color:#0d5750;font-weight:630}
 .show-clocks b{display:block;font-size:clamp(27px,4vw,42px);letter-spacing:-1px;line-height:1.2;font-variant-numeric:tabular-nums}

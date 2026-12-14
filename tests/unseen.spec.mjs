@@ -79,6 +79,15 @@ test('new pairs and source follow-ups fit mobile and pass automated accessibilit
     await page.goto(url)
     await verify(page)
     await page.evaluate(()=>document.fonts.ready)
+    if(selector==='.showcase'){
+      const button=page.locator('.holiday-replay button')
+      await button.hover()
+      await expect(button).toHaveCSS('transition-property','border-color')
+      await expect(button).toHaveCSS('color','rgb(255, 255, 255)')
+      await expect(button).toHaveCSS('background-color','rgb(11, 98, 94)')
+      await page.mouse.move(0,0)
+      await expect(button).toHaveCSS('transition-property','border-color')
+    }
     for (const width of [320,390,720,980,1280]){
       await page.setViewportSize({width,height:880})
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
