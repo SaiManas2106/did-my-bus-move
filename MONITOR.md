@@ -14,6 +14,41 @@ The local server reads the static app and public examples into memory at startup
 
 The [local pilot week](http://127.0.0.1:5187/?view=monitor&mode=local&lang=en#transition) now includes a second reading of the retained timetable. The reader checks the ZIP directly. It counts agreement in the stored file separately from agreement on the travel date before boarding. Older checks without that second reading cannot be filled in after the fact. Run `npm run monitor:verify -- --text` for the [same evidence and the current time window](monitor/VERIFICATION.md). The check is read-only and sends no alerts.
 
+### Read the pilot-week report
+
+The [week report](monitor/final.py) answers one question for each of the nine departures on 14–20 December 2026. Did the monitor record the scheduled stop pair and times **on the travel date before boarding**, with agreement from both timetable readers and an aligned source?
+
+Run either command against an existing local checkpoint. Use the same `--directory` and interval as the watcher. Omit `--pilot-windows` if the watcher uses a fixed interval. The first command prints a summary. The second prints JSON.
+
+```sh
+python -X utf8 -m monitor transition --final --pilot-windows --text
+python -X utf8 -m monitor transition --final --pilot-windows
+```
+
+The report uses a single read-only snapshot and the computer clock. It always includes the full week. There is no option to advance the clock or remove an unsuccessful day. The command keeps file hashes, trip IDs and raw timetable records out of this summary. Keep its local observation times private.
+
+| Report status | Meaning |
+| --- | --- |
+| `provisional` | At least one boarding window remains open or ahead. A window closes exactly at departure. The last cutoff is 06:00 Stockholm time on 20 December 2026. |
+| `incomplete` | All nine windows are closed and at least one lacks timely, consistent evidence. A subsequent download cannot fill a missed window. |
+| `complete` | All nine windows are closed and each has a qualifying match. Later conflicting evidence or loss of relevant history can still change a subsequent report. |
+
+Use `summary.timelyVerified` for the number of qualifying departures. The denominator is nine even when the most recent archive contains fewer trips. `summary.maximumTimely` gives the current count plus every window still open or ahead. This upper bound cannot predict success. For example, a single missed departure leaves at most eight timely matches. `summary.archiveMatches` separately counts matching journeys in the stored file, which may be older than the advertised edition.
+
+The last check **before** each departure must match in both readers. It must start and finish on the travel date, use a file at most seven Stockholm calendar days old, and match the edition advertised at that check. A rejected or ambiguous attempt can interrupt an earlier match. A conflicting reading later that day can require review. One weekend check may cover both journeys, with a separate cutoff for each line. A check completed at 05:16 is late for line 1 and could still count towards line 150 at 06:00.
+
+| Row state | What to inspect |
+| --- | --- |
+| `verified`, `provisional`, `pending` | A qualifying closed window, a match in an open window, or a date with no conclusion yet. Only `verified` counts. |
+| `missed`, `late` | No pre-departure attempt and no verified later match, or the first qualifying match came at or after departure. |
+| `changed` | The primary timetable reader found a different scheduled arrival for the selected departure. The second reader could not confirm the expected time. Check `lastBefore.observedArrival`. |
+| `inconsistent`, `pruned` | Readings disagree, proof is invalid, or the 60-check retention limit could have removed relevant observations. |
+| `lag`, `unverified` | The last pre-departure file was behind the advertised edition, or another check requirement failed. An absent record alone cannot prove cancellation. |
+
+The JSON retains the [primary assessment](monitor/assessment.py), [cross-check](monitor/VERIFICATION.md) and last attempts on either side of boarding for each journey. `history` counts retained polls, including failures, once each. `source` keeps the latest publication and accepted edition separate. Their date gap cannot establish when a file became available. `schedule` and `nominal` give [estimated starts](#find-the-next-chance-to-check-before-boarding). They never affect the score. No result authorizes alerts, shows whether a vehicle ran or measures warning accuracy.
+
+Run `python -X utf8 -m unittest engine.tests.test_monitor_final` to repeat the [offline checks](engine/tests/test_monitor_final.py) on disposable histories and simulated dates.
+
 ## Two ways to use it
 
 **Archive replay** works offline after [setup](README.md#try-it-locally). Run `npm run dev` and select **Timetable monitor**. The app uses the actual 3 and 10 December 2026 files for the week of 14–20 December. Three simulated check times demonstrate the initial reference, a new release and an unchanged response. These times do not establish when the files first appeared online.

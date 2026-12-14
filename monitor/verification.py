@@ -205,7 +205,7 @@ def _references(data, rows):
     return refs
 
 
-def verified_snapshot(folder, now=None, interval_minutes=360, *, pilot_windows=False):
+def verified_week(folder, now=None, interval_minutes=360, *, pilot_windows=False):
     """Keep the original observations beside their review for private analysis."""
     if type(interval_minutes) is not int or not 60 <= interval_minutes <= 1440:
         raise ValueError("Use a check interval of 60 to 1440 minutes")
@@ -235,6 +235,11 @@ def verified_snapshot(folder, now=None, interval_minutes=360, *, pilot_windows=F
               "historyPruned": week["historyPruned"], "estimatedNext": clock["estimatedNext"],
               "baseline": {k: v for k, v in baseline.items() if k != "rows"} if baseline else None,
               "references": _references(data, output), "rows": output}
+    return data, week, report
+
+
+def verified_snapshot(folder, now=None, interval_minutes=360, *, pilot_windows=False):
+    data, _, report = verified_week(folder, now, interval_minutes, pilot_windows=pilot_windows)
     return data, report
 
 

@@ -93,23 +93,27 @@ def main(args=None):
     views.add_argument("--review", action="store_true", help="Compare retained checks with current Stockholm cutoffs")
     views.add_argument("--opportunities", action="store_true",
                        help="Estimate remaining local checks before each departure, without polling")
-    cli.add_argument("--text", action="store_true", help="Print a review or opportunities report in plain text")
+    views.add_argument("--final", action="store_true",
+                       help="Summarize all nine pilot journeys as of now, even while the week is in progress")
+    cli.add_argument("--text", action="store_true", help="Print a review, opportunities or final report in plain text")
     cli.add_argument("--directory", type=Path, default=ROOT / "reports" / "monitor")
     cli.add_argument("--port", type=int, default=5187)
     cli.add_argument("--interval-minutes", type=int, default=DEFAULT_INTERVAL)
     cli.add_argument("--pilot-windows", action="store_true",
                      help="Cap polling at 180 minutes from 14 Dec 00:00 to 20 Dec 06:00 Stockholm, 2026")
     opts = cli.parse_args(args)
-    if opts.pilot_windows and opts.command != "watch" and not (opts.review or opts.opportunities):
-        cli.error("--pilot-windows requires watch, transition --review or transition --opportunities.")
+    if opts.pilot_windows and opts.command != "watch" and not (opts.review or opts.opportunities or opts.final):
+        cli.error("--pilot-windows requires watch or a transition review, opportunities or final report.")
     if opts.assessment and opts.command != "transition":
         cli.error("--assessment applies only to the transition report.")
     if opts.review and opts.command != "transition":
         cli.error("--review applies only to the transition report.")
     if opts.opportunities and opts.command != "transition":
         cli.error("--opportunities applies only to the transition report.")
-    if opts.text and not (opts.review or opts.opportunities):
-        cli.error("--text requires transition --review or --opportunities.")
+    if opts.final and (opts.command != "transition" or opts.service_date is not None):
+        cli.error("--final requires transition and covers all nine departures. Omit --service-date.")
+    if opts.text and not (opts.review or opts.opportunities or opts.final):
+        cli.error("--text requires transition --review, --opportunities or --final.")
     if not 60 <= opts.interval_minutes <= 1440:
         cli.error("Use a check interval of 60 to 1440 minutes.")
     if not 1 <= opts.port <= 65535:
@@ -120,6 +124,11 @@ def main(args=None):
     if opts.command == "lag":
         target = opts.service_date if opts.service_date is not None else TRANSITION
         print(json.dumps(read_lag(folder, target), ensure_ascii=False, indent=2))
+        return 0
+    if opts.final:
+        from .final import read_final, readable_final
+        report = read_final(folder, interval_minutes=opts.interval_minutes, pilot_windows=opts.pilot_windows)
+        print(readable_final(report) if opts.text else json.dumps(report, ensure_ascii=False, indent=2))
         return 0
     if opts.review or opts.opportunities:
         if opts.service_date is not None and not any(p["date"] == opts.service_date for p in PILOT):

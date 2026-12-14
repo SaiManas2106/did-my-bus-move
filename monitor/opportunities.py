@@ -48,6 +48,11 @@ def read_opportunities(folder, now=None, interval_minutes=360, service_date=None
         raise ValueError("The pilot covers 14 to 20 December 2026")
     data, verified = verified_snapshot(folder, now, interval_minutes, pilot_windows=pilot_windows)
     lag = publication_lag(data)
+    return project_opportunities(data, verified, lag, interval_minutes, service_date, pilot_windows=pilot_windows)
+
+
+def project_opportunities(data, verified, lag, interval_minutes, service_date=None, *, pilot_windows=False):
+    """Share one already verified set of observations with the pilot-week summary."""
     last = data["events"][0] if data["events"] else None
     # Acceptance and a fresh independent cross-check are distinct. A missing
     # second reading must not hide an accepted edition from the lag summary.
