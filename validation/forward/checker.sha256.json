@@ -1,0 +1,15 @@
+{
+  "src/boarding.ts": "6d9208a1f97bf16cd12d613312508969e47a8e49ee93ede7634e318d3bafebcf",
+  "src/report.ts": "b5e51b757e373de89560d6c8c12bb9764c70c09b3f6792bebdba03282632c1b8",
+  "src/serviceCalendar.ts": "ce12b289a6e5911aa83cde29771aa8c8a9d3d04222e56470fbfab2b886622117",
+  "src/stopIdentity.ts": "b2a95d46e6974486901711a8f3fdb018103dc787c7ef07d9ffa07565abfa1396",
+  "src/weekdayEvidence.ts": "e8b1a8e768be9552e8616e5104dea1f5aea03cfe55da9ec477caebd2abcb61cf",
+  "src/pairedLoop.ts": "b1db1e9e3b33933027163d4c897bebc8f77c3caff4dcf419947854176e58d49f",
+  "src/loopBoarding.ts": "0148dcfdb4093714fa28e5d8662b1bee9f2f3cf92a19098a3affa8fb22b1b635",
+  "src/distantBoarding.ts": "bf3bb37784691deda7286ea14a816d483c1e98717021c1d344335d222d732fcc",
+  "src/throughReview.ts": "58c208f1dcd5fae989b715fcd8070ae65b9e84beee0e89572a52bef0361a0464",
+  "src/mondayEvidence.ts": "6df86213ce32681a14604e31fd3df8969b372ecbfd4c19fe568d3e777866aeaa",
+  "validation/boarding/run.mjs": "ba84dd9b65d85e5fbd52e016afcc2c0f04e985ae77c36637a349d5753abdf0a9",
+  "src/holidayConstraints.ts": "708d2e91447453ebfb7f6cd1f016335a126660bd2e7655bdc4077620ccb2b470",
+  "src/plannerVeto.ts": "b9ffafdd3247ad64eb49a8f4797c44af76befb0d0af6fca29295711bebcc6b75"
+}
