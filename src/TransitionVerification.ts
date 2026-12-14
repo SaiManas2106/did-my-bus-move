@@ -90,7 +90,8 @@ function classify(week:Week,proofs:Map<string,Proof|null|undefined>,i:number):Ve
     : (beforeCount||laterCount)&&conflict ? 'mixed'
     : lastBefore ? lastBefore.state
     : laterCount ? 'late'
-    : history.length&&history.at(-1)!.localDate>date ? 'missed' : 'pending'
+    // A failed check can still establish that this departure time passed.
+    : later.length || (history.length&&history.at(-1)!.localDate>date) ? 'missed' : 'pending'
   return {date,route,departure,arrival,state,lastBefore,lastLater,beforeCount,laterCount}
 }
 

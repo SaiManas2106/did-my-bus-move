@@ -94,7 +94,7 @@ function describe(row:AssessmentRow,lang:Language,stamp:(at:string|null)=>string
   return {facts,readings}
 }
 
-function useReviewTime(assessment:Assessment|null, next:string|null){
+export function useReviewTime(assessment:Assessment|null, next:string|null){
   const [now,setNow]=useState(Date.now)
   useEffect(()=>{
     // The local service can go quiet overnight. Roll the displayed status

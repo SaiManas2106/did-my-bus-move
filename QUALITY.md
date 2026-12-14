@@ -2,6 +2,8 @@
 
 **Can an operator trace a suspicious change to the original records before it reaches passengers?** The December example shows why departure and arrival times alone can be misleading. Three journeys agree about both ends of a trip, yet disagree about an intermediate stop.
 
+The [guided demo](PROPOSAL.md) also illustrates two risks on line 1. In **X126** a blank timetable cell would hide a journey that the planner still shows. In **X262** two archive records describe a direct journey. The [dated review](validation/holiday26/REVIEW.md) preserves the original 70 holds, shows the minute and platform on each date and explains how the checker prevents contradictory warnings.
+
 ![Review of the competing 06:37 stops on line 150](examples/Quality-en.png)
 
 [Swedish mobile view](examples/Quality-sv.png) · [Run locally](README.md#try-it-locally) · [Engine reference](engine/README.md) · [Data provenance](validation/archive/SOURCES.md)

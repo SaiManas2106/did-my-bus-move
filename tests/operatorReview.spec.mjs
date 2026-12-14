@@ -34,6 +34,8 @@ test('the two public questions cover all 35 cases in both languages and exclude 
     expect(text.match(/^H\d{3}(?= · )/gm)?.sort()).toEqual([...reviewed].sort())
     expect(text).toContain(lang==='en'?'Can passengers stay aboard':'Kan resenärer sitta kvar')
     expect(text).toContain(lang==='en'?'Which dates':'Vilka datum')
+    expect(text).toContain(lang==='en'?'direct 21:07':'direktresa 21:07')
+    expect(text).toContain(lang==='en'?'06:17 the next day':'06:17 nästa dag')
     expect(text).not.toMatch(/undefined|\bnull\b|\[object Object\]/)
     for(const {old,later} of Object.values(church.cases)){
       for(const row of [old,later].filter(Boolean)){
@@ -69,6 +71,10 @@ test('each held journey keeps its dates and primary sources without changing its
     await expect(article).toHaveAttribute('data-case',id)
     const mondayCase=monday.cases[id], journey=church.cases[id]
     const copy=await article.textContent()
+    const finding=article.locator('[data-planner-case]')
+    await expect(finding).toHaveAttribute('data-planner-case',id)
+    await expect(finding).toContainText(id==='H031'?'direct 21:07':mondayCase?'did not return':
+      id==='H337'?'06:17 the next day':'zero transfers for both')
     const sources=await article.locator('.operator-row a').evaluateAll(nodes=>nodes.map(a=>a.href))
     if(mondayCase){
       const p=({H031:6,H032:7,H045:17})[id]

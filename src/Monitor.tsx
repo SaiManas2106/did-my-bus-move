@@ -36,7 +36,7 @@ function stamp(value:string, lang:Language) {
 
 // Only the small loopback status document is polled. A selected report is
 // immutable for its check ID. Never reuse data from a previous URL on error.
-function useFile(url:string|null, limit:number, polling=false) {
+export function useFile(url:string|null, limit:number, polling=false) {
   const [attempt, retry] = useState(0)
   const [file, setFile] = useState<{url:string, value?:unknown, error?:boolean} | null>(null)
   useEffect(()=>{

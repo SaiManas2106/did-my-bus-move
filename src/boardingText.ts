@@ -2,6 +2,12 @@ import type { Language } from './schedule.ts'
 import type { BoardingReason } from './boarding.ts'
 
 const copy:Record<BoardingReason,[string,string]> = {
+  plannerConflict:['The journey planner listed this departure for the selected date. The comparison file disagrees. Check the journey with the operator.',
+    'Reseplaneraren visade avgången för det valda datumet. Jämförelsefilen ger ett annat besked. Kontrollera resan med trafikföretaget.'],
+  estimatedStop:['The regional timetable marks the times at Fanjunkarevägen as approximate. The platform may also change. Check your dated journey in the planner.',
+    'Regionfilen anger ungefärliga tider vid Fanjunkarevägen. Även hållplatsläget kan ändras. Kontrollera resan för rätt datum i reseplaneraren.'],
+  driverAgreement:['The regional timetable requires coordination with the driver at this stop. Confirm the conditions before travelling.',
+    'Enligt regionfilen måste på- eller avstigning avtalas med föraren vid denna hållplats. Kontrollera villkoren före resan.'],
   school:['The 07:24 is marked for school days. Ronneby lists 27 November 2026 as a teacher training day. Confirm this departure with the operator.',
     'Avgången 07:24 är markerad för skoldagar. Den 27 november 2026 är studiedag i Ronneby. Kontrollera avgången med trafikföretaget.'],
   scope:['Choose one operator, line, pair of dates and two different stops.',

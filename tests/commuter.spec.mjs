@@ -85,6 +85,6 @@ test('the travel week supports arrow keys, whole-week reset and secondary tools'
   await expect(page.getByRole('article')).toHaveCount(1)
   await page.getByRole('button',{name:'Svenska'}).click()
   const tools=page.getByRole('navigation',{name:'Tidtabellsverktyg och underlag'})
-  await expect(tools.getByRole('link')).toHaveCount(3)
-  for(const view of ['compare','quality','accuracy']) await expect(tools.locator('[href="/?view='+view+'&lang=sv"]')).toBeVisible()
+  await expect(tools.getByRole('link')).toHaveCount(4)
+  for(const view of ['compare','quality','accuracy','demo']) await expect(tools.locator('[href="/?view='+view+'&lang=sv"]')).toBeVisible()
 })

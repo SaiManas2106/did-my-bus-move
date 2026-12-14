@@ -83,7 +83,7 @@ test('35 unresolved cases carry the exact evidence and do not inherit first-roun
   for(const [id,clocks] of [['H031',['19:41']],['H032',['19:41']],['H045',['16:20','17:20','18:20','19:20']]]){
     await select.selectOption(id)
     const proof=page.locator('[data-proof=monday]')
-    await expect(proof).toContainText('Monday departure only in print')
+    await expect(proof).toContainText('Monday departure absent from archives')
     for(const time of clocks)await expect(proof).toContainText(time)
     await expect(proof.locator('li')).toHaveCount(clocks.length*2)
     await expect(link(page,'Recheck this departure')).toHaveCount(0)

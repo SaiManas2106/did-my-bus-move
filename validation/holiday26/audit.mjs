@@ -10,6 +10,8 @@ const raw=path=>readFileSync(new URL(path,import.meta.url))
 const json=path=>JSON.parse(raw(path))
 const original=json('first.json'), study=json('result.json')
 const hashes=json('../readiness/public.sha256.json')
+const diagnostic=json('assisted.json').cases
+const protectedIds=new Set()
 let restored=0, controls=0, replayed=0
 for(const [group,period] of Object.entries(study.groups)){
   const name='comparisons/holiday'+group+'.json'
@@ -36,6 +38,18 @@ for(const [group,period] of Object.entries(study.groups)){
     for(const report of [file,reverse]){
       const answer=reproduce(report,period,c)
       assert.deepEqual(answer,original[group][index],c.id)
+      const selected=diagnostic[c.id]
+      if(selected){
+        const {from,to,originId,destinationId}=selected
+        // Explicit archive spellings used to bypass the printed name hold.
+        for(const [a,b] of [[from,to],['  '+from.toUpperCase().normalize('NFD'),to+'  ']]){
+          const res=checkBoarding(report,{...q,from:a,to:b})
+          assert.deepEqual([res.originId,res.destinationId],[originId,destinationId],c.id)
+          assert.deepEqual([res.decision,res.reason,res.earlier,res.later,res.oldId,res.newId],
+            ['held',group==='regional'?'driverAgreement':'estimatedStop',null,null,null,null],c.id)
+        }
+        protectedIds.add(c.id)
+      }
       if(group==='regional'){
         const mismatch=checkBoarding(report,{...q,agency:'Blekingetrafiken'})
         assert.equal(mismatch.decision,'held')
@@ -63,5 +77,7 @@ for(const [group,period] of Object.entries(study.groups)){
     restored++
   }
 }
+assert.equal(protectedIds.size,196)
+console.log('196 manually selected stop pairs withheld in both row orders and with spelling variations.')
 assert.deepEqual([replayed,controls,restored],[430,149,70])
 console.log('430 holiday cases and 149 wrong-agency controls reproduced in both orders. All 70 restorations cleared and all second shifts held.')

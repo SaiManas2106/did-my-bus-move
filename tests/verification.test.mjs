@@ -144,6 +144,8 @@ for stamp,published in [
     ('2026-12-14T04:28:00Z','2026-12-10'),
     ('2026-12-14T04:00:00Z','2026-12-11'),
     ('2026-12-15T03:00:00Z','2026-12-10'),
+    ('2026-12-14T04:28:00Z','2026-12-11'),
+    ('2026-12-14T10:50:00Z',None),
 ]:
     with TemporaryDirectory() as folder:
         db=Store(Path(folder))
@@ -154,13 +156,25 @@ for stamp,published in [
 print(json.dumps(out))
 `
   const samples=JSON.parse(execFileSync('python',['-X','utf8','-c',source],{encoding:'utf8'}))
-  for(const [i,state] of ['verified','late','unverifiedSource','missed'].entries()){
+  for(const [i,state] of ['verified','late','unverifiedSource','missed','missed','missed'].entries()){
     const data=samples[i]
     const report=await read(data)
     assert.deepEqual(report,data.pilotVerification)
     assert.equal(report.rows[0].state,state)
     assert.equal(report.baseline.rows[0].state,'verified')
     assert.equal(report.rows[0].beforeCount,i===0?1:0)
+    if(i>=4){
+      // The first same-day observation was at or after departure. Its
+      // timestamp closes the window even without a verified publication.
+      assert.equal(report.rows[0].lastBefore,null)
+      assert.deepEqual(report.rows[0].lastLater,{id:data.events[0].id,state:'unverifiedSource'})
+      assert.equal(report.rows[0].laterCount,0)
+      for(const invalid of ['pending','late','verified']){
+        const stale=structuredClone(data)
+        stale.pilotVerification.rows[0].state=invalid
+        assert.equal(await read(stale),null)
+      }
+    }
   }
   const clipped=clone()
   clipped.historyPruned=clipped.publicationLag.historyPruned=clipped.pilotWeek.historyPruned=true

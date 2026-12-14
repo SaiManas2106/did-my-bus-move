@@ -1,5 +1,7 @@
 # New stop pairs · Retest
 
+**14 December update.** See the [subsequent planner review of the 35 holds](../resolve35/PLANNER.md). Its results leave the scores below unchanged.
+
 **The revised checker answered 353 of 388 questions (90.98%).** All 353 decisions agreed with the printed timetables. The [first test](README.md) answered 299. The improvements used cases from that first test, so this retest measures progress on the same questions. The [Christmas evaluation](../holiday26/README.md) uses different journeys selected before scoring.
 
 [English desktop](../../examples/Stop-pair-retest-en.png) · [Swedish phone](../../examples/Stop-pair-retest-sv.png) · [Open the local retest](http://127.0.0.1:5187/?view=accuracy&lang=en&study=holdout26&run=retest) · [Review the 35 open cases](http://127.0.0.1:5187/?view=accuracy&lang=en&study=holdout26&run=retest&review=1) · [All results](retest.json)

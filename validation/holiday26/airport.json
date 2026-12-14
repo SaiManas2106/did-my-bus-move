@@ -1,0 +1,1463 @@
+{
+  "format": "holiday-airport/1",
+  "oldDate": "2026-12-12",
+  "newDate": "2026-12-26",
+  "checked": "2026-12-14",
+  "source": "https://www.etiscloud.net/blekingeRP/querypage_adv.aspx",
+  "regionalSha256": "a71844a7b12938740ad094c8cb1729c2b4d630f2b533280683b59f1d2955f341",
+  "nationalSha256": {
+    "20261203": "df9239f5113af9dd3d58c4361e9eeaa7f0f3fdab81dc7e02a91a10c584c1dc48",
+    "20261210": "dafc89ea21f7957f6304a73f5b2905ad4e591ccdef041455b60143a64aca5295"
+  },
+  "cases": {
+    "X126": {
+      "boarding": "12:44",
+      "arrival": "12:45",
+      "oldArrival": "12:46",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldBranch": "Fanjunkarevägen",
+      "newBranch": "Ronneby Airport",
+      "planner": true,
+      "state": "held"
+    },
+    "X128": {
+      "boarding": "13:44",
+      "arrival": "13:45",
+      "oldArrival": "13:46",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldBranch": "Fanjunkarevägen",
+      "newBranch": "Ronneby Airport",
+      "planner": true,
+      "state": "held"
+    },
+    "X130": {
+      "boarding": "14:44",
+      "arrival": "14:45",
+      "oldArrival": "14:46",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldBranch": "Fanjunkarevägen",
+      "newBranch": "Ronneby Airport",
+      "planner": true,
+      "state": "held"
+    },
+    "X132": {
+      "boarding": "15:44",
+      "arrival": "15:45",
+      "oldArrival": "15:46",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldBranch": "Fanjunkarevägen",
+      "newBranch": "Ronneby Airport",
+      "planner": true,
+      "state": "held"
+    },
+    "X135": {
+      "boarding": "17:44",
+      "arrival": "17:45",
+      "oldArrival": "17:46",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldBranch": "Fanjunkarevägen",
+      "newBranch": "Ronneby Airport",
+      "planner": true,
+      "state": "held"
+    },
+    "X137": {
+      "boarding": "19:44",
+      "arrival": "19:45",
+      "oldArrival": "19:46",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldBranch": "Fanjunkarevägen",
+      "newBranch": "Ronneby Airport",
+      "planner": true,
+      "state": "held"
+    },
+    "X139": {
+      "boarding": "21:44",
+      "arrival": "21:45",
+      "oldArrival": "21:46",
+      "boardingPlatform": "B",
+      "oldPlatform": "A",
+      "newPlatform": "C",
+      "oldBranch": "Fanjunkarevägen",
+      "newBranch": "Ronneby Airport",
+      "planner": true,
+      "state": "held"
+    }
+  },
+  "review": {
+    "X001": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "06:50",
+      "oldArrival": "06:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "07:50",
+      "arrival": "07:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000095000002",
+        "20261210": "100021000095000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000145000001",
+        "20261210": "100021000145000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X002": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "07:50",
+      "oldArrival": "07:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "07:50",
+      "arrival": "07:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000097000002",
+        "20261210": "100021000097000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000145000001",
+        "20261210": "100021000145000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X003": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "08:50",
+      "oldArrival": "08:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "08:50",
+      "arrival": "08:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000099000001",
+        "20261210": "100021000099000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000147000002",
+        "20261210": "100021000147000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X004": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "09:20",
+      "oldArrival": "09:21",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "09:50",
+      "arrival": "09:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000101000001",
+        "20261210": "100021000101000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000149000002",
+        "20261210": "100021000149000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X005": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "09:50",
+      "oldArrival": "09:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "09:50",
+      "arrival": "09:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000103000002",
+        "20261210": "100021000103000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000149000002",
+        "20261210": "100021000149000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X006": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "10:20",
+      "oldArrival": "10:21",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "10:50",
+      "arrival": "10:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000105000001",
+        "20261210": "100021000105000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000151000002",
+        "20261210": "100021000151000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X007": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "10:50",
+      "oldArrival": "10:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "10:50",
+      "arrival": "10:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000107000002",
+        "20261210": "100021000107000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000151000002",
+        "20261210": "100021000151000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X008": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "11:20",
+      "oldArrival": "11:21",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "11:50",
+      "arrival": "11:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000109000001",
+        "20261210": "100021000109000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000153000002",
+        "20261210": "100021000153000001"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X009": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "11:50",
+      "oldArrival": "11:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "11:50",
+      "arrival": "11:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000111000001",
+        "20261210": "100021000111000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000153000002",
+        "20261210": "100021000153000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X010": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "12:20",
+      "oldArrival": "12:21",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "12:50",
+      "arrival": "12:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000113000001",
+        "20261210": "100021000113000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000155000002",
+        "20261210": "100021000155000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X011": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "12:50",
+      "oldArrival": "12:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "12:50",
+      "arrival": "12:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000115000002",
+        "20261210": "100021000115000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000155000002",
+        "20261210": "100021000155000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X012": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "13:20",
+      "oldArrival": "13:21",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "13:50",
+      "arrival": "13:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000117000001",
+        "20261210": "100021000117000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000157000002",
+        "20261210": "100021000157000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X013": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "13:50",
+      "oldArrival": "13:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "13:50",
+      "arrival": "13:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000119000002",
+        "20261210": "100021000119000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000157000002",
+        "20261210": "100021000157000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X014": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "14:20",
+      "oldArrival": "14:21",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "14:50",
+      "arrival": "14:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000121000001",
+        "20261210": "100021000121000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000159000002",
+        "20261210": "100021000159000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X015": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "14:50",
+      "oldArrival": "14:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "14:50",
+      "arrival": "14:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000123000001",
+        "20261210": "100021000123000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000159000002",
+        "20261210": "100021000159000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X016": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "15:20",
+      "oldArrival": "15:21",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "15:50",
+      "arrival": "15:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000125000001",
+        "20261210": "100021000125000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000161000001",
+        "20261210": "100021000161000001"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X017": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "15:50",
+      "oldArrival": "15:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "15:50",
+      "arrival": "15:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000127000001",
+        "20261210": "100021000127000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000161000001",
+        "20261210": "100021000161000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X018": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "16:50",
+      "oldArrival": "16:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "16:50",
+      "arrival": "16:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000129000002",
+        "20261210": "100021000129000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000163000001",
+        "20261210": "100021000163000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X019": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "17:50",
+      "oldArrival": "17:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "17:50",
+      "arrival": "17:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000131000001",
+        "20261210": "100021000131000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000165000001",
+        "20261210": "100021000165000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X020": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "18:50",
+      "oldArrival": "18:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "18:50",
+      "arrival": "18:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000133000001",
+        "20261210": "100021000133000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000167000001",
+        "20261210": "100021000167000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X021": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "19:50",
+      "oldArrival": "19:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "19:50",
+      "arrival": "19:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000135000001",
+        "20261210": "100021000135000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000169000001",
+        "20261210": "100021000169000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X022": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "20:50",
+      "oldArrival": "20:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "20:50",
+      "arrival": "20:51",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000137000002",
+        "20261210": "100021000137000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000171000001",
+        "20261210": "100021000171000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "ADA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": true
+    },
+    "X023": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "21:50",
+      "oldArrival": "21:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "22:02",
+      "arrival": "22:03",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000139000002",
+        "20261210": "100021000139000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000173000001",
+        "20261210": "100021000173000001"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X024": {
+      "originId": "740032204",
+      "destinationId": "740000104",
+      "boarding": "22:50",
+      "oldArrival": "22:51",
+      "oldBoardingPlatform": "D",
+      "oldPlatform": "A",
+      "laterBoarding": "23:22",
+      "arrival": "23:23",
+      "boardingPlatform": "D",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000141000002",
+        "20261210": "100021000141000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000175000001",
+        "20261210": "100021000175000001"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "ADA",
+      "regionalPlatforms": "DA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Resecentrum Hjorthöjden",
+      "printedRetained": false
+    },
+    "X118": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "07:44",
+      "oldArrival": "07:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "07:44",
+      "arrival": "07:46",
+      "boardingPlatform": "B",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000096000002",
+        "20261210": "100021000096000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000148000002",
+        "20261210": "100021000148000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge",
+      "printedRetained": true
+    },
+    "X119": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "08:44",
+      "oldArrival": "08:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "08:44",
+      "arrival": "08:46",
+      "boardingPlatform": "B",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000098000001",
+        "20261210": "100021000098000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000150000002",
+        "20261210": "100021000150000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge",
+      "printedRetained": true
+    },
+    "X120": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "09:44",
+      "oldArrival": "09:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "09:44",
+      "arrival": "09:46",
+      "boardingPlatform": "B",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000100000001",
+        "20261210": "100021000100000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000152000002",
+        "20261210": "100021000152000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge",
+      "printedRetained": true
+    },
+    "X121": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "10:14",
+      "oldArrival": "10:16",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "10:44",
+      "arrival": "10:46",
+      "boardingPlatform": "B",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000102000001",
+        "20261210": "100021000102000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000154000002",
+        "20261210": "100021000154000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge",
+      "printedRetained": false
+    },
+    "X122": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "10:44",
+      "oldArrival": "10:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "10:44",
+      "arrival": "10:46",
+      "boardingPlatform": "B",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000104000001",
+        "20261210": "100021000104000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000154000002",
+        "20261210": "100021000154000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge",
+      "printedRetained": true
+    },
+    "X123": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "11:14",
+      "oldArrival": "11:16",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "11:44",
+      "arrival": "11:46",
+      "boardingPlatform": "B",
+      "newPlatform": "A",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000106000001",
+        "20261210": "100021000106000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000156000002",
+        "20261210": "100021000156000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge",
+      "printedRetained": false
+    },
+    "X124": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "11:44",
+      "oldArrival": "11:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "11:44",
+      "arrival": "11:46",
+      "boardingPlatform": "B",
+      "newPlatform": "A",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000108000002",
+        "20261210": "100021000108000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000156000002",
+        "20261210": "100021000156000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BA",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge",
+      "printedRetained": true
+    },
+    "X125": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "12:14",
+      "oldArrival": "12:16",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "12:44",
+      "arrival": "12:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000110000001",
+        "20261210": "100021000110000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000158000002",
+        "20261210": "100021000158000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X126": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "12:44",
+      "oldArrival": "12:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "12:44",
+      "arrival": "12:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000112000002",
+        "20261210": "100021000112000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000158000002",
+        "20261210": "100021000158000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X127": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "13:14",
+      "oldArrival": "13:16",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "13:44",
+      "arrival": "13:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000114000001",
+        "20261210": "100021000114000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000160000001",
+        "20261210": "100021000160000001"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X128": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "13:44",
+      "oldArrival": "13:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "13:44",
+      "arrival": "13:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000116000002",
+        "20261210": "100021000116000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000160000001",
+        "20261210": "100021000160000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X129": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "14:14",
+      "oldArrival": "14:16",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "14:44",
+      "arrival": "14:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000118000001",
+        "20261210": "100021000118000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000162000001",
+        "20261210": "100021000162000002"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X130": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "14:44",
+      "oldArrival": "14:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "14:44",
+      "arrival": "14:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000120000002",
+        "20261210": "100021000120000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000162000001",
+        "20261210": "100021000162000002"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X131": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "15:14",
+      "oldArrival": "15:16",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "15:44",
+      "arrival": "15:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000122000001",
+        "20261210": "100021000122000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000164000001",
+        "20261210": "100021000164000001"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X132": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "15:44",
+      "oldArrival": "15:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "15:44",
+      "arrival": "15:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000124000002",
+        "20261210": "100021000124000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000164000001",
+        "20261210": "100021000164000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X133": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "16:14",
+      "oldArrival": "16:16",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "16:44",
+      "arrival": "16:45",
+      "boardingPlatform": "B",
+      "newPlatform": "B",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000126000001",
+        "20261210": "100021000126000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000166000001",
+        "20261210": "100021000166000001"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BB",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge F17",
+      "printedRetained": false
+    },
+    "X134": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "16:44",
+      "oldArrival": "16:45",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "B",
+      "laterBoarding": "16:44",
+      "arrival": "16:45",
+      "boardingPlatform": "B",
+      "newPlatform": "B",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000128000002",
+        "20261210": "100021000128000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000166000001",
+        "20261210": "100021000166000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BB",
+      "regionalPlatforms": "BB",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge F17",
+      "printedRetained": true
+    },
+    "X135": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "17:44",
+      "oldArrival": "17:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "17:44",
+      "arrival": "17:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000130000001",
+        "20261210": "100021000130000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000168000001",
+        "20261210": "100021000168000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X136": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "18:44",
+      "oldArrival": "18:45",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "B",
+      "laterBoarding": "18:44",
+      "arrival": "18:45",
+      "boardingPlatform": "B",
+      "newPlatform": "B",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000132000001",
+        "20261210": "100021000132000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000170000001",
+        "20261210": "100021000170000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BB",
+      "regionalPlatforms": "BB",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge F17",
+      "printedRetained": true
+    },
+    "X137": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "19:44",
+      "oldArrival": "19:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "19:44",
+      "arrival": "19:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000134000001",
+        "20261210": "100021000134000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000172000001",
+        "20261210": "100021000172000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X138": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "20:44",
+      "oldArrival": "20:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "20:44",
+      "arrival": "20:45",
+      "boardingPlatform": "B",
+      "newPlatform": "B",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000136000001",
+        "20261210": "100021000136000001"
+      },
+      "laterTripIds": {
+        "20261203": "100021000174000001",
+        "20261210": "100021000174000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BB",
+      "arrivalMarkedApproximate": false,
+      "direction": "Kallinge F17",
+      "printedRetained": true
+    },
+    "X139": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "21:44",
+      "oldArrival": "21:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "21:44",
+      "arrival": "21:45",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": true,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000138000002",
+        "20261210": "100021000138000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000176000001",
+        "20261210": "100021000176000001"
+      },
+      "archiveNameResult": "quiet",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    },
+    "X140": {
+      "originId": "740000104",
+      "destinationId": "740032204",
+      "boarding": "22:44",
+      "oldArrival": "22:46",
+      "oldBoardingPlatform": "B",
+      "oldPlatform": "A",
+      "laterBoarding": "22:53",
+      "arrival": "22:54",
+      "boardingPlatform": "B",
+      "newPlatform": "C",
+      "sameMinute": false,
+      "planner": true,
+      "state": "held",
+      "oldTripIds": {
+        "20261203": "100021000140000002",
+        "20261210": "100021000140000002"
+      },
+      "laterTripIds": {
+        "20261203": "100021000178000001",
+        "20261210": "100021000178000001"
+      },
+      "archiveNameResult": "warn",
+      "oldRegionalPlatforms": "BA",
+      "regionalPlatforms": "BC",
+      "arrivalMarkedApproximate": true,
+      "direction": "Ronneby Airport",
+      "printedRetained": false
+    }
+  }
+}

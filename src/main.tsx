@@ -27,9 +27,12 @@ const Accuracy = lazy(()=>import('./Accuracy.tsx').then(module=>({default:module
 
 const site = publicOrigin(import.meta.env.VITE_PUBLIC_ORIGIN)
 const startingView = new URLSearchParams(location.search).get('view')
+const showcase = startingView === 'demo'
+const Demonstration=lazy(()=>import('./Demonstration.tsx').catch(()=>({default:({lang}:{lang:Language})=>
+  <main className="wrap" role="alert">{lang==='en'?'Could not load the demo.':'Kunde inte ladda demon.'}</main>})))
 const monitoring = startingView === 'monitor'
 const accuracy = startingView === 'accuracy'
-const toolView = startingView === 'compare' || startingView === 'quality' || monitoring || accuracy
+const toolView = startingView === 'compare' || startingView === 'quality' || monitoring || accuracy || showcase
 const monitorMode = new URLSearchParams(location.search).get('mode') === 'demo' ? 'demo' :
   document.querySelector('meta[name=local-monitor]') ? 'local' : 'demo'
 const loadSelection = () => readSelection(location.href, navigator.language)
@@ -161,7 +164,8 @@ function App() {
   const monitorLabel = lang === 'en' ? 'Timetable monitor' : 'Tidtabellsbevakning'
   const accuracyLabel = lang === 'en' ? 'Historical accuracy' : 'Historisk träffsäkerhet'
   const compareLabel = lang === 'en' ? 'Compare schedules' : 'Jämför tidtabeller'
-  const viewLabel = accuracy ? accuracyLabel : monitoring ? monitorLabel : quality ? qualityLabel : compareLabel
+  const demoTitle = lang==='en'?'Guided demo':'Guidad demo'
+  const viewLabel = showcase ? demoTitle : accuracy ? accuracyLabel : monitoring ? monitorLabel : quality ? qualityLabel : compareLabel
   const pilotLabel = lang === 'en' ? 'Back to pilot' : 'Till piloten'
 
   useLayoutEffect(() => {
@@ -230,7 +234,9 @@ function App() {
         </div>
       </div>
     </header>
-    {accuracy ? <Suspense fallback={<p className="wrap" role="status">{lang==='en'?'Loading the evaluation…':'Laddar utvärderingen…'}</p>}>
+    {showcase ? <Suspense fallback={<p className="wrap" role="status">{lang==='en'?'Loading the demo…':'Laddar demon…'}</p>}>
+      <Demonstration lang={lang} today={today} local={monitorMode==='local'}/>
+    </Suspense> : accuracy ? <Suspense fallback={<p className="wrap" role="status">{lang==='en'?'Loading the evaluation…':'Laddar utvärderingen…'}</p>}>
       <Accuracy lang={lang}/>
     </Suspense> : monitoring ? <Monitor lang={lang} today={today}/> : toolView ? <Comparison lang={lang} today={today} quality={quality} setQuality={setQuality}/> : <main>
       <section className="hero">
@@ -289,6 +295,7 @@ function App() {
           <a tabIndex={0} href={'/?view=compare&lang=' + lang}><GitCompareArrows size={17}/>{compareLabel}</a>
           <a tabIndex={0} href={'/?view=accuracy&lang=' + lang}><ChartColumn size={17}/>{accuracyLabel}</a>
           <a tabIndex={0} href={'/?view=quality&lang=' + lang}><ClipboardCheck size={17}/>{qualityLabel}</a>
+          <a tabIndex={0} href={'/?view=demo&lang='+lang}><ArrowRight size={17}/>{demoTitle}</a>
         </nav>
       </div>
     </main>}

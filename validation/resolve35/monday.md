@@ -1,5 +1,7 @@
 # Which Mondays do the Hanöhus trips serve?
 
+**14 December update.** A [dated planner check](PLANNER.md) lists the 21:07 on both December Mondays. The archive dates below cannot establish when that journey ran. The other two departures remain uncertain.
+
 **All three printed journeys match trips scheduled on Thursday 3 and Monday 7 September 2026. Neither December Monday has evidence for those departures.** The checker must withhold both a warning and an unchanged result for 7 → 14 December. This finding explains a likely date restriction after the [original test](../holdout26/README.md) and [retest](../holdout26/RETEST.md). It contributes zero new December decisions.
 
 ## What the sources establish

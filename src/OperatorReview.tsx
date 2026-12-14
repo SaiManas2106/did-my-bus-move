@@ -2,6 +2,7 @@ import { ArrowDownToLine, ArrowRight, ArrowUpRight, FileSearch } from 'lucide-re
 import type { Language } from './schedule.ts'
 import church from '../validation/resolve35/church.json'
 import monday from '../validation/resolve35/monday.json'
+import dated from '../validation/resolve35/planner.json'
 import './operatorReview.css'
 
 type Call = typeof church.cases.H306.old & {transcribedDestination?:string}
@@ -13,6 +14,32 @@ const mondayPages:Record<string,number>={H031:6,H032:7,H045:17}
 const journeys=new Map<string,Journey>(Object.entries(church.cases))
 const exceptions=new Map<string,September>(Object.entries(monday.cases))
 const total=journeys.size+exceptions.size
+const rechecked=new Map(Object.entries(dated.cases))
+function reading(id:string,lang:Language){
+  const found=rechecked.get(id)
+  if(!found)return ''
+  const tr=translate(lang)
+  if(found.old.state==='notReturned')return tr(
+    'The planner did not return this exact journey on either Monday. A missing search result cannot establish that the bus did not run.',
+    'Reseplaneraren visade inte denna resa någon av måndagarna. Ett uteblivet sökresultat visar inte att bussen var inställd.')
+  if(exceptions.has(id))return tr(
+    'The planner shows a direct 21:07 → 21:18 journey on both December Mondays. This conflicts with the two national archives.',
+    'Reseplaneraren visar en direktresa 21:07 → 21:18 båda måndagarna i december. Den saknas i de två nationella arkiven.')
+  return found.later.state==='direct'?tr(
+    'The planner shows zero transfers for both dated options below. The timetable files alone do not link the trip records.',
+    'Reseplaneraren visar noll byten för båda resorna nedan. Tidtabellsfilerna kopplar inte ihop turposterna.'):tr(
+    'The planner shows zero transfers on 16 December. On 6 January it shows 22:21, then 06:17 the next day.',
+    'Reseplaneraren visar noll byten den 16 december. Den 6 januari visas 22:21 och därefter 06:17 nästa dag.')
+}
+function Finding({id,lang}:{id:string,lang:Language}){
+  const tr=translate(lang)
+  return <aside className="operator-finding" data-planner-case={id}>
+    <strong>{tr('Planner review · 14 Dec 2026','Reseplaneraren · 14 dec 2026')}</strong>
+    <p>{reading(id,lang)}</p>
+    {source(guide+'PLANNER.md',tr('Dated searches and limits','Sökningar och begränsningar'))}
+    {source(dated.source,tr('Search with the operator','Sök hos trafikföretaget'))}
+  </aside>
+}
 const translate=(lang:Language)=>(en:string,sv:string)=>lang==='en'?en:sv
 const page=(url:string,p:number)=>url+'#page='+p
 
@@ -28,8 +55,8 @@ function question(lang:Language){
     none:tr('No qualifying boarding at or after this time on 6 January 2027.',
       'Ingen avgång inom urvalet vid eller efter denna tid den 6 januari 2027.'),
     first:tr('First published departure at or after the original minute','Första annonserade avgång vid eller efter den ursprungliga tiden'),
-    dates:tr('The September files list only 3 and 7 September 2026 for these trips. Neither December Monday is confirmed.',
-      'Septemberfilerna anger bara 3 och 7 september 2026 för dessa turer. Ingen av måndagarna i december är bekräftad.'),
+    dates:tr('The September files list only 3 and 7 September 2026 for these trips. Neither December Monday is confirmed by those files.',
+      'Septemberfilerna anger bara 3 och 7 september 2026 för dessa turer. Filerna bekräftar inte någon av måndagarna i december.'),
     correction:(call:Call)=>tr(
       `The first transcription recorded arrival at ${call.transcribedDestination}. Both timetable formats and both archives agree on ${call.destination}. Boarding at ${call.origin} and both scores are unchanged.`,
       `Vid första avläsningen skrevs ankomsten som ${call.transcribedDestination}. Båda tidtabellsformaten och båda arkiven visar ${call.destination}. Påstigningstiden ${call.origin} och båda resultaten är oförändrade.`),
@@ -52,6 +79,8 @@ function operatorText(lang:Language){
     '',
     'Karlshamn · Asarum kyrka → Mörrum Stationsvägen',
     q.journey, q.platform,
+    tr('Dated planner review','Kontroll i reseplaneraren')+' · '+dated.observedOn+' · '+dated.source,
+    guide+'PLANNER.md',
     tr('Each row follows the same order','Varje rad följer samma ordning')+
       ' · Karlshamn Resecentrum → Asarum kyrka (740010042) → Mörrums kyrka (740011106) → Mörrum Stationsvägen (740011108)',
     '2026-12-16 · GTFS 2026-11-25',
@@ -65,7 +94,7 @@ function operatorText(lang:Language){
       ids+' · '+t.incoming+' / '+t.outgoing, page(church.source,t.page)]
   }
   for(const [id,{old,later}] of journeys){
-    rows.push('',id+' · Asarum kyrka '+old.origin,...record(old))
+    rows.push('',id+' · Asarum kyrka '+old.origin,...record(old),reading(id,lang))
     if(old.transcribedDestination) rows.push(q.correction(old))
     rows.push(...(later ? record(later) : [q.none]))
   }
@@ -77,7 +106,7 @@ function operatorText(lang:Language){
     const [from,to]=mondayStops(t)
     rows.push('', id+' · '+from+' '+t.boards+' → '+to+' '+t.arrives,
       t.start+' '+t.leaves+' → '+from+' ('+t.originId+') '+t.boards+' → '+to+' ('+t.destinationId+') '+t.arrives+' → '+t.end+' '+t.ends,
-      'trip_id '+t.tripId,page(mondayText,mondayPages[id]))
+      'trip_id '+t.tripId,page(mondayText,mondayPages[id]),reading(id,lang))
   }
   return rows.join('\n')+'\n'
 }
@@ -101,8 +130,8 @@ export function OperatorSummary({lang}:{lang:Language}){
   return <section className="wrap operator-summary" aria-labelledby="operator-title">
     <div>
       <strong id="operator-title"><FileSearch size={18} aria-hidden/>{tr('Two questions for Blekingetrafiken','Två frågor till Blekingetrafiken')}</strong>
-      <p>{tr('Line 2 · The source review leaves all '+total+' boarding questions open.',
-        'Linje 2 · Alla '+total+' frågor om påstigning är fortfarande öppna efter källgranskningen.')}</p>
+      <p>{tr('Line 2 · All '+total+' original holds are preserved. The planner shows zero transfers for the 32 weekday journeys and contradicts one Monday archive result.',
+        'Linje 2 · Alla '+total+' ursprungliga fall finns kvar. Reseplaneraren visar noll byten för de 32 vardagsresorna och avviker från arkiven för en måndagsresa.')}</p>
       <div className="operator-jumps">
         {jump('H306',tr('Can I stay aboard?','Får jag sitta kvar?')+' · '+journeys.size)}
         {jump('H031',tr('Which Mondays?','Vilka måndagar?')+' · '+exceptions.size)}
@@ -129,6 +158,7 @@ export function OperatorReview({id,lang}:{id:string,lang:Language}){
     const calls=later?[old,later]:[old]
     return <section className="operator-review" data-case={id} aria-labelledby="operator-findings">
       <h4 id="operator-findings">{tr('One advertised journey, two trip records','En annonserad resa, två turposter')}</h4>
+      <Finding id={id} lang={lang}/>
       <p>{q.platform}</p>
       <p>{tr('Published times at Asarum kyrka, Mörrums kyrka and Mörrum Stationsvägen, in that order.',
         'Tidtabellstider vid Asarum kyrka, Mörrums kyrka och Mörrum Stationsvägen i den ordningen.')}</p>
@@ -151,6 +181,7 @@ export function OperatorReview({id,lang}:{id:string,lang:Language}){
     const t=historical, [from,to]=mondayStops(t)
     return <section className="operator-review" data-case={id} aria-labelledby="operator-findings">
       <h4 id="operator-findings">{tr('A dated match in September','En daterad träff i september')}</h4>
+      <Finding id={id} lang={lang}/>
       <p>{q.dates}</p>
       <div className="operator-row">
         <b>{tr('September only','Endast september')}</b>

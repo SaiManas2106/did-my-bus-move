@@ -40,7 +40,7 @@ export function BoardingEvidence({data,lang}:{data:BoardingProof,lang:Language})
     <a target="_blank" rel="noopener noreferrer" href={guide+'THROUGH.md'}>{tr('How we checked the directions','Så granskade vi riktningarna')}</a>
   </aside>
   if(monday) return <aside className="boarding-proof" data-proof="monday">
-    <strong>{tr('Monday departure only in print','Måndagsavgång bara i tryck')}</strong>
+    <strong>{tr('Monday departure absent from archives','Måndagsavgång saknas i arkiven')}</strong>
     <p>{tr('Neither archive lists this exact departure. These direct trips within two hours are for comparison only.',
       'Ingen av arkivfilerna visar den exakta avgången. Direktresorna inom två timmar visas bara för jämförelse.')}</p>
     {(['before','after'] as const).map((side,i)=><div key={side}>

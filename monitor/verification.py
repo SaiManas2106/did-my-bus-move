@@ -150,7 +150,9 @@ def _classify(row, i, week, proofs, baseline):
         state = before[-1]["state"]
     elif late:
         state = "late"
-    elif events and events[-1]["localDate"] > day:
+    elif later or (events and events[-1]["localDate"] > day):
+        # Even a failed check has a completion time. With no earlier attempt,
+        # it proves that the window closed, never that a journey matched.
         state = "missed"
     else:
         state = "pending"

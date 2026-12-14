@@ -11,7 +11,8 @@ from zipfile import ZipFile
 
 from validation.holdout26.__main__ import labels
 from validation.independent.__main__ import require_identical
-from .prediction import AGENCY, DAYS, FILES, HERE, KEY, REGIONAL, batches, locked, run
+from .prediction import AGENCY, DAYS, FILES, HERE, KEY, REGIONAL, batches, locked
+from .original import run
 
 FIRST = "7e4ca6616d9843657701a21ebdba20f846be168d9ae3c667418f22c06f64423d"
 ROUTES = {"ronneby": ("258", AGENCY, "1", "100000000021000001-1"),

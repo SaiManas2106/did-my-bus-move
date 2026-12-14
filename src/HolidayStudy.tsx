@@ -2,10 +2,10 @@ import {useEffect, useRef, useState} from 'react'
 import {ArrowDownToLine, ArrowUpRight, ChevronLeft, ChevronRight, Link2, Search} from 'lucide-react'
 import type {Language} from './schedule.ts'
 import {boardingExplanation} from './boardingText.ts'
-import {readHolidayReport, reproduce, type HolidayQuestion} from './holidayStudy.ts'
+import {reproduce, type HolidayQuestion} from './holidayStudy.ts'
 import diagnostic from '../validation/holiday26/assisted.json'
 import results from '../validation/holiday26/result.json'
-import hashes from '../validation/readiness/public.sha256.json'
+import {readDatedReport,DatedEvidence,decisionById,demoURL} from './DatedEvidence.tsx'
 import './holidayStudy.css'
 
 const root='https://github.com/SaiManas2106/did-my-bus-move/blob/'
@@ -25,15 +25,15 @@ function NameReview({id,lang}:{id:string,lang:Language}){
   if(!example)return null
   const tr=(a:string,b:string)=>lang==='en'?a:b
   const issue=example.issue==='airport'
-    ?tr('The archive allows passengers to get off the airport bus here. The printed timetable leaves this stop blank. Using the archive name would make the checker report the same minute despite that conflict.',
-      'Den nationella filen tillåter avstigning på en flygplatstur där tidtabellen saknar en tid vid hållplatsen. Med arkivnamnet skulle kontrollen felaktigt ge besked om oförändrad tid jämfört med tidtabellen.')
+    ?tr('The earlier archive-name experiment reported the same minute. Today the checker withholds advice even with the archive name because the stop time is approximate.',
+      'I det tidigare testet med arkivnamnet blev beskedet samma minut. Nu lämnar kontrollen inget resebesked ens med arkivnamnet eftersom tiden är ungefärlig.')
     :example.issue==='estimate'
     ?tr('The regional file gives estimated times. The exact minute cannot be confirmed from that file.',
       'Regionfilen anger ungefärliga tider. Den exakta minuten kan inte bekräftas där.')
     :tr('The national and regional files differ on access. The regional data require coordination with the driver for boarding and alighting. Do not rely on ordinary boarding here.',
       'Riksfilen och regionfilen ger olika besked. Enligt regionfilen behöver på- och avstigning avtalas med föraren. Vanlig påstigning är inte bekräftad.')
   return <aside className="holiday-scope" data-diagnostic={example.issue}>
-    <b>{tr('Separate stop review · no advice issued','Separat hållplatskontroll · inget resebesked')}</b>
+    <b>{tr('Archive name check · no advice issued','Kontroll av arkivnamn · inget resebesked')}</b>
     <p>{example.from} ({example.originId}) → {example.to} ({example.destinationId})</p>
     <p>{issue}</p>
     {(example.issue==='no_nearby'||example.issue==='partial') &&
@@ -55,9 +55,9 @@ function Replay({lang,period,c}:{lang:Language,period:Key,c:HolidayQuestion}){
     setState('checking')
     const timer=setTimeout(()=>controller.abort(),15000)
     try{
-      const path=('comparisons/holiday'+period+'.json') as keyof typeof hashes
+      const path='comparisons/holiday'+period+'.json'
       const response=await fetch('/'+path,{signal:controller.signal,mode:'same-origin',redirect:'error',cache:'no-store'})
-      const report=await readHolidayReport(response,hashes[path])
+      const report=await readDatedReport(response,period)
       reproduce(report,results.groups[period],c)
       if(active.current===controller)setState(controller.signal.aborted?'failed':'verified')
     }catch{
@@ -98,6 +98,7 @@ export default function HolidayStudy({lang,save}:{lang:Language,save:(data:objec
   const entry=matches[index]
   const group=entry?results.groups[entry.key]:null
   const c=entry?.c
+  const followup=c?decisionById.get(c.id):undefined
   const scoped=period==='all'?all:results.groups[period].scores
   function reset(){
     select('')
@@ -127,6 +128,12 @@ export default function HolidayStudy({lang,save}:{lang:Language,save:(data:objec
         <b>{tr('Full selection · 211 of 430 answered','Hela urvalet · 211 av 430 besvarade')}</b>
         <p>{tr('The timetable catalogue also lists line 561. The archives assign it to Skånetrafiken. All 149 questions stayed open under both operator names. The original selection keeps them in the total.',
           'Tidtabellerna omfattar även linje 561. I arkiven tillhör den Skånetrafiken. Alla 149 frågor saknade svar med båda operatörsnamnen. De ingår i det ursprungliga urvalet.')}</p>
+      </div>
+      <div className="holiday-scope">
+        <b>{tr('Follow-up · 70 city questions','Uppföljning · 70 stadsresor')}</b>
+        <p>{tr('The dated planner showed 45 retained minutes and 25 changes. Seven airport results differ from the printed reading. This review is separate from the first test.',
+          'Reseplaneraren visade 45 oförändrade tider och 25 ändringar. Sju flygplatsresor avviker från tidtabellsläsningen. Uppföljningen är separat från första testet.')}</p>
+        <div className="holiday-links"><a href={demoURL(lang,'review')}>{tr('Explore the 70 journeys','Granska de 70 resorna')}</a></div>
       </div>
       <details><summary>{tr('Why 196 stop lookups stayed open','Varför 196 hållplatsfrågor saknar svar')}</summary>
         <p>{tr('Trying archive names separately exposed seven conflicts on airport trips. The other 40 Ronneby cases have estimated regional times. On line 561 the regional file requires contact with the driver. None of these checks changes the first score.',
@@ -188,13 +195,14 @@ export default function HolidayStudy({lang,save}:{lang:Language,save:(data:objec
         </div>
         <p>{boardingExplanation(c.reason,lang)}</p>
         {c.split && <p>{tr('Two records meet at','Två turer möts vid')} <b>{c.split.stop} · {c.split.at}</b>.
-          {' '}{tr('Stay-aboard permission is unconfirmed.','Det är oklart om du kan sitta kvar.')}</p>}
+          {' '}{tr('The first test could not verify the connection.','Första testet kunde inte bekräfta anslutningen.')}</p>}
         <p><b>{group.agency}</b> · {tr('First printed option from','Första tid enligt tidtabell från')} {c.before}
           {' · '}<b>{c.firstAfter??tr('None in scope','Ingen i urvalet')}</b></p>
         <div className="holiday-links">{group.dates.map((day,i)=><a {...linkProps} key={day} href={group.source.url+'#page='+c.pages[i]}>
           {printedDate(day)} · {en?'p.':'s.'} {c.pages[i]}<ArrowUpRight size={14} aria-hidden/></a>)}
           <a {...linkProps} href={results.notice}>{tr('Holiday service','Helgtrafik')}<ArrowUpRight size={14} aria-hidden/></a>
         </div>
+        {followup&&<DatedEvidence entry={followup} lang={lang} compact/>}
         <NameReview id={c.id} lang={lang}/>
         <Replay key={c.id} lang={lang} period={entry.key} c={c}/>
       </article>

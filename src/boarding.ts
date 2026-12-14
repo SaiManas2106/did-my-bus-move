@@ -5,6 +5,8 @@ import { mondayEvidence, type MondayEvidence } from './mondayEvidence.ts'
 import { pairedLoop, type LoopEvidence } from './pairedLoop.ts'
 import { weekdayConflict, type WeekdayConflict } from './weekdayEvidence.ts'
 import { schoolConflict } from './serviceCalendar.ts'
+import { holidayConstraint } from './holidayConstraints.ts'
+import { plannerVeto } from './plannerVeto.ts'
 export { normalize } from './stopIdentity.ts'
 import type { ReportRow, ScheduleReport, Side } from './report.ts'
 
@@ -17,7 +19,7 @@ type Split = { side:File, stop:string, at:number, incoming:string, outgoing:stri
 type Continuation = Split & {boarding:number, onward:number}
 export type BoardingDecision = 'warn'|'quiet'|'held'|'missing'
 export type BoardingReason = 'scope'|'incomplete'|'coverage'|'identity'|'unknown_stop'|'unavailable'|'school'|
-  'multiple'|'repeated'|'access'|'uncertain'|'partial'|'split'|'no_nearby'|'retained'|'absent'|'publication'|'distant'
+  'multiple'|'repeated'|'access'|'uncertain'|'partial'|'split'|'no_nearby'|'retained'|'absent'|'publication'|'distant'|'estimatedStop'|'driverAgreement'|'plannerConflict'
 export type BoardingResult = {
   decision:BoardingDecision, reason:BoardingReason, earlier:number|null, later:number|null,
   mapping:string|null, split:Split|null, originId:string|null, destinationId:string|null,
@@ -241,6 +243,8 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
   const directionCheck=policy==='current' || policy==='pre-north' || policy==='pre-west'
   if (directionCheck && schoolConflict(q,stops.ids)) return finish('held','school')
   const a=result.originId!, b=result.destinationId!
+  const constraint=holidayConstraint(q,a,b)
+  if (constraint) return finish('held',constraint)
   const old=scan(before,a,b,at,blocked,report,'before',q)
   const current=scan(after,a,b,at,blocked,report,'after',q)
   result.anchors=old.exact.length
@@ -316,7 +320,15 @@ export function checkBoarding(report:ScheduleReport, q:BoardingQuery, policy:Ide
     const evidence=policy==='current' && !old.partial && !links.length && distantBoarding(report,q,a,b)
     if(!evidence) return finish('held','no_nearby')
     result.distant=evidence
-    return finish('warn','distant')
   }
-  return finish('warn','absent')
+  // Only an otherwise warranted warning can reach this point. A dated
+  // contradiction neither confirms retention nor recommends alternatives.
+  if (plannerVeto(q,a,b)) {
+    result.earlier=result.later=null
+    delete result.distant
+    delete result.through
+    delete result.competingDirection
+    return finish('held','plannerConflict')
+  }
+  return finish('warn',result.distant?'distant':'absent')
 }

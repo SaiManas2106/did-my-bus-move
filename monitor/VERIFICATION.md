@@ -39,7 +39,7 @@ The ZIP column describes the last accepted archive. For example, a row can show 
 | `outside`, `unconfirmed`, `uncertain` | The day falls outside coverage, the times lack confirmation or the records are ambiguous. |
 | `disagrees`, `mixed` | The two readers disagree, or a confirmed reading coexists with conflicting evidence. |
 
-If a later attempt before departure fails, its reason remains visible even when the earlier count is positive. Contradictions later that day can still change a row to `mixed`. The time-independent dashboard snapshot reports retained observations. The command-line review additionally uses the current clock so it can identify a missed window even if the watcher has not checked again.
+If a later attempt before departure fails, its reason remains visible even when the earlier count is positive. Contradictions later that day can still change a row to `mixed`. If the first attempt that day finishes at or after departure and fails, its timestamp establishes a missed window in the retained history and downloaded summary. The failed attempt earns no credit. For example, a failed first check at 05:30 on Saturday misses line 1 at 05:16 and remains a pre-departure attempt for line 150 at 06:00. The live dashboard and command-line review additionally use the current clock so they can identify a missed window even if the watcher has not checked again.
 
 ## Repeat the offline tests
 

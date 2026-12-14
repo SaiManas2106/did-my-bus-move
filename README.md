@@ -4,11 +4,13 @@
 
 The Saturday 06:08 from Kallinge torg moves to 06:00 on 19 December 2026. A rider arriving at the usual time could miss the bus by eight minutes. The announcement applies from Monday 14 December, but this particular change first matters on Saturday.
 
-This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has five views in English and Swedish. The rider pilot shows three checked departures in Blekinge. **[Timetable monitor](MONITOR.md)** tracks new files for three lines and rechecks journeys saved in your browser. **Compare schedules** checks whether your departure still serves both stops. **[Quality review](QUALITY.md)** groups unresolved records and identifies conflicting stops. **[Historical accuracy](validation/boarding/README.md)** tests decisions against published timetables and shows which changes went undetected.
+This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106) has six views in English and Swedish. The **[guided demo](PROPOSAL.md)** walks through a Saturday journey, a reproducible decision, a disputed result and the local monitoring record. The rider pilot shows three checked departures in Blekinge. **[Timetable monitor](MONITOR.md)** tracks new files for three lines and rechecks journeys saved in your browser. **Compare schedules** checks whether your departure still serves both stops. **[Quality review](QUALITY.md)** groups unresolved records and identifies conflicting stops. **[Historical accuracy](validation/boarding/README.md)** tests decisions against published timetables and shows which changes went undetected.
 
 ![Three timetable changes in Blekinge, including the eight-minute earlier departure on line 150](examples/English.png)
 
 [Mobile example in Swedish](examples/Svenska.png) · [Historical results](validation/archive/README.md) · [Comparison engine](engine/README.md) · [Card evidence](validation/README.md)
+
+[Guided demo in English](examples/Guided-demo-en.png) · [Swedish phone preview](examples/Guided-demo-sv.png) · [Pilot proposal in both languages](PROPOSAL.md)
 
 ## Try it locally
 
@@ -49,6 +51,8 @@ Open **Historical accuracy → Christmas service**. The [new test](validation/ho
 
 Try **X025** for a warning, **X026** for a retained departure and **X126** for one of seven airport discrepancies found in a [separate stop review](validation/holiday26/ASSISTED.md). Replay checks the file and reruns the original question. No experimental answers appear in passenger advice.
 
+The [14 December review](validation/holiday26/REVIEW.md) checked all 70 city questions left open. **45 boarding minutes stayed the same and 25 changed.** The seven airport departures still appear with different arrival bays. The planner shows a single leg for the 23 split journeys, including **X262** where the 09:49 disappears. These later findings leave the first score intact. The checker now also withholds advice when an archive name bypasses a stop restriction or a proposed warning contradicts a dated planner listing.
+
 [English desktop](examples/Holiday-study-en.png) · [Swedish phone](examples/Holiday-study-sv.png) · [All holiday results](validation/holiday26/result.json)
 
 ### How often did the released checker answer on new stop pairs?
@@ -63,7 +67,7 @@ Try **H266** for a City Gross departure, **H001** for an unresolved stop name an
 
 Choose **Stop pair retest**. The [retest](validation/holdout26/RETEST.md) answered **353 of 388** questions (90.98%) with **zero observed false warnings** and no incorrect quiet decisions. All 299 previous decisions stayed the same. The revised checker found 242 of 274 changes and confirmed 111 of 114 retained minutes. It still needs 16 decisions to meet the 95% target. This round reuses the first test's questions.
 
-Try **H001** for a verified harbour name, **H091** for the Christmas Eve timetable and **H226** for two buses at 07:35 going in different directions. **H306** shows why meeting at the same platform and time cannot establish permission to stay aboard. The operator groups [32 journeys](validation/resolve35/church.md) under individual departures. The [three Monday trips](validation/resolve35/monday.md) match two September service dates in the earlier archives. All 35 remain open. Choose **Review discrepancies** to download the questions for the operator in English or Swedish.
+Try **H001** for a verified harbour name, **H091** for the Christmas Eve timetable and **H226** for two buses at 07:35 going in different directions. **H306** shows why meeting at the same platform and time cannot establish permission to stay aboard. The operator groups [32 journeys](validation/resolve35/church.md) under individual departures. The [three Monday trips](validation/resolve35/monday.md) match two September service dates in the earlier archives. A [later check of the dated planner](validation/resolve35/PLANNER.md) found the Hanöhus 21:07 on both December Mondays and zero transfers for the journeys through Mörrums kyrka. All 35 remain outside automatic advice. Choose **Review discrepancies** to download the questions for the operator in English or Swedish.
 
 [English desktop](examples/Stop-pair-retest-en.png) · [Swedish phone](examples/Stop-pair-retest-sv.png) · [Stop evidence on additional dates](validation/holdout26/STOPS.md)
 

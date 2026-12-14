@@ -1,0 +1,1364 @@
+{
+  "format": "line-2-planner/1",
+  "source": "https://www.blekingetrafiken.se/reseinformation/sok-resa/",
+  "planner": "https://www.etiscloud.net/blekingeRP/querypage_adv.aspx",
+  "observedOn": "2026-12-14",
+  "line": "2",
+  "paths": {
+    "asarum": [
+      "10003013",
+      "10003055",
+      "10003056",
+      "10003057",
+      "10003058",
+      "10003059",
+      "10003060",
+      "10003062",
+      "10003063",
+      "10003064",
+      "10003065",
+      "10003049",
+      "10003050"
+    ],
+    "hanohus": [
+      "10004015",
+      "10004014",
+      "10004013",
+      "10004012",
+      "10004011",
+      "10004026",
+      "10004027",
+      "10004028",
+      "10004029",
+      "10004146",
+      "10004030"
+    ],
+    "mjallby": [
+      "10004030",
+      "10004146",
+      "10004029",
+      "10004028",
+      "10004027",
+      "10004026",
+      "10004011",
+      "10004012",
+      "10004013",
+      "10004014",
+      "10004015"
+    ]
+  },
+  "queries": {
+    "hanohus-2026-12-07-2106": [
+      {
+        "date": "2026-12-07",
+        "departure": "18:41",
+        "via": "18:48",
+        "arrival": "18:52",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-07",
+        "departure": "21:07",
+        "via": "21:14",
+        "arrival": "21:18",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-07",
+        "departure": "21:29",
+        "via": null,
+        "arrival": "21:57",
+        "changes": 1,
+        "platforms": "BBAA"
+      },
+      {
+        "date": "2026-12-08",
+        "departure": "05:27",
+        "via": "05:34",
+        "arrival": "05:38",
+        "changes": 0,
+        "platforms": "AA"
+      }
+    ],
+    "hanohus-2026-12-07-2117": [
+      {
+        "date": "2026-12-07",
+        "departure": "21:07",
+        "via": "21:14",
+        "arrival": "21:18",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-07",
+        "departure": "21:29",
+        "via": null,
+        "arrival": "21:57",
+        "changes": 1,
+        "platforms": "BBAA"
+      },
+      {
+        "date": "2026-12-08",
+        "departure": "05:27",
+        "via": "05:34",
+        "arrival": "05:38",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-08",
+        "departure": "06:27",
+        "via": "06:34",
+        "arrival": "06:38",
+        "changes": 0,
+        "platforms": "AA"
+      }
+    ],
+    "mjallby-2026-12-07-1742": [
+      {
+        "date": "2026-12-07",
+        "departure": "17:20",
+        "via": "17:23",
+        "arrival": "17:29",
+        "changes": 0,
+        "platforms": "BB"
+      },
+      {
+        "date": "2026-12-07",
+        "departure": "18:20",
+        "via": "18:23",
+        "arrival": "18:29",
+        "changes": 0,
+        "platforms": "BB"
+      },
+      {
+        "date": "2026-12-07",
+        "departure": "19:20",
+        "via": "19:23",
+        "arrival": "19:29",
+        "changes": 0,
+        "platforms": "BB"
+      },
+      {
+        "date": "2026-12-07",
+        "departure": "21:20",
+        "via": "21:23",
+        "arrival": "21:29",
+        "changes": 0,
+        "platforms": "BB"
+      }
+    ],
+    "hanohus-2026-12-14-2106": [
+      {
+        "date": "2026-12-14",
+        "departure": "18:41",
+        "via": "18:48",
+        "arrival": "18:52",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-14",
+        "departure": "21:07",
+        "via": "21:14",
+        "arrival": "21:18",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-14",
+        "departure": "21:29",
+        "via": null,
+        "arrival": "21:57",
+        "changes": 1,
+        "platforms": "BBAA"
+      },
+      {
+        "date": "2026-12-15",
+        "departure": "05:19",
+        "via": "05:26",
+        "arrival": "05:30",
+        "changes": 0,
+        "platforms": "AA"
+      }
+    ],
+    "hanohus-2026-12-14-2117": [
+      {
+        "date": "2026-12-14",
+        "departure": "21:07",
+        "via": "21:14",
+        "arrival": "21:18",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-14",
+        "departure": "21:29",
+        "via": null,
+        "arrival": "21:57",
+        "changes": 1,
+        "platforms": "BBAA"
+      },
+      {
+        "date": "2026-12-15",
+        "departure": "05:19",
+        "via": "05:26",
+        "arrival": "05:30",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-15",
+        "departure": "06:27",
+        "via": "06:34",
+        "arrival": "06:38",
+        "changes": 0,
+        "platforms": "AA"
+      }
+    ],
+    "mjallby-2026-12-14-1742": [
+      {
+        "date": "2026-12-14",
+        "departure": "17:20",
+        "via": "17:23",
+        "arrival": "17:29",
+        "changes": 0,
+        "platforms": "BB"
+      },
+      {
+        "date": "2026-12-14",
+        "departure": "18:20",
+        "via": "18:23",
+        "arrival": "18:29",
+        "changes": 0,
+        "platforms": "BB"
+      },
+      {
+        "date": "2026-12-14",
+        "departure": "19:20",
+        "via": "19:23",
+        "arrival": "19:29",
+        "changes": 0,
+        "platforms": "BB"
+      },
+      {
+        "date": "2026-12-14",
+        "departure": "21:20",
+        "via": "21:23",
+        "arrival": "21:29",
+        "changes": 0,
+        "platforms": "BB"
+      }
+    ],
+    "hanohus-2026-12-15-2106": [
+      {
+        "date": "2026-12-15",
+        "departure": "18:41",
+        "via": "18:48",
+        "arrival": "18:52",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-15",
+        "departure": "21:29",
+        "via": null,
+        "arrival": "21:57",
+        "changes": 1,
+        "platforms": "BBAA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "05:19",
+        "via": "05:26",
+        "arrival": "05:30",
+        "changes": 0,
+        "platforms": "AA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "06:27",
+        "via": "06:34",
+        "arrival": "06:38",
+        "changes": 0,
+        "platforms": "AA"
+      }
+    ],
+    "asarum-2026-12-16-0647": [
+      {
+        "date": "2026-12-16",
+        "departure": "06:17",
+        "via": "06:28",
+        "arrival": "06:33",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "06:48",
+        "via": "06:59",
+        "arrival": "07:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "07:18",
+        "via": "07:29",
+        "arrival": "07:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "07:48",
+        "via": "07:59",
+        "arrival": "08:04",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2026-12-16-0847": [
+      {
+        "date": "2026-12-16",
+        "departure": "08:18",
+        "via": "08:29",
+        "arrival": "08:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "08:48",
+        "via": "08:59",
+        "arrival": "09:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "09:18",
+        "via": "09:29",
+        "arrival": "09:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "09:48",
+        "via": "09:59",
+        "arrival": "10:04",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2026-12-16-1047": [
+      {
+        "date": "2026-12-16",
+        "departure": "10:18",
+        "via": "10:29",
+        "arrival": "10:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "10:48",
+        "via": "10:59",
+        "arrival": "11:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "11:18",
+        "via": "11:29",
+        "arrival": "11:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "11:48",
+        "via": "11:59",
+        "arrival": "12:04",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2026-12-16-1247": [
+      {
+        "date": "2026-12-16",
+        "departure": "12:18",
+        "via": "12:29",
+        "arrival": "12:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "12:48",
+        "via": "12:59",
+        "arrival": "13:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "13:18",
+        "via": "13:29",
+        "arrival": "13:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "13:48",
+        "via": "13:59",
+        "arrival": "14:04",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2026-12-16-1447": [
+      {
+        "date": "2026-12-16",
+        "departure": "14:18",
+        "via": "14:29",
+        "arrival": "14:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "14:48",
+        "via": "14:59",
+        "arrival": "15:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "15:18",
+        "via": "15:29",
+        "arrival": "15:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "15:48",
+        "via": "15:59",
+        "arrival": "16:04",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2026-12-16-1647": [
+      {
+        "date": "2026-12-16",
+        "departure": "16:18",
+        "via": "16:29",
+        "arrival": "16:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "16:48",
+        "via": "16:58",
+        "arrival": "17:03",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "17:18",
+        "via": "17:28",
+        "arrival": "17:33",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "17:48",
+        "via": "17:58",
+        "arrival": "18:03",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2026-12-16-1849": [
+      {
+        "date": "2026-12-16",
+        "departure": "18:18",
+        "via": "18:28",
+        "arrival": "18:33",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "18:50",
+        "via": "19:00",
+        "arrival": "19:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "19:20",
+        "via": "19:30",
+        "arrival": "19:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "19:50",
+        "via": "20:00",
+        "arrival": "20:04",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2026-12-16-2049": [
+      {
+        "date": "2026-12-16",
+        "departure": "20:20",
+        "via": "20:30",
+        "arrival": "20:34",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "20:50",
+        "via": "21:00",
+        "arrival": "21:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "21:50",
+        "via": "22:00",
+        "arrival": "22:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2026-12-16",
+        "departure": "22:50",
+        "via": "23:00",
+        "arrival": "23:04",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2027-01-06-0820": [
+      {
+        "date": "2027-01-06",
+        "departure": "07:21",
+        "via": "07:30",
+        "arrival": "07:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "08:21",
+        "via": "08:30",
+        "arrival": "08:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "09:21",
+        "via": "09:30",
+        "arrival": "09:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "10:21",
+        "via": "10:30",
+        "arrival": "10:35",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2027-01-06-1220": [
+      {
+        "date": "2027-01-06",
+        "departure": "11:21",
+        "via": "11:30",
+        "arrival": "11:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "12:21",
+        "via": "12:30",
+        "arrival": "12:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "13:21",
+        "via": "13:30",
+        "arrival": "13:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "14:21",
+        "via": "14:30",
+        "arrival": "14:35",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2027-01-06-1620": [
+      {
+        "date": "2027-01-06",
+        "departure": "15:21",
+        "via": "15:30",
+        "arrival": "15:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "16:21",
+        "via": "16:30",
+        "arrival": "16:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "17:21",
+        "via": "17:30",
+        "arrival": "17:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "18:21",
+        "via": "18:30",
+        "arrival": "18:35",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2027-01-06-2020": [
+      {
+        "date": "2027-01-06",
+        "departure": "19:21",
+        "via": "19:30",
+        "arrival": "19:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "20:21",
+        "via": "20:30",
+        "arrival": "20:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "21:21",
+        "via": "21:30",
+        "arrival": "21:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-06",
+        "departure": "22:21",
+        "via": "22:30",
+        "arrival": "22:35",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ],
+    "asarum-2027-01-06-2250": [
+      {
+        "date": "2027-01-06",
+        "departure": "22:21",
+        "via": "22:30",
+        "arrival": "22:35",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-07",
+        "departure": "06:17",
+        "via": "06:28",
+        "arrival": "06:33",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-07",
+        "departure": "06:48",
+        "via": "06:59",
+        "arrival": "07:04",
+        "changes": 0,
+        "platforms": "BA"
+      },
+      {
+        "date": "2027-01-07",
+        "departure": "07:18",
+        "via": "07:29",
+        "arrival": "07:34",
+        "changes": 0,
+        "platforms": "BA"
+      }
+    ]
+  },
+  "cases": {
+    "H031": {
+      "old": {
+        "date": "2026-12-07",
+        "state": "direct",
+        "departure": "21:07",
+        "arrival": "21:18",
+        "query": "hanohus-2026-12-07-2106",
+        "option": 1
+      },
+      "later": {
+        "date": "2026-12-14",
+        "state": "direct",
+        "departure": "21:07",
+        "arrival": "21:18",
+        "query": "hanohus-2026-12-14-2106",
+        "option": 1
+      }
+    },
+    "H032": {
+      "old": {
+        "date": "2026-12-07",
+        "state": "notReturned",
+        "departure": "21:17",
+        "arrival": "21:28",
+        "query": "hanohus-2026-12-07-2117",
+        "option": null
+      },
+      "later": {
+        "date": "2026-12-14",
+        "state": "notReturned",
+        "departure": "21:17",
+        "arrival": "21:28",
+        "query": "hanohus-2026-12-14-2117",
+        "option": null
+      }
+    },
+    "H045": {
+      "old": {
+        "date": "2026-12-07",
+        "state": "notReturned",
+        "departure": "17:43",
+        "arrival": "17:52",
+        "query": "mjallby-2026-12-07-1742",
+        "option": null
+      },
+      "later": {
+        "date": "2026-12-14",
+        "state": "notReturned",
+        "departure": "17:43",
+        "arrival": "17:52",
+        "query": "mjallby-2026-12-14-1742",
+        "option": null
+      }
+    },
+    "H306": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "06:17",
+        "arrival": "06:33",
+        "query": "asarum-2026-12-16-0647",
+        "option": 0
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "07:21",
+        "arrival": "07:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 0
+      }
+    },
+    "H307": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "06:48",
+        "arrival": "07:04",
+        "query": "asarum-2026-12-16-0647",
+        "option": 1
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "07:21",
+        "arrival": "07:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 0
+      }
+    },
+    "H308": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "07:18",
+        "arrival": "07:34",
+        "query": "asarum-2026-12-16-0647",
+        "option": 2
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "07:21",
+        "arrival": "07:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 0
+      }
+    },
+    "H309": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "07:48",
+        "arrival": "08:04",
+        "query": "asarum-2026-12-16-0647",
+        "option": 3
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "08:21",
+        "arrival": "08:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 1
+      }
+    },
+    "H310": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "08:18",
+        "arrival": "08:34",
+        "query": "asarum-2026-12-16-0847",
+        "option": 0
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "08:21",
+        "arrival": "08:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 1
+      }
+    },
+    "H311": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "08:48",
+        "arrival": "09:04",
+        "query": "asarum-2026-12-16-0847",
+        "option": 1
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "09:21",
+        "arrival": "09:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 2
+      }
+    },
+    "H312": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "09:18",
+        "arrival": "09:34",
+        "query": "asarum-2026-12-16-0847",
+        "option": 2
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "09:21",
+        "arrival": "09:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 2
+      }
+    },
+    "H313": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "09:48",
+        "arrival": "10:04",
+        "query": "asarum-2026-12-16-0847",
+        "option": 3
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "10:21",
+        "arrival": "10:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 3
+      }
+    },
+    "H314": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "10:18",
+        "arrival": "10:34",
+        "query": "asarum-2026-12-16-1047",
+        "option": 0
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "10:21",
+        "arrival": "10:35",
+        "query": "asarum-2027-01-06-0820",
+        "option": 3
+      }
+    },
+    "H315": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "10:48",
+        "arrival": "11:04",
+        "query": "asarum-2026-12-16-1047",
+        "option": 1
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "11:21",
+        "arrival": "11:35",
+        "query": "asarum-2027-01-06-1220",
+        "option": 0
+      }
+    },
+    "H316": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "11:18",
+        "arrival": "11:34",
+        "query": "asarum-2026-12-16-1047",
+        "option": 2
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "11:21",
+        "arrival": "11:35",
+        "query": "asarum-2027-01-06-1220",
+        "option": 0
+      }
+    },
+    "H317": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "11:48",
+        "arrival": "12:04",
+        "query": "asarum-2026-12-16-1047",
+        "option": 3
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "12:21",
+        "arrival": "12:35",
+        "query": "asarum-2027-01-06-1220",
+        "option": 1
+      }
+    },
+    "H318": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "12:18",
+        "arrival": "12:34",
+        "query": "asarum-2026-12-16-1247",
+        "option": 0
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "12:21",
+        "arrival": "12:35",
+        "query": "asarum-2027-01-06-1220",
+        "option": 1
+      }
+    },
+    "H319": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "12:48",
+        "arrival": "13:04",
+        "query": "asarum-2026-12-16-1247",
+        "option": 1
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "13:21",
+        "arrival": "13:35",
+        "query": "asarum-2027-01-06-1220",
+        "option": 2
+      }
+    },
+    "H320": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "13:18",
+        "arrival": "13:34",
+        "query": "asarum-2026-12-16-1247",
+        "option": 2
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "13:21",
+        "arrival": "13:35",
+        "query": "asarum-2027-01-06-1220",
+        "option": 2
+      }
+    },
+    "H321": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "13:48",
+        "arrival": "14:04",
+        "query": "asarum-2026-12-16-1247",
+        "option": 3
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "14:21",
+        "arrival": "14:35",
+        "query": "asarum-2027-01-06-1220",
+        "option": 3
+      }
+    },
+    "H322": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "14:18",
+        "arrival": "14:34",
+        "query": "asarum-2026-12-16-1447",
+        "option": 0
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "14:21",
+        "arrival": "14:35",
+        "query": "asarum-2027-01-06-1220",
+        "option": 3
+      }
+    },
+    "H323": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "14:48",
+        "arrival": "15:04",
+        "query": "asarum-2026-12-16-1447",
+        "option": 1
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "15:21",
+        "arrival": "15:35",
+        "query": "asarum-2027-01-06-1620",
+        "option": 0
+      }
+    },
+    "H324": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "15:18",
+        "arrival": "15:34",
+        "query": "asarum-2026-12-16-1447",
+        "option": 2
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "15:21",
+        "arrival": "15:35",
+        "query": "asarum-2027-01-06-1620",
+        "option": 0
+      }
+    },
+    "H325": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "15:48",
+        "arrival": "16:04",
+        "query": "asarum-2026-12-16-1447",
+        "option": 3
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "16:21",
+        "arrival": "16:35",
+        "query": "asarum-2027-01-06-1620",
+        "option": 1
+      }
+    },
+    "H326": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "16:18",
+        "arrival": "16:34",
+        "query": "asarum-2026-12-16-1647",
+        "option": 0
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "16:21",
+        "arrival": "16:35",
+        "query": "asarum-2027-01-06-1620",
+        "option": 1
+      }
+    },
+    "H327": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "16:48",
+        "arrival": "17:03",
+        "query": "asarum-2026-12-16-1647",
+        "option": 1
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "17:21",
+        "arrival": "17:35",
+        "query": "asarum-2027-01-06-1620",
+        "option": 2
+      }
+    },
+    "H328": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "17:18",
+        "arrival": "17:33",
+        "query": "asarum-2026-12-16-1647",
+        "option": 2
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "17:21",
+        "arrival": "17:35",
+        "query": "asarum-2027-01-06-1620",
+        "option": 2
+      }
+    },
+    "H329": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "17:48",
+        "arrival": "18:03",
+        "query": "asarum-2026-12-16-1647",
+        "option": 3
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "18:21",
+        "arrival": "18:35",
+        "query": "asarum-2027-01-06-1620",
+        "option": 3
+      }
+    },
+    "H330": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "18:18",
+        "arrival": "18:33",
+        "query": "asarum-2026-12-16-1849",
+        "option": 0
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "18:21",
+        "arrival": "18:35",
+        "query": "asarum-2027-01-06-1620",
+        "option": 3
+      }
+    },
+    "H331": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "18:50",
+        "arrival": "19:04",
+        "query": "asarum-2026-12-16-1849",
+        "option": 1
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "19:21",
+        "arrival": "19:35",
+        "query": "asarum-2027-01-06-2020",
+        "option": 0
+      }
+    },
+    "H332": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "19:20",
+        "arrival": "19:34",
+        "query": "asarum-2026-12-16-1849",
+        "option": 2
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "19:21",
+        "arrival": "19:35",
+        "query": "asarum-2027-01-06-2020",
+        "option": 0
+      }
+    },
+    "H333": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "19:50",
+        "arrival": "20:04",
+        "query": "asarum-2026-12-16-1849",
+        "option": 3
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "20:21",
+        "arrival": "20:35",
+        "query": "asarum-2027-01-06-2020",
+        "option": 1
+      }
+    },
+    "H334": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "20:20",
+        "arrival": "20:34",
+        "query": "asarum-2026-12-16-2049",
+        "option": 0
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "20:21",
+        "arrival": "20:35",
+        "query": "asarum-2027-01-06-2020",
+        "option": 1
+      }
+    },
+    "H335": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "20:50",
+        "arrival": "21:04",
+        "query": "asarum-2026-12-16-2049",
+        "option": 1
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "21:21",
+        "arrival": "21:35",
+        "query": "asarum-2027-01-06-2020",
+        "option": 2
+      }
+    },
+    "H336": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "21:50",
+        "arrival": "22:04",
+        "query": "asarum-2026-12-16-2049",
+        "option": 2
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "direct",
+        "departure": "22:21",
+        "arrival": "22:35",
+        "query": "asarum-2027-01-06-2020",
+        "option": 3
+      }
+    },
+    "H337": {
+      "old": {
+        "date": "2026-12-16",
+        "state": "direct",
+        "departure": "22:50",
+        "arrival": "23:04",
+        "query": "asarum-2026-12-16-2049",
+        "option": 3
+      },
+      "later": {
+        "date": "2027-01-06",
+        "state": "noPrintedTarget",
+        "departure": null,
+        "arrival": null,
+        "query": "asarum-2027-01-06-2250",
+        "option": null
+      }
+    }
+  }
+}

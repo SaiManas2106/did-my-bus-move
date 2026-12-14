@@ -1,5 +1,7 @@
 # Timetable monitor
 
+The [guided demo](PROPOSAL.md) shows a summary of the local 14–20 December checks. The [verification record](monitor/VERIFICATION.md) keeps missed travel windows separate from later checks, including failed attempts. A successful download after departure cannot repair a missed window.
+
 **What changed between two published timetable files for the exact same travel dates?** A change can affect a stop in the middle of a journey even when the bus leaves its origin at the same time. This tool tracks the public archive, checks the data and lets a reviewer follow a change to the original trips.
 
 ![December archive replay with a one-minute change on route 150](examples/Monitor-en.png)

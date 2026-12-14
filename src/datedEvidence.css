@@ -1,0 +1,36 @@
+.dated-evidence{padding:20px;border-radius:17px;border:1px solid #b5d8d6;background:#fff;color:#152f3e;overflow-wrap:anywhere}
+.dated-cap,.dated-cap span,.dated-links,.show-filter,.show-chooser,.show-chooser label,.show-chooser>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dated-cap,.show-chooser{justify-content:space-between}
+.dated-cap{font-size:13px;font-weight:700;color:#09675e;margin-bottom:12px}
+.dated-cap span{gap:4px}
+.dated-evidence>strong{display:block;color:#07695e;margin-top:8px}
+.dated-evidence[data-minute=changed]>strong{color:#88420c}
+.dated-evidence h2{font-size:clamp(18px,3vw,24px);letter-spacing:-.4px;margin:6px 0}
+.dated-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.dated-list>div{background:#f0f5f6;padding:14px;border-radius:12px;display:grid;align-content:start;gap:3px}
+.dated-list>div+div{background:#e5f4f0}
+.dated-label{font-size:14px;font-weight:700;margin-bottom:7px}
+.dated-list span,.dated-evidence .dated-limit{font-size:13px;color:#425c69}
+.dated-list b{font-size:20px;line-height:1.2}
+.dated-list b+span{margin-top:7px}
+.dated-middle{border-block:1px solid #c5dcd9;padding:5px 0;margin-bottom:4px}
+.dated-links{gap:4px 14px;margin-top:10px}
+.dated-links a,.show-chooser a,.show-filter a{color:#00655f;font-size:14px;font-weight:680;min-height:38px;gap:3px;text-decoration:underline;text-underline-offset:3px}
+.dated-evidence p{font-size:15px;line-height:1.55;margin:9px 0}
+.holiday-study .dated-evidence{padding:15px;margin-top:14px}
+.show-filter{margin-bottom:8px}
+.show-filter a{border:1px solid #b5d8d6;border-radius:11px;background:white;padding:5px 13px;text-decoration:none}
+.show-filter a[aria-current]{background:#12384b;color:white;border-color:#12384b}
+.show-chooser{margin:10px 0 15px}
+.show-chooser label{font-weight:680;color:#175350;font-size:14px;max-width:100%}
+.show-chooser select{font:inherit;color:var(--ink);background:white;min-width:0;max-width:100%;height:43px;padding:0 12px;border:1px solid #a7cbca;border-radius:10px}
+.show-chooser a{min-width:38px;border:1px solid var(--line);border-radius:11px}
+@media(max-width:550px){
+  .dated-evidence,.holiday-study .dated-evidence{padding:12px}
+  .dated-list{gap:6px}
+  .dated-list>div{padding:9px}
+  .dated-label,.dated-list span{font-size:12px}
+  .show-chooser label,.show-chooser select{width:100%}
+  .show-filter a{font-size:13px;padding:5px 9px}
+  .show-chooser>div{margin-left:auto}
+}

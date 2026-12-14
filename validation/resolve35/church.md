@@ -1,5 +1,7 @@
 # What the operator advertises for the Mörrum journeys
 
+**14 December update.** The [dated planner review](PLANNER.md) shows zero changes for the 32 weekday and 16 distinct holiday journeys. The data link between trip records remains unconfirmed.
+
 **All 32 weekday questions have an advertised journey from Asarum kyrka to Mörrum Stationsvägen.** In each entry the operator gives a departure from Mörrums kyrka followed by an arrival at Stationsvägen. Both national archives match these times on two consecutive trip records. The sources checked do not explicitly say whether passengers can stay aboard across that boundary.
 
 This review covers H306–H337 from the [stop pair retest](../holdout26/RETEST.md). The checker continues to withhold all 32 answers. The information here can help an operator locate the journeys and confirm the passenger instructions. It cannot change a boarding decision, create an alternative or trigger a warning.

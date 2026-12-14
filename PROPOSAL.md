@@ -1,0 +1,43 @@
+# Hinner jag med min vanliga buss?
+
+**Förslag till Blekingetrafiken från Sai Manas Masetty** · 14 december 2026 · [English](#will-i-catch-my-usual-bus)
+
+På lördag den 19 december går bussen på linje 150 från Kallinge torg kl. **06:00 i stället för 06:08**. Resenären behöver få veta vilken dag ändringen gäller för den egna resan. Jag har byggt en fristående prototyp som jämför avgången mellan två hållplatser på två valda datum.
+
+**Kan vi granska två resor tillsammans under 20 minuter?**
+
+1. **X126, Ronneby.** Avgången kl. 12:44 finns kvar den 26 december. Ankomstläget ändras från A till C. Hur bör en resenär få veta det?
+2. **X262, Karlshamn.** Reseplaneraren visar en direktresa trots att resan är uppdelad i två poster vid Stora vägen. Vilken uppgift i trafikdata visar att resenären kan sitta kvar?
+
+[Se demon på svenska](examples/Guided-demo-sv.png) · [Granska resorna](validation/holiday26/REVIEW.md) · [Reseplaneraren](https://www.blekingetrafiken.se/reseinformation/sok-resa/)
+
+I det första jultestet gav prototypen besked i **211 av 430 fall**. Alla 70 varningar och 141 besked om oförändrad avgångstid stämde med jämförelseunderlaget. 219 frågor blev obesvarade. Den senare granskningen av 70 stadsbussresor ingår inte i resultatet. Testet gäller planerad trafik.
+
+Jag föreslår ett internt försök på linje 1 och 150 vid ett kommande tidtabellsskifte. Vi bestämmer resorna i förväg och jämför med era svar. Inga resenärer får meddelanden. Jag behöver inga kunduppgifter eller inloggningar. Vid ett felaktigt besked pausar vi försöket och utreder orsaken.
+
+## Will I catch my usual bus?
+
+**An independent proposal by [Sai Manas Masetty](https://github.com/SaiManas2106)** · 14 December 2026
+
+A passenger reaching Kallinge torg for the usual Saturday 06:08 on line 150 could be eight minutes late on 19 December. The new bus leaves at **06:00**. My prototype checks the rider’s boarding stop, destination and travel day, so they can see which journey changes and when.
+
+**Could we spend 20 minutes reviewing two examples with someone who works on timetable data?**
+
+| Journey | Question for Blekingetrafiken |
+| --- | --- |
+| [X126 · Ronneby](validation/holiday26/AIRPORT.md) | The 12:44 boarding remains listed for 26 December. How should a move from arrival bay A to C be communicated? |
+| [X262 · Karlshamn](validation/holiday26/SPLIT.md) | Which field confirms that a rider can stay aboard across the two trip records at Stora vägen? |
+
+### A small internal trial
+
+1. Choose one upcoming timetable change on lines 1 and 150. Agree on the travel dates and list of journeys in advance, including holidays and unchanged services.
+2. Run locally with public files. Save the predictions before comparing them with a separate operator review. No customer data, credentials, passenger messages or integration are needed.
+3. Return a breakdown of warnings, correct confirmations, unanswered questions and errors by line. Pause on any incorrect advice. Proposed targets are **zero false warnings**, at least **95% coverage** of all agreed questions and at least **99% correct answers** among decisions. Review the evidence together before considering any passenger use.
+
+The [first Christmas test](validation/holiday26/README.md) answered **211/430**. The 70 warnings and 141 unchanged boarding minutes agreed with the reference. The other 219 were unanswered. The [later review](validation/holiday26/REVIEW.md) accounts for 70 city questions separately. These comparisons concern published schedules. They cannot establish actual bus operation or future accuracy.
+
+### Walk through the prototype
+
+[Preview in English](examples/Guided-demo-en.png) · [Swedish phone preview](examples/Guided-demo-sv.png) · [Run locally](README.md#try-it-locally)
+
+After starting the local app, open **Guided demo** or add `?view=demo&lang=en&step=story` to the local address. Follow the Saturday departure, replay one decision, inspect the two journeys and check whether local observations were recorded before travel. Only the local monitor can show private observations. The source is public and the prototype is independent of Blekingetrafiken.

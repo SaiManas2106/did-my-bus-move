@@ -51,6 +51,15 @@ class HolidayStudy(unittest.TestCase):
         cls.data = study.evaluate()
         cls.entries = [c for group in cls.data["groups"].values() for c in group["cases"]]
 
+    def test_original_engine_and_all_original_predictions(self):
+        from .original import run
+        key = study.locked(study.HERE / "printed.json", study.KEY)
+        frozen = study.locked(study.HERE / "first.json", study.FIRST)
+        with TemporaryDirectory() as work:
+            jobs, _ = batches(key, Path(work))
+            original = dict(zip(jobs, run(list(jobs.values())), strict=True))
+        study.require_identical(original, frozen, "Unreproducible first run")
+
     def test_exact_reproduction_and_targets(self):
         study.require_identical(self.data, json.loads((study.HERE / "result.json").read_bytes()), "Results changed")
         study.require_safe(self.data)

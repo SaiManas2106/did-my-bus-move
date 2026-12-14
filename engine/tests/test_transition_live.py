@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 from monitor.demo import archived
 from monitor.run import check
+from monitor.source import SourceError
 from monitor.store import Store, digest, encode, IntegrityError
 from monitor.transition import PILOT, capture, summarize
 from monitor.verification import cross_check, main, read_verification, verify_snapshot, _extract
@@ -192,6 +193,49 @@ class RetainedProof(unittest.TestCase):
 
     def view(self, at):
         return read_verification(self.store.directory, datetime.fromisoformat(at))
+
+    def failed_check(self, at):
+        with patch("monitor.source.fetch_latest", side_effect=SourceError()):
+            event = check(self.store, advertised=lambda: None,
+                          now=datetime.fromisoformat(at), capture_week=True)
+        self.assertEqual((event["status"], event["issue"]), ("failed", "source"))
+        return event
+
+    def test_post_departure_failure_closes_the_retained_window_without_backfill(self):
+        self.observe("2026-12-13T20:00:00Z")
+        before = self.store.status(include_week=True)["pilotVerification"]
+        self.assertEqual(before["rows"][0]["state"], "pending")
+        self.assertEqual(self.view(EXACT)["rows"][0]["state"], "missed")
+        failed = self.failed_check(EXACT)
+        saved = self.store.status(include_week=True)["pilotVerification"]
+        self.assertEqual([r["state"] for r in saved["rows"]], ["missed"]+["pending"]*8)
+        self.assertEqual(saved["baseline"], before["baseline"])
+        row = saved["rows"][0]
+        self.assertIsNone(row["lastBefore"])
+        self.assertEqual(row["lastLater"], {"id": failed["id"], "state": "unavailable"})
+        self.assertEqual((row["beforeCount"], row["laterCount"]), (0, 0))
+        review = self.view(EXACT)
+        self.assertEqual(review["rows"][0]["state"], "missed")
+        self.assertEqual(review["references"][failed["id"]]["matches"], [])
+        # A later recovery establishes only a late observation.
+        self.observe("2026-12-14T05:00:00Z")
+        recovered = self.store.status(include_week=True)["pilotVerification"]["rows"][0]
+        self.assertEqual((recovered["state"], recovered["beforeCount"], recovered["laterCount"]),
+                         ("late", 0, 1))
+
+    def test_first_failed_weekend_poll_between_departures_only_misses_earlier_line(self):
+        for day in ("2026-12-19", "2026-12-20"):
+            at = day+"T04:30:00Z"  # Stockholm 05:30, after 05:16 but before 06:00
+            failed = self.failed_check(at)
+            saved = self.store.status(include_week=True)["pilotVerification"]
+            lines = {r["route"]: r for r in saved["rows"] if r["date"] == day}
+            self.assertEqual(lines["1"]["state"], "missed")
+            self.assertEqual(lines["150"]["state"], "unavailable")
+            self.assertEqual(lines["1"]["lastLater"], {"id": failed["id"], "state": "unavailable"})
+            self.assertEqual(lines["150"]["lastBefore"], lines["1"]["lastLater"])
+            windows = {r["route"]: r["window"] for r in self.view(at)["rows"] if r["date"] == day}
+            self.assertEqual(windows, {"1": "closed", "150": "open"})
+            self.assertTrue(all(r["state"] == "pending" for r in saved["rows"] if r["date"] > day))
 
     def test_timing_and_service_day_not_backfilled_by_deeper_baseline_read(self):
         # The same bytes viewed before midnight do not count as a service-day check.

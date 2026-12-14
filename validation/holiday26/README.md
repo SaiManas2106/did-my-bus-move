@@ -1,5 +1,7 @@
 # Christmas service · new boarding questions
 
+**Follow-up on 14 December.** The [dated review](REVIEW.md) accounts for all 70 unanswered city journeys, including seven airport disagreements with print. The original test below retains its first reference and score.
+
 **211 of 430 questions answered (49.07%).** All 70 warnings and 141 confirmations agreed with the printed reading. Coverage fell short of the 95% target. The two Blekingetrafiken city groups alone reached 211 of 281 (75.09%). The checker kept 219 questions open across all three corridors. An open question counts neither as a confirmation nor as a successful warning.
 
 | Route and December 2026 service dates | Answered | Changes detected | Retained minutes confirmed | Open |
