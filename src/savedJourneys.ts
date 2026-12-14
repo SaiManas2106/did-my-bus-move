@@ -2,7 +2,8 @@ import {checkBoarding, normalize, type BoardingQuery, type BoardingResult} from 
 import {pendingPublication, type Check, type Mode, type MonitorData} from './monitor.ts'
 import type {ScheduleReport} from './report.ts'
 import {stockholmDay} from './schedule.ts'
-import {calendarIssue, calendarOptions, earliestServiceDay, holidayService, type CalendarHold} from './serviceCalendar.ts'
+import {checkedAdvice, sourceConflict, type CheckedResult} from './sourceAgreement.ts'
+import {calendarIssue, earliestServiceDay, holidayService, type CalendarHold} from './serviceCalendar.ts'
 
 // Persist the minimum recurring request. Dates, trip IDs and decisions belong
 // to individual releases and must never carry over to another comparison.
@@ -35,7 +36,7 @@ function valid(value:unknown):value is SavedJourney {
 
 export function journeyFrom(query:BoardingQuery, result:BoardingResult):SavedJourney|null {
   if (!['warn','quiet'].includes(result.decision) || result.anchors!==1 || !result.oldId ||
-      !result.originId || !result.destinationId || result.split || result.distant || calendarIssue(query,result)) return null
+      !result.originId || !result.destinationId || result.split || result.distant || sourceConflict(query,result) || calendarIssue(query,result)) return null
   const {agency,route,from,to,oldDate,newDate,at}=query
   // Keep the weekday of the GTFS service date even for a 25:00 departure.
   const weekday=new Date(oldDate+'T00:00:00Z').getUTCDay()
@@ -106,14 +107,14 @@ export type SavedContext = {
 }
 type Hold = CalendarHold|'loading'|'offline'|'unsupported'|'noReport'|'invalid'|'blocked'|'older'|'stale'|
   'pending'|'publication'|'waiting'|'coverage'|'identity'|'unresolved'
-export type Finding = {decision:'quiet'|'warn'|'held', date:string|null, issue:Hold|null, result:BoardingResult|null}
+export type Finding = {decision:'quiet'|'warn'|'held', date:string|null, issue:Hold|null, result:CheckedResult|null}
 
 // Consume only the selected, validated monitor report. Never send the saved
 // stops to a server, or silently fall back to another report or weekday.
 export function recheck(j:SavedJourney, context:SavedContext, now=Date.now()):Finding {
   const {mode,data,entry,report,loading}=context
   let date:string|null=null
-  const hold=(issue:Hold, result:BoardingResult|null=null):Finding=>({decision:'held',date,issue,result})
+  const hold=(issue:Hold, result:CheckedResult|null=null):Finding=>({decision:'held',date,issue,result})
   if (loading) return hold('loading')
   if (!valid(j) || !Number.isFinite(now) || !Number.isFinite(new Date(now).getTime())) return hold('invalid')
   if (!data || mode!==data.mode) return hold('offline')
@@ -157,7 +158,7 @@ export function recheck(j:SavedJourney, context:SavedContext, now=Date.now()):Fi
       latest.skipped.includes(wanted) || !report.pairs.some(([a,b])=>a===wanted && b===wanted)) return hold('coverage')
   date=wanted
   const query={...j,oldDate:date,newDate:date}
-  const result=calendarOptions(query,checkBoarding(report,query))
+  const result=checkedAdvice(query,checkBoarding(report,query))
   if (result.reason==='coverage') return hold(holidayService(j.agency,date)?'holiday':'coverage')
   if (result.originId!==j.originId || result.destinationId!==j.destinationId) return hold('identity')
   const calendar=calendarIssue(query,result)

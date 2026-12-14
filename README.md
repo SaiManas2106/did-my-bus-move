@@ -45,6 +45,12 @@ The Friday tests show what improved. After verifying station names, IDs and stop
 
 [Study, evidence and limitations](validation/ronneby/README.md) · [English desktop](examples/Ronneby-en.png) · [Swedish phone](examples/Ronneby-sv.png)
 
+### What happened across 12 timetables?
+
+Open **Historical accuracy → 12 timetables**. The [first test](validation/scale/README.md) verified **978 of 2,424 questions (40.35%)** on 68 new stop pairs. Five additional warnings involved an uncertain holiday trip. The separate retest withheld those five and answered **2,215 (91.38%)** with zero observed false warnings or incorrect confirmations. This is below the 95% coverage target. The remaining 209 include [93 questions about missing daytime records](validation/scale/EIGHT.md) on line 8. The dated planner still lists departures.
+
+[English desktop](examples/Scale-en.png) · [Swedish phone](examples/Scale-sv.png) · [Source conflicts](validation/remaining/POLICY.md) · [Pilot-week report](MONITOR.md#read-the-pilot-week-report)
+
 ### How did it handle new journeys?
 
 Open **Historical accuracy → Lines 3 and 6**. The [first run](validation/unseen/README.md) correctly answered **280/280 questions on five new stop pairs**. It detected 214 changed minutes and confirmed 66 retained minutes. The 280 questions describe 111 published journeys. The sample uses known dates and routes. The separate line 630 controls had **0/14 first answers** and 14 correct confirmations after checking two stop names against the full route. No false warnings were observed. These results concern timetables.

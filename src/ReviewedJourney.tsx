@@ -4,8 +4,8 @@ import type {Language} from './schedule.ts'
 import {openSchedule,type Corridor,type ScheduleFinding} from './reviewedSchedule.ts'
 import {question,reproduce,type HolidayQuestion,type HolidayGroup} from './holidayStudy.ts'
 import retest from '../validation/holiday26/timetable.json'
-import airport from '../validation/remaining/airport.json'
-import short from '../validation/remaining/short.json'
+import airport from '../validation/remaining/airport.json' with {type:'json'}
+import short from '../validation/remaining/short.json' with {type:'json'}
 import regional from '../validation/holiday26/regional.json'
 
 const guide='https://github.com/SaiManas2106/did-my-bus-move/blob/main/validation/holiday26/'
@@ -113,7 +113,9 @@ export function Replay({period,group,c,lang,demo=false}:ReplayProps){
         <p>{tr('The 14:58 shown at Bromölla station A has already passed Axeltorp and Näsum. The 15:00 bus is a different trip. Neither verifies the printed short trip.',
           'Turen kl. 14:58 vid Bromölla station A har redan passerat Axeltorp och Näsum. Bussen kl. 15:00 är en annan tur. Ingen av dem bekräftar den tryckta kortturen.')}</p>}
       <div className="holiday-links"><a href={guide+'../remaining/'+(bay?'airport':'short')+'.md'} {...outward}>
-        {tr('Compare the sources','Jämför källorna')}<ArrowUpRight size={14} aria-hidden/></a></div>
+        {tr('Compare the sources','Jämför källorna')}<ArrowUpRight size={14} aria-hidden/></a>
+        <a href={guide+'../remaining/POLICY.md'} {...outward}>
+          {tr('What would resolve this?','Vad kan avgöra frågan?')}<ArrowUpRight size={14} aria-hidden/></a></div>
     </div>}
   </div>
 }

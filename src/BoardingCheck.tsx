@@ -6,7 +6,9 @@ import { StopTimeNote } from './StopTimeNote.tsx'
 import { printedPair } from './stopIdentity.ts'
 import { SaveJourney } from './SavedJourneys.tsx'
 import { CalendarExamples, CalendarNote, CalendarRecords, calendarExplanation } from './CalendarNote.tsx'
-import { calendarIssue, calendarOptions } from './serviceCalendar.ts'
+import { ConflictNote } from './ConflictNote.tsx'
+import { checkedAdvice, type CheckedResult } from './sourceAgreement.ts'
+import { calendarIssue } from './serviceCalendar.ts'
 import { BoardingEvidence } from './BoardingEvidence.tsx'
 import { boardingExplanation } from './boardingText.ts'
 import { clock } from './reviews.ts'
@@ -173,13 +175,13 @@ function boardings(rows:ReportRow[], from:string, links:ScheduleReport['through'
   return {direct,times:[...departures].sort((a,b)=>a-b)}
 }
 
-function Result({data,lang,stopTime,at}:{data:ReturnType<typeof checkBoarding>, lang:Language,stopTime:StopTime|null,at:number}) {
+function Result({data,lang,stopTime,at}:{data:CheckedResult, lang:Language,stopTime:StopTime|null,at:number}) {
   const t = words[lang]
   const {decision,reason,earlier,later,split} = data
   const Icon = decision==='quiet' ? CircleCheck : decision==='warn' ? TriangleAlert : CircleHelp
   return <div className="boarding-result" data-decision={decision} data-reason={reason} aria-live="polite" aria-atomic="true">
     <div><Icon size={20} aria-hidden/><strong>{t[decision]}</strong></div>
-    <p>{boardingExplanation(reason,lang)}</p>
+    {data.dispute?<ConflictNote issue={data.dispute} lang={lang}/>:<p>{boardingExplanation(reason,lang)}</p>}
     <BoardingEvidence data={data} lang={lang}/>
     {data.opposite && <div className="boarding-split boarding-direction">
       <strong>{lang==='en'?'Two directions at ':'Två riktningar kl. '}{clock(at)} · {t.before}</strong>
@@ -234,7 +236,7 @@ function Form({report,lang,choice,set,sample:source}:Props & {choice:Choice, set
     ? {agency:group.agency,route:group.route,oldDate:day.oldDate,newDate:day.newDate,
         from:available.labels.get(from)!,to:available.labels.get(to)!,at}
     : null,[group,day,from,to,at,available])
-  const result = useMemo(()=> query && calendarOptions(query,checkBoarding(report,query)),[report,query])
+  const result = useMemo(()=> query && checkedAdvice(query,checkBoarding(report,query)),[report,query])
   const calendar = query && result && calendarIssue(query,result)
   const stopTime=useMemo(()=>query && result ? inspectStopTime(report,query,result) : null,[report,query,result])
   const printed = useMemo(()=>{

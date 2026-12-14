@@ -1,0 +1,716 @@
+{
+  "format": "late-150/1",
+  "checked": "2026-12-14",
+  "route": "150",
+  "planner": "https://www.etiscloud.net/blekingeRP/querypage_adv.aspx",
+  "board": "https://www.etiscloud.net/blekingeRP/stationresults.aspx",
+  "mode": "regional bus",
+  "passengerAlerts": false,
+  "originalCasesRemainUncertain": [
+    "S2304",
+    "S2284",
+    "S2264",
+    "S2244",
+    "S2224"
+  ],
+  "stops": [
+    {
+      "national": "740023372",
+      "planner": "Karlskrona centrum Parkgatan|10001601",
+      "platform": "9022010001601001",
+      "bay": "A"
+    },
+    {
+      "national": "740001537",
+      "planner": "Bergåsa station|10001036",
+      "platform": "9022010001036002",
+      "bay": "B"
+    },
+    {
+      "national": "740023351",
+      "planner": "Nättraby E22|10001404",
+      "platform": "9022010001404002",
+      "bay": "B"
+    },
+    {
+      "national": "740024393",
+      "planner": "Listerby E22|10002301",
+      "platform": "9022010002301001",
+      "bay": "A"
+    },
+    {
+      "national": "740000069",
+      "planner": "Ronneby Resecentrum|10002000",
+      "platform": "9022010002000002",
+      "bay": "B"
+    },
+    {
+      "national": "740032211",
+      "planner": "Ronneby Stadshuset/Maxi|10002023",
+      "platform": "9022010002023002",
+      "bay": "B"
+    }
+  ],
+  "searches": [
+    {
+      "date": "2026-12-19",
+      "case": "S2304",
+      "fromId": "740023372",
+      "toId": "740032211",
+      "minute": "22:15",
+      "choices": [
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "21:15",
+            "21:21",
+            "21:31",
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "22:15",
+            "22:21",
+            "22:31",
+            "22:39",
+            "22:51",
+            "22:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "00:15",
+            "00:21",
+            "00:31",
+            "00:39",
+            "00:51",
+            "00:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "02:15",
+            "02:21",
+            "02:31",
+            "02:39",
+            "02:51",
+            "02:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "case": "S2304",
+      "fromId": "740023372",
+      "toId": "740032211",
+      "minute": "22:15",
+      "choices": [
+        {
+          "date": "2026-12-25",
+          "calls": [
+            "21:15",
+            "21:21",
+            "21:31",
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-25",
+          "calls": [
+            "22:15",
+            "22:21",
+            "22:31",
+            "22:39",
+            "22:51",
+            "22:56"
+          ],
+          "note": "S",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-26",
+          "calls": [
+            "00:15",
+            "00:21",
+            "00:31",
+            "00:39",
+            "00:51",
+            "00:56"
+          ],
+          "note": "S",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-26",
+          "calls": [
+            "02:15",
+            "02:21",
+            "02:31",
+            "02:39",
+            "02:51",
+            "02:56"
+          ],
+          "note": "S",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "case": "S2304",
+      "fromId": "740023372",
+      "toId": "740032211",
+      "minute": "22:15",
+      "choices": [
+        {
+          "date": "2026-12-26",
+          "calls": [
+            "21:15",
+            "21:21",
+            "21:31",
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "06:18",
+            "06:25",
+            "06:35",
+            "06:43",
+            "06:54",
+            "06:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge F17"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "07:18",
+            "07:25",
+            "07:35",
+            "07:43",
+            "07:54",
+            "07:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "09:18",
+            "09:25",
+            "09:35",
+            "09:43",
+            "09:54",
+            "09:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "case": "S2284",
+      "fromId": "740001537",
+      "toId": "740032211",
+      "minute": "22:21",
+      "choices": [
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "21:21",
+            "21:31",
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "22:21",
+            "22:31",
+            "22:39",
+            "22:51",
+            "22:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "00:21",
+            "00:31",
+            "00:39",
+            "00:51",
+            "00:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "02:21",
+            "02:31",
+            "02:39",
+            "02:51",
+            "02:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "case": "S2284",
+      "fromId": "740001537",
+      "toId": "740032211",
+      "minute": "22:21",
+      "choices": [
+        {
+          "date": "2026-12-26",
+          "calls": [
+            "21:21",
+            "21:31",
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "06:25",
+            "06:35",
+            "06:43",
+            "06:54",
+            "06:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge F17"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "07:25",
+            "07:35",
+            "07:43",
+            "07:54",
+            "07:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "09:25",
+            "09:35",
+            "09:43",
+            "09:54",
+            "09:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "case": "S2264",
+      "fromId": "740023351",
+      "toId": "740032211",
+      "minute": "22:31",
+      "choices": [
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "21:31",
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "22:31",
+            "22:39",
+            "22:51",
+            "22:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "00:31",
+            "00:39",
+            "00:51",
+            "00:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "02:31",
+            "02:39",
+            "02:51",
+            "02:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "case": "S2264",
+      "fromId": "740023351",
+      "toId": "740032211",
+      "minute": "22:31",
+      "choices": [
+        {
+          "date": "2026-12-26",
+          "calls": [
+            "21:31",
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "06:35",
+            "06:43",
+            "06:54",
+            "06:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge F17"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "07:35",
+            "07:43",
+            "07:54",
+            "07:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "09:35",
+            "09:43",
+            "09:54",
+            "09:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "case": "S2244",
+      "fromId": "740024393",
+      "toId": "740032211",
+      "minute": "22:39",
+      "choices": [
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "22:39",
+            "22:51",
+            "22:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "00:39",
+            "00:51",
+            "00:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "02:39",
+            "02:51",
+            "02:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "case": "S2244",
+      "fromId": "740024393",
+      "toId": "740032211",
+      "minute": "22:39",
+      "choices": [
+        {
+          "date": "2026-12-26",
+          "calls": [
+            "21:39",
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "06:43",
+            "06:54",
+            "06:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge F17"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "07:43",
+            "07:54",
+            "07:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "09:43",
+            "09:54",
+            "09:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "case": "S2224",
+      "fromId": "740000069",
+      "toId": "740032211",
+      "minute": "22:51",
+      "choices": [
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-19",
+          "calls": [
+            "22:51",
+            "22:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "00:51",
+            "00:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-20",
+          "calls": [
+            "02:51",
+            "02:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "case": "S2224",
+      "fromId": "740000069",
+      "toId": "740032211",
+      "minute": "22:51",
+      "choices": [
+        {
+          "date": "2026-12-26",
+          "calls": [
+            "21:51",
+            "21:56"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "06:54",
+            "06:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge F17"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "07:54",
+            "07:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        },
+        {
+          "date": "2026-12-27",
+          "calls": [
+            "09:54",
+            "09:59"
+          ],
+          "note": "",
+          "towards": "Ronneby Kallinge"
+        }
+      ]
+    }
+  ],
+  "boardRows": [
+    {
+      "date": "2026-12-19",
+      "departureFrom": "22:10",
+      "arrivalFrom": "22:55",
+      "note": "",
+      "departures": [
+        "22:15"
+      ],
+      "arrivals": [
+        "22:56"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "departureFrom": "22:10",
+      "arrivalFrom": "22:55",
+      "note": "S",
+      "departures": [
+        "22:15",
+        "22:15",
+        "22:15"
+      ],
+      "arrivals": [
+        "22:56",
+        "22:56",
+        "22:56"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "departureFrom": "22:10",
+      "arrivalFrom": "22:55",
+      "note": "",
+      "departures": [],
+      "arrivals": []
+    }
+  ],
+  "national": {
+    "20261206": "3bc9bf5a83616e561fd9889eb67fb337fd60fb1f7e7a50a68cba763ba3dac8f6",
+    "20261209": "3211b8ec43041b3df397a44c22500cd7b17f5c39a3d100d49410a5dd3be17141"
+  },
+  "regionalSha256": "a71844a7b12938740ad094c8cb1729c2b4d630f2b533280683b59f1d2955f341",
+  "tripsByHour": {
+    "2026-12-19": {
+      "21": [
+        "107150000058000001"
+      ],
+      "22": [
+        "107150000060000001"
+      ]
+    },
+    "2026-12-25": {
+      "21": [
+        "107150000082000001"
+      ],
+      "22": [
+        "100150000084000001",
+        "101150000084000001",
+        "102150000084000001",
+        "107150000084000001"
+      ]
+    },
+    "2026-12-26": {
+      "21": [
+        "107150000082000001"
+      ]
+    }
+  }
+}

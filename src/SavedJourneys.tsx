@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Bookmark, BookmarkCheck, ArrowRight } from 'lucide-react'
 import type { BoardingQuery, BoardingResult } from './boarding.ts'
+import { ConflictNote } from './ConflictNote.tsx'
 import { boardingExplanation } from './boardingText.ts'
 import { CalendarNote } from './CalendarNote.tsx'
 import { nextStockholmMidnight } from './serviceCalendar.ts'
@@ -222,7 +223,8 @@ function Card({journey:j,context,lang,remove,busy}:{
     <div>
       <strong className="saved-state">{t[decision]}</strong>
       {date && <time dateTime={date}>{dateLabel(date,lang,true)}</time>}
-      <p>{result ? boardingExplanation(result.reason,lang) : issue && t[issue]}</p>
+      {result?.dispute?<ConflictNote issue={result.dispute} lang={lang}/>:
+        <p>{result ? boardingExplanation(result.reason,lang) : issue && t[issue]}</p>}
       {state==='expired' && <p>{t.expired}</p>}
       {draft && result && <b>{t.nearby} · {[result.earlier,result.later]
         .filter(time=>time!==null).map(time=>clock(time)).join(' · ')}</b>}

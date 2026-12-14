@@ -1,0 +1,346 @@
+{
+  "format": "hasto/1",
+  "checked": "2026-12-14",
+  "route": "8",
+  "planner": "https://www.etiscloud.net/blekingeRP/querypage_adv.aspx",
+  "passengerAlerts": false,
+  "holds": 93,
+  "checkedOldIds": [
+    "S1575",
+    "S1576",
+    "S1577",
+    "S1578",
+    "S1645",
+    "S1621",
+    "S1622",
+    "S1623",
+    "S1598",
+    "S1599",
+    "S1600",
+    "S1601"
+  ],
+  "plannerKeys": {
+    "Hästö": "Hästö|10001091",
+    "Sjukhuset huvudentrén": "Sjukhuset huvudentrén Karlskrona|10001072",
+    "Kyrkogården": "Kyrkogården Karlskrona|10001073",
+    "Karlskrona centrum": "Karlskrona centrum Parkgatan|10001601"
+  },
+  "outboundAtNoon": [
+    [
+      "10001601",
+      "12:08",
+      false
+    ],
+    [
+      "10001600",
+      "12:09",
+      true
+    ],
+    [
+      "10001937",
+      "12:10",
+      true
+    ],
+    [
+      "10001134",
+      "12:12",
+      true
+    ],
+    [
+      "10001135",
+      "12:12",
+      true
+    ],
+    [
+      "10001073",
+      "12:15",
+      false
+    ],
+    [
+      "10001072",
+      "12:16",
+      false
+    ],
+    [
+      "10001074",
+      "12:17",
+      true
+    ],
+    [
+      "10001036",
+      "12:17",
+      true
+    ],
+    [
+      "10001073",
+      "12:17",
+      true
+    ],
+    [
+      "10001936",
+      "12:18",
+      true
+    ],
+    [
+      "10001089",
+      "12:19",
+      true
+    ],
+    [
+      "10001090",
+      "12:19",
+      true
+    ],
+    [
+      "10001091",
+      "12:21",
+      false
+    ]
+  ],
+  "searches": [
+    {
+      "date": "2026-12-19",
+      "origin": "Hästö",
+      "destination": "Sjukhuset huvudentrén",
+      "time": "12:29",
+      "bays": "AA",
+      "headsign": "Centrum Långö",
+      "timedCalls": [
+        [
+          "12:00",
+          "12:05"
+        ],
+        [
+          "12:30",
+          "12:35"
+        ],
+        [
+          "13:00",
+          "13:05"
+        ],
+        [
+          "13:30",
+          "13:35"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "origin": "Hästö",
+      "destination": "Sjukhuset huvudentrén",
+      "time": "12:29",
+      "bays": "AA",
+      "headsign": "Centrum Långö",
+      "timedCalls": [
+        [
+          "11:30",
+          "11:35"
+        ],
+        [
+          "12:30",
+          "12:35"
+        ],
+        [
+          "13:30",
+          "13:35"
+        ],
+        [
+          "14:30",
+          "14:35"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "origin": "Karlskrona centrum",
+      "destination": "Hästö",
+      "time": "12:07",
+      "bays": "AA",
+      "headsign": "Hästö via Sjukhuset huvudentrén",
+      "timedCalls": [
+        [
+          "11:38",
+          "11:45",
+          "11:46",
+          "11:51"
+        ],
+        [
+          "12:08",
+          "12:15",
+          "12:16",
+          "12:21"
+        ],
+        [
+          "12:38",
+          "12:45",
+          "12:46",
+          "12:51"
+        ],
+        [
+          "13:08",
+          "13:15",
+          "13:16",
+          "13:21"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "origin": "Karlskrona centrum",
+      "destination": "Hästö",
+      "time": "12:07",
+      "bays": "AA",
+      "headsign": "Hästö via Sjukhuset huvudentrén",
+      "timedCalls": [
+        [
+          "11:08",
+          "11:15",
+          "11:16",
+          "11:21"
+        ],
+        [
+          "12:08",
+          "12:15",
+          "12:16",
+          "12:21"
+        ],
+        [
+          "13:08",
+          "13:15",
+          "13:16",
+          "13:21"
+        ],
+        [
+          "14:08",
+          "14:15",
+          "14:16",
+          "14:21"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "origin": "Karlskrona centrum",
+      "destination": "Kyrkogården",
+      "time": "12:07",
+      "bays": "AB",
+      "headsign": "Hästö via Sjukhuset huvudentrén",
+      "timedCalls": [
+        [
+          "12:08",
+          "12:15"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "origin": "Karlskrona centrum",
+      "destination": "Kyrkogården",
+      "time": "12:07",
+      "bays": "AB",
+      "headsign": "Hästö via Sjukhuset huvudentrén",
+      "timedCalls": [
+        [
+          "12:08",
+          "12:15"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "origin": "Kyrkogården",
+      "destination": "Sjukhuset huvudentrén",
+      "time": "12:14",
+      "bays": "BA",
+      "headsign": "Hästö",
+      "timedCalls": [
+        [
+          "11:45",
+          "11:46"
+        ],
+        [
+          "12:15",
+          "12:16"
+        ],
+        [
+          "12:45",
+          "12:46"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "origin": "Kyrkogården",
+      "destination": "Sjukhuset huvudentrén",
+      "time": "12:14",
+      "bays": "BA",
+      "headsign": "Hästö",
+      "timedCalls": [
+        [
+          "11:15",
+          "11:16"
+        ],
+        [
+          "12:15",
+          "12:16"
+        ],
+        [
+          "13:15",
+          "13:16"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "origin": "Sjukhuset huvudentrén",
+      "destination": "Hästö",
+      "time": "12:15",
+      "bays": "AA",
+      "headsign": "Hästö",
+      "timedCalls": [
+        [
+          "11:46",
+          "11:51"
+        ],
+        [
+          "12:16",
+          "12:21"
+        ],
+        [
+          "12:46",
+          "12:51"
+        ],
+        [
+          "13:16",
+          "13:21"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "origin": "Sjukhuset huvudentrén",
+      "destination": "Hästö",
+      "time": "12:15",
+      "bays": "AA",
+      "headsign": "Hästö",
+      "timedCalls": [
+        [
+          "11:16",
+          "11:21"
+        ],
+        [
+          "12:16",
+          "12:21"
+        ],
+        [
+          "13:16",
+          "13:21"
+        ],
+        [
+          "14:16",
+          "14:21"
+        ]
+      ]
+    }
+  ]
+}

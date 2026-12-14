@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+from pathlib import Path
 
 from validation.independent.__main__ import require_identical
 from .predict import BASELINE, HERE, FILES, LOCKS, compact, grids, minutes, predict, select, sha
@@ -90,18 +91,32 @@ def evaluate(groups, answers):
             "subgroups": {name: totals(items) for name, items in buckets.items()}, "groups": output}
 
 
-def replay(check):
+def display(result):
+    # Store the field names once for the lazy browser chunk. Preserve every
+    # row and column, including the ungraded predictions and reference pages.
+    fields = list(result["groups"][0]["cases"][0])
+    groups = []
+    for group in result["groups"]:
+        cases = group["cases"]
+        if any(list(c) != fields for c in cases):
+            raise ValueError("Inconsistent scale display columns")
+        groups.append({**group, "cases": [list(c.values()) for c in cases]})
+    return {"fields": fields, "data": {**result, "groups": groups}}
+
+
+def replay(check, folder=None):
     if sha(HERE / "predictions.json") != FIRST:
         raise ValueError("Different first predictions")
     groups = grids()
     answers = json.loads((HERE / "predictions.json").read_bytes())
     if check:
-        require_identical(predict(groups), answers, "Different first answers")
+        require_identical(predict(groups, folder=folder), answers, "Different first answers")
         require_identical(predict(groups, reverse=True), answers, "Order-sensitive predictions")
     result = evaluate(groups, answers)
     print(json.dumps(result["scores"], indent=2))
     if check:
         require_identical(result, json.loads((HERE / "result.json").read_bytes()), "First score changed")
+        require_identical(display(result), json.loads((HERE / "display.json").read_bytes()), "Browser data changed")
     else:
         with (HERE / "result.json").open("x", encoding="utf-8", newline="\n") as out:
             out.write(compact(result) + "\n")
@@ -110,4 +125,6 @@ def replay(check):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true")
-    replay(cli.parse_args().check)
+    cli.add_argument("--reports", type=Path)
+    opts = cli.parse_args()
+    replay(opts.check, opts.reports)

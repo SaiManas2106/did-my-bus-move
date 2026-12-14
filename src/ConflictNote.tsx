@@ -1,0 +1,23 @@
+import type {Dispute} from './sourceAgreement.ts'
+import type {Language} from './schedule.ts'
+
+export function ConflictNote({issue,lang}:{issue:Dispute,lang:Language}){
+  const en=lang==='en'
+  const air=issue.kind==='airport'
+  if(issue.kind==='gap')return <aside className="boarding-proof" data-dispute="gap">
+    <strong>{en?'Line 8 · incomplete timetable':'Linje 8 · ofullständig tidtabell'} · {issue.day}</strong>
+    <p>{en?'The files omit daytime service, but the planner shows departures. Check your journey with the operator.':
+      'Filerna saknar dagtrafik men reseplaneraren visar avgångar. Kontrollera din resa med trafikföretaget.'}</p>
+    <a href={'/?view=accuracy&lang='+lang+'&study=scale&case=S1576'}>{en?'See the 19 December example':'Se exemplet för den 19 december'}</a>
+  </aside>
+  const late=issue.kind==='late'
+  return <aside className="boarding-proof" data-dispute={issue.id}>
+    <strong>{en?'Conflicting sources':'Motstridiga uppgifter'} · {issue.day} · {issue.minute}</strong>
+    <p>{late?(en?'The holiday note for the 22:15 from Karlskrona is ambiguous. Check this dated trip in the operator’s planner.':
+      'Helgdagsnoten för turen kl. 22:15 från Karlskrona är oklar. Kontrollera resan för rätt datum i reseplaneraren.'):air?(en?'The planner lists Fanjunkarevägen C with an estimated time. The printed airport column omits the stop. Confirm the stop and bay before travelling.':
+      'Reseplaneraren visar Fanjunkarevägen C med cirkatid. Hållplatsen saknas i den tryckta flygplatskolumnen. Kontrollera hållplats och läge före resan.'):
+      (en?'The planner does not verify the short trip to Näsum. Its 14:58 from Bromölla goes the other way. Confirm the direction and boarding time before travelling.':
+      'Reseplaneraren bekräftar inte kortturen till Näsum. Avgången kl. 14:58 från Bromölla går åt andra hållet. Kontrollera riktning och avgångstid före resan.')}</p>
+    <a href={late?'/?view=accuracy&lang='+lang+'&study=scale&case=S2304':'/?view=demo&lang='+lang+'&step=review&case='+issue.id}>{en?'See the evidence':'Se underlaget'} · {issue.id}</a>
+  </aside>
+}

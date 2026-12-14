@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {checkBoarding} from '../src/boarding.ts'
+import {checkedAdvice} from '../src/sourceAgreement.ts'
 import {parseReport} from '../src/report.ts'
 
 // Synthetic intermediate boarding. The vehicle arrives one minute before departure.
@@ -604,5 +605,75 @@ test('an uncertain first leg can hide a retained departure despite a later direc
     first.calls[1][5] = false
     const rows = [row(trip('old'), trip('later', at+60)), row(null, first), row(null, second)]
     undecided(checkBoarding(report(rows), query))
+  }
+})
+
+// Controlled synthetic changes. Keep two independent trips on either side of
+// the 07:20 boarding, so removing one trip cannot masquerade as a missing feed.
+test('controlled timetable scenarios: original boarding, retained controls and rider advice', async t => {
+  const early = at - 1800, late = at + 1800
+  const base = trip('original')
+  const detour = trip('detour')
+  detour.calls[2][0] = 'Torget'
+  detour.stopIds[2] = 't'
+  const skip = index => {
+    const next = trip('skip')
+    next.calls.splice(index, 1)
+    next.stopIds.splice(index, 1)
+    return row(base, next, 'stop_pattern')
+  }
+  const estimate = trip('estimate')
+  estimate.calls[1][5] = false
+  const unknown = trip('untimed')
+  unknown.calls[1][1] = unknown.calls[1][2] = null
+  unknown.calls[1][5] = false
+
+  // Expected decisions come from the scenario, independent of trip matching.
+  const cases = [
+    ['cancelled trip with surrounding service', [row(base, null)], 'warn', 'absent', early, late],
+    ['rescheduled five minutes earlier', [row(base, trip('shift', at-300))], 'warn', 'absent', at-300, late],
+    ['rescheduled five minutes later', [row(base, trip('shift', at+300))], 'warn', 'absent', early, at+300],
+    ['unchanged trip', [row(base, trip('original'))], 'quiet', 'retained', early, late],
+    ['rerouted between the same endpoints', [row(base, detour, 'stop_pattern')], 'quiet', 'retained', early, late],
+    ['rerouted past the boarding stop', [skip(1)], 'warn', 'absent', early, late],
+    ['serves the origin but skips the destination', [skip(3)], 'held', 'partial', null, null],
+    ['different trip covers the cancelled minute', [row(base, null), row(null, trip('replacement'))],
+      'quiet', 'retained', early, late],
+    ['another trip preserves the original minute after rescheduling',
+      [row(base, trip('shift', at+300)), row(null, trip('replacement'))],
+      'quiet', 'retained', early, at+300],
+    ['same printed minute at a different second', [row(base, trip('offset', at+30))], 'held', 'uncertain', null, null],
+    ['estimated boarding could cover the minute', [row(base, estimate, 'changed')], 'held', 'uncertain', null, null],
+    ['untimed boarding could cover the minute', [row(base, unknown, 'changed')], 'held', 'uncertain', null, null],
+  ]
+  for (const [name, changes, decision, reason, earlier, later] of cases) {
+    await t.test(name, () => {
+      const rows = [
+        row(trip('early', early), trip('early', early)),
+        ...changes,
+        row(trip('late', late), trip('late', late)),
+      ]
+      const outcomes = [rows, rows.toReversed()].map(order => {
+        const data = report(order)
+        return [early, at, late].map(minute => {
+          const q = {...query, at:minute}
+          const raw = checkBoarding(data, q)
+          const advice = checkedAdvice(q, structuredClone(raw))
+          for (const result of [raw, advice]) {
+            if (minute === at) {
+              assert.deepEqual([result.decision, result.reason, result.earlier, result.later],
+                [decision, reason, earlier, later])
+              if (decision === 'quiet') assert.equal(result.sameMinute, 1)
+              if (decision === 'warn') assert.equal(result.sameMinute, 0)
+            } else {
+              assert.equal(result.decision, 'quiet', 'retained control must never warn')
+              assert.equal(result.reason, 'retained')
+            }
+          }
+          return {raw, advice}
+        })
+      })
+      assert.deepEqual(outcomes[0], outcomes[1], 'row order must not affect evidence or advice')
+    })
   }
 })

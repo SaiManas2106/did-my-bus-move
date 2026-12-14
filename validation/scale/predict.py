@@ -124,7 +124,7 @@ def archive(g, paths):
     return report, None
 
 
-def predict(groups, *, reverse=False):
+def predict(groups, *, reverse=False, folder=None):
     inputs, _, _ = select(groups)
     paths = [HERE / "fixtures" / f"blekinge-{s}.zip" for s in FILES]
     answers, batches, keys = {}, [], []
@@ -137,6 +137,13 @@ def predict(groups, *, reverse=False):
                 continue
             target = Path(work) / (key + ".json")
             write_report(flipped(report) if reverse else report, target)
+            if folder:
+                folder.mkdir(parents=True, exist_ok=True)
+                name = f"scale{i}.json"
+                pins = json.loads((HERE.parent / "readiness/public.sha256.json").read_bytes())
+                if reverse or pins["comparisons/" + name] != sha(target):
+                    raise ValueError("Unrecognised comparison")
+                write_report(report, folder / name)
             keys.append(key)
             batches.append({"file": str(target), "policy": "current",
                             "queries": [query(c, g["dates"]) for c in items]})

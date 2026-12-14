@@ -6,7 +6,7 @@ På lördag den 19 december går bussen på linje 150 från Kallinge torg kl. **
 
 **Kan vi granska två resor tillsammans under 20 minuter?**
 
-1. **X126, Ronneby.** Avgången kl. 12:44 finns kvar den 26 december. Ankomstläget ändras från A till C. Hur bör en resenär få veta det?
+1. **X126, Ronneby.** Reseplaneraren visar avgången kl. 12:44 den 26 december och ankomst vid läge C. I den tryckta tabellen saknas stoppet. Vilken uppgift gäller?
 2. **X262, Karlshamn.** Reseplaneraren visar en direktresa trots att resan är uppdelad i två poster vid Stora vägen. Vilken uppgift i trafikdata visar att resenären kan sitta kvar?
 
 [Linje 561](examples/Regional-561-sv.png) · [Fyra linjer](examples/Four-line-test-sv.png) · [Se demon på svenska](examples/Guided-demo-sv.png) · [Granska resorna](validation/holiday26/REVIEW.md) · [Reseplaneraren](https://www.blekingetrafiken.se/reseinformation/sok-resa/)
@@ -21,6 +21,8 @@ Jag granskade sedan de [18 återstående frågorna](validation/remaining/README.
 
 I ett [nytt test på linje 3 och 6](validation/unseen/README.md) stämde alla 280 svar med tidtabellen för 111 turer. I ett separat kontrollprov på linje 630 saknades först 14 svar. Efter kontroll av hållplatsnamnen kunde alla 14 tider bekräftas. [Se ett exempel](examples/New-pairs-sv.png).
 
+I ett [större test med 12 tidtabeller](validation/scale/README.md) kunde jag verifiera **978 av 2 424 svar** i första körningen. Efter kontroller av hållplatser och färdriktning gav ett omtest på samma frågor **2 215 svar (91,38 %)**. Alla dessa stämde med jämförelseunderlaget. Fem osäkra varningar hölls tillbaka. Täckningen ligger under målet på 95 %. För [linje 8 den 19 december](validation/scale/EIGHT.md) saknades dagtrafik i tre arkivutgåvor medan reseplaneraren visade alla 47 turer i urvalet. Vilken källa bör styra när uppgifterna skiljer sig?
+
 ## Will I catch my usual bus?
 
 **An independent proposal by [Sai Manas Masetty](https://github.com/SaiManas2106)** · 14 December 2026
@@ -31,7 +33,7 @@ A passenger reaching Kallinge torg for the usual Saturday 06:08 on line 150 coul
 
 | Journey | Question for Blekingetrafiken |
 | --- | --- |
-| [X126 · Ronneby](validation/holiday26/AIRPORT.md) | The 12:44 boarding remains listed for 26 December. How should a move from arrival bay A to C be communicated? |
+| [X126 · Ronneby](validation/holiday26/AIRPORT.md) | The planner lists the 12:44 and arrival at bay C. The grid omits that stop. Can passengers alight there on 26 December? |
 | [X262 · Karlshamn](validation/holiday26/SPLIT.md) | Which field confirms that a rider can stay aboard across the two trip records at Stora vägen? |
 
 ### A small internal trial
@@ -49,6 +51,8 @@ The [Christmas timetable retest](validation/holiday26/TIMETABLE.md) answered 421
 I then reviewed [18 outstanding questions](validation/remaining/README.md). Checking the stop order of two buses at the same minute resolved [nine Spandelstorp cases](examples/Direction-sv.png). The remaining seven airport questions and two questions on one short regional service still need operator input. The [airport example](examples/Airport-en.png) shows what a passenger could miss when the boarding minute stays the same.
 
 In a [new test on lines 3 and 6](validation/unseen/README.md), all 280 answers matched the timetable across 111 trips. The [first run](examples/New-pairs-en.png) left all 14 supplementary controls on line 630 unanswered. Checking stop names separately confirmed those 14 retained minutes. I would like to repeat the test on routes and dates selected with your team.
+
+A [larger test across 12 timetables](validation/scale/README.md) produced 978 verified answers to 2,424 questions. After checking station names, directions and duplicate records, a retest on the same questions verified 2,215 answers (91.38%). All agreed with the reference. Five uncertain warnings were withheld. Coverage is still below the 95% target. The [line 8 example](validation/scale/EIGHT.md) illustrates the value of a review with your team. Three archive editions omit daytime service on 19 December. Your planner listed all 47 selected journeys. Which source should govern when the records differ?
 
 ### Walk through the prototype
 

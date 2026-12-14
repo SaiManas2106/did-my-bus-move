@@ -172,3 +172,13 @@ export async function openSchedule(response:Response,group:Corridor) {
   }
   return {compare,file}
 }
+
+export function scalePath(group:number){
+  const path='comparisons/scale'+group+'.json'
+  if(!Number.isInteger(group)||!Object.hasOwn(hashes,path))throw Error('Missing scale comparison')
+  return path as keyof typeof hashes
+}
+
+export function readScale(response:Response,group:number){
+  return readHolidayReport(response,hashes[scalePath(group)])
+}

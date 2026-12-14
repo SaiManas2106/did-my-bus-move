@@ -1,0 +1,1336 @@
+{
+  "format": "scale-line-eight/1",
+  "passengerAlerts": false,
+  "scoreChanges": 0,
+  "dates": [
+    "2026-12-19",
+    "2026-12-26"
+  ],
+  "excludedSlices": {
+    "20261203": "neitherLineInSlice",
+    "20261210": "neitherLineInSlice"
+  },
+  "novemberSlices": {
+    "20261109": "ba7db9cb93508cecca0e14e2c62c3329aef076fe247762fa3d1c4713a5878162",
+    "20261110": "f01eba875a225c9b73fb0689baadb2f5059e0dc4fb1d2705b9e309ba6b4961d5",
+    "20261117": "c4e6150cd34167e95849f557d89810be2aab761c6052780d8d9a2d05db17a166",
+    "20261118": "0c79b21d7d8112a4495279b932dacdcb551024526df9f60c30a57d963d451e85"
+  },
+  "decemberSlices": {
+    "20261206": "3bc9bf5a83616e561fd9889eb67fb337fd60fb1f7e7a50a68cba763ba3dac8f6",
+    "20261209": "3211b8ec43041b3df397a44c22500cd7b17f5c39a3d100d49410a5dd3be17141"
+  },
+  "november": {
+    "daytimeStarts": {
+      "16": {
+        "7": 54,
+        "8": 55
+      },
+      "17": {
+        "7": 54,
+        "8": 55
+      },
+      "18": {
+        "7": 54,
+        "8": 55
+      },
+      "19": {
+        "7": 47,
+        "8": 47
+      },
+      "20": {
+        "7": 28,
+        "8": 28
+      },
+      "21": {
+        "7": 54,
+        "8": 55
+      },
+      "26": {
+        "7": 28,
+        "8": 28
+      }
+    },
+    "paths": {
+      "19": [
+        {
+          "line": "7",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              2
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              3
+            ],
+            [
+              "740031777",
+              "Landsvägsgatan",
+              4
+            ],
+            [
+              "740031877",
+              "Tullparken",
+              5
+            ],
+            [
+              "740031882",
+              "Ordensgatan",
+              5
+            ],
+            [
+              "740031878",
+              "Strandgatan",
+              6
+            ],
+            [
+              "740031879",
+              "Långö",
+              8
+            ]
+          ],
+          "starts": [
+            464,
+            524,
+            584,
+            614,
+            644,
+            674,
+            704,
+            734,
+            764,
+            794,
+            824,
+            854,
+            884,
+            914,
+            944,
+            974,
+            1004,
+            1034,
+            1064,
+            1124,
+            1184,
+            1244,
+            1304,
+            1364
+          ]
+        },
+        {
+          "line": "7",
+          "calls": [
+            [
+              "740031879",
+              "Långö",
+              0
+            ],
+            [
+              "740031880",
+              "Lagmansgatan",
+              0
+            ],
+            [
+              "740031881",
+              "Egilslunden",
+              1
+            ],
+            [
+              "740031877",
+              "Tullparken",
+              2
+            ],
+            [
+              "740031777",
+              "Landsvägsgatan",
+              2
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              3
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              5
+            ],
+            [
+              "740020510",
+              "Karlskrona Kungsplan",
+              6
+            ],
+            [
+              "740023372",
+              "Karlskrona centrum",
+              8
+            ]
+          ],
+          "starts": [
+            479,
+            539,
+            569,
+            599,
+            629,
+            659,
+            689,
+            719,
+            749,
+            779,
+            809,
+            839,
+            869,
+            899,
+            929,
+            959,
+            989,
+            1019,
+            1079,
+            1139,
+            1199,
+            1259,
+            1319
+          ]
+        },
+        {
+          "line": "8",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              0
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              1
+            ],
+            [
+              "740031887",
+              "Kvarngatan",
+              2
+            ],
+            [
+              "740031888",
+              "Galgamarkstrappan",
+              2
+            ],
+            [
+              "740080019",
+              "Skogsvägen Karlskrona",
+              3
+            ],
+            [
+              "740024365",
+              "Sjukhuset huvudentrén",
+              7
+            ],
+            [
+              "740032976",
+              "Wämöparken",
+              9
+            ],
+            [
+              "740031847",
+              "Hästö idrottsplats",
+              9
+            ],
+            [
+              "740031848",
+              "Herrgårdsvägen",
+              9
+            ],
+            [
+              "740031849",
+              "Hästö",
+              11
+            ]
+          ],
+          "starts": [
+            1435,
+            1555
+          ]
+        },
+        {
+          "line": "8",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              0
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              1
+            ],
+            [
+              "740031887",
+              "Kvarngatan",
+              2
+            ],
+            [
+              "740031888",
+              "Galgamarkstrappan",
+              3
+            ],
+            [
+              "740080019",
+              "Skogsvägen Karlskrona",
+              4
+            ],
+            [
+              "740024365",
+              "Sjukhuset huvudentrén",
+              8
+            ],
+            [
+              "740032976",
+              "Wämöparken",
+              10
+            ],
+            [
+              "740031847",
+              "Hästö idrottsplats",
+              11
+            ],
+            [
+              "740031848",
+              "Herrgårdsvägen",
+              11
+            ],
+            [
+              "740031849",
+              "Hästö",
+              13
+            ]
+          ],
+          "starts": [
+            488,
+            548,
+            578,
+            608,
+            638,
+            668,
+            698,
+            728,
+            758,
+            788,
+            818,
+            848,
+            878,
+            908,
+            938,
+            968,
+            998,
+            1028,
+            1088,
+            1148,
+            1208,
+            1268,
+            1328
+          ]
+        },
+        {
+          "line": "8",
+          "calls": [
+            [
+              "740031849",
+              "Hästö",
+              0
+            ],
+            [
+              "740031848",
+              "Herrgårdsvägen",
+              0
+            ],
+            [
+              "740031847",
+              "Hästö idrottsplats",
+              1
+            ],
+            [
+              "740032976",
+              "Wämöparken",
+              2
+            ],
+            [
+              "740024365",
+              "Sjukhuset huvudentrén",
+              5
+            ],
+            [
+              "740080019",
+              "Skogsvägen Karlskrona",
+              8
+            ],
+            [
+              "740031888",
+              "Galgamarkstrappan",
+              10
+            ],
+            [
+              "740031887",
+              "Kvarngatan",
+              10
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              11
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              12
+            ],
+            [
+              "740020510",
+              "Karlskrona Kungsplan",
+              12
+            ],
+            [
+              "740023372",
+              "Karlskrona centrum",
+              14
+            ]
+          ],
+          "starts": [
+            450,
+            510,
+            570,
+            600,
+            630,
+            660,
+            690,
+            720,
+            750,
+            780,
+            810,
+            840,
+            870,
+            900,
+            930,
+            960,
+            990,
+            1020,
+            1050,
+            1110,
+            1170,
+            1230,
+            1290,
+            1350
+          ]
+        }
+      ],
+      "26": [
+        {
+          "line": "7",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              2
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              3
+            ],
+            [
+              "740031777",
+              "Landsvägsgatan",
+              4
+            ],
+            [
+              "740031877",
+              "Tullparken",
+              5
+            ],
+            [
+              "740031882",
+              "Ordensgatan",
+              5
+            ],
+            [
+              "740031878",
+              "Strandgatan",
+              6
+            ],
+            [
+              "740031879",
+              "Långö",
+              8
+            ]
+          ],
+          "starts": [
+            464,
+            524,
+            584,
+            644,
+            704,
+            764,
+            824,
+            884,
+            944,
+            1004,
+            1064,
+            1124,
+            1184,
+            1244
+          ]
+        },
+        {
+          "line": "7",
+          "calls": [
+            [
+              "740031879",
+              "Långö",
+              0
+            ],
+            [
+              "740031880",
+              "Lagmansgatan",
+              0
+            ],
+            [
+              "740031881",
+              "Egilslunden",
+              1
+            ],
+            [
+              "740031877",
+              "Tullparken",
+              2
+            ],
+            [
+              "740031777",
+              "Landsvägsgatan",
+              2
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              3
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              5
+            ],
+            [
+              "740020510",
+              "Karlskrona Kungsplan",
+              6
+            ],
+            [
+              "740023372",
+              "Karlskrona centrum",
+              8
+            ]
+          ],
+          "starts": [
+            479,
+            539,
+            599,
+            659,
+            719,
+            779,
+            839,
+            899,
+            959,
+            1019,
+            1079,
+            1139,
+            1199,
+            1259
+          ]
+        },
+        {
+          "line": "8",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              1
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              1
+            ],
+            [
+              "740031887",
+              "Kvarngatan",
+              3
+            ],
+            [
+              "740031888",
+              "Galgamarkstrappan",
+              4
+            ],
+            [
+              "740031831",
+              "Kyrkogården",
+              7
+            ],
+            [
+              "740024365",
+              "Sjukhuset huvudentrén",
+              8
+            ],
+            [
+              "740031832",
+              "Hälsovägen",
+              8
+            ],
+            [
+              "740001537",
+              "Bergåsa station",
+              9
+            ],
+            [
+              "740031831",
+              "Kyrkogården",
+              9
+            ],
+            [
+              "740032976",
+              "Wämöparken",
+              10
+            ],
+            [
+              "740031847",
+              "Hästö idrottsplats",
+              10
+            ],
+            [
+              "740031848",
+              "Herrgårdsvägen",
+              11
+            ],
+            [
+              "740031849",
+              "Hästö",
+              13
+            ]
+          ],
+          "starts": [
+            488,
+            548,
+            608,
+            668,
+            728,
+            788,
+            848,
+            908,
+            968,
+            1028,
+            1088,
+            1148,
+            1208,
+            1268
+          ]
+        },
+        {
+          "line": "8",
+          "calls": [
+            [
+              "740031849",
+              "Hästö",
+              0
+            ],
+            [
+              "740031848",
+              "Herrgårdsvägen",
+              0
+            ],
+            [
+              "740031847",
+              "Hästö idrottsplats",
+              1
+            ],
+            [
+              "740032976",
+              "Wämöparken",
+              2
+            ],
+            [
+              "740024365",
+              "Sjukhuset huvudentrén",
+              5
+            ],
+            [
+              "740031832",
+              "Hälsovägen",
+              5
+            ],
+            [
+              "740001537",
+              "Bergåsa station",
+              6
+            ],
+            [
+              "740031888",
+              "Galgamarkstrappan",
+              8
+            ],
+            [
+              "740031887",
+              "Kvarngatan",
+              9
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              11
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              11
+            ],
+            [
+              "740020510",
+              "Karlskrona Kungsplan",
+              12
+            ],
+            [
+              "740023372",
+              "Karlskrona centrum",
+              14
+            ]
+          ],
+          "starts": [
+            450,
+            510,
+            570,
+            630,
+            690,
+            750,
+            810,
+            870,
+            930,
+            990,
+            1050,
+            1110,
+            1170,
+            1230
+          ]
+        }
+      ]
+    }
+  },
+  "december": {
+    "daytimeStarts": {
+      "16": {
+        "7": 54,
+        "8": 55
+      },
+      "17": {
+        "7": 54,
+        "8": 0
+      },
+      "18": {
+        "7": 54,
+        "8": 0
+      },
+      "19": {
+        "7": 47,
+        "8": 0
+      },
+      "20": {
+        "7": 28,
+        "8": 0
+      },
+      "21": {
+        "7": 54,
+        "8": 55
+      },
+      "26": {
+        "7": 28,
+        "8": 28
+      }
+    },
+    "paths": {
+      "19": [
+        {
+          "line": "7",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              2
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              3
+            ],
+            [
+              "740031777",
+              "Landsvägsgatan",
+              4
+            ],
+            [
+              "740031877",
+              "Tullparken",
+              5
+            ],
+            [
+              "740031882",
+              "Ordensgatan",
+              5
+            ],
+            [
+              "740031878",
+              "Strandgatan",
+              6
+            ],
+            [
+              "740031879",
+              "Långö",
+              8
+            ]
+          ],
+          "starts": [
+            464,
+            524,
+            584,
+            614,
+            644,
+            674,
+            704,
+            734,
+            764,
+            794,
+            824,
+            854,
+            884,
+            914,
+            944,
+            974,
+            1004,
+            1034,
+            1064,
+            1124,
+            1184,
+            1244,
+            1304,
+            1364
+          ]
+        },
+        {
+          "line": "7",
+          "calls": [
+            [
+              "740031879",
+              "Långö",
+              0
+            ],
+            [
+              "740031880",
+              "Lagmansgatan",
+              0
+            ],
+            [
+              "740031881",
+              "Egilslunden",
+              1
+            ],
+            [
+              "740031877",
+              "Tullparken",
+              2
+            ],
+            [
+              "740031777",
+              "Landsvägsgatan",
+              2
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              3
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              5
+            ],
+            [
+              "740020510",
+              "Karlskrona Kungsplan",
+              6
+            ],
+            [
+              "740023372",
+              "Karlskrona centrum",
+              8
+            ]
+          ],
+          "starts": [
+            479,
+            539,
+            569,
+            599,
+            629,
+            659,
+            689,
+            719,
+            749,
+            779,
+            809,
+            839,
+            869,
+            899,
+            929,
+            959,
+            989,
+            1019,
+            1079,
+            1139,
+            1199,
+            1259,
+            1319
+          ]
+        },
+        {
+          "line": "8",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              1
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              1
+            ],
+            [
+              "740031887",
+              "Kvarngatan",
+              3
+            ],
+            [
+              "740031888",
+              "Galgamarkstrappan",
+              4
+            ],
+            [
+              "740031831",
+              "Kyrkogården",
+              7
+            ],
+            [
+              "740032976",
+              "Wämöparken",
+              8
+            ],
+            [
+              "740031847",
+              "Hästö idrottsplats",
+              8
+            ],
+            [
+              "740031848",
+              "Herrgårdsvägen",
+              9
+            ],
+            [
+              "740031849",
+              "Hästö",
+              11
+            ]
+          ],
+          "starts": [
+            1435,
+            1555
+          ]
+        }
+      ],
+      "26": [
+        {
+          "line": "7",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              2
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              3
+            ],
+            [
+              "740031777",
+              "Landsvägsgatan",
+              4
+            ],
+            [
+              "740031877",
+              "Tullparken",
+              5
+            ],
+            [
+              "740031882",
+              "Ordensgatan",
+              5
+            ],
+            [
+              "740031878",
+              "Strandgatan",
+              6
+            ],
+            [
+              "740031879",
+              "Långö",
+              8
+            ]
+          ],
+          "starts": [
+            464,
+            524,
+            584,
+            644,
+            704,
+            764,
+            824,
+            884,
+            944,
+            1004,
+            1064,
+            1124,
+            1184,
+            1244
+          ]
+        },
+        {
+          "line": "7",
+          "calls": [
+            [
+              "740031879",
+              "Långö",
+              0
+            ],
+            [
+              "740031880",
+              "Lagmansgatan",
+              0
+            ],
+            [
+              "740031881",
+              "Egilslunden",
+              1
+            ],
+            [
+              "740031877",
+              "Tullparken",
+              2
+            ],
+            [
+              "740031777",
+              "Landsvägsgatan",
+              2
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              3
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              5
+            ],
+            [
+              "740020510",
+              "Karlskrona Kungsplan",
+              6
+            ],
+            [
+              "740023372",
+              "Karlskrona centrum",
+              8
+            ]
+          ],
+          "starts": [
+            479,
+            539,
+            599,
+            659,
+            719,
+            779,
+            839,
+            899,
+            959,
+            1019,
+            1079,
+            1139,
+            1199,
+            1259
+          ]
+        },
+        {
+          "line": "8",
+          "calls": [
+            [
+              "740023372",
+              "Karlskrona centrum",
+              0
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              1
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              1
+            ],
+            [
+              "740031887",
+              "Kvarngatan",
+              3
+            ],
+            [
+              "740031888",
+              "Galgamarkstrappan",
+              4
+            ],
+            [
+              "740031831",
+              "Kyrkogården",
+              7
+            ],
+            [
+              "740024365",
+              "Sjukhuset huvudentrén",
+              8
+            ],
+            [
+              "740031832",
+              "Hälsovägen",
+              8
+            ],
+            [
+              "740001537",
+              "Bergåsa station",
+              9
+            ],
+            [
+              "740031831",
+              "Kyrkogården",
+              9
+            ],
+            [
+              "740032976",
+              "Wämöparken",
+              10
+            ],
+            [
+              "740031847",
+              "Hästö idrottsplats",
+              10
+            ],
+            [
+              "740031848",
+              "Herrgårdsvägen",
+              11
+            ],
+            [
+              "740031849",
+              "Hästö",
+              13
+            ]
+          ],
+          "starts": [
+            488,
+            548,
+            608,
+            668,
+            728,
+            788,
+            848,
+            908,
+            968,
+            1028,
+            1088,
+            1148,
+            1208,
+            1268
+          ]
+        },
+        {
+          "line": "8",
+          "calls": [
+            [
+              "740031849",
+              "Hästö",
+              0
+            ],
+            [
+              "740031848",
+              "Herrgårdsvägen",
+              0
+            ],
+            [
+              "740031847",
+              "Hästö idrottsplats",
+              1
+            ],
+            [
+              "740032976",
+              "Wämöparken",
+              2
+            ],
+            [
+              "740024365",
+              "Sjukhuset huvudentrén",
+              5
+            ],
+            [
+              "740031832",
+              "Hälsovägen",
+              5
+            ],
+            [
+              "740001537",
+              "Bergåsa station",
+              6
+            ],
+            [
+              "740031888",
+              "Galgamarkstrappan",
+              8
+            ],
+            [
+              "740031887",
+              "Kvarngatan",
+              9
+            ],
+            [
+              "740037242",
+              "Lokstallarna",
+              11
+            ],
+            [
+              "740000230",
+              "Karlskrona Centralstation",
+              11
+            ],
+            [
+              "740020510",
+              "Karlskrona Kungsplan",
+              12
+            ],
+            [
+              "740023372",
+              "Karlskrona centrum",
+              14
+            ]
+          ],
+          "starts": [
+            450,
+            510,
+            570,
+            630,
+            690,
+            750,
+            810,
+            870,
+            930,
+            990,
+            1050,
+            1110,
+            1170,
+            1230
+          ]
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "from": "740031849",
+      "to": "740024365",
+      "questions": 24,
+      "originalListedNovember": 24,
+      "originalListedDecember": 0,
+      "laterListed": 14,
+      "laterUnlisted": 10
+    },
+    {
+      "from": "740024365",
+      "to": "740031849",
+      "questions": 23,
+      "originalListedNovember": 23,
+      "originalListedDecember": 0,
+      "laterListed": 14,
+      "laterUnlisted": 9
+    },
+    {
+      "from": "740031831",
+      "to": "740024365",
+      "questions": 23,
+      "originalListedNovember": 0,
+      "originalListedDecember": 0,
+      "laterListed": 14,
+      "laterUnlisted": 9
+    },
+    {
+      "from": "740023372",
+      "to": "740031831",
+      "questions": 23,
+      "originalListedNovember": 0,
+      "originalListedDecember": 0,
+      "laterListed": 14,
+      "laterUnlisted": 9
+    }
+  ]
+}

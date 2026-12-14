@@ -1,4 +1,5 @@
 import type { Finding, SavedJourney } from './savedJourneys.ts'
+import { sourceConflict } from './sourceAgreement.ts'
 import { journeyKey } from './savedJourneys.ts'
 import type { Mode } from './monitor.ts'
 import { calendarIssue, serviceMoment } from './serviceCalendar.ts'
@@ -29,6 +30,7 @@ export function preview(previous:Draft|null, journey:SavedJourney|null, mode:Mod
       !Number.isFinite(now) || result.anchors!==1 || !result.oldId || result.split ||
       journey.originId!==result.originId || journey.destinationId!==result.destinationId ||
       new Date(date+'T00:00:00Z').getUTCDay()!==journey.weekday ||
+      sourceConflict({...journey,oldDate:date,newDate:date},result) ||
       calendarIssue({...journey,oldDate:date,newDate:date},result)) return empty('blocked')
   const key=JSON.stringify([mode,journeyKey(journey),date])
   const prior=previous?.key===key ? previous : null
