@@ -53,7 +53,7 @@ function originalDispute(q:BoardingQuery, result:BoardingResult):Dispute|null {
 // Imports can retain padding and casing from the source file. Recognise these
 // variants only to withhold advice. Never use them to establish a stop match,
 // change a stored identity, or alter the frozen evaluation.
-export function disputeFor(query:BoardingQuery,raw:BoardingResult):Dispute|null {
+function recordedDispute(query:BoardingQuery,raw:BoardingResult,expanded=false):Dispute|null {
   const label=normalize(query.agency)
   const agency=label==='blekingetrafiken'?'Blekingetrafiken':
     label==='länstrafiken kronoberg'?'Länstrafiken Kronoberg':query.agency
@@ -73,7 +73,14 @@ export function disputeFor(query:BoardingQuery,raw:BoardingResult):Dispute|null 
       if(!day||!minute)continue
       const matches=(stop:typeof entry.from,id:string|null,name:string)=>
         stop.id===id||stop.names.some(n=>normalize(n)===normalize(name))
-      if(matches(entry.from,a,q.from)&&entry.to.some(stop=>matches(stop,b,q.to)))
+      if(!matches(entry.from,a,q.from))continue
+      // The one-minute disagreement at Sturkövägen affects the entire
+      // express boarding, including all intermediate destinations.
+      const downstream=expanded&&route==='2'&&[
+        ['740011210','Ramdala'],['740031895','Ekedalsvägen'],
+        ['740000333','Jämjö centrum'],['740031896','Klakebäcksvägen'],
+      ].some(([id,name])=>id===b||normalize(q.to)===normalize(name))
+      if(downstream||entry.to.some(stop=>matches(stop,b,q.to)))
         return {id:entry.id,kind:route==='4'?'endpoint':'clock',day,minute}
     }
   }
@@ -106,6 +113,15 @@ export function disputeFor(query:BoardingQuery,raw:BoardingResult):Dispute|null 
     }
   }
   return originalDispute(q,result)
+}
+
+export function disputeFor(query:BoardingQuery,raw:BoardingResult){
+  return recordedDispute(query,raw,true)
+}
+
+// For the locked previous score only. Never use as a current decision.
+export function priorAdvice(query:BoardingQuery,raw:BoardingResult){
+  return review(query,raw,recordedDispute)
 }
 
 function findConflict(q:BoardingQuery,result:BoardingResult,check:typeof disputeFor){
