@@ -123,7 +123,7 @@ def archive(paths, route, dates):
     return report, None
 
 
-def predict(inputs, *, review=False, runner=None):
+def predict(inputs, *, review=False, runner=None, include_stops=False):
     paths = [HERE / "fixtures" / f"blekinge-{s}.zip" for s in FILES]
     answers, batches, keys = {}, [], []
     with TemporaryDirectory() as work:
@@ -137,6 +137,8 @@ def predict(inputs, *, review=False, runner=None):
                            else {"trial": "held", "why": issue, "translated": None})
                 if runner:
                     details = {"previous": "held", "method": "unavailable"}
+                    if include_stops:
+                        details.update(originId=None, destinationId=None)
                 answers[i] = [{"id": q["id"], "answer": "held", "reason": issue,
                                **details} for q in g["questions"]]
                 continue
@@ -146,7 +148,8 @@ def predict(inputs, *, review=False, runner=None):
             questions = [{k: q[k] for k in ("id", "from", "to", "time")} for q in g["questions"]]
             batches.append({"file": str(path), "route": g["route"], "dates": g["dates"], "questions": questions})
         script = runner or HERE / ("retest.mjs" if review else "predict.mjs")
-        proc = subprocess.run(["node", "--experimental-strip-types", str(script)],
+        extra = ["--stops"] if include_stops else []
+        proc = subprocess.run(["node", "--experimental-strip-types", str(script), *extra],
                               input=json.dumps(batches).encode(), stdout=subprocess.PIPE,
                               timeout=240, check=True)
         answers.update(zip(keys, json.loads(proc.stdout), strict=True))

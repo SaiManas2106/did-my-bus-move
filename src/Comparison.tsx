@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ChevronDown, FileUp, GitCompareArrows, Search, ClipboardCheck } from 'lucide-react'
 import { QualityReview } from './QualityReview.tsx'
 import { BoardingCheck } from './BoardingCheck.tsx'
+import type {AutomaticChecker} from './automatic.ts'
 import { qualityText } from './qualityText.ts'
 import { clock } from './reviews.ts'
 import { monitorReport, parseMonitor } from './monitor.ts'
@@ -9,7 +10,8 @@ import './quality.css'
 import { dateLabel, type Language } from './schedule.ts'
 import { parseReport, type ScheduleReport, type Kind, type Reason, type ReportRow, type Side } from './report.ts'
 
-const studies = ['summer','city','extra','stable','regional','karlshamn','ronneby','november','saturday',
+const newYear=['newyear1','newyear2','newyear4','newyear5','newyear175','newyear362'] as const
+const studies = [...newYear,'summer','city','extra','stable','regional','karlshamn','ronneby','november','saturday',
   'sunday','sundays','school','holiday','west','westcontrol','north','northcontrol','fresh','freshcontrol',
   'independent','independentweekend','independentholiday','independentcontrol',
   'holdoutweekday','holdouteve','holdoutjanuary','holdoutcontrol'] as const
@@ -40,6 +42,12 @@ const labels = {
       holdouteve:'17 to 24 December 2026 · Christmas Eve · 1, 3',
       holdoutjanuary:'16 December 2026 to 6 January 2027 · Karlshamn · 2',
       holdoutcontrol:'2 to 9 December 2026 · Control · 2, 433, 434, 681',
+      newyear1:'17 to 31 December 2026 · New Year · 1',
+      newyear2:'17 to 31 December 2026 · New Year · 2',
+      newyear4:'18 Dec 2026 to 1 Jan 2027 · New Year · 4',
+      newyear5:'18 Dec 2026 to 1 Jan 2027 · New Year · 5',
+      newyear175:'16 Dec 2026 to 13 Jan 2027 · Control · 175',
+      newyear362:'16 Dec 2026 to 13 Jan 2027 · Control · 362',
       independent:'11 to 18 December 2026 · Weekday change · 630, 682',
       independentweekend:'12 to 26 December 2026 · Boxing Day · 1',
       independentholiday:'18 to 25 December 2026 · Christmas Day · 500, 630',
@@ -129,6 +137,12 @@ const labels = {
       holdouteve:'17 till 24 december 2026 · Julafton · 1, 3',
       holdoutjanuary:'16 december 2026 till 6 januari 2027 · Karlshamn · 2',
       holdoutcontrol:'2 till 9 december 2026 · Kontroll · 2, 433, 434, 681',
+      newyear1:'17 till 31 december 2026 · Nyår · 1',
+      newyear2:'17 till 31 december 2026 · Nyår · 2',
+      newyear4:'18 dec 2026 till 1 jan 2027 · Nyår · 4',
+      newyear5:'18 dec 2026 till 1 jan 2027 · Nyår · 5',
+      newyear175:'16 dec 2026 till 13 jan 2027 · Kontroll · 175',
+      newyear362:'16 dec 2026 till 13 jan 2027 · Kontroll · 362',
       independent:'11 till 18 december 2026 · Vardagsskifte · 630, 682',
       independentweekend:'12 till 26 december 2026 · Annandagen · 1',
       independentholiday:'18 till 25 december 2026 · Juldagen · 500, 630',
@@ -334,6 +348,7 @@ export function Comparison({lang,today,quality,setQuality}:{
   const q = qualityText[lang]
   const [source, setSource] = useState<Source>(()=>initialSource(quality))
   const [report, setReport] = useState<ScheduleReport>()
+  const [checker,setChecker]=useState<AutomaticChecker>()
   const [failed, setFailed] = useState(false)
   const picker = useRef<HTMLInputElement>(null)
   const serial = useRef(0)
@@ -370,6 +385,7 @@ export function Comparison({lang,today,quality,setQuality}:{
     if (choice !== 'file') writeURL(quality,choice)
     setSource(choice)
     setReport(undefined)
+    setChecker(undefined)
     setFailed(false)
     try {
       if (choice==='monitor') {
@@ -386,7 +402,18 @@ export function Comparison({lang,today,quality,setQuality}:{
         if (!response.ok) throw Error()
         raw = await response.json()
       }
-      if (serial.current === current) setReport(parseReport(raw))
+      const parsed=parseReport(raw)
+      const selected=newYear.some(v=>v===choice)
+      if(selected||choice==='file'&&parsed.source==='archive'){
+        const {prepareAutomatic,candidate}=await import('./automatic.ts')
+        if(selected||candidate(parsed)){
+          if(selected&&choice!=='newyear'+parsed.rows[0]?.route)throw Error('Different line')
+          const check=await prepareAutomatic(parsed)
+          if(!check)throw Error('Unverified archive comparison')
+          if(serial.current===current)setChecker(()=>check)
+        }
+      }
+      if (serial.current === current) setReport(parsed)
     } catch { if (serial.current === current) setFailed(true) }
   }
   // Reserve the first request before the picker becomes interactive. A file
@@ -436,13 +463,16 @@ export function Comparison({lang,today,quality,setQuality}:{
     <div className="wrap review-main">
       {failed ? <p role="alert">{t.error}</p> : !report ? <p role="status">{t.loading}</p> : quality ?
         <QualityReview key={serial.current} report={report} lang={lang} today={today} imported={source==='file'} dirty={dirty}/> : <>
-        <div className="report-note"><span>{t.notes[source]}</span>
+        <div className="report-note"><span>{checker?(lang==='en'?
+          'Complete line verified against both national releases. Check a departure to compare scheduled minutes.':
+          'Hela linjen har kontrollerats mot båda nationella utgåvorna. Välj en avgång för att jämföra tider.'):
+          t.notes[source as keyof typeof t.notes]}</span>
           <a href={'https://github.com/SaiManas2106/did-my-bus-move/tree/main/validation/'+
-            (source==='school'||source==='holiday'?'calendar':source==='sunday'||source==='sundays'?'sunday':
+            (checker?'departures':source==='school'||source==='holiday'?'calendar':source==='sunday'||source==='sundays'?'sunday':
               reviewStudy?reviewStudy:
               source==='ronneby'||source==='november'||source==='saturday'?'ronneby':source==='karlshamn'?'extension':isStudy(source)?'boarding':'archive')} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
         </div>
-        <BoardingCheck key={serial.current} report={report} lang={lang} sample={source} ride={linkedRide(source)}/>
+        <BoardingCheck key={serial.current} report={report} lang={lang} sample={source} ride={linkedRide(source)} checker={checker}/>
         <Results key={serial.current} report={report} lang={lang}/>
       </>}
     </div>

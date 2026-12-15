@@ -10,16 +10,24 @@ test('the first mistake and follow-up are independently inspectable and download
   const main=page.locator('.departure-study')
   await expect(main.locator('article')).toContainText('D1921')
   const outcomes=main.locator('.departure-outcomes .acc-chip')
-  await expect(outcomes).toHaveText(['Same minute','False warning','False warning','Held','Held'])
+  await expect(outcomes).toHaveText(['Same minute','False warning','False warning','Held','Held','Held'])
+  await expect(main.locator('.departure-metrics>div').last()).toContainText('1930 / 2011')
+  await expect(main.locator('.departure-transfer')).toContainText('883 / 1005')
+  await expect(main.locator('.departure-transfer')).toContainText('883 / 903')
   await expect(main.locator('.departure-metrics>div').nth(1)).toContainText('False warnings · 0')
   await main.locator('.departure-scope summary').click()
   await expect(main.locator('.departure-lines>div')).toHaveCount(9)
   const [file]=await Promise.all([page.waitForEvent('download'),main.getByRole('button',{name:'Download results'}).click()])
   const contents=JSON.parse(await readFile(await file.path(),'utf8'))
-  for(const [key,name] of [['first','result'],['retest','retest'],['followup','followup']]){
+  for(const [key,name] of [['first','result'],['retest','retest'],['followup','followup'],
+    ['automatic','automatic'],['conflicts','resolve'],['transfer','../transferable/summary']]){
     expect(contents[key]).toEqual(JSON.parse(await readFile('validation/departures/'+name+'.json','utf8')))
   }
   const filter=main.getByLabel('Result',{exact:true})
+  await filter.selectOption('auto')
+  await expect(main.locator('.acc-tools small')).toHaveText('1207 / 2011')
+  await filter.selectOption('pending')
+  await expect(main.locator('.acc-tools small')).toHaveText('81 / 2011')
   const {unresolved,added,outsideSupported}=contents.followup
   expect(unresolved+added+outsideSupported).toBe(156)
   await main.getByRole('button',{name:/Show unresolved questions/}).click()

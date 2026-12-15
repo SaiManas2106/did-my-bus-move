@@ -8,6 +8,24 @@
 .departure-outcomes>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:8px 0;gap:6px;border-bottom:1px solid var(--line);font-size:14px}
 .departure-study .acc-list button>span,.departure-study .acc-evidence{overflow-wrap:anywhere}
 .departure-study .acc-tools select{max-width:100%}
+.departure-metrics>div:last-child{background:#084e4d;color:white}
+.departure-transfer{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px}
+.departure-transfer h3{margin:0 0 12px;font-size:17px}
+.departure-transfer>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14px}
+.departure-transfer>div>div{display:grid;gap:3px;align-content:start}
+.departure-transfer>div b{font-size:20px;letter-spacing:-.02em}
+.departure-transfer a,.departure-replay{display:inline-flex;align-items:center;gap:4px;color:#075e58;font-weight:700;font-size:14px;min-height:32px}
+.departure-transfer p{margin:12px 0 4px}
+.departure-study .departure-replay{background:#084e4d;color:white;padding:10px 14px;border-radius:10px;margin-bottom:12px}
+.departure-more a+a{margin-left:12px}
+.departure-transfer a:hover,.departure-study .departure-replay:hover{text-decoration:underline}
+@media(max-width:540px){
+  .departure-transfer>div{grid-template-columns:1fr}
+  .departure-transfer>div>div{grid-template-columns:1fr auto;column-gap:5px}
+  .departure-transfer>div b{font-size:16px}
+  .departure-transfer>div>div span:last-child{grid-column:2;text-align:right}
+  .departure-more a+a{display:flex;margin-left:0}
+}
 .departure-audit,.departure-more{padding:14px 0;font-size:14px}
 .departure-more{padding:14px;background:#f3f6f7;border-radius:12px}
 .departure-audit p,.departure-more p{margin:5px 0 8px}

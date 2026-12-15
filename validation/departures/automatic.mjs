@@ -21,7 +21,8 @@ for(const {file,route,dates,questions} of groups){
     const result=check(q)
     deepStrictEqual(result,flip(q),'Row order changed '+c.id)
     const {previous,answer,method,reason}=result
-    return {id:c.id,previous,answer,method,reason}
+    const stops=process.argv.includes('--stops')?{originId:result.originId,destinationId:result.destinationId}:{}
+    return {id:c.id,previous,answer,method,reason,...stops}
   }))
 }
 process.stdout.write(JSON.stringify(answers))

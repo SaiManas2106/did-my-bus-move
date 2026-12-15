@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import { ChevronDown, CircleCheck, CircleHelp, Route, TriangleAlert } from 'lucide-react'
 import { checkBoarding, normalize } from './boarding.ts'
+import type {AutomaticChecker,AutomaticResult} from './automatic.ts'
 import { inspectStopTime, type StopTime } from './stopTime.ts'
 import { StopTimeNote } from './StopTimeNote.tsx'
 import { printedPair } from './stopIdentity.ts'
@@ -16,7 +17,7 @@ import { dateLabel, type Language } from './schedule.ts'
 import type { Call, ReportRow, ScheduleReport, Side } from './report.ts'
 import './boarding.css'
 
-type Props = {report:ScheduleReport, lang:Language}
+type Props = {report:ScheduleReport, lang:Language,checker?:AutomaticChecker}
 type Choice = {line?:string, dates?:string, from?:string, to?:string, at?:number}
 const words = {
   en:{
@@ -25,6 +26,7 @@ const words = {
     line:'Operator and line', unknown:'Operator unspecified', dates:'Service dates', from:'From stop', to:'To stop',
     at:'Old departure', direct:'Later on a listed journey', other:'Other stops on this line',
     empty:'No exact boarding times are available in the earlier schedule for this selection.',
+    archiveHours:'This archive check covers whole-minute departures from 05:00 to 22:59. Check other times with the operator.',
     warn:'Possible timetable change', quiet:'Same departure time listed', held:'Needs review', missing:'Insufficient evidence',
     nearby:'Nearby direct departures in the later schedule', earlier:'Earlier', later:'Later',
     limit:'Within two hours of the selected time. A nearby departure may be a different service.',
@@ -39,6 +41,7 @@ const words = {
     line:'Operatör och linje', unknown:'Operatör saknas', dates:'Trafikdagar', from:'Från hållplats', to:'Till hållplats',
     at:'Tidigare avgångstid', direct:'Senare på samma tur', other:'Andra hållplatser på linjen',
     empty:'Den tidigare tidtabellen saknar exakta påstigningstider för ditt val.',
+    archiveHours:'Arkivkontrollen gäller avgångar på hela minuter kl. 05:00–22:59. Kontrollera övriga tider med operatören.',
     warn:'Möjlig tidtabellsändring', quiet:'Samma avgångstid finns kvar', held:'Behöver granskas', missing:'Otillräckligt underlag',
     nearby:'Direktavgångar nära vald tid i den senare tidtabellen', earlier:'Tidigare', later:'Senare',
     limit:'Inom två timmar från vald tid. En närliggande avgång kan vara en annan tur.',
@@ -211,7 +214,28 @@ function Result({data,lang,stopTime,at}:{data:CheckedResult, lang:Language,stopT
   </div>
 }
 
-function Form({report,lang,choice,set,sample:source}:Props & {choice:Choice, set:(next:Choice)=>void, sample?:string}) {
+function ArchiveMinute({result,at,day,lang}:{result:AutomaticResult,at:number,day:string,lang:Language}){
+  const tr=(en:string,sv:string)=>lang==='en'?en:sv
+  const same=result.answer==='same'
+  return <div className="boarding-result" data-decision={same?'quiet':'warn'} data-reason={result.reason}
+    data-method={result.method} aria-live="polite" aria-atomic="true">
+    <div><Route size={20} aria-hidden/><strong>{clock(at)} · {same?
+      tr('Direct departure still listed','Direktavgången finns kvar'):
+      tr('No direct departure listed at this time','Ingen direktavgång vid den här tiden')} · {dateLabel(day,lang,true)}</strong></div>
+    <p>{result.from} → {result.to}</p>
+    <p>{result.method==='planner'?(same?tr(
+      'The timetable splits the trip at Nättraby Dalby. The journey planner shows that passengers can stay on board.',
+      'Tidtabellen delar upp turen vid Nättraby Dalby. Reseplaneraren visar att resenärer kan sitta kvar.'):tr(
+      'The earlier timetable splits this trip at Nättraby Dalby. The journey planner confirms a direct ride on that earlier date.',
+      'Den tidigare tidtabellen delar upp turen vid Nättraby Dalby. Reseplaneraren bekräftar en direktresa den tidigare dagen.')):
+      tr('The check uses both timetables to verify the departure time, stop order and where passengers can board and get off.',
+        'Kontrollen jämför avgångstid, hållplatsordning och tillåten på- och avstigning i båda tidtabellerna.')}</p>
+    <small>{tr('Scheduled times only. Check the operator’s journey planner before travelling.',
+      'Endast tidtabellstider. Kontrollera resan i operatörens reseplanerare före avfärd.')}</small>
+  </div>
+}
+
+function Form({report,lang,choice,set,sample:source,checker}:Props & {choice:Choice, set:(next:Choice)=>void, sample?:string}) {
   const t = words[lang]
   const {lines,first} = useMemo(()=>indexReport(report),[report])
   const line = choice.line ?? first
@@ -237,6 +261,8 @@ function Form({report,lang,choice,set,sample:source}:Props & {choice:Choice, set
         from:available.labels.get(from)!,to:available.labels.get(to)!,at}
     : null,[group,day,from,to,at,available])
   const result = useMemo(()=> query && checkedAdvice(query,checkBoarding(report,query)),[report,query])
+  const automatic=useMemo(()=>query&&checker?.(query),[checker,query])
+  const restricted=automatic?.answer==='held'&&(result?.decision==='warn'||result?.decision==='quiet')
   const calendar = query && result && calendarIssue(query,result)
   const stopTime=useMemo(()=>query && result ? inspectStopTime(report,query,result) : null,[report,query,result])
   const printed = useMemo(()=>{
@@ -279,13 +305,17 @@ function Form({report,lang,choice,set,sample:source}:Props & {choice:Choice, set
       </>}
     </div>
     {result && query ? <>
-      {calendar && result.reason!==calendar ?
+      {automatic&&automatic.answer!=='held'&&automatic.method!=='original'?
+        <ArchiveMinute result={automatic} at={query.at} day={query.newDate} lang={lang}/>:
+        restricted?<div className="boarding-result" data-decision="held" data-reason={automatic.reason} role="status">
+          <strong>{t.held}</strong><p>{automatic.reason==='scope'?t.archiveHours:boardingExplanation(automatic.reason,lang)}</p></div>:
+        calendar && result.reason!==calendar ?
         <div className="boarding-result" data-decision="held" data-reason={calendar} aria-live="polite" aria-atomic="true">
           <div><CircleHelp size={20} aria-hidden/><strong>{t.held}</strong></div>
           <p>{calendarExplanation(calendar,lang)}</p>
         </div> : <Result data={result} lang={lang} stopTime={stopTime} at={query.at}/>}
       <CalendarNote lang={lang} date={query.newDate} at={query.at} route={query.route} agency={query.agency}
-        issue={calendar} earlier={calendar ? null : result.earlier} later={calendar ? null : result.later}/>
+        issue={calendar} earlier={calendar||restricted ? null : result.earlier} later={calendar||restricted ? null : result.later}/>
       {(source==='school' || source==='holiday') &&
         <CalendarRecords lang={lang} report={report} query={query} result={result}/>}
       {printed && <details className="boarding-identity">
@@ -295,7 +325,7 @@ function Form({report,lang,choice,set,sample:source}:Props & {choice:Choice, set
         <code>{t.code} · {result.originId} → {result.destinationId}</code>
         <p>{t.proof}</p>
       </details>}
-      <SaveJourney query={query} result={result} lang={lang}/>
+      {!restricted&&(!automatic||automatic.method==='original')&&<SaveJourney query={query} result={result} lang={lang}/>}
     </> : <p>{t.empty}</p>}
     <small>{t.scope}</small>
   </div>
@@ -329,7 +359,7 @@ function linkedChoice(report:ScheduleReport, ride:string):Choice|undefined {
   if (from!==to) return {line:JSON.stringify([agency,route]),dates:pairs[0].join('/'),from,to,at}
 }
 
-export function BoardingCheck({report,lang,ride,sample}:Props & {ride?:string,sample?:string}) {
+export function BoardingCheck({report,lang,ride,sample,checker}:Props & {ride?:string,sample?:string}) {
   const id = useId()
   const t = words[lang]
   const [state,update] = useState(()=>{
@@ -349,7 +379,7 @@ export function BoardingCheck({report,lang,ride,sample}:Props & {ride?:string,sa
       if (selected) update({report,open:true,choice:selected})
     }}/>
     <div id={id} hidden={!open}>
-      {open && <Form report={report} lang={lang} choice={choice} sample={sample} set={next=>update({report,open:true,choice:next})}/>}
+      {open && <Form report={report} lang={lang} choice={choice} sample={sample} checker={checker} set={next=>update({report,open:true,choice:next})}/>}
     </div>
   </section>
 }

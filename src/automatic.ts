@@ -166,8 +166,12 @@ export async function prepareAutomatic(input:ScheduleReport):Promise<AutomaticCh
     if(q.agency!==agency||q.route!==route||q.oldDate!==oldDate||q.newDate!==newDate||
       !Number.isInteger(q.at)||q.at%60!==0||q.at<18000||q.at>=82800)
       return {...out,reason:'scope'}
-    if(base.dispute||calendarIssue(q,base))return out
     const a=station(q.from),b=station(q.to)
+    if(base.dispute||calendarIssue(q,base)){
+      // Let the reader reopen a disputed boarding by its physical stops.
+      // The veto still takes precedence over every positive journey check.
+      return a&&b&&a.id!==b.id?{...out,originId:a.id,destinationId:b.id}:out
+    }
     if(!a||!b||a.id===b.id)return {...out,reason:'identity'}
     const mapped={...q,from:a.name,to:b.name}
     const changed=a.name!==q.from||b.name!==q.to
