@@ -8,6 +8,7 @@ import study from '../validation/holiday26/result.json' with {type:'json'}
 import timetable from '../validation/holiday26/timetable.json' with {type:'json'}
 import branch from '../validation/scale/branch.json' with {type:'json'}
 import five from '../validation/departures/line5.json' with {type:'json'}
+import withheld from '../validation/departures/withheld.json' with {type:'json'}
 import residual from '../validation/scale/residual.json' with {type:'json'}
 
 // Independent of the files used to implement the veto. The first run may lack
@@ -74,6 +75,31 @@ test('all 325 directed pairs on the disputed line 5 journey stay silent on all s
     }
   }
   assert.equal(count,1950)
+})
+
+test('every disputed clock and short turn blocks decisions, alternatives, saves and previews',()=>{
+  assert.equal(withheld.length,12)
+  for(const entry of withheld)for(const date of entry.dates)for(const target of entry.to)for(const time of entry.times){
+    const [hour,minute]=time.split(':').map(Number)
+    const q=sameDay({agency:entry.agency,route:entry.route,from:entry.from.names[0],to:target.names[0],at:hour*3600+minute*60},date)
+    const ids={originId:entry.from.id,destinationId:target.id}
+    for(const decision of ['warn','quiet']){
+      const raw=answer(ids,q.at,decision)
+      const held=checkedAdvice(q,raw)
+      assert.equal(held.decision,'held')
+      assert.equal(held.dispute.id,entry.id)
+      assert.equal(held.dispute.minute,time)
+      assert.equal(held.dispute.kind,entry.route==='4'?'endpoint':'clock')
+      assert.equal(checkedAdvice({...q,at:q.at-600},{...raw,later:q.at}).decision,'held')
+      assert.equal(checkedAdvice({...q,at:q.at+600},{...raw,earlier:q.at}).decision,'held')
+      assert.equal(journeyFrom(q,raw),null)
+      assert.deepEqual(preview(null,saved(q,ids,date),'local',finding(date,raw),now),blocked)
+      assert.equal(disputeFor(q,{...raw,originId:'A',destinationId:'B'}).id,entry.id)
+      assert.equal(disputeFor({...q,agency:'Other'},raw),null)
+      assert.equal(disputeFor(sameDay(q,'2027-01-15'),raw),null)
+      assert.equal(disputeFor({...q,at:q.at+120},raw),null)
+    }
+  }
 })
 
 test('boarding restrictions and different original minutes never produce a preview',()=>{

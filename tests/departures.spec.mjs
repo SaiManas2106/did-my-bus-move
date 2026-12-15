@@ -16,10 +16,23 @@ test('the first mistake and follow-up are independently inspectable and download
   await expect(main.locator('.departure-lines>div')).toHaveCount(9)
   const [file]=await Promise.all([page.waitForEvent('download'),main.getByRole('button',{name:'Download results'}).click()])
   const contents=JSON.parse(await readFile(await file.path(),'utf8'))
-  for(const [key,name] of [['first','result'],['retest','retest']]){
+  for(const [key,name] of [['first','result'],['retest','retest'],['followup','followup']]){
     expect(contents[key]).toEqual(JSON.parse(await readFile('validation/departures/'+name+'.json','utf8')))
   }
   const filter=main.getByLabel('Result',{exact:true})
+  const {unresolved,added,outsideSupported}=contents.followup
+  expect(unresolved+added+outsideSupported).toBe(156)
+  await main.getByRole('button',{name:/Show unresolved questions/}).click()
+  await expect(filter).toBeFocused()
+  await expect(main.locator('.acc-tools small')).toHaveText(unresolved+' / 2011')
+  await expect(main.locator('.departure-more')).toContainText('Still unresolved')
+  await filter.selectOption('local')
+  await expect(main.locator('.acc-tools small')).toHaveText(added+' / 2011')
+  await expect(main.locator('.departure-more')).toContainText('Research only')
+  await filter.selectOption('outside')
+  await expect(main.locator('.acc-tools small')).toHaveText(outsideSupported+' / 2011')
+  await expect(main.locator('.departure-more')).toContainText('Skånetrafiken')
+  await expect(main.locator('.departure-more a')).toHaveAttribute('href',/EXTERNAL\.md$/)
   await filter.selectOption('error')
   await expect(main.locator('.acc-tools small')).toHaveText('1 / 2011')
   await expect(main.getByRole('button',{name:'Next departure'})).toBeDisabled()
@@ -53,6 +66,42 @@ test('bilingual evidence view works at narrow widths without relying on colour',
     }
     const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
     expect(audit.violations.map(v=>[v.id,v.nodes.map(n=>n.target)])).toEqual([])
+  }
+})
+
+test('one-minute mismatches stay open in the external control and show both clocks',async({page})=>{
+  for(const lang of ['en','sv']){
+    await page.goto('/?view=accuracy&case=D1950&lang='+lang)
+    const note=page.locator('.departure-more')
+    await expect(note).toContainText(lang==='en'?'Still unresolved':'Fortfarande oklart')
+    await expect(note).toContainText('Skånetrafiken')
+    await expect(note).toContainText(/17:24.*17:25/)
+    await expect(page.locator('.departure-outcomes .acc-chip').last()).toHaveText(lang==='en'?'Held':'Öppen')
+  }
+})
+
+test('a real line 2 import with conflicting minutes cannot display a warning or confirmation',async({page})=>{
+  const buffer=execFileSync('python',['-X','utf8','-c',`
+from validation.departures.predict import *
+paths=[HERE/'fixtures'/f'blekinge-{s}.zip' for s in FILES]
+print(compact(archive(paths,'2',DATES[0])[0]))
+`],{maxBuffer:24*1024*1024})
+  await page.goto('/?view=compare&lang=en')
+  const panel=page.locator('.boarding-check')
+  await expect(panel).toBeVisible()
+  await page.locator('input[type=file]').setInputFiles({name:'line-two.json',mimeType:'application/json',buffer})
+  await expect(page.getByRole('combobox',{name:'Choose a comparison'})).toHaveValue('file')
+  await panel.getByRole('button',{name:/^Check a departure/}).click()
+  const choose=(name,label)=>panel.getByRole('combobox',{name,exact:true}).selectOption({label})
+  await choose('From stop','Sturkövägen vägskäl E22')
+  await choose('To stop','Jämjö Parkvägen')
+  for(const [time,id] of [['15:21','D0962'],['16:02','D0966'],['16:22','D0968']]){
+    await choose('Old departure',time)
+    const result=panel.locator('.boarding-result')
+    await expect(result).toHaveAttribute('data-decision','held')
+    await expect(result.locator('[data-dispute]')).toContainText('differ by one minute')
+    await expect(result.locator('[data-dispute] a')).toHaveAttribute('href',url+'&case='+id)
+    await expect(panel.getByRole('button',{name:'Save journey',exact:true})).toHaveCount(0)
   }
 })
 

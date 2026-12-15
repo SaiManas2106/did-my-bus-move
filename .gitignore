@@ -33,6 +33,7 @@ __pycache__/
 !validation/scale/residual/blekinge-20261214.zip
 !validation/scale/residual/kronoberg-2026121[24].zip
 !validation/departures/fixtures/blekinge-2026121[24].zip
+!validation/departures/external/line562-2026121[24].zip
 !validation/remaining/fixtures/blekinge-????????.zip
 !validation/forward/fixtures/blekinge-????????.zip
 !validation/independent/fixtures/blekinge-????????.zip

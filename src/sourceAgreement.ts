@@ -5,8 +5,9 @@ import branch from '../validation/scale/branch.json' with {type:'json'}
 import airport from '../validation/remaining/airport.json' with {type:'json'}
 import short from '../validation/remaining/short.json' with {type:'json'}
 import lineFive from '../validation/departures/line5.json' with {type:'json'}
+import withheld from '../validation/departures/withheld.json' with {type:'json'}
 
-export type Dispute = {id:string, kind:'airport'|'short'|'late'|'gap'|'evening'|'restricted'|'minute', day:string, minute:string}
+export type Dispute = {id:string, kind:'airport'|'short'|'late'|'gap'|'evening'|'restricted'|'minute'|'clock'|'endpoint', day:string, minute:string}
 export type CheckedResult = BoardingResult & {dispute?:Dispute}
 const atMinute=(clock:string)=>Number(clock.slice(0,2))*60+Number(clock.slice(3))
 
@@ -61,6 +62,21 @@ export function disputeFor(query:BoardingQuery,raw:BoardingResult):Dispute|null 
   const result={...raw,originId:raw.originId?.trim()??null,destinationId:raw.destinationId?.trim()??null}
   const {originId:a,destinationId:b}=result
   const days=[q.oldDate,q.newDate],at=Math.floor(q.at/60)
+  // The printed minute may not be selectable in an imported report. Withhold
+  // both clocks on the disputed date and any proposed alternative at either
+  // time. Keep a missing result with no advice as originally recorded.
+  if(raw.decision==='warn'||raw.decision==='quiet'||raw.earlier!=null||raw.later!=null){
+    for(const entry of withheld){
+      if(entry.route!==route||normalize(entry.agency)!==label)continue
+      const day=days.find(d=>entry.dates.includes(d))
+      const minute=entry.times.find(t=>atMinute(t)===at)
+      if(!day||!minute)continue
+      const matches=(stop:typeof entry.from,id:string|null,name:string)=>
+        stop.id===id||stop.names.some(n=>normalize(n)===normalize(name))
+      if(matches(entry.from,a,q.from)&&entry.to.some(stop=>matches(stop,b,q.to)))
+        return {id:entry.id,kind:route==='4'?'endpoint':'clock',day,minute}
+    }
+  }
   if(q.agency==='Blekingetrafiken'&&q.route==='5'){
     const day=days.find(d=>lineFive.days.includes(d))
     if(day){

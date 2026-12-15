@@ -13,7 +13,7 @@ The [first score](result.json) covered 29 new line and stop pairs across seven e
 | Current checker after the safeguard | 723 | 35.95% | 614 | 109 | 0 | 0 | 1,288 |
 | Separate timetable review including those 723 | 1,855 | 92.24% | 1,528 | 327 | 0 | 0 | 156 |
 
-**The 95% target requires 1,911 verified answers.** The current checker falls short by 1,188. Even the follow-up review falls short by 56. Both later rows reuse the first sample after seeing its outcome. Neither provides an independent estimate of future performance. No passenger alerts are enabled.
+**The 95% target requires 1,911 verified answers.** The current checker falls short by 1,188. The separate timetable review fell short by 56 before the additional investigation below. Both later rows reuse the first sample after seeing its outcome. Neither provides an independent estimate of future performance. No passenger alerts are enabled.
 
 The [disputed departure](READINGS.md) affects D1629, D1721, D1829 and D1921. The first run already withheld three of them. The safeguard also checks intermediate stops and suggested alternatives. Open **Historical accuracy → New Year test** to inspect the [English](../../examples/New-Year-en.png) or [Swedish](../../examples/New-Year-sv.png) view. Downloading the results preserves both original scores and both replays.
 
@@ -30,6 +30,24 @@ The [follow-up](retest.json) adds 842 answers after checking [stop identities an
 | Multiple possible trips | 4 |
 | Disputed evening trip | 4 |
 | Partial journey | 2 |
+
+## Follow-up on all 156 holds
+
+The [first review](https://github.com/SaiManas2106/did-my-bus-move/commit/d512b16) was saved before merging the [case-by-case follow-up](followup.json). Comparing complete timetables from both releases supports **75 additional local answers**. The resulting 1,930 of 2,011 (95.97%) includes 1,602 changed and 328 retained minutes. This reaches 95% for retrospective timetable support only. No automatic answer was added. One bus can account for several questions, and the same archives can repeat an error.
+
+| Follow-up | Questions | Added within Blekingetrafiken | Other operator matches | Still disputed |
+| --- | ---: | ---: | ---: | ---: |
+| [Line 2](EARLY.md) | 5 | 2 | 0 | 3 |
+| [Line 4](EARLY.md) | 39 | 34 | 0 | 5 |
+| [Line 5](EVENING.md) | 43 | 39 | 0 | 4 |
+| [Line 562](EXTERNAL.md) | 69 | 0 | 65 | 4 |
+| Total | 156 | 75 | 65 | 16 |
+
+The 81 questions without support within Blekingetrafiken include 12 local disputes and all 69 external controls. Three original boarding times on line 2 differ by a minute. Five line 4 records appear to end early despite direct planner journeys. Four line 5 questions share the disputed 22:25. The 65 external matches belong to Skånetrafiken. The remaining four external questions share a single journey timed one minute later in both releases on both days.
+
+Use **Show unresolved questions** to inspect all 16 in the app. **Download results** exports the first test, review and follow-up separately. The [cross-check](followup.py) rejects any missing or duplicated question, an attempt to count an outside answer as local, a disagreement with the printed reference, or an attempt to clear the disputed line 5 service.
+
+The [source safeguards](../../src/sourceAgreement.ts) also cover what a rider can actually select in an import. At Sturkövägen the archive lists 15:21, 16:02 and 16:22, one minute earlier than the printed times under test. Selecting those three archive minutes in the unguarded comparison would produce two warnings and a confirmation. They are outside the scored questions. The checker now withholds both clock variants on the disputed day. It also checks the five short turns and the four external records. A source conflict can only remove advice. It cannot supply an answer or validate a stop identity.
 
 ## How to reproduce the evidence
 

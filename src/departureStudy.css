@@ -8,6 +8,12 @@
 .departure-outcomes>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:8px 0;gap:6px;border-bottom:1px solid var(--line);font-size:14px}
 .departure-study .acc-list button>span,.departure-study .acc-evidence{overflow-wrap:anywhere}
 .departure-study .acc-tools select{max-width:100%}
+.departure-audit,.departure-more{padding:14px 0;font-size:14px}
+.departure-more{padding:14px;background:#f3f6f7;border-radius:12px}
+.departure-audit p,.departure-more p{margin:5px 0 8px}
+.departure-audit button,.departure-more a{display:inline-flex;align-items:center;gap:4px;color:#075e58;font-size:14px;font-weight:700;min-height:32px}
+.departure-audit button{background:transparent;cursor:pointer;border:none;padding:0;text-align:left}
+.departure-audit button:hover,.departure-more a:hover{text-decoration:underline}
 @media(max-width:740px){
   .departure-metrics,.departure-lines{grid-template-columns:1fr}
   .departure-metrics>div{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 6px;padding:11px 13px}

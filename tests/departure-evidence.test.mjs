@@ -14,9 +14,9 @@ const input=JSON.parse(execFileSync('python',['-X','utf8','-c',`
 from validation.departures.predict import *
 verify(HERE / 'fixtures', FILES)
 paths=[HERE/'fixtures'/f'blekinge-{s}.zip' for s in FILES]
-print(compact([archive(paths,'1',DATES[0])[0],archive(paths,'5',DATES[1])[0],archive(paths,'4',DATES[1])[0]]))
+print(compact([archive(paths,'1',DATES[0])[0],archive(paths,'5',DATES[1])[0],archive(paths,'4',DATES[1])[0],archive(paths,'2',DATES[0])[0]]))
 `],{maxBuffer:24*1024*1024,encoding:'utf8'}))
-const [one,five,four]=input.map(v=>parseReport(v))
+const [one,five,four,two]=input.map(v=>parseReport(v))
 const sample=(group,id)=>scaleQuestion(group,group.cases.find(c=>c.id===id))
 
 test('the first line 5 warning remains observable but it cannot reach advice',()=>{
@@ -67,6 +67,20 @@ test('imported operator, line and ID formatting cannot revive the disputed warni
     [{...q,from:'Different origin'},{...raw,originId:'740023373'}],
     [{...q,to:'Different destination'},{...raw,destinationId:'740000001'}],
   ])assert.equal(checkedAdvice(query,data).dispute,undefined)
+})
+
+test('all three selectable earlier Sturkövägen minutes are withheld against the actual import',()=>{
+  for(const [id,decision] of [['D0962','warn'],['D0966','quiet'],['D0968','warn']]){
+    const printed=sample(result.groups[1],id)
+    const q={...printed,from:'Sturkövägen vägskäl E22',at:printed.at-60}
+    const raw=checkBoarding(two,q)
+    assert.equal(raw.decision,decision)
+    const held=checkedAdvice(q,raw)
+    assert.equal(held.decision,'held')
+    assert.equal(held.dispute.id,id)
+    assert.equal(held.earlier,null)
+    assert.equal(held.later,null)
+  }
 })
 
 test('a disputed duplicate prevents promotion even if a different minute was originally queried',()=>{

@@ -25,7 +25,7 @@ I ett [större test med 12 tidtabeller](validation/scale/README.md) kunde jag ve
 
 I [nyårstestet](validation/departures/README.md) fick jag **en falsk varning av 724 svar på 2 011 nya frågor**. Den tillgänglighetsanpassade söndagstidtabellen visar [22:25 på linje 5](examples/New-Year-sv.png) från Karlskrona centrum. Resan saknas i reseplaneraren för den 1 januari. Hur ska anmärkning S tolkas den dagen?
 
-Prototypen ger nu inget råd om den omstridda turen. Vid omtestet stämde alla 723 svar med jämförelseunderlaget. En separat granskning av samma frågor gav stöd för 1 855 svar (92,24 %). Båda resultaten ligger under målet på 95 %. Därför föreslår jag enbart ett internt försök.
+Prototypen ger nu inget råd om den omstridda turen. Vid omtestet stämde alla 723 svar med jämförelseunderlaget. En separat granskning och [uppföljning](validation/departures/README.md#follow-up-on-all-156-holds) av samma frågor gav stöd för 1 930 svar (95,97 %). Den automatiska kontrollen besvarade bara 35,95 % av frågorna. Därför föreslår jag enbart ett internt försök.
 
 ## Will I catch my usual bus?
 
@@ -62,7 +62,7 @@ A [larger test across 12 timetables](validation/scale/README.md) produced 978 ve
 
 The [New Year test](validation/departures/README.md) produced **one false warning among 724 answers to 2,011 new questions**. The accessible Sunday timetable includes the [22:25 from Karlskrona centrum on line 5](examples/New-Year-en.png). The planner omits it on 1 January. How does note S apply on New Year's Day?
 
-The prototype now withholds advice for that trip. On replay, all 723 answers agreed with the printed reference. A separate timetable review supported 1,855 answers (92.24%) on the same sample. Both fall short of the proposed 95% coverage target. I recommend an internal review before any passenger use.
+The prototype now withholds advice for that trip. On replay, all 723 answers agreed with the printed reference. A separate timetable review and [follow-up](validation/departures/README.md#follow-up-on-all-156-holds) supported 1,930 answers (95.97%) on the same sample. Automatic coverage was only 35.95%, well below the proposed 95% target. I recommend an internal review before any passenger use.
 
 ### Walk through the prototype
 

@@ -4,6 +4,18 @@ import type {Language} from './schedule.ts'
 export function ConflictNote({issue,lang}:{issue:Dispute,lang:Language}){
   const en=lang==='en'
   const air=issue.kind==='airport'
+  if(issue.kind==='clock'||issue.kind==='endpoint'){
+    const endpoint=issue.kind==='endpoint'
+    return <aside className="boarding-proof" data-dispute={issue.id}>
+      <strong>{en?'Conflicting sources':'Motstridiga uppgifter'} · {issue.day} · {issue.minute}</strong>
+      <p>{endpoint?(en?'The planner shows a direct journey to Rödebyholm. A timetable record ends at Rödeby centrum. Confirm the destination with the operator.':
+        'Reseplaneraren visar en direktresa till Rödebyholm. En tur i trafikfilen slutar vid Rödeby centrum. Kontrollera målet med trafikföretaget.'):
+        (en?'The printed and archived times differ by one minute. Confirm the boarding time with the operator.':
+          'Den tryckta tiden och arkivtiden skiljer sig med en minut. Kontrollera avgångstiden med trafikföretaget.')}</p>
+      <a href={'/?view=accuracy&lang='+lang+'&study=departures&case='+issue.id}>
+        {en?'See the evidence':'Se underlaget'} · {issue.id}</a>
+    </aside>
+  }
   if(issue.kind==='evening'||issue.kind==='restricted'||issue.kind==='minute'){
     const evening=issue.kind==='evening'
     return <aside className="boarding-proof" data-dispute={issue.id}>
