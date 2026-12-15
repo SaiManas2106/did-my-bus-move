@@ -64,6 +64,30 @@ test('a late boarding explains the verified hours without offering advice',async
   }
 })
 
+test('importing a recognised or altered archive makes no requests, including for verifier scripts',async({page})=>{
+  const buffer=await readFile('public/comparisons/newyear4.json')
+  await page.goto('/?view=compare&lang=en')
+  await expect(page.locator('details').first()).toBeVisible()
+  await page.evaluate(()=>document.fonts.ready)
+  const requests=[]
+  page.on('request',req=>requests.push(req.url()))
+  const load=data=>page.locator('input[type=file]').setInputFiles({
+    name:'private-journey.json',mimeType:'application/json',buffer:data,
+  })
+  await page.context().setOffline(true)
+  try{
+    await load(buffer)
+    await expect(page.locator('.report-note')).toContainText('Complete line verified')
+    const changed=JSON.parse(buffer.toString())
+    changed.rows.find(r=>r.after).after.stopIds[1]='740999999'
+    await load(Buffer.from(JSON.stringify(changed)))
+    await expect(page.locator('.comparison [role=alert]')).toBeVisible()
+    await expect(page.locator('.report-note')).toHaveCount(0)
+    expect(page.url()).not.toContain('private')
+    expect(requests).toEqual([])
+  }finally{await page.context().setOffline(false)}
+})
+
 test('a modified archive loses its automated result, including after a genuine report was loaded',async({page})=>{
   const report=JSON.parse(await readFile('public/comparisons/newyear4.json','utf8'))
   await page.goto(archive+'en&case=D1555')

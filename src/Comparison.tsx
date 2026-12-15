@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ChevronDown, FileUp, GitCompareArrows, Search, ClipboardCheck } from 'lucide-react'
 import { QualityReview } from './QualityReview.tsx'
 import { BoardingCheck } from './BoardingCheck.tsx'
-import type {AutomaticChecker} from './automatic.ts'
+// Load the verifier with this view. Picking a private file must never trigger
+// a request, even for an application script served by our own preview.
+import {candidate,prepareAutomatic,type AutomaticChecker} from './automatic.ts'
 import { qualityText } from './qualityText.ts'
 import { clock } from './reviews.ts'
 import { monitorReport, parseMonitor } from './monitor.ts'
@@ -404,14 +406,11 @@ export function Comparison({lang,today,quality,setQuality}:{
       }
       const parsed=parseReport(raw)
       const selected=newYear.some(v=>v===choice)
-      if(selected||choice==='file'&&parsed.source==='archive'){
-        const {prepareAutomatic,candidate}=await import('./automatic.ts')
-        if(selected||candidate(parsed)){
-          if(selected&&choice!=='newyear'+parsed.rows[0]?.route)throw Error('Different line')
-          const check=await prepareAutomatic(parsed)
-          if(!check)throw Error('Unverified archive comparison')
-          if(serial.current===current)setChecker(()=>check)
-        }
+      if(selected||choice==='file'&&candidate(parsed)){
+        if(selected&&choice!=='newyear'+parsed.rows[0]?.route)throw Error('Different line')
+        const check=await prepareAutomatic(parsed)
+        if(!check)throw Error('Unverified archive comparison')
+        if(serial.current===current)setChecker(()=>check)
       }
       if (serial.current === current) setReport(parsed)
     } catch { if (serial.current === current) setFailed(true) }
