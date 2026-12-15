@@ -34,7 +34,7 @@ function regular(t:Side) {
   return true
 }
 
-function project(entries:Entry[],q:BoardingQuery,a:string,b:string):Projection|null {
+export function project(entries:Entry[],q:BoardingQuery,a:string,b:string):Projection|null {
   const ids=new Set<string>(), from=normalize(q.from), to=normalize(q.to)
   const groups=new Map<string,Entry[]>()
   for(const entry of entries){

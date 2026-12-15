@@ -4,7 +4,7 @@ import json
 
 from engine.gtfs import read_feed
 from validation.integrity import verify
-from .predict import HERE, FILES, AGENCY, record
+from .predict import HERE, FILES, AGENCY
 
 DAYS = ("20261220", "20261226", "20261227", "20270101", "20270103", "20270106")
 BEFORE = ("20261217", "20261218", "20261225", "20261231")
@@ -30,7 +30,7 @@ def branch(trips):
         t = stop.arrival if i == 25 else stop.departure
         if not stop.exact or t is None or t % 60 or (i < 25 and not stop.pickup):
             raise ValueError("Unexpected line 5 timing or access")
-        output.append([stop.stop_id, f"{t//3600:02}:{t//60%60:02}"])
+        output.append([stop.stop_id, f"{t//3600:02}:{t//60%60:02}", stop.name])
     return output
 
 
@@ -55,15 +55,19 @@ def derive():
     # physical stop. Neither estimate is evidence of an exact boarding.
     planner = json.loads((HERE / "reference_late.json").read_bytes())["path"]
     estimates = {}
-    for (sid, minute), (_, clock, estimated) in zip(paths[0], planner, strict=True):
+    labels = {}
+    for (sid, minute, national), (regional, clock, estimated) in zip(paths[0], planner, strict=True):
+        labels[sid] = list(dict.fromkeys([national, regional.split("|")[0]]))
+        if sid == "740011165":
+            labels[sid].append("Dalby")
         if minute == clock:
             continue
         minutes = lambda t: int(t[:2]) * 60 + int(t[3:])
         if not estimated or abs(minutes(minute)-minutes(clock)) != 1:
             raise ValueError("Check non-estimated stop or changed rounding")
         estimates[sid] = clock
-    return {"days": [date.fromisoformat(d).isoformat() for d in DAYS], "calls": paths[0],
-            "estimates": estimates}
+    return {"days": [date.fromisoformat(d).isoformat() for d in DAYS],
+            "calls": [call[:2] for call in paths[0]], "estimates": estimates, "labels": labels}
 
 
 def check():

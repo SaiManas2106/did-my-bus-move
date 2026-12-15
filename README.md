@@ -12,6 +12,14 @@ This independent project by [Sai Manas Masetty](https://github.com/SaiManas2106)
 
 [Guided demo in English](examples/Guided-demo-en.png) · [Swedish phone preview](examples/Guided-demo-sv.png) · [Pilot proposal in both languages](PROPOSAL.md)
 
+## A warning that failed the New Year test
+
+Open **Historical accuracy → New Year test** and select **D1921**. The printed Sunday timetable lists a 22:25 bus from Karlskrona centrum. The dated planner and two national files omit that journey on 1 January. This produced one false warning against the published reference in the [first test of 2,011 new questions](validation/departures/README.md). The app now withholds advice for the disputed trip, including intermediate boardings, alternatives, saved journeys and local previews. The original error stays visible. No notifications are sent.
+
+The current checker answered **723 of 2,011** questions with zero observed errors on replay. A separate review of those same questions supported **1,855 of 2,011 (92.24%)**. Both fall short of the 95% target. [Inspect the case in English](examples/New-Year-en.png) · [Granska på svenska](examples/New-Year-sv.png)
+
+For the [earlier 209 holds](validation/scale/README.md#follow-up-on-15-december), separate timetable checks support 158 more answers within Blekingetrafiken. A further 42 relate to a different operator. Nine remain unresolved. The original automated retest still covers 91.38%. The two studies ask different questions and must be reported separately.
+
 ## Try it locally
 
 Use Node.js 22.13+, npm and Python 3.11+ available as `python`. The engine uses the standard library. Run these commands from the repository root.

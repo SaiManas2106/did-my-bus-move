@@ -41,6 +41,13 @@ test('all 325 directed pairs on the disputed line 5 journey stay silent on all s
       const q={agency:'Blekingetrafiken',route:'5',from:'Stop A',to:'Stop B',at,oldDate:'2026-12-18',newDate:date}
       const ids={originId,destinationId}
       const raw=answer(ids,at,'warn')
+      for(const key of [0,1]){
+        const name=id=>(five.labels[id][key]??five.labels[id][0]).normalize('NFD')
+        const local={...q,from:name(originId),to:name(destinationId)}
+        const imported={...raw,originId:'platform A',destinationId:'platform B'}
+        assert.equal(checkedAdvice(local,imported).dispute?.id,'D1921')
+        assert.equal(disputeFor({...local,from:local.to,to:local.from},imported),null)
+      }
       for(const decision of ['warn','quiet']){
         const held=checkedAdvice(q,answer(ids,at,decision))
         assert.deepEqual(held.dispute,{day:date,id:'D1921',kind:'evening',minute})

@@ -1,5 +1,6 @@
 import type {BoardingQuery, BoardingResult} from './boarding.ts'
 import {calendarOptions} from './serviceCalendar.ts'
+import {normalize} from './stopIdentity.ts'
 import branch from '../validation/scale/branch.json' with {type:'json'}
 import airport from '../validation/remaining/airport.json' with {type:'json'}
 import short from '../validation/remaining/short.json' with {type:'json'}
@@ -48,22 +49,33 @@ function originalDispute(q:BoardingQuery, result:BoardingResult):Dispute|null {
   return null
 }
 
-export function disputeFor(q:BoardingQuery,result:BoardingResult):Dispute|null {
+// Imports can retain padding and casing from the source file. Recognise these
+// variants only to withhold advice. Never use them to establish a stop match,
+// change a stored identity, or alter the frozen evaluation.
+export function disputeFor(query:BoardingQuery,raw:BoardingResult):Dispute|null {
+  const label=normalize(query.agency)
+  const agency=label==='blekingetrafiken'?'Blekingetrafiken':
+    label==='länstrafiken kronoberg'?'Länstrafiken Kronoberg':query.agency
+  const route=query.route.trim().replace(/^0+(?=[1-9]\d*$)/,'')
+  const q={...query,agency,route}
+  const result={...raw,originId:raw.originId?.trim()??null,destinationId:raw.destinationId?.trim()??null}
   const {originId:a,destinationId:b}=result
   const days=[q.oldDate,q.newDate],at=Math.floor(q.at/60)
   if(q.agency==='Blekingetrafiken'&&q.route==='5'){
     const day=days.find(d=>lineFive.days.includes(d))
     if(day){
-      // The printed Dalby label may be unresolved before the ID lookup.
-      // A name can veto this exact question, never prove a connection.
-      if(!a&&at===1368&&q.from.trim().toLowerCase()==='dalby'&&q.to.trim().toLowerCase()==='nättraby hörnet')
-        return {id:'D1921',kind:'evening',day,minute:'22:48'}
-      const estimate=a?(lineFive.estimates as Record<string,string>)[a]:undefined
-      const start=lineFive.calls.findIndex(([id,time])=>id===a&&
-        (atMinute(time)===at||!!estimate&&atMinute(estimate)===at))
-      if(start>=0&&lineFive.calls.findIndex(([id])=>id===b)>start)
-        return {id:'D1921',kind:'evening',day,minute:atMinute(lineFive.calls[start][1])===at?
-          lineFive.calls[start][1]:estimate!}
+      // Imports may use platform identifiers or the planner's labels. Both
+      // endpoints, the downstream order and a disputed minute must match.
+      const labels:Record<string,string[]>=lineFive.labels
+      const estimates:Record<string,string>=lineFive.estimates
+      const from=normalize(q.from),to=normalize(q.to)
+      const named=(id:string,name:string)=>labels[id].some(s=>normalize(s)===name)
+      for(const [i,[id,time]] of lineFive.calls.entries()){
+        if(id!==a&&!named(id,from))continue
+        const minute=atMinute(time)===at?time:estimates[id]
+        if(minute&&atMinute(minute)===at&&lineFive.calls.slice(i+1).some(([end])=>end===b||named(end,to)))
+          return {id:'D1921',kind:'evening',day,minute}
+      }
     }
   }
   const day='2026-12-18'

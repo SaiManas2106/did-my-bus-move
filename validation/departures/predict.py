@@ -123,7 +123,7 @@ def archive(paths, route, dates):
     return report, None
 
 
-def predict(inputs):
+def predict(inputs, *, review=False):
     paths = [HERE / "fixtures" / f"blekinge-{s}.zip" for s in FILES]
     answers, batches, keys = {}, [], []
     with TemporaryDirectory() as work:
@@ -133,15 +133,18 @@ def predict(inputs):
                 continue
             report, issue = archive(paths, g["route"], g["dates"])
             if issue:
+                details = ({"guarded": "held", "method": "original", "initialReason": issue} if review
+                           else {"trial": "held", "why": issue, "translated": None})
                 answers[i] = [{"id": q["id"], "answer": "held", "reason": issue,
-                               "trial": "held", "why": issue, "translated": None} for q in g["questions"]]
+                               **details} for q in g["questions"]]
                 continue
             path = Path(work) / f"{i}.json"
             write_report(report, path)
             keys.append(i)
             questions = [{k: q[k] for k in ("id", "from", "to", "time")} for q in g["questions"]]
             batches.append({"file": str(path), "route": g["route"], "dates": g["dates"], "questions": questions})
-        proc = subprocess.run(["node", "--experimental-strip-types", str(HERE / "predict.mjs")],
+        script = HERE / ("retest.mjs" if review else "predict.mjs")
+        proc = subprocess.run(["node", "--experimental-strip-types", str(script)],
                               input=json.dumps(batches).encode(), stdout=subprocess.PIPE,
                               timeout=240, check=True)
         answers.update(zip(keys, json.loads(proc.stdout), strict=True))

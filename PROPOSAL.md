@@ -1,6 +1,6 @@
 # Hinner jag med min vanliga buss?
 
-**Förslag till Blekingetrafiken från Sai Manas Masetty** · 14 december 2026 · [English](#will-i-catch-my-usual-bus)
+**Förslag till Blekingetrafiken från Sai Manas Masetty** · 15 december 2026 · [English](#will-i-catch-my-usual-bus)
 
 På lördag den 19 december går bussen på linje 150 från Kallinge torg kl. **06:00 i stället för 06:08**. Resenären behöver få veta vilken dag ändringen gäller för den egna resan. Jag har byggt en fristående prototyp som jämför avgången mellan två hållplatser på två valda datum.
 
@@ -21,11 +21,15 @@ Jag granskade sedan de [18 återstående frågorna](validation/remaining/README.
 
 I ett [nytt test på linje 3 och 6](validation/unseen/README.md) stämde alla 280 svar med tidtabellen för 111 turer. I ett separat kontrollprov på linje 630 saknades först 14 svar. Efter kontroll av hållplatsnamnen kunde alla 14 tider bekräftas. [Se ett exempel](examples/New-pairs-sv.png).
 
-I ett [större test med 12 tidtabeller](validation/scale/README.md) kunde jag verifiera **978 av 2 424 svar** i första körningen. Efter kontroller av hållplatser och färdriktning gav ett omtest på samma frågor **2 215 svar (91,38 %)**. Alla dessa stämde med jämförelseunderlaget. Fem osäkra varningar hölls tillbaka. Täckningen ligger under målet på 95 %. För [linje 8 den 19 december](validation/scale/EIGHT.md) saknades dagtrafik i tre arkivutgåvor medan reseplaneraren visade alla 47 turer i urvalet. Vilken källa bör styra när uppgifterna skiljer sig?
+I ett [större test med 12 tidtabeller](validation/scale/README.md) kunde jag verifiera 978 av 2 424 svar i första körningen och 2 215 (91,38 %) i ett omtest. Separat granskning gav stöd för ytterligare 158 svar, varav 93 gäller [linje 8](validation/scale/RECOVERY.md). Fyra arkivutgåvor saknade dagtrafik den 19 december. Reseplaneraren visade alla 47 utvalda turer.
+
+I [nyårstestet](validation/departures/README.md) fick jag **en falsk varning av 724 svar på 2 011 nya frågor**. Den tillgänglighetsanpassade söndagstidtabellen visar [22:25 på linje 5](examples/New-Year-sv.png) från Karlskrona centrum. Resan saknas i reseplaneraren för den 1 januari. Hur ska anmärkning S tolkas den dagen?
+
+Prototypen ger nu inget råd om den omstridda turen. Vid omtestet stämde alla 723 svar med jämförelseunderlaget. En separat granskning av samma frågor gav stöd för 1 855 svar (92,24 %). Båda resultaten ligger under målet på 95 %. Därför föreslår jag enbart ett internt försök.
 
 ## Will I catch my usual bus?
 
-**An independent proposal by [Sai Manas Masetty](https://github.com/SaiManas2106)** · 14 December 2026
+**An independent proposal by [Sai Manas Masetty](https://github.com/SaiManas2106)** · 15 December 2026
 
 A passenger reaching Kallinge torg for the usual Saturday 06:08 on line 150 could be eight minutes late on 19 December. The new bus leaves at **06:00**. My prototype checks the rider’s boarding stop, destination and travel day, so they can see which journey changes and when.
 
@@ -52,7 +56,13 @@ I then reviewed [18 outstanding questions](validation/remaining/README.md). Chec
 
 In a [new test on lines 3 and 6](validation/unseen/README.md), all 280 answers matched the timetable across 111 trips. The [first run](examples/New-pairs-en.png) left all 14 supplementary controls on line 630 unanswered. Checking stop names separately confirmed those 14 retained minutes. I would like to repeat the test on routes and dates selected with your team.
 
-A [larger test across 12 timetables](validation/scale/README.md) produced 978 verified answers to 2,424 questions. After checking station names, directions and duplicate records, a retest on the same questions verified 2,215 answers (91.38%). All agreed with the reference. Five uncertain warnings were withheld. Coverage is still below the 95% target. The [line 8 example](validation/scale/EIGHT.md) illustrates the value of a review with your team. Three archive editions omit daytime service on 19 December. Your planner listed all 47 selected journeys. Which source should govern when the records differ?
+A [larger test across 12 timetables](validation/scale/README.md) produced 978 verified answers to 2,424 questions. A retest verified 2,215 answers (91.38%). Separate timetable checks supported another 158, including 93 for [line 8](validation/scale/RECOVERY.md). Four archive editions omit daytime service on 19 December. Your planner listed all 47 selected journeys.
+
+### A warning I would like to check with you
+
+The [New Year test](validation/departures/README.md) produced **one false warning among 724 answers to 2,011 new questions**. The accessible Sunday timetable includes the [22:25 from Karlskrona centrum on line 5](examples/New-Year-en.png). The planner omits it on 1 January. How does note S apply on New Year's Day?
+
+The prototype now withholds advice for that trip. On replay, all 723 answers agreed with the printed reference. A separate timetable review supported 1,855 answers (92.24%) on the same sample. Both fall short of the proposed 95% coverage target. I recommend an internal review before any passenger use.
 
 ### Walk through the prototype
 
