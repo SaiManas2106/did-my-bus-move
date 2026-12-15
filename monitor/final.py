@@ -4,7 +4,7 @@ from datetime import datetime
 from .assessment import assess
 from .lag import publication_lag
 from .opportunities import project_opportunities
-from .run import PILOT_END
+from .run import PILOT_END, next_due, stockholm_time
 from .store import HISTORY
 from .transition import PILOT, seconds
 from .verification import verified_week
@@ -70,6 +70,35 @@ def _outcome(primary, proof, before):
     return "unverified"
 
 
+def retry_history(events, day, departure):
+    """Derive the nominal retry from an actual failure, never an assumed attempt.
+
+    All supported intervals retry after 30 minutes. Use the immediately
+    following completion, including failures and manual checks. Neither its
+    start time nor the reason for a gap can be recovered from this history.
+    """
+    start = datetime.fromisoformat(day + "T00:00:00+01:00")
+    cutoff = datetime.fromisoformat(day + "T" + departure + ":00+01:00")
+    rows = []
+    for i, event in enumerate(events):
+        if event["status"] != "failed":
+            continue
+        at = stockholm_time(datetime.fromisoformat(event["checked"]))
+        if not start <= at < cutoff:
+            continue
+        due = stockholm_time(next_due(event, 60))
+        following = events[i - 1] if i else None  # newest first
+        after = stockholm_time(datetime.fromisoformat(following["checked"])) if following else None
+        if after and after < at:
+            raise ValueError("Invalid completion order")
+        rows.append({"failedAt": at.isoformat(), "issue": event["issue"], "due": due.isoformat(),
+                     "dueBeforeDeparture": due < cutoff,
+                     "nextCompletion": after.isoformat() if after else None,
+                     "nextStatus": following["status"] if following else None,
+                     "nextBeforeDeparture": after < cutoff if after else None})
+    return rows[::-1]
+
+
 def _rows(data, week, verified, forecasts):
     assessment = assess(week)
     events = {e["id"]: e for e in data["events"]}
@@ -93,6 +122,7 @@ def _rows(data, week, verified, forecasts):
             "attemptsBefore": split, "attemptsLater": len(checks)-split,
             "verifiedBefore": proof["beforeCount"], "verifiedLater": proof["laterCount"],
             "lastBefore": before, "lastLater": later, "nominal": forecast["nominal"],
+            "retries": retry_history(data["events"], target["date"], target["departure"]),
         })
     return sorted(output, key=lambda row: (row["date"], row["departure"]))
 
@@ -169,4 +199,12 @@ def readable_final(report):
         lines.append(f"{row['date']} · Line {row['route']} · {row['from']} → {row['to']}"
                      f" · {row['departure']}–{row['arrival']} · {row['window']} · {row['state']}")
         lines.append(f"  Last before · {_detail(row['lastBefore'])} · Last at or after · {_detail(row['lastLater'])}")
+        for retry in row["retries"]:
+            due = "before departure" if retry["dueBeforeDeparture"] else "at or after departure"
+            following = (f"{retry['nextCompletion']} ({retry['nextStatus']})" if retry["nextCompletion"]
+                         else "none recorded")
+            lines.append(f"  Failed {retry['failedAt']} ({retry['issue']}) · retry due {retry['due']} ({due})"
+                         f" · next recorded completion {following}")
+    if any(row["retries"] for row in report["rows"]):
+        lines.append("A retry time is an estimate. A gap between completions cannot establish its cause.")
     return "\n".join(lines + report["limitations"])

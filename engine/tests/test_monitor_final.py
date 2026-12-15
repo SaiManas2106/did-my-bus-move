@@ -105,6 +105,36 @@ class FinalWeek(unittest.TestCase):
         self.assertTrue(all(r["lastBefore"]["secondsToDeparture"] > 0 for r in complete["rows"]))
         self.assertEqual(self.report()["summary"], complete["summary"])
 
+    def test_missing_retry_and_late_completion_do_not_create_timely_evidence(self):
+        observe(self.store, "2026-12-14T01:10:00Z", None)
+        first = self.report("2026-12-14T01:13:00Z")["rows"][0]["retries"][0]
+        self.assertEqual(first["due"], "2026-12-14T02:40:00+01:00")
+        self.assertTrue(first["dueBeforeDeparture"])
+        self.assertIsNone(first["nextCompletion"])
+        self.assertIsNone(first["nextBeforeDeparture"])
+        observe(self.store, CUTOFF, self.payload)
+        report = self.report()
+        retry, = report["rows"][0]["retries"]
+        self.assertEqual(retry["nextCompletion"], "2026-12-14T05:28:00+01:00")
+        self.assertFalse(retry["nextBeforeDeparture"])
+        self.assertEqual(report["rows"][0]["state"], "late")
+        self.assertEqual(report["summary"]["timelyVerified"], 0)
+        self.assertIn("next recorded completion 2026-12-14T05:28", readable_final(report))
+
+    def test_repeated_failures_respect_service_midnight_and_separate_weekend_cutoffs(self):
+        for at in ("2026-12-19T22:59:59Z", "2026-12-19T23:00:00Z", "2026-12-20T03:46:00Z"):
+            observe(self.store, at, None)
+        observe(self.store, "2026-12-20T04:20:00Z", self.payload)
+        early, late = self.report()["rows"][-2:]
+        first, retry = early["retries"]
+        self.assertEqual(first["nextStatus"], "failed")
+        self.assertTrue(first["nextBeforeDeparture"])
+        self.assertFalse(retry["dueBeforeDeparture"])
+        self.assertFalse(retry["nextBeforeDeparture"])
+        self.assertTrue(late["retries"][1]["dueBeforeDeparture"])
+        self.assertTrue(late["retries"][1]["nextBeforeDeparture"])
+        self.assertEqual((early["state"], late["state"]), ("late", "verified"))
+
     def test_exact_weekend_cutoff_is_late_for_one_line_and_timely_for_the_other(self):
         observe(self.store, "2026-12-20T04:16:00Z", self.payload)
         report = self.report()

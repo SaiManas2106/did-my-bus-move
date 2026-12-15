@@ -4,7 +4,7 @@ import { type MonitorData } from './monitor.ts'
 import { dateLabel, type Language } from './schedule.ts'
 import { checkedPilotWeek } from './Transition.ts'
 import { checkedAssessment, type Assessment, type AssessmentRow } from './TransitionAssessment.ts'
-import { clockReview } from './TransitionClock.ts'
+import { clockReview, retryNotes } from './TransitionClock.ts'
 import { VerificationPanel, VerificationDetail, useVerification, verificationText } from './VerificationPanel.tsx'
 
 const copy={
@@ -159,6 +159,7 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
   const lateCount=live?.filter(r=>r.state==='late').length??0
   const reviewCount=rows.length-onTime-lateCount-awaiting-provisional
   const summaries=assessment?.rows.map(r=>describe(r,lang,stamp))
+  const retries=rows.map(row=>retryNotes(data.events,row,lang,stamp))
   const source=assessment?.latestSource
   const latest=source?[t.checkTime,stamp(assessment?.lastCheck??null),t[source.state],t.accepted+' '+(source.version??'—'),
     t.listed+' '+(source.published??'—')].join(' · '):t.checkTime+' · '+t.unseen
@@ -171,6 +172,7 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
       t.file+' · '+(baseline?t[baseline.evidence.results[i].outcome]:t.none),
       t.asOf+' · '+t[assessment.rows[i].verdict],...summaries[i].facts,
       ...summaries[i].readings.map(parts=>parts.join(' · ')),
+      ...retries[i],
     ]),
     ...(verification?verificationText(verification,lang):[]),
   ].join('\n')+'\n':null
@@ -223,6 +225,7 @@ export default function TransitionReview({data,lang}:{data:MonitorData,lang:Lang
             {summary&&<div className="day-evidence">
               {status&&<div>{t.attempts} · {t.early} {status.beforeAttempts} · {t.cutoff} {status.laterAttempts}</div>}
               {summary.facts.map(line=><div key={line}>{line}</div>)}
+              {retries[i].map((line,j)=><div className="retry-note" key={j}>{line}</div>)}
               {summary.readings.map((parts,k)=><div className="day-reading" key={k}>
                 <b>{parts[0]} · {parts[1]}</b><span>{parts[2]}</span><span>{parts[3]}</span>
               </div>)}

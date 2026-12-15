@@ -1,5 +1,7 @@
 # Timetable monitor
 
+When a travel-day check fails before boarding, the local weekly view and its text download show the nominal retry and the next recorded completion. The same details are in each row of `npm run monitor:final` and in the JSON `retries` array. The watcher's standard retry is 30 minutes after failure. The following record can be another failure or a manual check. It cannot reveal when polling started, whether the machine slept or why there was a gap. A completion exactly at departure is late. Each weekend departure has its own cutoff.
+
 The [guided demo](PROPOSAL.md) shows a summary of the local 14–20 December checks. The [verification record](monitor/VERIFICATION.md) keeps missed travel windows separate from later checks, including failed attempts. A successful download after departure cannot repair a missed window.
 
 **What changed between two published timetable files for the exact same travel dates?** A change can affect a stop in the middle of a journey even when the bus leaves its origin at the same time. This tool tracks the public archive, checks the data and lets a reviewer follow a change to the original trips.
