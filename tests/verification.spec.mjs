@@ -119,6 +119,12 @@ with TemporaryDirectory() as folder:
         await expect(panel.locator('[data-verification=pending]')).toHaveCount(2)
         expect(summary).toContain('2026-12-19 · 1 · 05:16 → 05:48 · '+missed)
         expect(summary).toContain('2026-12-19 · 150 · 06:00 → 06:43 · '+unavailable)
+        const retry=lang==='en'?'Retry due':'Planerat nytt försök'
+        const rows=panel.locator('.week-row')
+        await expect(rows.nth(5).locator('.retry-note').first()).toContainText(retry)
+        await expect(rows.nth(5).locator('.retry-note').first()).toContainText('06:00:00')
+        await expect(rows.nth(7).locator('.retry-note')).toHaveCount(0)
+        expect(summary).toContain(retry)
       }
     }
   }

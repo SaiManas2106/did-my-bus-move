@@ -1,6 +1,6 @@
 import {checkBoarding, type BoardingQuery} from './boarding.ts'
 import {calendarIssue} from './serviceCalendar.ts'
-import {checkedAdvice} from './sourceAgreement.ts'
+import {scaleEvidence} from './sourceAgreement.ts'
 import {resolvedQuery} from './scaleStops.ts'
 import {proveMinute} from './scaleProof.ts'
 import type {ScheduleReport} from './report.ts'
@@ -22,7 +22,7 @@ export function followUp(report:ScheduleReport,q:BoardingQuery) {
   const translated=original.reason==='unknown_stop'?resolvedQuery(report,q):null
   const query=translated??q
   const raw=translated?checkBoarding(report,query):original
-  const safe=checkedAdvice(query,raw)
+  const safe=scaleEvidence(query,raw)
   const blocked=safe.dispute||calendarIssue(query,safe)
   const proof=!blocked && safe.decision==='held' && (safe.reason==='partial'||safe.reason==='uncertain')
     ?proveMinute(report,query,safe):null

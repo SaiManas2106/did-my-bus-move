@@ -7,6 +7,8 @@ import { monitorReport, parseMonitor } from '../src/monitor.ts'
 import study from '../validation/holiday26/result.json' with {type:'json'}
 import timetable from '../validation/holiday26/timetable.json' with {type:'json'}
 import branch from '../validation/scale/branch.json' with {type:'json'}
+import five from '../validation/departures/line5.json' with {type:'json'}
+import residual from '../validation/scale/residual.json' with {type:'json'}
 
 // Independent of the files used to implement the veto. The first run may lack
 // stop IDs, so join the printed questions to the later verified IDs by case.
@@ -27,6 +29,62 @@ const now=Date.parse('2026-12-10T09:00:00Z') // Before both controls and the dis
 const sameDay=(q,date)=>({...q,oldDate:date,newDate:date})
 const saved=({agency,route,from,to,at},ids,date)=>({agency,route,from,to,at,...ids,weekday:new Date(date).getUTCDay()})
 const blocked={state:'blocked',draft:null}
+
+test('all 325 directed pairs on the disputed line 5 journey stay silent on all six dates',()=>{
+  assert.equal(five.calls.length,26)
+  assert.deepEqual(five.days,['2026-12-20','2026-12-26','2026-12-27','2027-01-01','2027-01-03','2027-01-06'])
+  let count=0
+  for(const date of five.days)for(const [i,[originId,minute]] of five.calls.entries()){
+    const [h,m]=minute.split(':').map(Number)
+    const at=h*3600+m*60
+    for(const [destinationId] of five.calls.slice(i+1)){
+      const q={agency:'Blekingetrafiken',route:'5',from:'Stop A',to:'Stop B',at,oldDate:'2026-12-18',newDate:date}
+      const ids={originId,destinationId}
+      const raw=answer(ids,at,'warn')
+      for(const decision of ['warn','quiet']){
+        const held=checkedAdvice(q,answer(ids,at,decision))
+        assert.deepEqual(held.dispute,{day:date,id:'D1921',kind:'evening',minute})
+        assert.equal(held.decision,'held')
+        assert.equal(held.reason,'plannerConflict')
+        for(const k of ['earlier','later','oldId','newId','split'])assert.equal(held[k],null)
+      }
+      assert.equal(disputeFor(q,{...raw,originId:destinationId,destinationId:originId}),null)
+      assert.equal(disputeFor({...q,oldDate:date,newDate:'2026-12-25'},raw).kind,'evening')
+      assert.equal(disputeFor({...q,at:at+59},raw).kind,'evening')
+      if(five.estimates[originId]){
+        const [h,m]=five.estimates[originId].split(':').map(Number)
+        const alternate={...q,at:h*3600+m*60}
+        assert.equal(disputeFor(alternate,raw).minute,five.estimates[originId])
+        assert.equal(checkedAdvice(alternate,raw).decision,'held')
+      }
+      for(const other of [{newDate:'2026-12-25'},{newDate:'2026-12-31'},{at:at-120},{agency:'Other'},{route:'15'}])
+        assert.equal(disputeFor({...q,...other},raw),null)
+      assert.equal(checkedAdvice({...q,at:at+300},{...raw,earlier:at}).decision,'held')
+      assert.equal(checkedAdvice({...q,at:at-300},{...raw,later:at}).decision,'held')
+      assert.equal(journeyFrom(sameDay(q,date),raw),null)
+      assert.deepEqual(preview(null,saved(q,ids,date),'local',finding(date,raw),now),blocked)
+      count++
+    }
+  }
+  assert.equal(count,1950)
+})
+
+test('boarding restrictions and different original minutes never produce a preview',()=>{
+  const pending=residual.cases.filter(c=>c.answer==='held'&&c.reason!=='footnote')
+  assert.deepEqual(pending.map(c=>c.id),['S1687','S1727','S1738','S1740'])
+  for(const {id,route,originId,destinationId,scope} of pending){
+    const date='2026-12-18',at=(id==='S1687'?1047:id==='S1727'?475:350)*60
+    const q={agency:scope==='external'?'Länstrafiken Kronoberg':'Blekingetrafiken',route,
+      from:'Origin',to:'Destination',at,oldDate:date,newDate:date}
+    const raw=answer({originId,destinationId},at,'warn')
+    assert.equal(disputeFor(q,raw).id,id)
+    assert.equal(checkedAdvice(q,raw).decision,'held')
+    assert.equal(journeyFrom(q,raw),null)
+    assert.deepEqual(preview(null,saved(q,{originId,destinationId},date),'local',finding(date,raw),now),blocked)
+    assert.equal(disputeFor({...q,agency:'Other'},raw),null)
+    assert.equal(disputeFor({...q,at:at+60},raw),null)
+  }
+})
 
 test('four-day line 8 gap blocks definitive imports, previews and nearby options',()=>{
   const ids={originId:'740031849',destinationId:'740024365'}

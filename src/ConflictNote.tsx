@@ -4,6 +4,20 @@ import type {Language} from './schedule.ts'
 export function ConflictNote({issue,lang}:{issue:Dispute,lang:Language}){
   const en=lang==='en'
   const air=issue.kind==='airport'
+  if(issue.kind==='evening'||issue.kind==='restricted'||issue.kind==='minute'){
+    const evening=issue.kind==='evening'
+    return <aside className="boarding-proof" data-dispute={issue.id}>
+      <strong>{en?'Conflicting sources':'Motstridiga uppgifter'} · {issue.day} · {issue.minute}</strong>
+      <p>{evening?(en?'The Sunday timetable lists the 22:25 from Karlskrona centrum. The dated planner and timetable files disagree. Check this journey with the operator.':
+        'Söndagstabellen visar 22:25 från Karlskrona centrum. Reseplaneraren och trafikfilerna för resdagen ger ett annat besked. Kontrollera resan med trafikföretaget.'):
+        issue.kind==='restricted'?(en?'The timetable files do not allow boarding at this stop on this trip. Check with the operator.':
+          'Trafikfilerna tillåter inte påstigning vid hållplatsen på den här turen. Kontrollera med trafikföretaget.'):
+        (en?'The printed and dated departure times at Tingsryd differ. Confirm the time before travelling.':
+          'Den tryckta tiden i Tingsryd skiljer sig från tiden för resdagen. Kontrollera tiden före resan.')}</p>
+      <a href={'/?view=accuracy&lang='+lang+'&study='+(evening?'departures':'scale')+'&case='+issue.id}>
+        {en?'See the evidence':'Se underlaget'} · {issue.id}</a>
+    </aside>
+  }
   if(issue.kind==='gap')return <aside className="boarding-proof" data-dispute="gap">
     <strong>{en?'Line 8 · incomplete timetable':'Linje 8 · ofullständig tidtabell'} · {issue.day}</strong>
     <p>{en?'The files omit daytime service, but the planner shows departures. Check your journey with the operator.':

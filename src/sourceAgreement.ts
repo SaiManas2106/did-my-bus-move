@@ -3,19 +3,20 @@ import {calendarOptions} from './serviceCalendar.ts'
 import branch from '../validation/scale/branch.json' with {type:'json'}
 import airport from '../validation/remaining/airport.json' with {type:'json'}
 import short from '../validation/remaining/short.json' with {type:'json'}
+import lineFive from '../validation/departures/line5.json' with {type:'json'}
 
-export type Dispute = {id:string, kind:'airport'|'short'|'late'|'gap', day:string, minute:string}
+export type Dispute = {id:string, kind:'airport'|'short'|'late'|'gap'|'evening'|'restricted'|'minute', day:string, minute:string}
 export type CheckedResult = BoardingResult & {dispute?:Dispute}
 const atMinute=(clock:string)=>Number(clock.slice(0,2))*60+Number(clock.slice(3))
 
 // A veto only. The boarding checker must have resolved the two physical stops.
 // A matching minute at a platform, on a different route or in the opposite
 // direction is never evidence for this specific journey.
-export function disputeFor(q:BoardingQuery, result:BoardingResult):Dispute|null {
+function originalDispute(q:BoardingQuery, result:BoardingResult):Dispute|null {
   const {originId:a,destinationId:b}=result
   const days=[q.oldDate,q.newDate]
   const at=Math.floor(q.at/60)
-  // Three editions omit the entire daytime service across every line 8
+  // Four editions omit the entire daytime service across every line 8
   // variant. Do not let an apparently decisive import turn this into advice.
   // Leave existing missing or held records intact for the research replay.
   if(q.agency==='Blekingetrafiken' && q.route==='8' && at>=300 && at<1380 &&
@@ -47,24 +48,71 @@ export function disputeFor(q:BoardingQuery, result:BoardingResult):Dispute|null 
   return null
 }
 
-export function sourceConflict(q:BoardingQuery, result:BoardingResult){
-  const primary=disputeFor(q,result)
+export function disputeFor(q:BoardingQuery,result:BoardingResult):Dispute|null {
+  const {originId:a,destinationId:b}=result
+  const days=[q.oldDate,q.newDate],at=Math.floor(q.at/60)
+  if(q.agency==='Blekingetrafiken'&&q.route==='5'){
+    const day=days.find(d=>lineFive.days.includes(d))
+    if(day){
+      // The printed Dalby label may be unresolved before the ID lookup.
+      // A name can veto this exact question, never prove a connection.
+      if(!a&&at===1368&&q.from.trim().toLowerCase()==='dalby'&&q.to.trim().toLowerCase()==='nättraby hörnet')
+        return {id:'D1921',kind:'evening',day,minute:'22:48'}
+      const estimate=a?(lineFive.estimates as Record<string,string>)[a]:undefined
+      const start=lineFive.calls.findIndex(([id,time])=>id===a&&
+        (atMinute(time)===at||!!estimate&&atMinute(estimate)===at))
+      if(start>=0&&lineFive.calls.findIndex(([id])=>id===b)>start)
+        return {id:'D1921',kind:'evening',day,minute:atMinute(lineFive.calls[start][1])===at?
+          lineFive.calls[start][1]:estimate!}
+    }
+  }
+  const day='2026-12-18'
+  if(days.includes(day)){
+    if(q.agency==='Blekingetrafiken'&&q.route==='174'&&a==='740010195'&&b==='740010909'&&at===1047)
+      return {id:'S1687',kind:'restricted',day,minute:'17:27'}
+    if(q.agency==='Länstrafiken Kronoberg'&&q.route==='240'){
+      if(a==='740000152'&&b==='740000385'&&at===475)
+        return {id:'S1727',kind:'restricted',day,minute:'07:55'}
+      if(a==='740000385'&&at===350&&(b==='740001015'||b==='740000069'))
+        return {id:b==='740001015'?'S1738':'S1740',kind:'minute',day,minute:'05:50'}
+    }
+  }
+  return originalDispute(q,result)
+}
+
+function findConflict(q:BoardingQuery,result:BoardingResult,check:typeof disputeFor){
+  const primary=check(q,result)
   if(primary) return primary
   for(const at of [result.earlier,result.later]){
     if(at===null) continue
-    const option=disputeFor({...q,oldDate:q.newDate,at},result)
+    const option=check({...q,oldDate:q.newDate,at},result)
     if(option) return option
   }
   return null
 }
 
+export function sourceConflict(q:BoardingQuery,result:BoardingResult){
+  return findConflict(q,result,disputeFor)
+}
+
+// Only the frozen research comparison imports this. Keep its original errors observable.
+export function scaleEvidence(q:BoardingQuery,raw:BoardingResult){
+  return review(q,raw,originalDispute)
+}
+
 // Saved trips, imported comparisons and preview drafts share this boundary.
 // Do not carry any suggestion, trip claim or supporting path into a hold.
 export function checkedAdvice(q:BoardingQuery, raw:BoardingResult):CheckedResult {
+  return review(q,raw,disputeFor)
+}
+
+function review(q:BoardingQuery,raw:BoardingResult,check:typeof disputeFor):CheckedResult {
   const result=calendarOptions(q,raw)
-  const dispute=sourceConflict(q,result)
+  const dispute=findConflict(q,result,check)
   if(!dispute) return result
-  return {decision:'held',reason:dispute.kind==='gap'?'coverage':dispute.kind==='late'?'plannerConflict':dispute.kind==='airport'?'estimatedStop':'driverAgreement',
+  const reason=dispute.kind==='gap'?'coverage':dispute.kind==='airport'?'estimatedStop':
+    dispute.kind==='short'?'driverAgreement':dispute.kind==='restricted'?'access':'plannerConflict'
+  return {decision:'held',reason,
     dispute,earlier:null,later:null,split:null,mapping:result.mapping,
     originId:result.originId,destinationId:result.destinationId,
     oldId:null,newId:null,anchors:0,sameMinute:0}
