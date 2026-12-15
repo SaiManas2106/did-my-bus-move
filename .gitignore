@@ -30,6 +30,9 @@ __pycache__/
 !validation/holdout26/fixtures/blekinge-????????.zip
 !validation/holiday26/fixtures/blekinge-????????.zip
 !validation/scale/fixtures/blekinge-????????.zip
+!validation/scale/residual/blekinge-20261214.zip
+!validation/scale/residual/kronoberg-2026121[24].zip
+!validation/departures/fixtures/blekinge-2026121[24].zip
 !validation/remaining/fixtures/blekinge-????????.zip
 !validation/forward/fixtures/blekinge-????????.zip
 !validation/independent/fixtures/blekinge-????????.zip
