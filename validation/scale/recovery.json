@@ -1,0 +1,415 @@
+{
+  "format": "line-8-review/1",
+  "dates": [
+    "2026-12-19",
+    "2026-12-26"
+  ],
+  "route": "8",
+  "checked": "2026-12-15",
+  "passengerAlerts": false,
+  "firstScoreChanges": 0,
+  "retestChanges": 0,
+  "sources": {
+    "national": {
+      "20261206": "1eb22be876bab90fa00861b902b10610427ebc5305b81d60bbb6b8e4ce9e27d4",
+      "20261209": "0cab5142567f86b00976c8fc9bcb3e0abba9e82a1a73447b1a093b71a26b8821",
+      "20261212": "a57e94feb7da7c9b0a42ecbe1afb692b844492448a4e16f74171ba9d34803d74",
+      "20261214": "e6ddf9bb23db47ae21ee6c4ad9643bead3c6f5b170938d072bff727ac5257bac"
+    },
+    "projection": "96a6fb86b3fa31b76f3ef610a5e4ef166ac2d7f2eb175d11830f057c5225fdb1",
+    "regional": "a71844a7b12938740ad094c8cb1729c2b4d630f2b533280683b59f1d2955f341",
+    "prior": "8cba096acab74857a04cec85a7458d2d5b64e620af3c17155bf6d2c145559fae",
+    "planner": "f4a9ce0a3995e4650f137d3d4304af8b10b251c778e822ab535e18f001ed0377",
+    "reference": "e9a20b6767ee12e5cd11d9f4a443a507afc24f55b0592ee7a6bb620ca5a50911"
+  },
+  "platformChecks": {
+    "Karlskrona centrum": 14,
+    "Hästö": 28,
+    "Kyrkogården": 14,
+    "Sjukhuset huvudentrén": 28
+  },
+  "regionalTimepoint": "0",
+  "summary": {
+    "questions": 93,
+    "answered": 93,
+    "same": 56,
+    "changed": 37,
+    "held": 0,
+    "falseWarnings": 0,
+    "falseConfirmations": 0
+  },
+  "cases": [
+    {
+      "id": "S1568",
+      "answer": "same"
+    },
+    {
+      "id": "S1569",
+      "answer": "same"
+    },
+    {
+      "id": "S1570",
+      "answer": "same"
+    },
+    {
+      "id": "S1571",
+      "answer": "changed"
+    },
+    {
+      "id": "S1572",
+      "answer": "same"
+    },
+    {
+      "id": "S1573",
+      "answer": "changed"
+    },
+    {
+      "id": "S1574",
+      "answer": "same"
+    },
+    {
+      "id": "S1575",
+      "answer": "changed"
+    },
+    {
+      "id": "S1576",
+      "answer": "same"
+    },
+    {
+      "id": "S1577",
+      "answer": "changed"
+    },
+    {
+      "id": "S1578",
+      "answer": "same"
+    },
+    {
+      "id": "S1579",
+      "answer": "changed"
+    },
+    {
+      "id": "S1580",
+      "answer": "same"
+    },
+    {
+      "id": "S1581",
+      "answer": "changed"
+    },
+    {
+      "id": "S1582",
+      "answer": "same"
+    },
+    {
+      "id": "S1583",
+      "answer": "changed"
+    },
+    {
+      "id": "S1584",
+      "answer": "same"
+    },
+    {
+      "id": "S1585",
+      "answer": "changed"
+    },
+    {
+      "id": "S1586",
+      "answer": "same"
+    },
+    {
+      "id": "S1587",
+      "answer": "same"
+    },
+    {
+      "id": "S1588",
+      "answer": "same"
+    },
+    {
+      "id": "S1589",
+      "answer": "same"
+    },
+    {
+      "id": "S1590",
+      "answer": "changed"
+    },
+    {
+      "id": "S1591",
+      "answer": "changed"
+    },
+    {
+      "id": "S1592",
+      "answer": "same"
+    },
+    {
+      "id": "S1593",
+      "answer": "same"
+    },
+    {
+      "id": "S1594",
+      "answer": "changed"
+    },
+    {
+      "id": "S1595",
+      "answer": "same"
+    },
+    {
+      "id": "S1596",
+      "answer": "changed"
+    },
+    {
+      "id": "S1597",
+      "answer": "same"
+    },
+    {
+      "id": "S1598",
+      "answer": "changed"
+    },
+    {
+      "id": "S1599",
+      "answer": "same"
+    },
+    {
+      "id": "S1600",
+      "answer": "changed"
+    },
+    {
+      "id": "S1601",
+      "answer": "same"
+    },
+    {
+      "id": "S1602",
+      "answer": "changed"
+    },
+    {
+      "id": "S1603",
+      "answer": "same"
+    },
+    {
+      "id": "S1604",
+      "answer": "changed"
+    },
+    {
+      "id": "S1605",
+      "answer": "same"
+    },
+    {
+      "id": "S1606",
+      "answer": "changed"
+    },
+    {
+      "id": "S1607",
+      "answer": "same"
+    },
+    {
+      "id": "S1608",
+      "answer": "changed"
+    },
+    {
+      "id": "S1609",
+      "answer": "same"
+    },
+    {
+      "id": "S1610",
+      "answer": "same"
+    },
+    {
+      "id": "S1611",
+      "answer": "same"
+    },
+    {
+      "id": "S1612",
+      "answer": "same"
+    },
+    {
+      "id": "S1613",
+      "answer": "same"
+    },
+    {
+      "id": "S1614",
+      "answer": "changed"
+    },
+    {
+      "id": "S1615",
+      "answer": "same"
+    },
+    {
+      "id": "S1616",
+      "answer": "same"
+    },
+    {
+      "id": "S1617",
+      "answer": "changed"
+    },
+    {
+      "id": "S1618",
+      "answer": "same"
+    },
+    {
+      "id": "S1619",
+      "answer": "changed"
+    },
+    {
+      "id": "S1620",
+      "answer": "same"
+    },
+    {
+      "id": "S1621",
+      "answer": "changed"
+    },
+    {
+      "id": "S1622",
+      "answer": "same"
+    },
+    {
+      "id": "S1623",
+      "answer": "changed"
+    },
+    {
+      "id": "S1624",
+      "answer": "same"
+    },
+    {
+      "id": "S1625",
+      "answer": "changed"
+    },
+    {
+      "id": "S1626",
+      "answer": "same"
+    },
+    {
+      "id": "S1627",
+      "answer": "changed"
+    },
+    {
+      "id": "S1628",
+      "answer": "same"
+    },
+    {
+      "id": "S1629",
+      "answer": "changed"
+    },
+    {
+      "id": "S1630",
+      "answer": "same"
+    },
+    {
+      "id": "S1631",
+      "answer": "changed"
+    },
+    {
+      "id": "S1632",
+      "answer": "same"
+    },
+    {
+      "id": "S1633",
+      "answer": "same"
+    },
+    {
+      "id": "S1634",
+      "answer": "same"
+    },
+    {
+      "id": "S1635",
+      "answer": "same"
+    },
+    {
+      "id": "S1636",
+      "answer": "same"
+    },
+    {
+      "id": "S1637",
+      "answer": "changed"
+    },
+    {
+      "id": "S1638",
+      "answer": "same"
+    },
+    {
+      "id": "S1639",
+      "answer": "same"
+    },
+    {
+      "id": "S1640",
+      "answer": "changed"
+    },
+    {
+      "id": "S1641",
+      "answer": "same"
+    },
+    {
+      "id": "S1642",
+      "answer": "changed"
+    },
+    {
+      "id": "S1643",
+      "answer": "same"
+    },
+    {
+      "id": "S1644",
+      "answer": "changed"
+    },
+    {
+      "id": "S1645",
+      "answer": "same"
+    },
+    {
+      "id": "S1646",
+      "answer": "changed"
+    },
+    {
+      "id": "S1647",
+      "answer": "same"
+    },
+    {
+      "id": "S1648",
+      "answer": "changed"
+    },
+    {
+      "id": "S1649",
+      "answer": "same"
+    },
+    {
+      "id": "S1650",
+      "answer": "changed"
+    },
+    {
+      "id": "S1651",
+      "answer": "same"
+    },
+    {
+      "id": "S1652",
+      "answer": "changed"
+    },
+    {
+      "id": "S1653",
+      "answer": "same"
+    },
+    {
+      "id": "S1654",
+      "answer": "changed"
+    },
+    {
+      "id": "S1655",
+      "answer": "same"
+    },
+    {
+      "id": "S1656",
+      "answer": "same"
+    },
+    {
+      "id": "S1657",
+      "answer": "same"
+    },
+    {
+      "id": "S1658",
+      "answer": "same"
+    },
+    {
+      "id": "S1659",
+      "answer": "same"
+    },
+    {
+      "id": "S1660",
+      "answer": "changed"
+    }
+  ]
+}

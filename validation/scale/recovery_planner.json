@@ -1,0 +1,914 @@
+{
+  "format": "line-8-planner/1",
+  "planner": "https://www.etiscloud.net/blekingeRP/querypage_adv.aspx",
+  "checked": "2026-12-15",
+  "line": "8",
+  "stations": {
+    "Hästö": "Hästö|10001091",
+    "Sjukhuset huvudentrén": "Sjukhuset huvudentrén Karlskrona|10001072",
+    "Kyrkogården": "Kyrkogården Karlskrona|10001073",
+    "Karlskrona centrum": "Karlskrona centrum Parkgatan|10001601"
+  },
+  "patterns": [
+    {
+      "from": "Hästö",
+      "to": "Sjukhuset huvudentrén",
+      "bays": "A A",
+      "headsign": "Centrum Långö",
+      "calls": [
+        [
+          "10001091",
+          0,
+          false
+        ],
+        [
+          "10001090",
+          0,
+          true
+        ],
+        [
+          "10001089",
+          1,
+          true
+        ],
+        [
+          "10001936",
+          2,
+          true
+        ],
+        [
+          "10001072",
+          5,
+          false
+        ]
+      ]
+    },
+    {
+      "from": "Karlskrona centrum",
+      "to": "Hästö",
+      "bays": "A A",
+      "headsign": "Hästö via Sjukhuset huvudentrén",
+      "calls": [
+        [
+          "10001601",
+          0,
+          false
+        ],
+        [
+          "10001600",
+          1,
+          true
+        ],
+        [
+          "10001937",
+          2,
+          true
+        ],
+        [
+          "10001134",
+          4,
+          true
+        ],
+        [
+          "10001135",
+          4,
+          true
+        ],
+        [
+          "10001073",
+          7,
+          false
+        ],
+        [
+          "10001072",
+          8,
+          false
+        ],
+        [
+          "10001074",
+          9,
+          true
+        ],
+        [
+          "10001036",
+          9,
+          true
+        ],
+        [
+          "10001073",
+          9,
+          true
+        ],
+        [
+          "10001936",
+          10,
+          true
+        ],
+        [
+          "10001089",
+          11,
+          true
+        ],
+        [
+          "10001090",
+          11,
+          true
+        ],
+        [
+          "10001091",
+          13,
+          false
+        ]
+      ]
+    },
+    {
+      "from": "Karlskrona centrum",
+      "to": "Kyrkogården",
+      "bays": "A B",
+      "headsign": "Hästö via Sjukhuset huvudentrén",
+      "calls": [
+        [
+          "10001601",
+          0,
+          false
+        ],
+        [
+          "10001600",
+          1,
+          true
+        ],
+        [
+          "10001937",
+          2,
+          true
+        ],
+        [
+          "10001134",
+          4,
+          true
+        ],
+        [
+          "10001135",
+          4,
+          true
+        ],
+        [
+          "10001073",
+          7,
+          false
+        ]
+      ]
+    },
+    {
+      "from": "Kyrkogården",
+      "to": "Sjukhuset huvudentrén",
+      "bays": "B A",
+      "headsign": "Hästö",
+      "calls": [
+        [
+          "10001073",
+          0,
+          false
+        ],
+        [
+          "10001072",
+          1,
+          false
+        ]
+      ]
+    },
+    {
+      "from": "Sjukhuset huvudentrén",
+      "to": "Hästö",
+      "bays": "A A",
+      "headsign": "Hästö",
+      "calls": [
+        [
+          "10001072",
+          0,
+          false
+        ],
+        [
+          "10001074",
+          1,
+          true
+        ],
+        [
+          "10001036",
+          1,
+          true
+        ],
+        [
+          "10001073",
+          1,
+          true
+        ],
+        [
+          "10001936",
+          2,
+          true
+        ],
+        [
+          "10001089",
+          3,
+          true
+        ],
+        [
+          "10001090",
+          3,
+          true
+        ],
+        [
+          "10001091",
+          5,
+          false
+        ]
+      ]
+    }
+  ],
+  "searches": [
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "08:07",
+      [
+        "08:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "09:07",
+      [
+        "09:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "09:37",
+      [
+        "09:38"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "10:07",
+      [
+        "10:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "10:37",
+      [
+        "10:38"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "11:07",
+      [
+        "11:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "11:37",
+      [
+        "11:38"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "12:07",
+      [
+        "12:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "12:37",
+      [
+        "12:38"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "13:07",
+      [
+        "13:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "13:37",
+      [
+        "13:38"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "14:07",
+      [
+        "14:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "14:37",
+      [
+        "14:38"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "15:07",
+      [
+        "15:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "15:37",
+      [
+        "15:38"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "16:07",
+      [
+        "16:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "16:37",
+      [
+        "16:38"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "17:07",
+      [
+        "17:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "18:07",
+      [
+        "18:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "19:07",
+      [
+        "19:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "20:07",
+      [
+        "20:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "21:07",
+      [
+        "21:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "22:07",
+      [
+        "22:08"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "09:14",
+      [
+        "08:15",
+        "09:15",
+        "09:45"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "10:44",
+      [
+        "10:15",
+        "10:45",
+        "11:15"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "12:14",
+      [
+        "11:45",
+        "12:15",
+        "12:45"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "13:44",
+      [
+        "13:15",
+        "13:45",
+        "14:15"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "15:14",
+      [
+        "14:45",
+        "15:15",
+        "15:45"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "16:44",
+      [
+        "16:15",
+        "16:45",
+        "17:15"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "19:14",
+      [
+        "18:15",
+        "19:15",
+        "20:15"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "22:14",
+      [
+        "21:15",
+        "22:15"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "09:15",
+      [
+        "08:16",
+        "09:16",
+        "09:46",
+        "10:16"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "11:15",
+      [
+        "10:46",
+        "11:16",
+        "11:46",
+        "12:16"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "13:15",
+      [
+        "12:46",
+        "13:16",
+        "13:46",
+        "14:16"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "15:15",
+      [
+        "14:46",
+        "15:16",
+        "15:46",
+        "16:16"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "17:15",
+      [
+        "16:46",
+        "17:16",
+        "18:16",
+        "19:16"
+      ]
+    ],
+    [
+      "2026-12-19",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "21:15",
+      [
+        "20:16",
+        "21:16",
+        "22:16"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Hästö",
+      "Sjukhuset huvudentrén",
+      "08:29",
+      [
+        "07:30",
+        "08:30",
+        "09:30",
+        "10:30"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Hästö",
+      "Sjukhuset huvudentrén",
+      "12:29",
+      [
+        "11:30",
+        "12:30",
+        "13:30",
+        "14:30"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Hästö",
+      "Sjukhuset huvudentrén",
+      "16:29",
+      [
+        "15:30",
+        "16:30",
+        "17:30",
+        "18:30"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Hästö",
+      "Sjukhuset huvudentrén",
+      "20:29",
+      [
+        "19:30",
+        "20:30"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Hästö",
+      "09:07",
+      [
+        "08:08",
+        "09:08",
+        "10:08",
+        "11:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Hästö",
+      "13:07",
+      [
+        "12:08",
+        "13:08",
+        "14:08",
+        "15:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Hästö",
+      "17:07",
+      [
+        "16:08",
+        "17:08",
+        "18:08",
+        "19:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Hästö",
+      "21:07",
+      [
+        "20:08",
+        "21:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "08:07",
+      [
+        "08:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "09:07",
+      [
+        "09:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "10:07",
+      [
+        "10:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "11:07",
+      [
+        "11:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "12:07",
+      [
+        "12:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "13:07",
+      [
+        "13:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "14:07",
+      [
+        "14:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "15:07",
+      [
+        "15:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "16:07",
+      [
+        "16:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "17:07",
+      [
+        "17:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "18:07",
+      [
+        "18:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "19:07",
+      [
+        "19:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "20:07",
+      [
+        "20:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Karlskrona centrum",
+      "Kyrkogården",
+      "21:07",
+      [
+        "21:08"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "09:14",
+      [
+        "08:15",
+        "09:15",
+        "10:15"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "12:14",
+      [
+        "11:15",
+        "12:15",
+        "13:15"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "15:14",
+      [
+        "14:15",
+        "15:15",
+        "16:15"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "18:14",
+      [
+        "17:15",
+        "18:15",
+        "19:15"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Kyrkogården",
+      "Sjukhuset huvudentrén",
+      "21:14",
+      [
+        "20:15",
+        "21:15"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "09:15",
+      [
+        "08:16",
+        "09:16",
+        "10:16",
+        "11:16"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "13:15",
+      [
+        "12:16",
+        "13:16",
+        "14:16",
+        "15:16"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "17:15",
+      [
+        "16:16",
+        "17:16",
+        "18:16",
+        "19:16"
+      ]
+    ],
+    [
+      "2026-12-26",
+      "Sjukhuset huvudentrén",
+      "Hästö",
+      "21:15",
+      [
+        "20:16",
+        "21:16"
+      ]
+    ]
+  ]
+}

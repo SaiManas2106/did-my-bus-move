@@ -6,6 +6,7 @@ import {scalePath,readScale,followUp,scaleQuestion} from './scaleStudy.ts'
 import type original from '../validation/scale/result.json'
 import packed from '../validation/scale/display.json'
 import second from '../validation/scale/retest.json'
+import review from '../validation/scale/review.json'
 import './holidayStudy.css'
 import './forward.css'
 import './scaleStudy.css'
@@ -15,15 +16,54 @@ const first={...packed.data,groups:packed.data.groups.map(g=>({...g,cases:g.case
 const guide='https://github.com/SaiManas2106/did-my-bus-move/blob/main/validation/scale/'
 const external={target:'_blank',rel:'noopener noreferrer'}
 const changes=new Map(second.changes.map(r=>[r.id,r]))
+const findings=new Map(review.cases.map(r=>[r.id,r]))
+type Finding=typeof review.cases[number]
+type Scope='study'|'external'|'unresolved'
+const scopes:Record<Scope,(finding:Finding)=>boolean>={
+  study:f=>!f.external&&f.answer!=='held',
+  external:f=>f.external,
+  unresolved:f=>f.answer==='held',
+}
+const other=review.external.changed+review.external.same
 const rows=first.groups.flatMap((group,i)=>group.cases.map(c=>{
   const update=changes.get(c.id)
   const answer=update?.answer??(c.decision==='quiet'?'same':c.decision==='warn'?'changed':'held')
-  return {i,group,c,answer,update}
+  return {i,group,c,answer,update,finding:findings.get(c.id)}
 }))
 type Row=typeof rows[number]
 const url=(lang:Language,id:string)=>'/?view=accuracy&lang='+lang+'&study=scale'+(id?'&case='+encodeURIComponent(id):'')
 const clean=(s:string)=>s.normalize('NFC').trim().toLowerCase()
 const requested=new URLSearchParams(location.search).get('case')??''
+
+function ReviewNote({finding,lang}:{finding:Finding,lang:Language}){
+  const tr=(en:string,sv:string)=>lang==='en'?en:sv
+  const notes:Record<string,string>={
+    planner:tr('Direct planner searches confirm the original boarding. Four national editions and the planner agree on the later timetable.',
+      'Direktsökningar i reseplaneraren bekräftar den ursprungliga avgången. Fyra nationella utgåvor och reseplaneraren stämmer överens för det senare datumet.'),
+    reverseOnly:tr('The bus at this minute on the later date has already passed the destination.',
+      'Bussen vid samma minut på det senare datumet har redan passerat resmålet.'),
+    weekdayOnly:tr('The holiday follows the Sunday timetable. The operator lists no Sunday service for this journey.',
+      'På helgdagen gäller söndagstidtabellen. Trafikföretaget anger att resan saknar söndagstrafik.'),
+    eveningOnly:tr('The later timetable shows evening service only. The morning minute is absent.',
+      'Den senare tidtabellen visar bara kvällstrafik. Morgonavgången saknas.'),
+    externalSchedule:tr('Two editions agree on this direct journey. It is excluded from Blekingetrafiken’s coverage.',
+      'Två utgåvor ger samma besked om direktresan. Den räknas inte in i Blekingetrafikens täckning.'),
+    originalMissing:tr('The original timetable shows 05:50 from Tingsryd. Both files and the planner show 05:55.',
+      'Den ursprungliga tidtabellen visar 05:50 från Tingsryd. Båda filerna och reseplaneraren visar 05:55.'),
+    boardingRestricted:tr('The files prohibit boarding here at the printed time. A listed call alone cannot confirm a journey.',
+      'Enligt filerna är påstigning inte tillåten här vid den tryckta tiden. En angiven hållplatstid räcker inte för att bekräfta en resa.'),
+    footnote:tr('All five questions about this departure remain open. No advice is issued.',
+      'Alla fem frågor om den här turen är fortfarande öppna. Inga råd ges.'),
+  }
+  const outcome=finding.answer==='held'?tr('Unresolved','Olöst'):finding.answer==='same'?
+    tr('Same minute','Samma minut'):tr('Minute missing','Avgångsminuten saknas')
+  return <div className="scale-note" data-reason={finding.reason} data-unresolved={finding.answer==='held'}>
+    <strong>{finding.external?tr('Kronoberg only','Endast Kronoberg'):tr('Follow-up','Uppföljning')} · {outcome}</strong>
+    <p>{notes[finding.reason]}</p>
+    <a href={guide+(finding.reason==='planner'?'RECOVERY':'RESIDUAL')+'.md'} {...external}>
+      {tr('Follow-up evidence','Underlag för uppföljningen')} <ArrowUpRight size={14} aria-hidden/></a>
+  </div>
+}
 
 function Replay({row,lang}:{row:Row,lang:Language}){
   const {group,c,i,update,answer}=row
@@ -69,8 +109,10 @@ export default function ScaleStudy({lang,save}:{lang:Language,save:(data:object,
   const [line,setLine]=useState('')
   const [term,setTerm]=useState('')
   const [filter,setFilter]=useState('')
+  const [scope,setScope]=useState<Scope|''>('')
   const [selected,select]=useState(requested)
-  const filtered=rows.filter(({group,c,answer,update})=>
+  const filtered=rows.filter(({group,c,answer,update,finding})=>
+    (!scope||(finding&&scopes[scope](finding)))&&
     (!line||group.route===line)&&(!filter||answer===filter||update?.method===filter)&&
     clean([c.id,c.from,c.to,c.time,group.area].join(' ')).includes(clean(term)))
   const index=selected?filtered.findIndex(({c})=>c.id===selected):0
@@ -82,13 +124,18 @@ export default function ScaleStudy({lang,save}:{lang:Language,save:(data:object,
     select(id)
     history.replaceState(null,'',url(lang,id))
   }
-  function reset(){setTerm('');setFilter('');setLine('');pick()}
+  function reset(next:Scope|''=''){setScope(next);setTerm('');setFilter('');setLine('');pick()}
   const date=(day:string)=>new Intl.DateTimeFormat(lang==='en'?'en-GB':'sv-SE',
     {timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(new Date(day))
   const status=(answer:string)=> <span className={'acc-chip '+(answer==='changed'?'hit':answer==='same'?'correctQuiet':'missing')}>
     {names[answer]}</span>
   const percent=(n:number)=>new Intl.NumberFormat(lang==='en'?'en-GB':'sv-SE',{maximumFractionDigits:2}).format(n)+'%'
   const title=tr('How many journeys could we check?','Hur många resor kunde vi kontrollera?')
+  const views:[Scope,string,string][]=[
+    ['study',tr('Additional answers','Fler svar'),String(review.added)],
+    ['external',tr('Kronoberg · line 240','Kronoberg · linje 240'),String(other+review.external.held)],
+    ['unresolved',tr('Unresolved in total','Olösta totalt'),String(review.unresolved)],
+  ]
   const methods:Record<string,string>={
     name:tr('Verified stop names','Kontrollerade hållplatsnamn'),
     proof:tr('Checked every direction and duplicate','Granskade båda riktningarna och dubbletter'),
@@ -121,12 +168,32 @@ export default function ScaleStudy({lang,save}:{lang:Language,save:(data:object,
         <a href={guide+'README.md'} {...external}>{tr('Method and results','Metod och resultat')}<ArrowUpRight size={14} aria-hidden/></a>
       </div>
     </section>
+    <section className="scale-review" aria-labelledby="review-title">
+      <div className="holiday-stats">
+        <h2 id="review-title">{tr('Separate review of','Separat granskning av')} {review.reviewed} {tr('held questions','öppna frågor')}</h2>
+        <button type="button" onClick={()=>save(review,'timetable-follow-up.json')}>
+          <ArrowDownToLine size={16} aria-hidden/>{tr('Download follow-up','Hämta uppföljning')}</button>
+      </div>
+      <p><strong>{review.supported} / {review.questions} · {percent(review.coverage)}</strong> {tr(
+        'have timetable support after checking additional sources. The automated retest stays at',
+        'har stöd i tidtabellerna efter granskning av fler källor. Det automatiska omtestet ligger kvar på')} {percent(score.coverage)}.</p>
+      <p>{review.held} {tr('remain outside Blekingetrafiken’s coverage or unconfirmed. A separate check of Kronoberg line 240 answered',
+        'frågor gäller en annan operatör eller saknar bekräftelse. En separat kontroll av Kronobergs linje 240 gav svar på')}{' '}
+        {other} / {other+review.external.held}. {tr('The nine unresolved questions include three on that line.',
+        'Tre av de nio olösta frågorna gäller den linjen.')}</p>
+      <div className="scale-views" role="group" aria-label={tr('Filter by follow-up','Filtrera efter uppföljning')}>
+        {views.map(([key,label,total])=><button type="button" key={key} aria-pressed={scope===key}
+          aria-controls="scale-results" onClick={()=>reset(scope===key?'':key)}>
+          <b>{total}</b>{label}</button>)}
+      </div>
+    </section>
     <div className="holiday-stats">
-      <p>{tr('Results after review','Resultat efter granskning')}</p>
+      {scope?<button type="button" onClick={()=>reset()}>{tr('Clear follow-up filter','Rensa uppföljningsfilter')}</button>:
+        <p>{tr('Automated retest results','Resultat från det automatiska omtestet')}</p>}
       <button type="button" onClick={()=>save({first,retest:second},'timetable-checks.json')}><ArrowDownToLine size={16} aria-hidden/>{tr('Download both tests','Hämta båda testerna')}</button>
     </div>
     <div className="acc-tools">
-      <h2>{tr('Boarding questions','Avgångsfrågor')} <small role="status">{filtered.length} / {rows.length}</small></h2>
+      <h2>{tr('Boarding questions','Avgångsfrågor')} <small role="status" id="scale-results">{filtered.length} / {rows.length}</small></h2>
       <select aria-label={tr('Line','Linje')} value={line} onChange={e=>{setLine(e.target.value);pick()}}>
         <option value="">{tr('All lines','Alla linjer')}</option>
         {[...new Set(first.groups.map(g=>g.route))].sort((a,b)=>Number(a)-Number(b)).map(k=><option key={k}>{k}</option>)}
@@ -151,7 +218,7 @@ export default function ScaleStudy({lang,save}:{lang:Language,save:(data:object,
       </div>
       <article className="acc-evidence" key={c.id}>
         <div className="acc-tagline"><a href={url(lang,c.id)}>{tr('Line','Linje')} {row.group.route} · {c.id} <Link2 size={15} aria-hidden/></a>
-          {status(row.answer)}</div>
+          <span className="scale-outcome">{tr('Retest','Omtest')} {status(row.answer)}</span></div>
         <h3>{c.from} → {c.to}</h3>
         <div className="acc-clocks">
           <div>{date(row.group.dates[0])}<strong>{c.time}</strong></div>
@@ -161,12 +228,13 @@ export default function ScaleStudy({lang,save}:{lang:Language,save:(data:object,
         {row.update&&<p><b>{methods[row.update.method]}</b></p>}
         {c.retained===null?<p>{tr('The 22:15 service has a holiday footnote. The printed Sunday column and the dated journey search do not establish the same service for 26 December.',
           'Turen kl. 22:15 har en helgnot. Söndagskolumnen och resesökningen ger olika besked för den 26 december.')}</p>:
-         row.group.route==='8'?<p>{tr('Three December editions omit daytime line 8 trips on 17–20 December. The planner lists service on the 19th. The missing records cannot establish a cancellation.',
-          'Tre decemberutgåvor saknar dagturer på linje 8 den 17–20 december. Reseplaneraren visar trafik den 19 december. Luckan visar inte att turen är inställd.')}</p>:
+         row.group.route==='8'?<p>{tr('Four December editions omit daytime line 8 trips on 17–20 December. The planner lists service on the 19th. The missing records cannot establish a cancellation.',
+          'Fyra decemberutgåvor saknar dagturer på linje 8 den 17–20 december. Reseplaneraren visar trafik den 19 december. Luckan visar inte att turen är inställd.')}</p>:
          row.answer==='held'&&<p>{c.reason==='emptyDay'?tr('No journeys on the later day in the selected file. A missing day cannot prove cancellation.',
            'Inga turer på den senare dagen i filen. En tom dag bevisar inte att turen är inställd.'):
           c.reason==='outsideAgency'?tr('The selected operator’s files contain no line 240.','Det valda trafikföretagets filer saknar linje 240.'):
           boardingExplanation(row.update?.reason??c.reason,lang)}</p>}
+        {row.finding&&<ReviewNote finding={row.finding} lang={lang}/>}
         <div className="holiday-links">
           <a href={row.group.source.url+'#page='+c.page} {...external}>{tr('Timetable','Tidtabell')} · {c.page}<ArrowUpRight size={14} aria-hidden/></a>
           {row.group.route==='8'&&<a href={guide+'EIGHT.md'} {...external}>{tr('Compare editions','Jämför utgåvor')}<ArrowUpRight size={14} aria-hidden/></a>}
@@ -176,6 +244,6 @@ export default function ScaleStudy({lang,save}:{lang:Language,save:(data:object,
         <Replay row={row} lang={lang}/>
       </article>
     </div>:<div className="holiday-empty"><p role="status">{tr('No matching journey','Ingen matchande resa')}</p>
-      <button type="button" onClick={reset}>{tr('Show all departures','Visa alla avgångar')}</button></div>}
+      <button type="button" onClick={()=>reset()}>{tr('Show all departures','Visa alla avgångar')}</button></div>}
   </div>
 }
