@@ -96,9 +96,22 @@ python -X utf8 -m monitor transition --review --pilot-windows --text
 python -X utf8 -m monitor.verification --pilot-windows --text
 ```
 
-With the computer awake, starts at 00:30 and 03:30 could both complete before 05:16. A different alignment, such as 02:45 and 05:45, gives just one chance. Processing time, a late publication or a failed check can still leave a window unverified. The dashboard shows the interval in effect now and a separate next check time. The watcher attempts one overdue poll after sleep and never fabricates past observations.
+With the computer awake, starts at 00:30 and 03:30 could both complete before 05:16. A different alignment, such as 02:45 and 05:45, gives just one regular chance. Processing time, a late publication or a failed check can still leave a window unverified. The dashboard shows the normal interval in effect now and a separate next check time. The watcher attempts one overdue poll after sleep and never fabricates past observations.
 
-**Retention matters.** At three-hour spacing the full 150-hour pilot has at most 50 regular starts. The rolling limit stays at 60 checks. Retries, extra manual checks or a shorter custom interval can displace earlier records. Export the private pilot week evidence before older observations expire. See the [clock and storage tests](engine/tests/test_pilot_windows.py).
+#### Recover an unconfirmed publication before departure
+
+The archive can be readable while the advertised edition is missing, older or newer. The travel-day check then lacks the required source agreement. With `--pilot-windows` the [watcher](monitor/run.py) can bring the next poll forward when both of these conditions hold.
+
+1. The accepted check started and finished on that Stockholm travel date, and its advertised edition does not match the archive.
+2. The regular start would leave 30 minutes or less before departure, or miss it entirely.
+
+The watcher aims for 45 minutes before departure. This allows for the existing 30-minute retry after a failed transfer and 15 minutes for processing. The poll must still start at least 60 minutes after the accepted check, before the regular start and strictly before boarding. Each departure permits at most one such acceleration. The two weekend departures have separate cutoffs. A restart uses the last real completion, and waking after a cutoff drops the expired opportunity. This adjustment runs inside the existing local process. No wake timer or scheduled task is installed.
+
+For example, consider a simulated Wednesday completion at 02:05:21 with a missing publication reading. The next regular start would be 05:05:21 for a 05:28 departure. The watcher instead targets 04:43. If that poll fails at 04:43, its retry becomes due at 05:13. Only an actual, qualifying completion can count. A successful file check with an aligned signal keeps the ordinary schedule. Rejected files and failed checks retain their existing handling.
+
+The private `--opportunities` and `--final` reports include `schedule.publicationRecheck` when an earlier poll is planned. It shows the current estimate, regular estimate and exclusive departure cutoff. Otherwise the field is null. The `retry` flag and each row's `retries` still refer only to failed checks. These projections do not show whether the watcher is running. Run `python -X utf8 -m unittest engine.tests.test_pilot_publication` to repeat the [offline recovery tests](engine/tests/test_pilot_publication.py).
+
+**Retention matters.** At three-hour spacing the full 150-hour pilot has at most 50 regular starts. With an unconfirmed publication at every check, the simulated watch had at most 53 starts across 180 whole-minute starting offsets. That simulation assumes immediate completions and no failed transfers or manual polls. The rolling limit stays at 60 checks. Retries, extra manual checks or a shorter custom interval can displace earlier records. Export the private pilot week evidence before older observations expire. See the [clock and storage tests](engine/tests/test_pilot_windows.py).
 
 ## Saved journeys
 
@@ -203,7 +216,7 @@ python -X utf8 -m monitor transition --opportunities --service-date 2026-12-19
 
 - **Read the source first.** The report shows the most recent check and keeps the last accepted edition and the last advertisement visible across failures. An edition date gap counts calendar days. See [publication timing](#measure-the-14-december-transition) for actual observations. Even a perfectly timed poll can fail to establish current service.
 - **Look for a window with one possible start.** Keep the computer awake with the local watcher running. A check must start on the travel date and finish before departure. A start at 05:16 misses the 05:16 departure but could still cover 06:00. If no start falls inside the window, the report shows the first estimate at or after departure.
-- **Recheck after a new observation.** The first estimate uses the last recorded completion, including the 30-minute retry after failure. Projections apply the configured interval and any temporary pilot cap assuming no further failures, no sleep and zero processing time. Each actual completion can shift later checks. If an estimate has already passed, check the local dashboard. This offline reader cannot tell whether the process is running. It suppresses projections until there is a new starting point.
+- **Recheck after a new observation.** The first estimate uses the last recorded completion, including the 30-minute retry after failure or an earlier [publication recheck](#recover-an-unconfirmed-publication-before-departure). Later projections apply the configured interval and any temporary pilot cap assuming aligned publications, no further failures, no sleep and zero processing time. Each actual completion can shift later checks. If an estimate has already passed, check the local dashboard. This offline reader cannot tell whether the process is running. It suppresses projections until there is a new starting point.
 
 The `pilot-opportunities/1` export keeps the [verified travel-day result](monitor/VERIFICATION.md) in `state` and estimates in `nominal`. All start and cutoff timestamps include Stockholm offsets. The nested `latestAdvertisement` uses the original UTC poll times. `firstMarginSeconds` is the time between the first estimated start and the exclusive departure cutoff. `distinctStartsInWindows` counts overlapping weekend checks once. A missing or overdue estimate gives an unknown count for remaining windows. The [tests](engine/tests/test_transition_opportunities.py) cover exact cutoffs, non-daily intervals, source failures, expired history and read-only operation.
 

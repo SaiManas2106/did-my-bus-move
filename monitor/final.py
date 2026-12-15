@@ -3,7 +3,7 @@ from datetime import datetime
 
 from .assessment import assess
 from .lag import publication_lag
-from .opportunities import project_opportunities
+from .opportunities import project_opportunities, recheck_note
 from .run import PILOT_END, next_due, stockholm_time
 from .store import HISTORY
 from .transition import PILOT, seconds
@@ -195,6 +195,7 @@ def readable_final(report):
         lines.append(f"Estimated next check · {schedule['estimatedNext'] or 'unknown'}"
                      f" · first in a remaining window {schedule['firstInWindow'] or 'none projected'}"
                      f" · interval {schedule['intervalMinutes']} min · watcher status unknown")
+        lines.extend(recheck_note(schedule))
     for row in report["rows"]:
         lines.append(f"{row['date']} · Line {row['route']} · {row['from']} → {row['to']}"
                      f" · {row['departure']}–{row['arrival']} · {row['window']} · {row['state']}")

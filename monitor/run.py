@@ -1,5 +1,6 @@
 """One check, with an atomic transition from the old reference to the next."""
 from calendar import monthrange
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 import re
@@ -17,6 +18,9 @@ REVALIDATE = timedelta(hours=24)
 PILOT_START = datetime.fromisoformat("2026-12-14T00:00:00+01:00")
 PILOT_END = datetime.fromisoformat("2026-12-20T06:00:00+01:00")
 PILOT_INTERVAL = 180
+FAILURE_RETRY = timedelta(minutes=30)
+MINIMUM_REGULAR = timedelta(minutes=60)
+RECOVERY_MARGIN = timedelta(minutes=15)
 
 
 def utcnow():
@@ -44,15 +48,56 @@ def after_check(checked, interval, pilot_windows):
     return normal
 
 
-def next_due(event, interval, *, pilot_windows=False, now=None):
+@dataclass(frozen=True)
+class PollPlan:
+    due: datetime
+    regular: datetime
+    publication_cutoff: datetime | None = None
+
+
+def poll_plan(event, interval, *, pilot_windows=False, now=None):
+    """Choose one next poll. No part of a plan counts as an observation."""
     checked = datetime.fromisoformat(event["checked"])
     if checked.tzinfo is None:
         raise ValueError("Check timestamps must include an offset")
     if event["status"] == "failed":
-        return checked + timedelta(minutes=min(interval, 30))
+        retry = checked + min(timedelta(minutes=interval), FAILURE_RETRY)
+        return PollPlan(retry, retry)
     # A computer waking after the last cutoff must drop a missed three-hour
     # slot. Resume the normal schedule from the last real completion.
-    return after_check(checked, interval, pilot_windows and (now is None or now < PILOT_END))
+    active = pilot_windows and (now is None or now < PILOT_END)
+    regular = after_check(checked, interval, active)
+    normal = PollPlan(regular, regular)
+    # A usable ZIP can still have no matching publication signal. In the
+    # pilot only, move the next check forward if the normal start would
+    # leave no time for a subsequent failure retry. A hold stays a hold.
+    if (not active or not PILOT_START <= checked < PILOT_END
+            or event["status"] not in {"baseline", "updated", "reissued", "unchanged"}
+            or not _day(event.get("version")) or event.get("version") == event.get("published")):
+        return normal
+    # The bounded pilot runs entirely on Stockholm winter time.
+    local_day = checked.astimezone(PILOT_START.tzinfo).date().isoformat()
+    if event.get("start") != local_day:
+        return normal
+    # Use the same journey inventory as the evidence reader. Import here to
+    # avoid the transition -> lag -> run module cycle at startup.
+    from .transition import PILOT
+    departures = sorted(row["departure"] for row in PILOT if row["date"] == local_day)
+    for departure in departures:
+        cutoff = datetime.fromisoformat(f"{local_day}T{departure}:00+01:00")
+        if regular + FAILURE_RETRY < cutoff or (now is not None and now >= cutoff):
+            continue
+        # Leave room for a retry and some processing time when possible.
+        # Even with persistent disagreement, no second accelerated poll can
+        # fit this cutoff after one completion in the final 45 minutes.
+        candidate = max(checked + MINIMUM_REGULAR, cutoff - FAILURE_RETRY - RECOVERY_MARGIN)
+        if candidate < min(regular, cutoff):
+            return PollPlan(candidate.astimezone(UTC), regular, cutoff)
+    return normal
+
+
+def next_due(event, interval, *, pilot_windows=False, now=None):
+    return poll_plan(event, interval, pilot_windows=pilot_windows, now=now).due
 
 
 def stockholm_time(moment):

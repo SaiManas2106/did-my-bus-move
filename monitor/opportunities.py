@@ -3,7 +3,7 @@
 from datetime import UTC, date, datetime, timedelta
 
 from .lag import publication_lag
-from .run import PILOT_START, after_check, poll_interval, stockholm_time
+from .run import PILOT_START, after_check, poll_interval, poll_plan, stockholm_time
 from .transition import PILOT
 from .verification import verified_snapshot
 
@@ -64,7 +64,15 @@ def project_opportunities(data, verified, lag, interval_minutes, service_date=No
     if edition and accepted:
         gap = date.fromisoformat(edition["published"]) - date.fromisoformat(accepted)
         behind = max(0, gap.days)
-    current = poll_interval(interval_minutes, datetime.fromisoformat(verified["asOf"]), pilot_windows)
+    now = datetime.fromisoformat(verified["asOf"])
+    current = poll_interval(interval_minutes, now, pilot_windows)
+    recheck = None
+    if last:
+        plan = poll_plan(last, interval_minutes, pilot_windows=pilot_windows, now=now)
+        if plan.publication_cutoff is not None:
+            recheck = {"due": stockholm_time(plan.due).isoformat(),
+                       "regular": stockholm_time(plan.regular).isoformat(),
+                       "untilExclusive": plan.publication_cutoff.isoformat()}
     rows = []
     for row in sorted(verified["rows"], key=lambda r: (r["date"], r["departure"])):
         if service_date is not None and row["date"] != service_date:
@@ -85,11 +93,20 @@ def project_opportunities(data, verified, lag, interval_minutes, service_date=No
         "latestAdvertisement": edition, "editionDaysBehind": behind,
         "schedule": {"intervalMinutes": current, "estimatedNext": verified["estimatedNext"],
                      "retry": bool(last and last["status"] == "failed"),
+                     "publicationRecheck": recheck,
                      "watcherStatus": "unknown", "firstInWindow": possible[0] if possible else None,
                      "distinctStartsInWindows": None if unknown else len(possible),
-                     "assumptions": "Awake, running, no further failures and zero check duration. Estimates only."},
+                     "assumptions": "Awake, running, aligned publications, no further failures and zero check duration. Estimates only."},
         "rows": rows,
     }
+
+
+def recheck_note(schedule):
+    opportunity = schedule.get("publicationRecheck")
+    if not opportunity:
+        return []
+    return [f"Publication unconfirmed · estimated recheck {opportunity['due']}"
+            f" · regular estimate {opportunity['regular']} · cutoff {opportunity['untilExclusive']}"]
 
 
 def readable_opportunities(result):
@@ -115,6 +132,7 @@ def readable_opportunities(result):
     lines.extend([
         f"Estimated next {retry} · {schedule['estimatedNext'] or 'unknown'}"
         f" · current interval {schedule['intervalMinutes']} min · watcher status unknown",
+        *recheck_note(schedule),
         f"First estimated start in the selected windows · {schedule['firstInWindow'] or 'none projected'}",
         "Keep the computer awake and the watcher running. Sleep, retries and processing time can shift all starts.",
         "A check must start on the travel date and finish strictly before departure. Estimates earn no credit.",
